@@ -157,7 +157,8 @@ export function isUnitComplete(unit, completed = []) {
 // Works out whether each step is done, current (the next one to do) or locked.
 // completed: list of finished step keys ("unitId/stepId").
 // A unit stays locked until every earlier unit in its track is finished.
-export function withStatus(unit, completed = []) {
+// unlockAll (demo mode): steps that would be locked are 'open' instead.
+export function withStatus(unit, completed = [], unlockAll = false) {
   const track = TRACKS.find((item) => item.units.some((other) => other.id === unit.id))
   const earlierUnits = track.units.slice(0, track.units.findIndex((other) => other.id === unit.id))
   const unlocked = earlierUnits.every((other) => isUnitComplete(other, completed))
@@ -168,6 +169,6 @@ export function withStatus(unit, completed = []) {
       currentFound = true
       return { ...step, status: 'current' }
     }
-    return { ...step, status: 'locked' }
+    return { ...step, status: unlockAll ? 'open' : 'locked' }
   })
 }

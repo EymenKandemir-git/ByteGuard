@@ -100,6 +100,23 @@ export default function ProfilePage() {
         </ul>
       </Card>
 
+      {/* Hidden switch for testing and presentations */}
+      <details className="rounded-2xl border border-dashed border-slate-300 p-4 dark:border-slate-700">
+        <summary className="cursor-pointer text-sm font-bold text-slate-500 dark:text-slate-400">{t('profile.demo.section')}</summary>
+        <label className="mt-3 flex cursor-pointer items-start gap-3">
+          <input
+            type="checkbox"
+            className="mt-1 h-5 w-5 accent-teal-500"
+            checked={progress.unlockAll}
+            onChange={(event) => progress.setUnlockAll(event.target.checked)}
+          />
+          <span>
+            <span className="font-bold">{t('profile.demo.toggle')}</span>
+            <span className="mt-0.5 block text-sm text-slate-600 dark:text-slate-400">{t('profile.demo.text')}</span>
+          </span>
+        </label>
+      </details>
+
       <div className="space-y-3 pb-4">
         <p className="text-sm text-slate-500 dark:text-slate-400">{t('profile.localNote')}</p>
         <button type="button" onClick={reset} className="btn-3d inline-flex items-center justify-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-alert dark:bg-card-dark">

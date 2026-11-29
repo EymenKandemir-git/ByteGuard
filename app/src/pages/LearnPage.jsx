@@ -116,8 +116,8 @@ function PathNode({ step, unitId, index }) {
 // ---------- A unit: banner + path ----------
 function UnitSection({ unit }) {
   const { t } = useI18n()
-  const { completed } = useProgress()
-  const steps = withStatus(unit, completed)
+  const { completed, unlockAll } = useProgress()
+  const steps = withStatus(unit, completed, unlockAll)
 
   return (
     <section aria-labelledby={`unit-${unit.id}`}>
@@ -150,12 +150,14 @@ function UnitSection({ unit }) {
 }
 
 export default function LearnPage() {
+  const { t } = useI18n()
   // Remember the chosen track between visits.
   const [trackId, setTrackId] = useState(() => {
     const saved = localStorage.getItem(TRACK_STORAGE_KEY)
     return TRACKS.some((track) => track.id === saved) ? saved : TRACKS[0].id
   })
   const track = TRACKS.find((item) => item.id === trackId)
+  const { unlockAll } = useProgress()
 
   function selectTrack(id) {
     localStorage.setItem(TRACK_STORAGE_KEY, id)
@@ -164,6 +166,15 @@ export default function LearnPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
+      {/* Reminder so demo mode is never left on by accident */}
+      {unlockAll && (
+        <p className="rounded-xl bg-xp/15 px-4 py-2 text-sm font-semibold text-xp-dark dark:text-xp">
+          {t('profile.demo.banner')}{' '}
+          <Link to="/profile" className="underline">
+            {t('profile.demo.turnOff')}
+          </Link>
+        </p>
+      )}
       <TrackCard track={track} selectedId={trackId} onSelect={selectTrack} />
       {track.units.map((unit) => (
         <UnitSection key={unit.id} unit={unit} />

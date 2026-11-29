@@ -30,13 +30,13 @@ function LessonSession({ unitId, lessonId, type }) {
 
 export function LessonPage() {
   const { unitId, lessonId } = useParams()
-  const { completed } = useProgress()
+  const { completed, unlockAll } = useProgress()
   const found = findStep(unitId, lessonId)
 
   if (!found) return <Navigate to="/learn" replace />
   // Locked steps can't be opened by typing their address.
   if (found.unit) {
-    const status = withStatus(found.unit, completed).find((step) => step.id === lessonId).status
+    const status = withStatus(found.unit, completed, unlockAll).find((step) => step.id === lessonId).status
     if (status === 'locked') return <Navigate to="/learn" replace />
   }
   if (found.step.kind === 'firewall') {

@@ -76,7 +76,8 @@
     "status": {
       "current": "Up next",
       "locked": "Locked",
-      "done": "Completed"
+      "done": "Completed",
+      "open": "Unlocked"
     },
     "tracks": {
       "track0": {
@@ -321,7 +322,14 @@
     "certificateProgress": "{done} of {total} steps",
     "certificateEarned": "Certificate earned!",
     "reset": "Reset progress",
-    "resetConfirm": "Delete all your progress on this device? This can't be undone."
+    "resetConfirm": "Delete all your progress on this device? This can't be undone.",
+    "demo": {
+      "section": "Developer options",
+      "toggle": "Demo mode: unlock every lesson and lab",
+      "text": "For testing and presentations. Everything can be opened in any order. XP and progress still count as normal.",
+      "banner": "Demo mode is on: every lesson is unlocked.",
+      "turnOff": "Turn it off in Profile"
+    }
   },
   "firewall": {
     "title": "Firewall lab",

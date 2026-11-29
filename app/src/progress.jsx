@@ -64,6 +64,7 @@ const EMPTY = {
   mistakes: [], // questions answered wrong, waiting in the Practice Hub
   day: { date: null, xp: 0, labs: 0, perfect: 0, claimed: [] }, // today's counters
   week: { id: null, xp: 0 }, // this week's XP (for the league)
+  unlockAll: false, // demo mode: every lesson can be opened (for testing and presentations)
 }
 
 function load() {
@@ -197,6 +198,7 @@ export function ProgressProvider({ children }) {
       }))
       return true
     },
+    setUnlockAll: (on) => setState((s) => ({ ...s, unlockAll: on })),
     resetProgress: () => setState(refresh(EMPTY)),
   }
 

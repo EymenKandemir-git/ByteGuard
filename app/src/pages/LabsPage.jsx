@@ -11,14 +11,14 @@ const UPCOMING = [{ id: 'sql', icon: Database }]
 
 export default function LabsPage() {
   const { t } = useI18n()
-  const { completed } = useProgress()
+  const { completed, unlockAll } = useProgress()
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader icon={Terminal} title={t('nav.labs')} intro={t('labs.intro')} />
 
       {allSteps('lab').map(({ track, unit, step }) => {
-        const status = withStatus(unit, completed).find((item) => item.id === step.id).status
+        const status = withStatus(unit, completed, unlockAll).find((item) => item.id === step.id).status
         return (
           <Card key={`${unit.id}/${step.id}`} className="p-5">
             <div className="flex items-start gap-4">

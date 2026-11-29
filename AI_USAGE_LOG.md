@@ -271,3 +271,23 @@ One entry per AI interaction. Each entry records:
 - **Tokens:** _fill in from `/cost`_
 - **Duration:** _fill in_
 - **Human review:** _fill in after trying the firewall lab_
+
+---
+
+## Entry 013 — Demo mode ("unlock everything" switch)
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Yes commit it and add the unlock everything switch."
+- **What the AI did:**
+  1. Committed Entry 012's work (`82920a4`).
+  2. Added **demo mode**: a hidden switch under *Profile → Developer options*. When it is on, every lesson, lab and checkpoint can be opened in any order. Locked steps show as "Unlocked".
+  3. A yellow banner on the Learn page reminds you that demo mode is on, so it isn't left on by accident during judging.
+  4. XP and progress still count normally in demo mode. Nothing is faked.
+- **Checks run:** the linter found 0 errors, and the build succeeded. A click test in a hidden Chrome window showed:
+  - before: a locked lesson redirects to Learn;
+  - switch on: the SQL lesson, the firewall lab and all 3 labs open, and the banner shows;
+  - switch off: locked again.
+- **Files changed:** `src/progress.jsx`, `src/data/units.js`, `src/pages/LearnPage.jsx`, `LessonPage.jsx`, `LabsPage.jsx`, `ProfilePage.jsx`, `src/i18n/locales/en.json` (other languages: in the final translation step).
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in_
