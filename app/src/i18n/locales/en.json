@@ -11,7 +11,9 @@
     "threat": "Threat of the Week",
     "leagues": "Leagues & Quests",
     "shop": "Gem Shop",
-    "profile": "Profile & Certificates"
+    "profile": "Profile & Certificates",
+    "glossary": "Glossary",
+    "settings": "Settings"
   },
   "navShort": {
     "learn": "Learn",
@@ -24,7 +26,8 @@
     "academy": "Academy",
     "language": "Language",
     "switchToDark": "Switch to dark theme",
-    "switchToLight": "Switch to light theme"
+    "switchToLight": "Switch to light theme",
+    "install": "Install app"
   },
   "stats": {
     "streak": "Day streak",
@@ -167,7 +170,11 @@
           "lab": "Lab: Break and fix a login"
         }
       }
-    }
+    },
+    "review": "Review",
+    "lockedHint": "Finish the steps before this one to unlock it.",
+    "testOut": "Test out",
+    "testOutHint": "Already know this? Pass a test to skip ahead to this unit."
   },
   "comingSoon": {
     "title": "Coming soon",
@@ -203,7 +210,17 @@
     "xpEarned": "XP",
     "accuracy": "Accuracy",
     "questDone": "Quest complete: {quest}",
-    "shieldEarned": "+1 shield won back"
+    "shieldEarned": "+1 shield won back",
+    "combo": "{n} in a row!",
+    "time": "Time",
+    "dailyGoal": "Daily goal",
+    "goalReached": "Daily goal reached!",
+    "goalProgress": "{xp} / {goal} XP today",
+    "streakUp": "{n}-day streak!",
+    "perfectBonus": "+{n} XP bonus for a perfect lesson",
+    "badgeUnlocked": "New badge: {badge}",
+    "share": "Share",
+    "shareText": "I just finished a cybersecurity lesson on ByteGuard. Streak: {streak} days!"
   },
   "guidebook": {
     "title": "Guidebook: {unit}",
@@ -243,7 +260,12 @@
     "reviewText": "Random questions from lessons you've finished.",
     "startReview": "Start review",
     "needLesson": "Finish a lesson to unlock reviews.",
-    "shieldTip": "Each finished practice session wins back 1 shield and gives {xp} XP."
+    "shieldTip": "Each finished practice session wins back 1 shield and gives {xp} XP.",
+    "dueTitle": "Due for review",
+    "dueCount": "{n} questions are ready to review",
+    "noneDue": "Nothing due today. Come back tomorrow!",
+    "dueExplain": "Questions come back just before you would forget them (spaced repetition): first after 1 day, then 6 days, then longer and longer.",
+    "startDue": "Review now"
   },
   "labs": {
     "intro": "Practise real security tasks in safe, made-up situations.",
@@ -284,7 +306,25 @@
     "maxed": "Maximum reached",
     "notEnough": "Not enough gems",
     "bought": "Purchase complete!",
-    "earnTip": "Earn gems by completing daily quests."
+    "earnTip": "Earn gems by completing daily quests.",
+    "wardrobe": "Byte's wardrobe",
+    "wardrobeText": "Spend gems on colours and accessories for Byte.",
+    "colors": "Colours",
+    "accessories": "Accessories",
+    "wear": "Wear",
+    "wearing": "Wearing",
+    "outfits": {
+      "teal": "Teal",
+      "violet": "Violet",
+      "amber": "Amber",
+      "rose": "Rose",
+      "sky": "Sky",
+      "none": "Nothing",
+      "glasses": "Glasses",
+      "cap": "Cap",
+      "headphones": "Headphones",
+      "crown": "Crown"
+    }
   },
   "profile": {
     "intro": "Your progress, badges and certificates.",
@@ -312,6 +352,38 @@
       "scout": {
         "title": "Scout",
         "text": "Reach 500 XP."
+      },
+      "perfectionist": {
+        "title": "Perfectionist",
+        "text": "Finish 5 lessons without a mistake."
+      },
+      "streak7": {
+        "title": "Week warrior",
+        "text": "Reach a 7-day streak."
+      },
+      "phishHunter": {
+        "title": "Phish Hunter",
+        "text": "Finish the Spot the Scam unit."
+      },
+      "firewallBuilder": {
+        "title": "Firewall Builder",
+        "text": "Complete the firewall lab."
+      },
+      "sqlDefender": {
+        "title": "SQL Defender",
+        "text": "Complete the SQL injection lab."
+      },
+      "labRat": {
+        "title": "Lab Rat",
+        "text": "Complete every lab."
+      },
+      "nightOwl": {
+        "title": "Night Owl",
+        "text": "Finish a lesson after midnight."
+      },
+      "analyst": {
+        "title": "Analyst",
+        "text": "Reach 2,000 XP."
       }
     },
     "certificatesTitle": "Certificates",
@@ -325,7 +397,13 @@
       "text": "For testing and presentations. Everything can be opened in any order. XP and progress still count as normal.",
       "banner": "Demo mode is on: every lesson is unlocked.",
       "turnOff": "Turn it off in Profile"
-    }
+    },
+    "bestStreak": "Day streak (best {n})",
+    "skillsTitle": "Your skills",
+    "skillsText": "How often your first answer was right, per unit.",
+    "skillTooltip": "{correct} of {answered} first answers right",
+    "notStarted": "Not started",
+    "viewCertificate": "View certificate"
   },
   "firewall": {
     "title": "Firewall lab",
@@ -457,5 +535,138 @@
         "lesson": "With a parameterized query, the input is only ever text. The database looked for a user literally named \"admin' --\" and found nobody."
       }
     }
+  },
+  "exercise": {
+    "simulation": "Simulation: not a real message",
+    "scenario": "What would you do?",
+    "build": "Build the answer",
+    "order": "Put these in order",
+    "inspect": "Find the red flags",
+    "spotCode": "Find the bug",
+    "spotLog": "Read the log",
+    "yourAnswer": "Your answer",
+    "tapTiles": "Tap the tiles below",
+    "from": "From",
+    "to": "To",
+    "subject": "Subject",
+    "lines": "Line(s) {lines}"
+  },
+  "report": {
+    "link": "Report a problem",
+    "title": "Report a problem",
+    "reasons": {
+      "wrong": "The answer is wrong",
+      "unclear": "The question is unclear",
+      "typo": "There is a typo",
+      "other": "Something else"
+    },
+    "note": "Tell us more (optional)",
+    "cancel": "Cancel",
+    "send": "Send",
+    "thanks": "Thank you! This helps us fix it."
+  },
+  "settings": {
+    "intro": "Make the app work the way you like.",
+    "learning": "Learning",
+    "dailyGoal": "Daily goal",
+    "unlimitedShields": "Unlimited shields",
+    "unlimitedShieldsText": "Mistakes never stop a lesson. Helpful if time pressure or losing makes learning harder for you.",
+    "soundMotion": "Sound and motion",
+    "sound": "Sound effects",
+    "soundText": "Short sounds for right and wrong answers and celebrations.",
+    "motionOff": "Turn off animations",
+    "motionText": "Stops movement and confetti. Your device's \"reduce motion\" setting is always respected too.",
+    "reading": "Reading",
+    "textSize": "Text size",
+    "sizes": {
+      "normal": "Normal",
+      "large": "Large",
+      "xlarge": "Extra large"
+    },
+    "readableFont": "Dyslexia-friendly font",
+    "readableFontText": "Uses OpenDyslexic, a font designed to be easier to read for people with dyslexia.",
+    "data": "Your data",
+    "dataText": "Your progress is stored only in this browser. You can download it, move it to another device, or delete it completely.",
+    "export": "Download my data",
+    "import": "Load from a file",
+    "imported": "Your data was loaded.",
+    "importFailed": "That file is not a ByteGuard data file.",
+    "delete": "Delete everything",
+    "deleteConfirm": "Delete all your progress, answers and settings on this device? This cannot be undone.",
+    "deleted": "Everything was deleted.",
+    "reports": "{n} problem report(s) saved on this device",
+    "copyReports": "Copy them",
+    "reportsCopied": "Reports copied. Paste them in a message to the team."
+  },
+  "onboarding": {
+    "back": "Back",
+    "start": "Start my first lesson",
+    "hello": {
+      "title": "Hi! I'm Byte. Welcome to {app}!",
+      "text": "In 5 minutes a day you will learn to spot scams, protect your accounts and understand how attacks and defences really work."
+    },
+    "goal": {
+      "title": "Why do you want to learn cybersecurity?",
+      "options": {
+        "protect": "Protect myself and my family online",
+        "career": "Start a career in cybersecurity",
+        "school": "For school or a competition",
+        "it": "I work in IT and want to level up"
+      }
+    },
+    "experience": {
+      "title": "How much do you already know?",
+      "options": {
+        "new": {
+          "title": "I'm brand new",
+          "text": "Start from the very beginning."
+        },
+        "some": {
+          "title": "I know a little",
+          "text": "Passwords, phishing, that kind of thing."
+        },
+        "experienced": {
+          "title": "I know quite a lot",
+          "text": "You can test out of units you already know."
+        }
+      }
+    },
+    "daily": {
+      "title": "Pick a daily goal",
+      "levels": {
+        "0": "Casual",
+        "1": "Regular",
+        "2": "Serious",
+        "3": "Intense"
+      },
+      "xp": "{xp} XP a day (about {minutes} min)"
+    },
+    "sound": {
+      "title": "Sound effects on?",
+      "text": "You can change this any time in Settings.",
+      "on": "Yes, sounds on",
+      "off": "No, keep it quiet"
+    },
+    "pledge": {
+      "title": "One promise before we start",
+      "text": "Ethical hackers follow the rules of engagement. So do we.",
+      "agree": "I promise to only test systems I own or have written permission to test."
+    }
+  },
+  "glossary": {
+    "intro": "{n} security words, explained in plain language. In lessons, tap any underlined word to see its meaning.",
+    "search": "Search the glossary",
+    "none": "No words match your search."
+  },
+  "certificate": {
+    "notYet": "Finish every step of this track to earn its certificate.",
+    "nameLabel": "Your name, as it should appear on the certificate",
+    "title": "Certificate of Completion",
+    "awardedTo": "This certifies that",
+    "forCompleting": "has completed the track",
+    "date": "Date",
+    "id": "Certificate ID",
+    "note": "Issued by ByteGuard Academy, a student project for InfoMatrix. Online verification will come with user accounts.",
+    "print": "Print or save as PDF"
   }
 }

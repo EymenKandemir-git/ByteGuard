@@ -1,0 +1,25 @@
+// Badges (achievements). Each has a test that says whether it is earned,
+// given the learner's progress. Text: profile.badges.<id>.title / .text
+import { TRACKS, allSteps, stepKey } from './units.js'
+
+const unitDone = (p, unitId) => {
+  const unit = TRACKS.flatMap((track) => track.units).find((item) => item.id === unitId)
+  return Boolean(unit) && unit.steps.every((step) => p.completed.includes(stepKey(unit.id, step.id)))
+}
+const anyUnitDone = (p) => TRACKS.some((track) => track.units.some((unit) => unitDone(p, unit.id)))
+
+export const BADGES = [
+  { id: 'firstLesson', icon: 'Footprints', earned: (p) => p.completed.length >= 1 },
+  { id: 'perfect', icon: 'Sparkles', earned: (p) => p.perfectCount >= 1 },
+  { id: 'perfectionist', icon: 'Gem', earned: (p) => p.perfectCount >= 5 },
+  { id: 'streak3', icon: 'Flame', earned: (p) => (p.bestStreak ?? p.streak) >= 3 },
+  { id: 'streak7', icon: 'CalendarCheck', earned: (p) => (p.bestStreak ?? p.streak) >= 7 },
+  { id: 'unitDone', icon: 'Medal', earned: anyUnitDone },
+  { id: 'phishHunter', icon: 'Fish', earned: (p) => unitDone(p, 'scams') },
+  { id: 'firewallBuilder', icon: 'BrickWall', earned: (p) => p.completed.includes('network/lab') },
+  { id: 'sqlDefender', icon: 'Database', earned: (p) => p.completed.includes('webapps/lab') },
+  { id: 'labRat', icon: 'FlaskConical', earned: (p) => allSteps('lab').every(({ unit, step }) => p.completed.includes(stepKey(unit.id, step.id))) },
+  { id: 'nightOwl', icon: 'Moon', earned: (p) => Boolean(p.nightOwl) },
+  { id: 'scout', icon: 'Star', earned: (p) => p.xp >= 500 },
+  { id: 'analyst', icon: 'Search', earned: (p) => p.xp >= 2000 },
+]

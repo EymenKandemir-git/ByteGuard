@@ -1,13 +1,70 @@
-// /shop  spend gems on a shield refill or a streak freeze.
-import { Gem, Shield, Snowflake } from 'lucide-react'
+// /shop  spend gems: shield refill, streak freeze, and outfits for Byte.
+import { Check, Gem, Shield, Snowflake } from 'lucide-react'
 import { useState } from 'react'
+import Mascot, { MASCOT_COLORS } from '../components/Mascot.jsx'
 import { Card, PageHeader, primaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { MAX_FREEZES, MAX_SHIELDS, PRICES, useProgress } from '../progress.jsx'
+import { useSettings } from '../settings.jsx'
+import { play } from '../sound.js'
+
+// Outfits for Byte. "teal" and "none" are free and owned from the start.
+const COLORS = [
+  { id: 'teal', price: 0 },
+  { id: 'violet', price: 40 },
+  { id: 'amber', price: 40 },
+  { id: 'rose', price: 40 },
+  { id: 'sky', price: 40 },
+]
+const ACCESSORIES = [
+  { id: 'none', price: 0 },
+  { id: 'glasses', price: 30 },
+  { id: 'cap', price: 60 },
+  { id: 'headphones', price: 80 },
+  { id: 'crown', price: 150 },
+]
+
+function OutfitTile({ kind, item, progress, onBuy }) {
+  const { t } = useI18n()
+  const owned = progress.owned.includes(item.id)
+  const wearing = progress.equipped[kind] === item.id
+  const preview = kind === 'color' ? { color: item.id, accessory: 'none' } : { accessory: item.id }
+
+  return (
+    <li
+      className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-3 text-center ${
+        wearing ? 'border-brand bg-brand/10' : 'border-slate-200 dark:border-slate-700'
+      }`}
+    >
+      <Mascot className="h-14 w-14" {...preview} />
+      <span className="text-sm font-bold">{t(`shop.outfits.${item.id}`)}</span>
+      {wearing ? (
+        <span className="flex items-center gap-1 text-xs font-bold text-brand-dark dark:text-brand">
+          <Check className="h-3.5 w-3.5" aria-hidden="true" /> {t('shop.wearing')}
+        </span>
+      ) : owned ? (
+        <button type="button" onClick={() => progress.equip(kind, item.id)} className="rounded-lg bg-slate-200 px-3 py-1 text-xs font-bold dark:bg-slate-700">
+          {t('shop.wear')}
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => onBuy(kind, item)}
+          disabled={progress.gems < item.price}
+          className="flex items-center gap-1 rounded-lg bg-sky-500 px-3 py-1 text-xs font-bold text-white disabled:opacity-40"
+          aria-label={`${t(`shop.outfits.${item.id}`)}: ${t('shop.buy', { n: item.price })}`}
+        >
+          <Gem className="h-3 w-3" aria-hidden="true" /> {item.price}
+        </button>
+      )}
+    </li>
+  )
+}
 
 export default function ShopPage() {
   const { t, formatNumber } = useI18n()
   const progress = useProgress()
+  const { sound } = useSettings()
   const [message, setMessage] = useState(null)
 
   const items = [
@@ -30,7 +87,19 @@ export default function ShopPage() {
   ]
 
   function buy(id) {
-    setMessage(progress.buy(id) ? t('shop.bought') : t('shop.notEnough'))
+    const ok = progress.buy(id)
+    if (ok) play('coin', sound)
+    setMessage(ok ? t('shop.bought') : t('shop.notEnough'))
+  }
+
+  function buyOutfit(kind, item) {
+    if (progress.buyCosmetic(item.id, item.price)) {
+      progress.equip(kind, item.id)
+      play('coin', sound)
+      setMessage(t('shop.bought'))
+    } else {
+      setMessage(t('shop.notEnough'))
+    }
   }
 
   return (
@@ -45,7 +114,7 @@ export default function ShopPage() {
       </Card>
 
       {message && (
-        <p className="rounded-xl bg-brand/15 px-4 py-2 text-sm font-bold text-brand-dark dark:text-brand" role="status">
+        <p className="animate-pop rounded-xl bg-brand/15 px-4 py-2 text-sm font-bold text-brand-dark dark:text-brand" role="status">
           {message}
         </p>
       )}
@@ -73,6 +142,29 @@ export default function ShopPage() {
           </Card>
         ))}
       </div>
+
+      {/* Byte's wardrobe */}
+      <Card className="p-5">
+        <div className="flex items-center gap-4">
+          <Mascot className="h-20 w-20 animate-float" mood="cheer" />
+          <div>
+            <h2 className="font-display text-lg font-black">{t('shop.wardrobe')}</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{t('shop.wardrobeText')}</p>
+          </div>
+        </div>
+        <h3 className="mt-5 text-sm font-bold uppercase tracking-wider text-slate-500">{t('shop.colors')}</h3>
+        <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
+          {COLORS.filter((item) => MASCOT_COLORS[item.id]).map((item) => (
+            <OutfitTile key={item.id} kind="color" item={item} progress={progress} onBuy={buyOutfit} />
+          ))}
+        </ul>
+        <h3 className="mt-5 text-sm font-bold uppercase tracking-wider text-slate-500">{t('shop.accessories')}</h3>
+        <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
+          {ACCESSORIES.map((item) => (
+            <OutfitTile key={item.id} kind="accessory" item={item} progress={progress} onBuy={buyOutfit} />
+          ))}
+        </ul>
+      </Card>
 
       <p className="text-sm text-slate-600 dark:text-slate-400">{t('shop.earnTip')}</p>
     </div>

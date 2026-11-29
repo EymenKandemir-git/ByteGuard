@@ -1,20 +1,36 @@
-// /profile  stats, badges, track certificates and "reset progress".
-import { Award, BadgeCheck, Flame, Footprints, GraduationCap, Medal, Sparkles, Star, Zap } from 'lucide-react'
-import { Card, PageHeader, ProgressBar } from '../components/ui.jsx'
+// /profile  stats, skill chart, badges, track certificates, demo mode and reset.
+import {
+  Award,
+  BadgeCheck,
+  BrickWall,
+  CalendarCheck,
+  Database,
+  Fish,
+  Flame,
+  FlaskConical,
+  Footprints,
+  Gem,
+  GraduationCap,
+  Medal,
+  Moon,
+  Search,
+  Sparkles,
+  Star,
+  Trophy,
+  Zap,
+} from 'lucide-react'
+import { Link } from 'react-router'
+import Mascot from '../components/Mascot.jsx'
+import { Card, ProgressBar } from '../components/ui.jsx'
+import { BADGES } from '../data/badges.js'
 import { TRACKS, stepKey } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { getRank, useProgress } from '../progress.jsx'
 
-const unitSteps = (unit) => unit.steps.map((step) => stepKey(unit.id, step.id))
+// Badge icon names (from data/badges.js) to icon components.
+const BADGE_ICONS = { Footprints, Sparkles, Gem, Flame, CalendarCheck, Medal, Fish, BrickWall, Database, FlaskConical, Moon, Star, Search }
 
-// Each badge has a test that says whether it is earned.
-const BADGES = [
-  { id: 'firstLesson', icon: Footprints, earned: (p) => p.completed.length >= 1 },
-  { id: 'perfect', icon: Sparkles, earned: (p) => p.perfectCount >= 1 },
-  { id: 'streak3', icon: Flame, earned: (p) => p.streak >= 3 },
-  { id: 'unitDone', icon: Medal, earned: (p) => TRACKS.some((track) => track.units.some((unit) => unitSteps(unit).every((key) => p.completed.includes(key)))) },
-  { id: 'scout', icon: Star, earned: (p) => p.xp >= 500 },
-]
+const unitSteps = (unit) => unit.steps.map((step) => stepKey(unit.id, step.id))
 
 function Stat({ icon: Icon, value, label, tone }) {
   return (
@@ -25,6 +41,34 @@ function Stat({ icon: Icon, value, label, tone }) {
         <p className="mt-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">{label}</p>
       </div>
     </div>
+  )
+}
+
+// Skill chart: one bar per unit = share of first answers that were right.
+// Single series, so no legend; every bar has its name and value as text.
+function SkillChart({ skills }) {
+  const { t } = useI18n()
+  const units = TRACKS.flatMap((track) => track.units)
+  return (
+    <ul className="mt-4 space-y-3">
+      {units.map((unit) => {
+        const skill = skills[unit.id]
+        const percent = skill?.answered ? Math.round((skill.correct / skill.answered) * 100) : null
+        return (
+          <li key={unit.id} title={skill ? t('profile.skillTooltip', { correct: skill.correct, answered: skill.answered }) : undefined}>
+            <div className="mb-1 flex items-center justify-between gap-2 text-sm">
+              <span className="font-semibold">{t(`learn.units.${unit.id}.title`)}</span>
+              <span className="shrink-0 tabular-nums text-slate-600 dark:text-slate-400">
+                {percent === null ? t('profile.notStarted') : `${percent}%`}
+              </span>
+            </div>
+            <div className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">
+              <div className="h-full rounded-full bg-brand-dark transition-all duration-700 dark:bg-brand" style={{ width: `${percent ?? 0}%` }} />
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -39,25 +83,43 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <PageHeader icon={Award} title={t('nav.profile')} intro={t('profile.intro')} />
+      {/* Header with Byte in the learner's outfit */}
+      <header className="flex items-center gap-4">
+        <Mascot className="h-20 w-20 animate-float" mood="proud" />
+        <div>
+          <h1 className="font-display text-2xl font-black sm:text-3xl">{progress.name.trim() || t('nav.profile')}</h1>
+          <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-brand/15 px-3 py-1 text-sm font-bold text-brand-dark dark:text-brand">
+            <Trophy className="h-4 w-4" aria-hidden="true" /> {t(`ranks.${rank.current.id}`)}
+          </p>
+        </div>
+      </header>
 
       <Card className="p-5">
-        <p className="text-sm font-bold">
-          {t('rail.rank')}: <span className="text-brand-dark dark:text-brand">{t(`ranks.${rank.current.id}`)}</span>
-        </p>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat icon={Zap} value={formatNumber(progress.xp)} label={t('stats.xp')} tone="border-brand/30 bg-brand/10 text-brand-dark dark:text-brand" />
-          <Stat icon={Flame} value={progress.streak} label={t('stats.streak')} tone="border-xp/30 bg-xp/10 text-xp-dark dark:text-xp" />
+          <Stat icon={Flame} value={progress.streak} label={t('profile.bestStreak', { n: progress.bestStreak })} tone="border-xp/30 bg-xp/10 text-xp-dark dark:text-xp" />
           <Stat icon={BadgeCheck} value={progress.completed.length} label={t('profile.lessonsDone')} tone="border-success/30 bg-success/10 text-success-dark dark:text-success" />
           <Stat icon={Sparkles} value={progress.perfectCount} label={t('profile.perfectLessons')} tone="border-lab/30 bg-lab/10 text-lab dark:text-violet-300" />
         </div>
       </Card>
 
       <Card className="p-5">
-        <h2 className="font-display text-lg font-black">{t('profile.badgesTitle')}</h2>
+        <h2 className="font-display text-lg font-black">{t('profile.skillsTitle')}</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{t('profile.skillsText')}</p>
+        <SkillChart skills={progress.skills} />
+      </Card>
+
+      <Card className="p-5">
+        <h2 className="font-display text-lg font-black">
+          {t('profile.badgesTitle')}{' '}
+          <span className="text-sm font-semibold text-slate-500">
+            {BADGES.filter((badge) => badge.earned(progress)).length}/{BADGES.length}
+          </span>
+        </h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {BADGES.map(({ id, icon: Icon, earned }) => {
+          {BADGES.map(({ id, icon, earned }) => {
             const has = earned(progress)
+            const Icon = BADGE_ICONS[icon] ?? Award
             return (
               <li
                 key={id}
@@ -89,9 +151,13 @@ export default function ProfilePage() {
                     <GraduationCap className={`h-5 w-5 ${earned ? 'text-xp' : 'text-slate-400'}`} aria-hidden="true" />
                     {t(`learn.tracks.${track.id}.title`)}
                   </span>
-                  <span className="shrink-0 text-slate-500 dark:text-slate-400">
-                    {earned ? t('profile.certificateEarned') : t('profile.certificateProgress', { done, total: keys.length })}
-                  </span>
+                  {earned ? (
+                    <Link to={`/certificate/${track.id}`} className="shrink-0 text-brand-dark underline dark:text-brand">
+                      {t('profile.viewCertificate')}
+                    </Link>
+                  ) : (
+                    <span className="shrink-0 text-slate-500 dark:text-slate-400">{t('profile.certificateProgress', { done, total: keys.length })}</span>
+                  )}
                 </div>
                 <ProgressBar percent={(done / keys.length) * 100} colorClass="bg-linear-to-r from-brand to-success" label={t(`learn.tracks.${track.id}.title`)} />
               </li>
@@ -119,7 +185,11 @@ export default function ProfilePage() {
 
       <div className="space-y-3 pb-4">
         <p className="text-sm text-slate-500 dark:text-slate-400">{t('profile.localNote')}</p>
-        <button type="button" onClick={reset} className="btn-3d inline-flex items-center justify-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-alert dark:bg-card-dark">
+        <button
+          type="button"
+          onClick={reset}
+          className="btn-3d inline-flex items-center justify-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-alert dark:bg-card-dark"
+        >
           {t('profile.reset')}
         </button>
       </div>

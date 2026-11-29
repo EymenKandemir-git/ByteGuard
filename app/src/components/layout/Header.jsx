@@ -1,8 +1,9 @@
 // The bar at the very top: logo, quick stats (phones only), language and theme.
-import { Flame, Globe, Moon, Shield, Sun, Zap } from 'lucide-react'
+import { Download, Flame, Globe, Moon, Shield, Sun, Zap } from 'lucide-react'
 import { Link } from 'react-router'
 import { APP_NAME } from '../../config.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
+import { useInstallPrompt } from '../../install.js'
 import { useProgress } from '../../progress.jsx'
 import Mascot from '../Mascot.jsx'
 
@@ -20,6 +21,7 @@ function StatPill({ icon: Icon, value, label, colorClass }) {
 export default function Header({ theme, onToggleTheme }) {
   const { t, language, setLanguage, languages, formatNumber } = useI18n()
   const { streak, xp, shields } = useProgress()
+  const { canInstall, install } = useInstallPrompt()
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-midnight/95">
@@ -59,6 +61,19 @@ export default function Header({ theme, onToggleTheme }) {
               ))}
             </select>
           </label>
+
+          {/* Install button: only shown when the browser says the app can be installed */}
+          {canInstall && (
+            <button
+              type="button"
+              onClick={install}
+              className="flex items-center gap-1.5 rounded-xl bg-brand px-2.5 py-2 text-sm font-bold text-white transition hover:bg-brand-dark"
+              title={t('header.install')}
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">{t('header.install')}</span>
+            </button>
+          )}
 
           {/* Light / dark toggle */}
           <button

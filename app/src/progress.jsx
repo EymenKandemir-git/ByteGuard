@@ -1,4 +1,5 @@
-// The learner's progress: XP, streak, shields, gems, finished lessons, mistakes.
+// The learner's progress: XP, streak, shields, gems, finished lessons, mistakes,
+// review cards, skill stats, badges and shop items.
 //
 // How it works:
 // 1. Everything is kept in one object ("state") and saved in the browser
@@ -10,12 +11,14 @@
 // There is no server: progress lives only on this device and browser.
 
 import { createContext, useContext, useEffect, useState } from 'react'
-import { STEP_XP } from './data/units.js'
+import { BADGES } from './data/badges.js'
+import { STEP_XP, TRACKS, stepKey } from './data/units.js'
 
-export const DAILY_GOAL_XP = 50
+export const DAILY_GOALS = [20, 50, 100, 150] // XP per day: casual, regular, serious, intense
 export const MAX_SHIELDS = 5
 export const REPLAY_XP = 20 // XP for doing a finished lesson again
 export const PRACTICE_XP = 10 // XP for a practice session
+export const PERFECT_BONUS_XP = 10 // extra XP for a lesson without mistakes
 export const PRICES = { refill: 20, freeze: 50 } // gem prices in the shop
 export const MAX_FREEZES = 2
 
@@ -33,7 +36,7 @@ const STORAGE_KEY = 'progress-v1'
 
 // ---------- Dates ----------
 // Days are written as "2026-11-29" in the learner's own time zone.
-function dayKey(date = new Date()) {
+export function dayKey(date = new Date()) {
   const pad = (n) => String(n).padStart(2, '0')
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 }
@@ -53,23 +56,41 @@ function weekKey(date = new Date()) {
 
 // ---------- The saved data ----------
 const EMPTY = {
+  // Onboarding answers
+  onboarded: false,
+  goal: null, // 'protect' | 'career' | 'school' | 'it'
+  experience: null, // 'new' | 'some' | 'experienced'
+  dailyGoal: 50,
+  pledged: false, // agreed to the rules of engagement
+  name: '', // only used on certificates
+
   xp: 0,
   gems: 0,
   shields: MAX_SHIELDS,
   streak: 0,
+  bestStreak: 0,
   lastActiveDay: null, // the last day a lesson was finished
   freezes: 0, // streak freezes bought in the shop
   completed: [], // finished steps, written as "unitId/stepId"
   perfectCount: 0, // lessons finished without a mistake
   mistakes: [], // questions answered wrong, waiting in the Practice Hub
+  // Spaced repetition: one "card" per question seen, { reps, interval, ease, due }
+  cards: {},
+  // Answers per unit, for the skill chart: { unitId: { answered, correct } }
+  skills: {},
+  nightOwl: false, // finished a lesson between midnight and 4 a.m.
   day: { date: null, xp: 0, labs: 0, perfect: 0, claimed: [] }, // today's counters
   week: { id: null, xp: 0 }, // this week's XP (for the league)
+  // Shop cosmetics for Byte
+  owned: ['teal', 'none'],
+  equipped: { color: 'teal', accessory: 'none' },
   unlockAll: false, // demo mode: every lesson can be opened (for testing and presentations)
 }
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    // Older saves didn't have the onboarding questions: treat them as onboarded only if they have progress.
     return saved ? { ...EMPTY, ...saved } : EMPTY
   } catch {
     return EMPTY // broken data: start again rather than crash
@@ -104,7 +125,7 @@ function refresh(state) {
 // The daily quests. "done" is how far the learner is; "goal" is the target.
 export function getDailyQuests(progress) {
   return [
-    { id: 'earnXp', done: progress.day.xp, goal: DAILY_GOAL_XP, reward: 10 },
+    { id: 'earnXp', done: progress.day.xp, goal: progress.dailyGoal, reward: 10 },
     { id: 'finishLab', done: progress.day.labs, goal: 1, reward: 20 },
     { id: 'perfectLesson', done: progress.day.perfect, goal: 1, reward: 30 },
   ]
@@ -119,25 +140,80 @@ export function getRank(xp) {
   return { current: RANKS[index], next: RANKS[index + 1] ?? null }
 }
 
+// ---------- Spaced repetition (SM-2, as in the blueprint) ----------
+// quality: 0-5. We use 4 for a right first answer and 1 for a wrong one.
+function reviewCard(card = { reps: 0, interval: 0, ease: 2.5 }, quality, today) {
+  let { reps, interval, ease } = card
+  if (quality < 3) {
+    reps = 0
+    interval = 1
+  } else {
+    reps += 1
+    interval = reps === 1 ? 1 : reps === 2 ? 6 : Math.round(interval * ease)
+  }
+  ease = Math.max(1.3, ease + 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))
+  return { reps, interval, ease, due: addDays(today, interval) }
+}
+
+// Question ids whose review card is due today (or earlier).
+export function dueCardIds(progress) {
+  const today = dayKey()
+  return Object.entries(progress.cards)
+    .filter(([, card]) => card.due <= today)
+    .map(([id]) => id)
+}
+
+// All steps of a unit and of every earlier unit in its track (for "test out").
+function stepsUpTo(unitId) {
+  for (const track of TRACKS) {
+    const index = track.units.findIndex((unit) => unit.id === unitId)
+    if (index === -1) continue
+    return track.units.slice(0, index + 1).flatMap((unit) => unit.steps.map((step) => stepKey(unit.id, step.id)))
+  }
+  return []
+}
+
 // What happens when a lesson, lab, checkpoint or practice session is finished.
+// answers: [{ id, correct }] — the first answer to each question.
 // Returns the new state and a summary for the "Lesson complete" screen.
-function applyFinish(state, { key, type, perfect, practice }) {
+function applyFinish(state, { key, type, perfect, practice, answers = [], testOut }) {
   let s = refresh(state)
   const today = s.day.date
   const firstTime = Boolean(key) && !s.completed.includes(key)
-  const xpGained = practice ? PRACTICE_XP : firstTime ? STEP_XP[type] : REPLAY_XP
+  const baseXp = practice ? PRACTICE_XP : firstTime ? STEP_XP[type] : REPLAY_XP
+  const bonusXp = perfect && !practice && answers.length > 0 ? PERFECT_BONUS_XP : 0
+  const xpGained = baseXp + bonusXp
   const countsAsPerfect = perfect && !practice
 
   // Streak: +1 if the last active day was yesterday, start at 1 after a gap.
   let streak = s.streak
-  if (s.lastActiveDay !== today) streak = s.lastActiveDay === addDays(today, -1) ? s.streak + 1 : 1
+  const streakExtended = s.lastActiveDay !== today
+  if (streakExtended) streak = s.lastActiveDay === addDays(today, -1) ? s.streak + 1 : 1
 
+  // Review cards and skill stats from the answers.
+  const cards = { ...s.cards }
+  const skills = { ...s.skills }
+  for (const { id, correct } of answers) {
+    cards[id] = reviewCard(cards[id], correct ? 4 : 1, today)
+    const unitId = id.split('/')[0]
+    const skill = skills[unitId] ?? { answered: 0, correct: 0 }
+    skills[unitId] = { answered: skill.answered + 1, correct: skill.correct + (correct ? 1 : 0) }
+  }
+
+  let completed = firstTime ? [...s.completed, key] : s.completed
+  if (testOut) completed = [...new Set([...completed, ...stepsUpTo(testOut)])]
+
+  const hour = new Date().getHours()
   s = {
     ...s,
     xp: s.xp + xpGained,
     streak,
+    bestStreak: Math.max(s.bestStreak, streak),
     lastActiveDay: today,
-    completed: firstTime ? [...s.completed, key] : s.completed,
+    completed,
+    cards,
+    skills,
+    nightOwl: s.nightOwl || hour < 4,
     perfectCount: s.perfectCount + (countsAsPerfect ? 1 : 0),
     shields: practice ? Math.min(MAX_SHIELDS, s.shields + 1) : s.shields,
     day: {
@@ -154,7 +230,24 @@ function applyFinish(state, { key, type, perfect, practice }) {
   const reward = newQuests.reduce((total, quest) => total + quest.reward, 0)
   s = { ...s, gems: s.gems + reward, day: { ...s.day, claimed: [...s.day.claimed, ...newQuests.map((q) => q.id)] } }
 
-  return { state: s, summary: { xpGained, streak, quests: newQuests, shieldEarned: practice, firstTime } }
+  // Badges that were not earned before but are now.
+  const newBadges = BADGES.filter((badge) => !badge.earned(state) && badge.earned(s)).map((badge) => badge.id)
+
+  return {
+    state: s,
+    summary: {
+      xpGained,
+      bonusXp,
+      streak,
+      streakExtended,
+      quests: newQuests,
+      shieldEarned: practice,
+      firstTime,
+      newBadges,
+      dayXp: s.day.xp,
+      dailyGoal: s.dailyGoal,
+    },
+  }
 }
 
 // ---------- Sharing it with every page ----------
@@ -176,6 +269,7 @@ export function ProgressProvider({ children }) {
   }, [])
 
   const actions = {
+    update: (changes) => setState((s) => ({ ...s, ...changes })), // onboarding answers, name, daily goal
     loseShield: () => setState((s) => ({ ...s, shields: Math.max(0, s.shields - 1) })),
     addMistake: (id) => setState((s) => (s.mistakes.includes(id) ? s : { ...s, mistakes: [...s.mistakes, id] })),
     removeMistake: (id) => setState((s) => ({ ...s, mistakes: s.mistakes.filter((m) => m !== id) })),
@@ -198,11 +292,26 @@ export function ProgressProvider({ children }) {
       }))
       return true
     },
+    buyCosmetic: (id, price) => {
+      if (state.gems < price || state.owned.includes(id)) return false
+      setState((s) => ({ ...s, gems: s.gems - price, owned: [...s.owned, id] }))
+      return true
+    },
+    equip: (kind, id) => setState((s) => ({ ...s, equipped: { ...s.equipped, [kind]: id } })),
     setUnlockAll: (on) => setState((s) => ({ ...s, unlockAll: on })),
-    resetProgress: () => setState(refresh(EMPTY)),
+    // Keeps the onboarding answers, deletes everything learned.
+    resetProgress: () =>
+      setState((s) =>
+        refresh({ ...EMPTY, onboarded: s.onboarded, goal: s.goal, experience: s.experience, dailyGoal: s.dailyGoal, pledged: s.pledged, name: s.name }),
+      ),
+    // Replaces everything with an exported file's data (Settings > Your data).
+    importData: (data) => setState(refresh({ ...EMPTY, ...data })),
+    deleteEverything: () => setState(refresh(EMPTY)),
   }
 
-  const value = { ...state, dueReviews: state.mistakes.length, ...actions }
+  const due = dueCardIds(state)
+  const dueReviews = new Set([...state.mistakes, ...due]).size
+  const value = { ...state, dueReviews, dueCards: due, ...actions }
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
 }
 

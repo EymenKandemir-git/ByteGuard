@@ -1,27 +1,46 @@
 // Plays a list of items (teaching cards and questions) one by one.
 //
 // The rules:
-// - Wrong answer: lose a shield (not in practice), the question is saved for
-//   the Practice Hub, and it comes back at the end of the lesson.
+// - Wrong answer: lose a shield (not in practice, not with unlimited shields),
+//   the question is saved for the Practice Hub, and it comes back at the end.
 // - No shields left: the lesson stops (shields refill tomorrow, or in the shop).
 // - Practice: no shields lost, right answers are removed from the mistakes list.
-// - At the end, progress.finishStep() gives XP, streak and quest gems.
-import { Award, Check, Flame, Gem, Shield, X, Zap } from 'lucide-react'
-import { useState } from 'react'
+// - At the end, progress.finishStep() gives XP, streak, quest gems and badges.
+//
+// Keyboard: 1-9 picks an answer, Enter checks / continues.
+import { Award, Check, Clock, Flag, Flame, Gem, Infinity as InfinityIcon, Share2, Shield, X, Zap } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { MAX_SHIELDS, useProgress } from '../../progress.jsx'
+import { addReport } from '../../reports.js'
+import { useSettings } from '../../settings.jsx'
+import { play } from '../../sound.js'
+import Confetti from '../Confetti.jsx'
+import GlossaryText from '../GlossaryText.jsx'
 import Mascot from '../Mascot.jsx'
 import { primaryButton as primary, secondaryButton as secondary } from '../ui.jsx'
-import { ChoiceExercise, InfoCard, MatchExercise } from './Exercises.jsx'
+import {
+  ArrangeExercise,
+  ChoiceExercise,
+  InfoCard,
+  InspectExercise,
+  MatchExercise,
+  ScenarioExercise,
+  SpotExercise,
+  correctAnswerText,
+  isCorrect,
+  isReady,
+} from './Exercises.jsx'
 
 // ---------- Small pieces ----------
 // Full-width versions of the shared button styles.
 const primaryButton = `${primary} w-full`
 const secondaryButton = `${secondary} w-full`
 
-export function TopBar({ percent, shields, practice, onQuit }) {
+export function TopBar({ percent, shields, practice, onQuit, combo = 0 }) {
   const { t } = useI18n()
+  const { unlimitedShields } = useSettings()
   return (
     <div className="mx-auto flex w-full max-w-2xl items-center gap-4 px-4 pt-5">
       <button
@@ -34,19 +53,23 @@ export function TopBar({ percent, shields, practice, onQuit }) {
         <X className="h-6 w-6" />
       </button>
       <div
-        className="h-4 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
+        className="relative h-4 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
         role="progressbar"
         aria-label={t('lesson.progress')}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percent)}
       >
-        <div className="h-full rounded-full bg-success transition-all duration-500" style={{ width: `${percent}%` }} />
+        <div
+          className={`h-full rounded-full transition-all duration-500 ${combo >= 3 ? 'bg-linear-to-r from-success to-xp' : 'bg-success'}`}
+          style={{ width: `${percent}%` }}
+        />
       </div>
       {!practice && (
-        <span className="flex items-center gap-1 font-display font-black text-alert" title={t('stats.shields')}>
+        // "key" restarts the shake animation every time the number changes
+        <span key={shields} className="flex animate-shake items-center gap-1 font-display font-black text-alert" title={t('stats.shields')}>
           <Shield className="h-5 w-5" fill="currentColor" aria-hidden="true" />
-          {shields}
+          {unlimitedShields ? <InfinityIcon className="h-5 w-5" aria-label={t('settings.unlimitedShields')} /> : shields}
           <span className="sr-only">{t('stats.shields')}</span>
         </span>
       )}
@@ -55,10 +78,10 @@ export function TopBar({ percent, shields, practice, onQuit }) {
 }
 
 // A full-page message with the mascot (used for "out of shields" and "nothing here").
-function MessageScreen({ title, text, children }) {
+function MessageScreen({ title, text, mood = 'happy', children }) {
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-16 text-center">
-      <Mascot className="h-24 w-24" />
+      <Mascot className="h-24 w-24" mood={mood} />
       <h1 className="font-display text-2xl font-black">{title}</h1>
       {text && <p className="text-slate-600 dark:text-slate-400">{text}</p>}
       <div className="mt-2 flex w-full flex-col gap-3">{children}</div>
@@ -68,7 +91,7 @@ function MessageScreen({ title, text, children }) {
 
 function ResultTile({ icon: Icon, label, value, tone }) {
   return (
-    <div className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-3 ${tone}`}>
+    <div className={`flex animate-pop flex-col items-center gap-1 rounded-2xl border-2 p-3 ${tone}`}>
       <Icon className="h-6 w-6" aria-hidden="true" />
       <span className="font-display text-xl font-black">{value}</span>
       <span className="text-xs font-bold uppercase tracking-wider">{label}</span>
@@ -76,11 +99,54 @@ function ResultTile({ icon: Icon, label, value, tone }) {
   )
 }
 
-export function FinishScreen({ summary, accuracy, perfect, practice, exitTo }) {
+// The daily goal as a ring that fills up.
+function GoalRing({ value, goal }) {
   const { t } = useI18n()
+  const percent = Math.min(1, value / goal)
+  const radius = 28
+  const circumference = 2 * Math.PI * radius
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center gap-5 px-6 py-12 text-center">
-      <Mascot className="h-28 w-28" />
+    <div className="flex w-full items-center gap-3 rounded-2xl border-2 border-xp/40 p-3 text-left">
+      <svg viewBox="0 0 70 70" className="h-16 w-16 shrink-0 -rotate-90" aria-hidden="true">
+        <circle cx="35" cy="35" r={radius} strokeWidth="8" className="fill-none stroke-slate-200 dark:stroke-slate-700" />
+        <circle
+          cx="35"
+          cy="35"
+          r={radius}
+          strokeWidth="8"
+          strokeLinecap="round"
+          className="fill-none stroke-xp transition-all duration-1000"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - percent)}
+        />
+      </svg>
+      <div>
+        <p className="font-display font-black">{percent >= 1 ? t('lesson.goalReached') : t('lesson.dailyGoal')}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{t('lesson.goalProgress', { xp: Math.min(value, goal), goal })}</p>
+      </div>
+    </div>
+  )
+}
+
+export function FinishScreen({ summary, accuracy, perfect, practice, exitTo, seconds }) {
+  const { t } = useI18n()
+  const { sound } = useSettings()
+  useEffect(() => play('complete', sound), [sound])
+  const minutes = Math.floor((seconds ?? 0) / 60)
+  const time = `${minutes}:${String((seconds ?? 0) % 60).padStart(2, '0')}`
+
+  async function share() {
+    try {
+      await navigator.share({ title: 'ByteGuard', text: t('lesson.shareText', { streak: summary.streak }) })
+    } catch {
+      // The learner closed the share window: nothing to do.
+    }
+  }
+
+  return (
+    <div className="mx-auto flex max-w-md flex-col items-center gap-5 px-6 py-10 text-center">
+      <Confetti />
+      <Mascot className="h-28 w-28 animate-bounce-in" mood="cheer" />
       <h1 className="font-display text-3xl font-black text-brand-dark dark:text-brand">
         {t(practice ? 'lesson.practiceCompleteTitle' : 'lesson.completeTitle')}
       </h1>
@@ -89,11 +155,28 @@ export function FinishScreen({ summary, accuracy, perfect, practice, exitTo }) {
       <div className="grid w-full grid-cols-3 gap-3">
         <ResultTile icon={Zap} label={t('lesson.xpEarned')} value={`+${summary.xpGained}`} tone="border-brand/40 text-brand-dark dark:text-brand" />
         <ResultTile icon={Award} label={t('lesson.accuracy')} value={`${accuracy}%`} tone="border-success/40 text-success-dark dark:text-success" />
-        <ResultTile icon={Flame} label={t('stats.streak')} value={summary.streak} tone="border-xp/40 text-xp-dark dark:text-xp" />
+        {seconds !== undefined ? (
+          <ResultTile icon={Clock} label={t('lesson.time')} value={time} tone="border-sky-500/40 text-sky-700 dark:text-sky-400" />
+        ) : (
+          <ResultTile icon={Flame} label={t('stats.streak')} value={summary.streak} tone="border-xp/40 text-xp-dark dark:text-xp" />
+        )}
       </div>
 
-      {(summary.quests.length > 0 || summary.shieldEarned) && (
+      {summary.streakExtended && (
+        <p className="flex animate-bounce-in items-center gap-2 rounded-full bg-xp/15 px-4 py-2 font-display font-black text-xp-dark dark:text-xp">
+          <Flame className="h-5 w-5" fill="currentColor" aria-hidden="true" /> {t('lesson.streakUp', { n: summary.streak })}
+        </p>
+      )}
+
+      <GoalRing value={summary.dayXp} goal={summary.dailyGoal} />
+
+      {(summary.quests.length > 0 || summary.shieldEarned || summary.newBadges.length > 0 || summary.bonusXp > 0) && (
         <ul className="w-full space-y-2 text-left">
+          {summary.bonusXp > 0 && (
+            <li className="flex items-center gap-2 rounded-xl bg-brand/10 px-3 py-2 text-sm font-bold text-brand-dark dark:text-brand">
+              <Zap className="h-4 w-4" aria-hidden="true" /> {t('lesson.perfectBonus', { n: summary.bonusXp })}
+            </li>
+          )}
           {summary.shieldEarned && (
             <li className="flex items-center gap-2 rounded-xl bg-alert/10 px-3 py-2 text-sm font-bold text-alert">
               <Shield className="h-4 w-4" aria-hidden="true" /> {t('lesson.shieldEarned')}
@@ -105,35 +188,112 @@ export function FinishScreen({ summary, accuracy, perfect, practice, exitTo }) {
               {t('lesson.questDone', { quest: t(`quests.${quest.id}`, { n: quest.goal }) })} ({t('rail.questReward', { n: quest.reward })})
             </li>
           ))}
+          {summary.newBadges.map((id) => (
+            <li key={id} className="flex animate-pop items-center gap-2 rounded-xl bg-xp/15 px-3 py-2 text-sm font-bold text-xp-dark dark:text-xp">
+              <Award className="h-4 w-4 shrink-0" aria-hidden="true" /> {t('lesson.badgeUnlocked', { badge: t(`profile.badges.${id}.title`) })}
+            </li>
+          ))}
         </ul>
       )}
 
-      <Link to={exitTo} className={`${primaryButton} mt-2`} autoFocus>
-        {t('lesson.continue')}
-      </Link>
+      <div className="mt-2 flex w-full flex-col gap-3">
+        <Link to={exitTo} className={primaryButton} autoFocus>
+          {t('lesson.continue')}
+        </Link>
+        {typeof navigator.share === 'function' && (
+          <button type="button" onClick={share} className={secondaryButton}>
+            <Share2 className="h-4 w-4" aria-hidden="true" /> {t('lesson.share')}
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+// "Report a problem" window.
+function ReportDialog({ itemId, onClose }) {
+  const { t } = useI18n()
+  const [reason, setReason] = useState('wrong')
+  const [note, setNote] = useState('')
+  const [sent, setSent] = useState(false)
+
+  function send(event) {
+    event.preventDefault()
+    addReport({ itemId, reason, note })
+    setSent(true)
+    setTimeout(onClose, 1200)
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="report-title">
+      <form onSubmit={send} className="w-full max-w-sm animate-pop rounded-2xl bg-white p-5 shadow-2xl dark:bg-card-dark">
+        <h2 id="report-title" className="font-display text-lg font-black">{t('report.title')}</h2>
+        {sent ? (
+          <p className="mt-3 font-bold text-success-dark dark:text-success">{t('report.thanks')}</p>
+        ) : (
+          <>
+            <div className="mt-3 space-y-2">
+              {['wrong', 'unclear', 'typo', 'other'].map((id) => (
+                <label key={id} className="flex cursor-pointer items-center gap-2 text-sm">
+                  <input type="radio" name="reason" value={id} checked={reason === id} onChange={() => setReason(id)} className="accent-teal-500" />
+                  {t(`report.reasons.${id}`)}
+                </label>
+              ))}
+            </div>
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder={t('report.note')}
+              className="mt-3 w-full rounded-xl border-2 border-slate-300 bg-transparent p-2 text-sm dark:border-slate-600"
+              rows={3}
+              maxLength={500}
+            />
+            <div className="mt-3 flex gap-2">
+              <button type="button" onClick={onClose} className={`${secondary} flex-1`}>
+                {t('report.cancel')}
+              </button>
+              <button type="submit" className={`${primary} flex-1`}>
+                {t('report.send')}
+              </button>
+            </div>
+          </>
+        )}
+      </form>
     </div>
   )
 }
 
 // ---------- The player ----------
-// finish: { key, type, practice } passed to progress.finishStep at the end.
+// finish: { key, type, practice, testOut } passed to progress.finishStep at the end.
 export default function LessonPlayer({ items: startItems, translated, finish, exitTo }) {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
   const navigate = useNavigate()
   const progress = useProgress()
+  const settings = useSettings()
   const practice = Boolean(finish.practice)
+  const losesShields = !practice && !settings.unlimitedShields
 
   const [queue, setQueue] = useState(startItems) // grows when a question must be retried
   const [position, setPosition] = useState(0)
-  const [selected, setSelected] = useState(null)
-  const [feedback, setFeedback] = useState(null) // null while answering, else { correct }
+  const [answer, setAnswer] = useState(null)
+  const [feedback, setFeedback] = useState(null) // null while answering, else { correct, choice }
   const [doneCount, setDoneCount] = useState(0)
   const [wrongIds, setWrongIds] = useState([])
+  const [firstAnswers, setFirstAnswers] = useState([]) // [{ id, correct }] for review cards and skills
+  const [combo, setCombo] = useState(0)
   const [summary, setSummary] = useState(null)
+  const [reporting, setReporting] = useState(false)
+  const [startedAt] = useState(() => Date.now())
+  const [seconds, setSeconds] = useState(0)
+
+  // The latest values, for the keyboard listener below.
+  const latest = useRef({})
 
   const item = queue[position]
   const total = startItems.length
   const questionCount = startItems.filter((entry) => entry.type !== 'info').length
+  // Glossary underlines only make sense when the lesson text is in English.
+  const glossary = language === 'en' || !translated
 
   // True/false questions use the same buttons as multiple choice.
   const choices =
@@ -144,31 +304,49 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
         ]
       : item?.choices
 
+  function recordFirstAnswer(correct) {
+    setFirstAnswers((list) => (list.some((entry) => entry.id === item.id) ? list : [...list, { id: item.id, correct }]))
+  }
+
   function recordWrong() {
-    if (!practice) progress.loseShield()
+    if (losesShields) progress.loseShield()
     progress.addMistake(item.id)
     setWrongIds((ids) => (ids.includes(item.id) ? ids : [...ids, item.id]))
+    recordFirstAnswer(false)
+    setCombo(0)
+  }
+
+  function recordRight() {
+    setDoneCount((n) => n + 1)
+    if (practice) progress.removeMistake(item.id)
+    recordFirstAnswer(true)
+    const nextCombo = combo + 1
+    setCombo(nextCombo)
+    play(nextCombo >= 3 && nextCombo % 3 === 0 ? 'combo' : 'correct', settings.sound)
   }
 
   function check() {
-    const correct = choices[selected].correct
+    if (!isReady(item, answer) || feedback) return
+    const correct = isCorrect(item, answer, choices)
     if (correct) {
-      setDoneCount((n) => n + 1)
-      if (practice) progress.removeMistake(item.id)
+      recordRight()
     } else {
+      play('wrong', settings.sound)
       recordWrong()
       setQueue((list) => [...list, item]) // try again at the end
     }
-    setFeedback({ correct })
+    setFeedback({ correct, choice: item.type === 'scenario' ? item.choices[answer] : null })
   }
 
   function next() {
+    if (item.type === 'info') setDoneCount((n) => n + 1)
     if (position + 1 >= queue.length) {
-      setSummary(progress.finishStep({ ...finish, perfect: wrongIds.length === 0 }))
+      setSeconds(Math.round((Date.now() - startedAt) / 1000))
+      setSummary(progress.finishStep({ ...finish, perfect: wrongIds.length === 0, answers: firstAnswers }))
       return
     }
     setPosition(position + 1)
-    setSelected(null)
+    setAnswer(null)
     setFeedback(null)
   }
 
@@ -176,21 +354,50 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
     if (doneCount === 0 || window.confirm(t('lesson.quitConfirm'))) navigate(exitTo)
   }
 
+  // Keyboard shortcuts: Enter = check / continue, 1-9 = pick an answer or tile.
+  useEffect(() => {
+    latest.current = { item, feedback, answer, choices, summary, reporting, check, next }
+  })
+  useEffect(() => {
+    function onKey(event) {
+      const { item, feedback, answer, choices, summary, reporting, check, next } = latest.current
+      if (!item || summary || reporting || event.target.closest?.('textarea, input, select')) return
+      if (event.key === 'Enter') {
+        // A focused button (other than our footer button) handles Enter by itself.
+        if (event.target.tagName === 'BUTTON' && event.target.dataset.footer !== 'true') return
+        event.preventDefault()
+        if (item.type === 'info' || feedback) next()
+        else check()
+        return
+      }
+      const number = Number(event.key)
+      if (feedback || !(number >= 1 && number <= 9)) return
+      const index = number - 1
+      if (['mc', 'fill', 'tf'].includes(item.type) && choices[index]) setAnswer(index)
+      if (item.type === 'scenario' && item.choices[index]) setAnswer(index)
+      if ((item.type === 'build' || item.type === 'order') && item.pool[index] && !(answer ?? []).includes(index)) {
+        setAnswer([...(answer ?? []), index])
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   // ---- Special screens ----
   if (total === 0) {
     return (
-      <MessageScreen title={t('lesson.emptyTitle')} text={t('lesson.emptyText')}>
+      <MessageScreen title={t('lesson.emptyTitle')} text={t('lesson.emptyText')} mood="thinking">
         <Link to={exitTo} className={primaryButton}>{t('lesson.back')}</Link>
       </MessageScreen>
     )
   }
   if (summary) {
     const accuracy = questionCount ? Math.round(((questionCount - wrongIds.length) / questionCount) * 100) : 100
-    return <FinishScreen summary={summary} accuracy={accuracy} perfect={wrongIds.length === 0} practice={practice} exitTo={exitTo} />
+    return <FinishScreen summary={summary} accuracy={accuracy} perfect={wrongIds.length === 0} practice={practice} exitTo={exitTo} seconds={seconds} />
   }
-  if (!practice && progress.shields === 0 && !feedback) {
+  if (losesShields && progress.shields === 0 && !feedback) {
     return (
-      <MessageScreen title={t('lesson.outTitle')} text={t('lesson.outText', { max: MAX_SHIELDS })}>
+      <MessageScreen title={t('lesson.outTitle')} text={t('lesson.outText', { max: MAX_SHIELDS })} mood="sad">
         <Link to="/practice" className={primaryButton}>{t('lesson.goPractice')}</Link>
         <Link to="/shop" className={secondaryButton}>{t('lesson.goShop')}</Link>
         <Link to="/learn" className={secondaryButton}>{t('lesson.backToLearn')}</Link>
@@ -198,12 +405,16 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
     )
   }
 
+  const exerciseProps = { item, value: answer, onChange: setAnswer, revealed: Boolean(feedback), glossary }
+  const ready = isReady(item, answer)
+  const rightAnswer = feedback && !feedback.correct ? correctAnswerText(item, choices, t) : null
+
   // ---- The normal lesson screen ----
   return (
     <div className="flex min-h-screen flex-col">
-      <TopBar percent={(doneCount / total) * 100} shields={progress.shields} practice={practice} onQuit={quit} />
+      <TopBar percent={(doneCount / total) * 100} shields={progress.shields} practice={practice} onQuit={quit} combo={combo} />
 
-      <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-48 pt-8">
+      <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-56 pt-8">
         {!translated && (
           <p className="mb-6 rounded-xl bg-xp/15 px-4 py-2 text-sm font-semibold text-xp-dark dark:text-xp">
             {t('lesson.notTranslated')}
@@ -211,21 +422,28 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
         )}
         {/* "key" makes React start each item fresh (no leftover selection) */}
         <div key={position}>
-          {item.type === 'info' && <InfoCard item={item} />}
+          {item.type === 'info' && <InfoCard item={item} glossary={glossary} />}
           {item.type === 'match' && (
             <MatchExercise
               item={item}
+              onTap={(kind) => play(kind === 'correct' ? 'tap' : 'wrong', settings.sound)}
               onWrong={recordWrong}
-              onDone={() => {
-                setDoneCount((n) => n + 1)
-                if (practice) progress.removeMistake(item.id)
+              onDone={(hadWrong) => {
+                if (hadWrong) {
+                  setDoneCount((n) => n + 1)
+                  play('correct', settings.sound)
+                } else {
+                  recordRight()
+                }
                 setFeedback({ correct: true })
               }}
             />
           )}
-          {['mc', 'fill', 'tf'].includes(item.type) && (
-            <ChoiceExercise item={item} choices={choices} selected={selected} onSelect={setSelected} revealed={Boolean(feedback)} />
-          )}
+          {['mc', 'fill', 'tf'].includes(item.type) && <ChoiceExercise {...exerciseProps} choices={choices} />}
+          {item.type === 'scenario' && <ScenarioExercise {...exerciseProps} />}
+          {(item.type === 'build' || item.type === 'order') && <ArrangeExercise {...exerciseProps} />}
+          {item.type === 'inspect' && <InspectExercise {...exerciseProps} />}
+          {item.type === 'spot' && <SpotExercise {...exerciseProps} />}
         </div>
       </main>
 
@@ -235,51 +453,56 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
           !feedback
             ? 'border-slate-200 bg-cloud dark:border-slate-800 dark:bg-midnight'
             : feedback.correct
-              ? 'border-success/40 bg-green-50 dark:bg-green-950'
-              : 'border-alert/40 bg-red-50 dark:bg-red-950'
+              ? 'animate-slide-up border-success/40 bg-green-50 dark:bg-green-950'
+              : 'animate-slide-up border-alert/40 bg-red-50 dark:bg-red-950'
         }`}
         aria-live="polite"
       >
         <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           {feedback && (
-            <div className={feedback.correct ? 'text-success-dark dark:text-success' : 'text-alert'}>
-              <p className="flex items-center gap-2 font-display text-xl font-black">
-                {feedback.correct ? <Check className="h-6 w-6" aria-hidden="true" /> : <X className="h-6 w-6" aria-hidden="true" />}
-                {t(feedback.correct ? 'lesson.correct' : 'lesson.incorrect')}
-              </p>
-              {!feedback.correct && item.type !== 'match' && (
-                <p className="mt-1 text-sm font-bold">
-                  {t('lesson.correctAnswerIs', { answer: choices.find((choice) => choice.correct).text })}
+            <div className={`flex items-start gap-3 ${feedback.correct ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
+              <Mascot className="hidden h-14 w-14 shrink-0 animate-pop sm:block" mood={feedback.correct ? (combo >= 3 ? 'cheer' : 'proud') : 'worried'} />
+              <div className="min-w-0">
+                <p className="flex flex-wrap items-center gap-2 font-display text-xl font-black">
+                  {feedback.correct ? <Check className="h-6 w-6" aria-hidden="true" /> : <X className="h-6 w-6" aria-hidden="true" />}
+                  {t(feedback.correct ? 'lesson.correct' : 'lesson.incorrect')}
+                  {feedback.correct && combo >= 3 && (
+                    <span className="animate-pop rounded-full bg-xp px-2.5 py-0.5 text-sm text-white">{t('lesson.combo', { n: combo })}</span>
+                  )}
                 </p>
-              )}
-              {item.explain && <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{item.explain}</p>}
+                {feedback.choice?.outcome && <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{feedback.choice.outcome}</p>}
+                {rightAnswer && <p className="mt-1 text-sm font-bold">{t('lesson.correctAnswerIs', { answer: rightAnswer })}</p>}
+                {item.explain && (
+                  <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                    <GlossaryText text={item.explain} enabled={glossary} />
+                  </p>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setReporting(true)}
+                  className="mt-1 flex items-center gap-1 text-xs font-semibold text-slate-500 hover:underline dark:text-slate-400"
+                >
+                  <Flag className="h-3 w-3" aria-hidden="true" /> {t('report.link')}
+                </button>
+              </div>
             </div>
           )}
 
           <div className="sm:ml-auto sm:w-48 sm:shrink-0">
-            {item.type === 'info' ? (
-              <button
-                type="button"
-                className={primaryButton}
-                onClick={() => {
-                  setDoneCount((n) => n + 1)
-                  next()
-                }}
-              >
-                {t('lesson.continue')}
-              </button>
-            ) : feedback ? (
-              <button type="button" className={primaryButton} onClick={next} autoFocus>
+            {item.type === 'info' || feedback ? (
+              <button type="button" data-footer="true" className={primaryButton} onClick={next} autoFocus={Boolean(feedback)}>
                 {t('lesson.continue')}
               </button>
             ) : item.type === 'match' ? null : (
-              <button type="button" className={primaryButton} disabled={selected === null} onClick={check}>
+              <button type="button" data-footer="true" className={primaryButton} disabled={!ready} onClick={check}>
                 {t('lesson.check')}
               </button>
             )}
           </div>
         </div>
       </footer>
+
+      {reporting && <ReportDialog itemId={item.id} onClose={() => setReporting(false)} />}
     </div>
   )
 }

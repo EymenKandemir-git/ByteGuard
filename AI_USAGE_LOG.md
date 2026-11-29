@@ -321,3 +321,88 @@ One entry per AI interaction. Each entry records:
 - **Tokens:** _fill in from `/cost`_
 - **Duration:** _fill in_
 - **Human review:** _fill in after trying the lab_
+
+---
+
+## Entry 015 — Installable app (PWA) and offline use
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Make it installable as an app first."
+- **What the AI did:**
+  1. Installed `vite-plugin-pwa` 2.0.0, the standard tool for this (after checking that it supports Vite 8).
+     - It creates the **web app manifest** (name, icon, colours, opens in its own window).
+     - It also creates a **service worker** that saves the app's files (about 1.1 MB) on the device, so it works offline.
+  2. Generated the app icons (64, 192, 512 px, a "maskable" icon for Android and an Apple touch icon) from the Byte mascot with `@vite-pwa/assets-generator`.
+  3. Added an **"Install app"** button to the header. It only appears when the browser says the app can be installed (Chrome, Edge, Android). On iPhone/iPad, Safari uses Share → "Add to Home Screen" instead.
+  4. The app updates itself automatically when a new version is published.
+  5. Added `npm run preview` on port 3002 to try the finished, installable version. The development server (3001) does not install, on purpose.
+- **Checks run:**
+  - The linter found 0 errors, and the build succeeded.
+  - In a hidden Chrome window: the service worker was active, the manifest had 0 errors, and Chrome reported **0 installability errors**.
+  - With the network switched off, the app and a lesson still opened.
+- **Security note (human-readable):** `npm audit` reports 4 "moderate" issues in `glob`/`minimatch`. These are only used while *building* the app on the team's computer (to list files to cache), and they never reach users. The suggested automatic "fix" would downgrade the plugin to a version that may not support Vite 8, so the AI kept the current version. This should be re-checked when a newer plugin version is released.
+- **Files changed:**
+  - `app/vite.config.js`, `app/index.html`, `app/package.json`, `app/package-lock.json`, `src/components/layout/Header.jsx`, `src/i18n/locales/en.json`.
+  - New: `src/install.js`, `public/` icons (`pwa-*.png`, `maskable-icon-512x512.png`, `apple-touch-icon-180x180.png`, `favicon.ico`).
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after installing it_
+
+---
+
+## Entry 016 — Blueprint features batch and a Duolingo-like feel
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Can you also add most of the features shown in the blueprint at once, also try to imitate Duolingo please, we really are trying to make something good here."
+- **How the AI approached it:**
+  - It extracted the text of the Blueprint PDF from the session record (with `pdfjs-dist`, installed only in a temporary folder) and read all 100 features.
+  - It separated the features that need a server, which the project doesn't have, from those that can run inside the app.
+  - It copied Duolingo's *mechanics and feel* but not its owl, name, art or exact look, so the product stays original.
+- **Built (blueprint feature numbers in brackets):**
+  - **Exercise types:**
+    - phishing inspector with a SIMULATION ribbon [12];
+    - put-in-order [13];
+    - build-a-command/query word tiles [15];
+    - spot the vulnerable code line / suspicious log lines [16, 19];
+    - branching-style scenarios where every choice shows its consequence [20].
+    - 18 of these were added to 13 English lessons.
+  - **Duolingo feel [40]:**
+    - sound effects made with Web Audio (no audio files), off by default as the blueprint says;
+    - confetti, a combo counter ("3 in a row!"), and a shield that shakes when lost;
+    - a feedback panel that slides up;
+    - Byte with 7 moods reacting to answers, standing beside the current lesson on the path;
+    - lesson nodes that open a small "Start" card [1]; unit banners that stay pinned while scrolling;
+    - a lesson-complete screen with time, a daily-goal ring, the streak flame, new badges and a Share button [49];
+    - a +10 XP perfect-lesson bonus [31].
+  - **Onboarding [54] with ethics pledge [98]:** goal, experience, daily goal, sound choice, a rules-of-engagement promise, then straight into the first lesson.
+  - **Spaced repetition (SM-2, as in the blueprint) [8]:** every answered question becomes a review card. The Practice Hub shows how many are due.
+  - **Test out of a unit [6]**, a **glossary** with 47 terms (underlined, tappable words in lessons, plus a searchable Glossary page) [75], and **Report a problem** on every question [80].
+  - **Settings page:**
+    - daily goal [9];
+    - unlimited shields for accessibility, which the blueprint says must be possible [34];
+    - sound and animation switches [89];
+    - text size and the OpenDyslexic font [87];
+    - keyboard shortcuts: 1–9 and Enter [86];
+    - data export/import/delete [GDPR, Settings sitemap].
+  - **Badges:** 5 → 13, including Phish Hunter and Night Owl from the blueprint [37]. **Skill chart** per unit on the Profile page [53]. **Printable certificate** with an ID [61], honestly labelled as not yet verifiable online.
+  - **Gem Shop cosmetics** for Byte (5 colours, 4 accessories) [36].
+- **Not built, and why:**
+  - These need a server or paid services the project doesn't have: accounts/MFA [91], real leagues with other players [35], friends [41], AI tutor [51], push reminders [58], real virtual-machine labs [21–24], payments [92] and teacher dashboards [94].
+  - They are good "future work" for the presentation.
+- **Engineering notes:**
+  - Pages are now loaded only when opened (code splitting), which brought the main file under 500 KB.
+  - A React warning about reading a "ref" during render was fixed.
+  - Using the data-visualisation guidelines, the skill chart is a one-colour bar list with text values and a hover note.
+- **Checks run:**
+  - The linter found 0 errors, and the build succeeded.
+  - A content check of all exercise types found 0 problems.
+  - **Full click-through test in a hidden Chrome window:** onboarding → first lesson → 5 lessons covering every new exercise type, all graded correct. XP, streak, review cards and skill stats were saved, all 8 pages loaded, and **0 page errors**.
+  - The AI's first version of this test script had a bug (a lost backslash removed every "s" from page text). It was spotted from the output and fixed; the app itself was not at fault.
+- **Language note:** the new text and exercises are English only, as the team decided (translation is the final step).
+- **New dependency:** `@fontsource/opendyslexic` (OFL-1.1 licence).
+- **Files:**
+  - New: `settings.jsx`, `sound.js`, `reports.js`, `data/badges.js`, `data/glossary.js`, `components/Confetti.jsx`, `components/GlossaryText.jsx`, `pages/OnboardingPage.jsx`, `SettingsPage.jsx`, `GlossaryPage.jsx`, `CertificatePage.jsx`.
+  - Rewritten or changed: `progress.jsx`, `components/Mascot.jsx`, `components/lesson/Exercises.jsx`, `LessonPlayer.jsx`, `pages/LearnPage.jsx`, `LessonPage.jsx`, `PracticePage.jsx`, `ProfilePage.jsx`, `ShopPage.jsx`, `App.jsx`, `main.jsx`, `AppShell.jsx`, `navItems.js`, `content/index.js`, `content/en.json`, `locales/en.json`, `index.css`.
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after trying the new features_

@@ -7,6 +7,7 @@ import './index.css'
 import App from './App.jsx'
 import { I18nProvider } from './i18n/I18nProvider.jsx'
 import { ProgressProvider } from './progress.jsx'
+import { SettingsProvider } from './settings.jsx'
 import { APP_NAME } from './config.js'
 
 document.title = APP_NAME
@@ -14,9 +15,11 @@ document.title = APP_NAME
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <I18nProvider>
-      <ProgressProvider>
-        <App />
-      </ProgressProvider>
+      <SettingsProvider>
+        <ProgressProvider>
+          <App />
+        </ProgressProvider>
+      </SettingsProvider>
     </I18nProvider>
   </StrictMode>,
 )

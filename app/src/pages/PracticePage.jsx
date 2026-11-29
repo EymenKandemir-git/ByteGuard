@@ -1,5 +1,5 @@
 // /practice  the Practice Hub: redo wrong answers, or review finished lessons.
-import { Dumbbell, RotateCcw, Shield, Target } from 'lucide-react'
+import { BrainCircuit, Dumbbell, RotateCcw, Shield, Target } from 'lucide-react'
 import { Link } from 'react-router'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
@@ -23,11 +23,26 @@ function ActionLink({ to, enabled, className, children }) {
 
 export default function PracticePage() {
   const { t } = useI18n()
-  const { mistakes, completed } = useProgress()
+  const { mistakes, completed, dueCards } = useProgress()
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader icon={Dumbbell} title={t('nav.practice')} intro={t('practice.intro')} />
+
+      {/* Spaced repetition: questions come back just before you would forget them */}
+      <Card className="border-2 border-brand/40 p-5">
+        <div className="flex items-center gap-3">
+          <BrainCircuit className="h-6 w-6 text-brand" aria-hidden="true" />
+          <h2 className="font-display text-lg font-black">{t('practice.dueTitle')}</h2>
+        </div>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">
+          {dueCards.length > 0 ? t('practice.dueCount', { n: dueCards.length }) : t('practice.noneDue')}
+        </p>
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t('practice.dueExplain')}</p>
+        <ActionLink to="/practice/session/due" enabled={dueCards.length > 0} className={`${primaryButton} mt-4`}>
+          {t('practice.startDue')}
+        </ActionLink>
+      </Card>
 
       <Card className="p-5">
         <div className="flex items-center gap-3">

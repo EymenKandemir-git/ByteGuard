@@ -12,6 +12,12 @@
 //   fill   { sentence, options[], answer, explain } "___" in the sentence is the gap
 //   tf     { statement, answer: true/false, explain }
 //   match  { prompt, pairs: [[left, right], ...] }  tap the pairs that belong together
+//   build  { prompt, tokens[], distractors[], explain }   tap word tiles in the right order
+//   order  { prompt, items[], explain }                   put steps in the right order
+//   inspect { prompt, parts: [{ field, text, bad, why }] } tap the suspicious parts of an email/SMS
+//          (field: from | to | subject | body | link | attachment | sms)
+//   spot   { prompt, kind: code|log, lines[], bad: [line indexes], explain }
+//   scenario { story, question, choices: [{ text, correct, outcome }] }
 
 import { findUnit, stepKey } from '../data/units.js'
 import en from './en.json'
@@ -46,6 +52,17 @@ function prepare(item, id) {
     ready.correctText = item.options[item.answer]
   }
   if (item.type === 'match') ready.rightOrder = shuffle(item.pairs.map((pair) => pair[1]))
+  if (item.type === 'scenario') ready.choices = shuffle(item.choices)
+  if (item.type === 'build' || item.type === 'order') {
+    ready.answerTexts = item.type === 'build' ? item.tokens : item.items
+    const pieces = [...ready.answerTexts, ...(item.distractors ?? [])].map((text) => ({ text }))
+    // Shuffle until the tiles are not already in the right order.
+    let pool = shuffle(pieces)
+    for (let tries = 0; tries < 5 && pool.slice(0, ready.answerTexts.length).every((p, i) => p.text === ready.answerTexts[i]); tries++) {
+      pool = shuffle(pieces)
+    }
+    ready.pool = pool
+  }
   return ready
 }
 
@@ -58,7 +75,7 @@ export function buildLesson(language, unitId, stepId) {
 }
 
 // A unit checkpoint: random questions from the unit's lessons and labs.
-export function buildCheckpoint(language, unitId) {
+export function buildCheckpoint(language, unitId, size = CHECKPOINT_SIZE) {
   const found = findUnit(unitId)
   if (!found) return { items: [], translated: true }
   let translated = true
@@ -69,7 +86,7 @@ export function buildCheckpoint(language, unitId) {
       translated = translated && lesson.translated
       return lesson.items.filter(isQuestion)
     })
-  return { items: shuffle(questions).slice(0, CHECKPOINT_SIZE), translated }
+  return { items: shuffle(questions).slice(0, size), translated }
 }
 
 // Finds questions by their ids (used by the Practice Hub).

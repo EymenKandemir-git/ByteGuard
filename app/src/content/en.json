@@ -289,6 +289,26 @@
             "Sign out other sessions"
           ]
         ]
+      },
+      {
+        "type": "spot",
+        "kind": "log",
+        "prompt": "This is Sam's login history. Tap the lines that show someone trying to guess the password.",
+        "lines": [
+          "Mon 18:40  LOGIN OK      sam  from 81.2.69.10 (home)",
+          "Tue 03:01  LOGIN FAILED  sam  from 203.0.113.66",
+          "Tue 03:01  LOGIN FAILED  sam  from 203.0.113.66",
+          "Tue 03:02  LOGIN FAILED  sam  from 203.0.113.66",
+          "Tue 03:02  LOGIN FAILED  sam  from 203.0.113.66",
+          "Tue 08:15  LOGIN OK      sam  from 81.2.69.10 (home)"
+        ],
+        "bad": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "explain": "Many failed logins in a row, in the middle of the night, from an unknown address: that is a brute force attack."
       }
     ]
   },
@@ -571,6 +591,17 @@
         ],
         "answer": 0,
         "explain": "Every stage is a chance to stop the attack before damage is done."
+      },
+      {
+        "type": "order",
+        "prompt": "Put the stages of an attack in the right order.",
+        "items": [
+          "Research the target",
+          "Get in",
+          "Take control",
+          "Reach the goal"
+        ],
+        "explain": "Research, get in, take control, reach the goal. Defenders can stop the attack at any of these stages."
       }
     ],
     "depth": [
@@ -684,6 +715,28 @@
         ],
         "answer": 0,
         "explain": "They set clear limits that everyone agrees on before a test."
+      },
+      {
+        "type": "scenario",
+        "story": "A friend says: \"You're learning hacking, right? Can you get into my ex's Instagram? I just want to read the messages.\"",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Say no: getting into someone else's account is illegal and hurts them",
+            "correct": true,
+            "outcome": "Right. Even \"just looking\" is a crime and a serious invasion of privacy."
+          },
+          {
+            "text": "Try a few password guesses, just this once",
+            "correct": false,
+            "outcome": "That is unauthorised access: illegal in almost every country, even if you get nowhere."
+          },
+          {
+            "text": "Send your friend a phishing link they can use",
+            "correct": false,
+            "outcome": "Helping someone attack an account is a crime too. Ethical hackers only ever test with permission."
+          }
+        ]
       }
     ]
   },
@@ -737,6 +790,50 @@
         ],
         "answer": 0,
         "explain": "Real organisations never ask for your password by email."
+      },
+      {
+        "type": "inspect",
+        "prompt": "Tap everything suspicious in this email.",
+        "parts": [
+          {
+            "field": "from",
+            "text": "Nimbus Bank <security@nimbus-bank-alerts.co>",
+            "bad": true,
+            "why": "A look-alike domain. The real bank would use its own website name."
+          },
+          {
+            "field": "to",
+            "text": "learner@example.test"
+          },
+          {
+            "field": "subject",
+            "text": "URGENT: Your account will be locked in 24 hours!",
+            "bad": true,
+            "why": "Urgency and threats are pressure tricks."
+          },
+          {
+            "field": "body",
+            "text": "Dear customer,",
+            "bad": true,
+            "why": "A generic greeting. Your real bank knows your name."
+          },
+          {
+            "field": "body",
+            "text": "We noticed unusual activity. Confirm your password and card number to keep your account open.",
+            "bad": true,
+            "why": "Banks never ask for your password or card number by email."
+          },
+          {
+            "field": "link",
+            "text": "Confirm now: http://nimbus-bank-alerts.co/login",
+            "bad": true,
+            "why": "The link leads to the look-alike domain, not the real bank."
+          },
+          {
+            "field": "body",
+            "text": "Thank you for banking with us."
+          }
+        ]
       }
     ],
     "links": [
@@ -850,6 +947,28 @@
         ],
         "answer": 0,
         "explain": "Scammers often pretend to be friends or family with a \"new number\"."
+      },
+      {
+        "type": "scenario",
+        "story": "You help out at a local shop. A message arrives, signed with the owner's name: \"I'm in a meeting and can't talk. Buy five €100 gift cards for a client, scratch off the codes and send me photos. Urgent!\"",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Call the owner on the number you already know",
+            "correct": true,
+            "outcome": "The owner never sent it. You just stopped a classic gift-card scam."
+          },
+          {
+            "text": "Buy the cards quickly, it is urgent",
+            "correct": false,
+            "outcome": "The codes are spent within minutes and the money is gone. Scammers love gift cards because they cannot be traced or refunded."
+          },
+          {
+            "text": "Reply to the message to ask if it is really them",
+            "correct": false,
+            "outcome": "The scammer just answers \"Yes, hurry!\" Replying only reaches the scammer, so check another way."
+          }
+        ]
       }
     ],
     "calls": [
@@ -1032,6 +1151,40 @@
             "Unexpected attachment",
             "invoice.zip"
           ]
+        ]
+      },
+      {
+        "type": "inspect",
+        "prompt": "Your dad got this text. Tap everything suspicious.",
+        "parts": [
+          {
+            "field": "from",
+            "text": "+44 7700 900461",
+            "bad": true,
+            "why": "Delivery companies don't text from random personal numbers."
+          },
+          {
+            "field": "sms",
+            "text": "ParcelGo: your parcel is on hold because of an unpaid €1.99 fee.",
+            "bad": true,
+            "why": "A small, unexpected fee is a classic hook."
+          },
+          {
+            "field": "sms",
+            "text": "Pay within 12 hours or it will be returned to the sender.",
+            "bad": true,
+            "why": "A deadline to make you hurry."
+          },
+          {
+            "field": "link",
+            "text": "https://parcelgo.delivery-fee-pay.com",
+            "bad": true,
+            "why": "The real owner of this address is delivery-fee-pay.com, not ParcelGo."
+          },
+          {
+            "field": "sms",
+            "text": "Thank you for choosing ParcelGo."
+          }
         ]
       }
     ]
@@ -1361,6 +1514,17 @@
             "A computer that offers a service"
           ]
         ]
+      },
+      {
+        "type": "order",
+        "prompt": "Put the steps of opening a website in order.",
+        "items": [
+          "You type the address in your browser",
+          "Your browser sends a request in packets",
+          "Routers pass the packets to the server",
+          "The server sends back the web page"
+        ],
+        "explain": "Request out, through the routers, to the server, and the page comes back the same way."
       }
     ],
     "ports": [
@@ -1423,6 +1587,25 @@
         ],
         "answer": 0,
         "explain": "Only the systems that need the database should be able to reach it."
+      },
+      {
+        "type": "spot",
+        "kind": "log",
+        "prompt": "A scan of the school's web server from the internet. Tap the open ports that should NOT be reachable from the internet.",
+        "lines": [
+          "PORT      STATE  SERVICE",
+          "22/tcp    open   ssh (remote admin)",
+          "80/tcp    open   http",
+          "443/tcp   open   https",
+          "3306/tcp  open   mysql (database)",
+          "3389/tcp  open   remote desktop"
+        ],
+        "bad": [
+          1,
+          4,
+          5
+        ],
+        "explain": "Only the website (80 and 443) needs to face the internet. Admin access, the database and remote desktop should only be reachable from inside."
       }
     ],
     "firewalls": [
@@ -1474,6 +1657,23 @@
         ],
         "answer": 0,
         "explain": "Rule 1 matches first and allows it. The block rule must go above the allow rule."
+      },
+      {
+        "type": "build",
+        "prompt": "Write a firewall rule that lets anyone reach the secure website.",
+        "tokens": [
+          "ALLOW",
+          "tcp",
+          "port",
+          "443",
+          "from",
+          "any"
+        ],
+        "distractors": [
+          "BLOCK",
+          "22"
+        ],
+        "explain": "ALLOW tcp port 443 from any: HTTPS from anyone. Everything else is still blocked by the default rule."
       }
     ]
   },
@@ -1662,6 +1862,42 @@
         "statement": "In SQL, text values like 'sam' are written inside quotes.",
         "answer": true,
         "explain": "Quotes show where the text starts and ends. That detail matters in the next lesson."
+      },
+      {
+        "type": "build",
+        "prompt": "Build a query that gets the email of user number 5.",
+        "tokens": [
+          "SELECT",
+          "email",
+          "FROM",
+          "users",
+          "WHERE",
+          "id",
+          "=",
+          "5",
+          ";"
+        ],
+        "distractors": [
+          "DELETE",
+          "password"
+        ],
+        "explain": "SELECT chooses the column, FROM the table, WHERE the row."
+      },
+      {
+        "type": "build",
+        "prompt": "Build a query that gets every column of every user.",
+        "tokens": [
+          "SELECT",
+          "*",
+          "FROM",
+          "users",
+          ";"
+        ],
+        "distractors": [
+          "WHERE",
+          "email"
+        ],
+        "explain": "* means \"all columns\", and without WHERE you get every row."
       }
     ],
     "injection": [
@@ -1713,6 +1949,23 @@
         ],
         "answer": 0,
         "explain": "Remember the rules of engagement: written permission first."
+      },
+      {
+        "type": "spot",
+        "kind": "code",
+        "prompt": "Tap the line that makes this login vulnerable to SQL injection.",
+        "lines": [
+          "function login(username, password) {",
+          "  const db = connectToDatabase()",
+          "  const query = \"SELECT * FROM users WHERE username = '\" + username + \"'\"",
+          "  const user = db.run(query)",
+          "  return user && checkHash(password, user.hash)",
+          "}"
+        ],
+        "bad": [
+          2
+        ],
+        "explain": "Line 3 glues the username straight into the SQL text, so anything typed becomes part of the query."
       }
     ],
     "defences": [
@@ -1775,6 +2028,24 @@
         ],
         "answer": 0,
         "explain": "If the account is misused, the damage stays small."
+      },
+      {
+        "type": "build",
+        "prompt": "Build the safe version of the login query, with a placeholder for the username.",
+        "tokens": [
+          "SELECT",
+          "*",
+          "FROM",
+          "users",
+          "WHERE",
+          "username",
+          "=",
+          "?"
+        ],
+        "distractors": [
+          "'\" + username + \"'"
+        ],
+        "explain": "The ? is a placeholder. The username is sent separately as a parameter, so it can never become code."
       }
     ]
   },
@@ -1817,6 +2088,35 @@
         ],
         "answer": 0,
         "explain": "Unknown links asking for payment details are the classic smishing sign."
+      },
+      {
+        "type": "inspect",
+        "prompt": "Tap everything suspicious in this text message.",
+        "parts": [
+          {
+            "field": "from",
+            "text": "ParcelGo-Info",
+            "bad": false
+          },
+          {
+            "field": "sms",
+            "text": "Your parcel could not be delivered. A €1.99 customs fee is due.",
+            "bad": true,
+            "why": "Unexpected small fee: the classic smishing hook."
+          },
+          {
+            "field": "link",
+            "text": "Pay here: http://bit.ly/pgo-fee",
+            "bad": true,
+            "why": "A shortened link hides where it really goes."
+          },
+          {
+            "field": "sms",
+            "text": "Unpaid parcels are destroyed after 24 hours.",
+            "bad": true,
+            "why": "A threat with a deadline to rush you."
+          }
+        ]
       }
     ]
   }
