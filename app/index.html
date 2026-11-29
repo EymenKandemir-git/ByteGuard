@@ -4,9 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>app</title>
+    <meta name="theme-color" content="#14b8a6" />
+    <meta name="description" content="Learn cybersecurity in 5-minute lessons." />
+    <title>ByteGuard</title>
+    <!-- Apply the saved dark theme before the page draws, so it doesn't flash white -->
+    <script>
+      try {
+        var saved = localStorage.getItem('theme')
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
   </head>
-  <body>
+  <body class="bg-cloud text-slate-900 antialiased dark:bg-midnight dark:text-slate-100">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

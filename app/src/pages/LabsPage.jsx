@@ -1,0 +1,74 @@
+// /labs  every hands-on lab in the course, plus the labs that are coming next.
+import { Check, Database, FlaskConical, Lock, ShieldBan, Terminal } from 'lucide-react'
+import { Link } from 'react-router'
+import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
+import { STEP_XP, allSteps, withStatus } from '../data/units.js'
+import { useI18n } from '../i18n/I18nProvider.jsx'
+import { useProgress } from '../progress.jsx'
+
+// Labs planned in the curriculum but not built yet.
+const UPCOMING = [
+  { id: 'firewall', icon: ShieldBan },
+  { id: 'sql', icon: Database },
+]
+
+export default function LabsPage() {
+  const { t } = useI18n()
+  const { completed } = useProgress()
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-6">
+      <PageHeader icon={Terminal} title={t('nav.labs')} intro={t('labs.intro')} />
+
+      {allSteps('lab').map(({ track, unit, step }) => {
+        const status = withStatus(unit, completed).find((item) => item.id === step.id).status
+        return (
+          <Card key={`${unit.id}/${step.id}`} className="p-5">
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lab text-white">
+                <FlaskConical className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  {t(`learn.tracks.${track.id}.tab`)} • {t(`learn.units.${unit.id}.title`)}
+                </p>
+                <h2 className="font-display text-lg font-black">{t(`learn.units.${unit.id}.lessons.${step.id}`)}</h2>
+                <p className="text-sm font-bold text-lab dark:text-violet-300">{t('learn.xpReward', { n: STEP_XP.lab })}</p>
+              </div>
+            </div>
+            {status === 'locked' ? (
+              <p className="mt-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                <Lock className="h-4 w-4 shrink-0" aria-hidden="true" /> {t('labs.locked')}
+              </p>
+            ) : (
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <Link to={`/lesson/${unit.id}/${step.id}`} className={status === 'done' ? secondaryButton : primaryButton}>
+                  {t(status === 'done' ? 'labs.replay' : 'labs.open')}
+                </Link>
+                {status === 'done' && (
+                  <span className="flex items-center gap-1 text-sm font-bold text-success-dark dark:text-success">
+                    <Check className="h-4 w-4" aria-hidden="true" /> {t('learn.status.done')}
+                  </span>
+                )}
+              </div>
+            )}
+          </Card>
+        )
+      })}
+
+      <h2 className="pt-2 font-display text-lg font-black">{t('labs.upcoming')}</h2>
+      {UPCOMING.map(({ id, icon: Icon }) => (
+        <Card key={id} className="flex items-start gap-4 border-dashed opacity-80">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-300">
+            <Icon className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className="font-display font-black">{t(`labs.${id}.title`)}</h3>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{t(`labs.${id}.text`)}</p>
+            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-500">{t('comingSoon.title')}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  )
+}

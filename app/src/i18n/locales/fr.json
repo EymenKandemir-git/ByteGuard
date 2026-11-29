@@ -1,0 +1,282 @@
+{
+  "a11y": {
+    "skipToContent": "Aller au contenu principal",
+    "mainMenu": "Menu principal",
+    "mascotAlt": "Byte, notre mascotte robot-bouclier"
+  },
+  "nav": {
+    "learn": "Apprendre",
+    "practice": "Espace entraînement",
+    "labs": "Labos pratiques",
+    "threat": "Menace de la semaine",
+    "leagues": "Ligues et quêtes",
+    "shop": "Boutique de gemmes",
+    "profile": "Profil et certificats"
+  },
+  "navShort": {
+    "learn": "Apprendre",
+    "practice": "Entraîner",
+    "labs": "Labos",
+    "threat": "Menace",
+    "more": "Plus"
+  },
+  "header": {
+    "academy": "Académie",
+    "language": "Langue",
+    "switchToDark": "Passer au thème sombre",
+    "switchToLight": "Passer au thème clair"
+  },
+  "stats": {
+    "streak": "Jours d'affilée",
+    "xp": "XP total",
+    "shields": "Boucliers",
+    "gems": "Gemmes",
+    "dueReviews": "{n} révisions en attente"
+  },
+  "rail": {
+    "rank": "Grade",
+    "rankProgress": "{xp} / {next} XP",
+    "maxRank": "Grade maximal atteint !",
+    "quests": "Quêtes du jour",
+    "questProgress": "{done}/{goal}",
+    "questReward": "+{n} gemmes",
+    "league": "Ligue de bronze",
+    "leagueSoon": "Les ligues hebdomadaires arrivent bientôt. Gagne de l'XP dès maintenant pour prendre de l'avance !",
+    "you": "Toi",
+    "tipTitle": "Byte te conseille",
+    "tip": "Lis une adresse web de droite à gauche pour savoir à qui elle appartient vraiment."
+  },
+  "quests": {
+    "earnXp": "Gagne {n} XP aujourd'hui",
+    "finishLab": "Termine 1 labo pratique",
+    "perfectLesson": "Termine une leçon sans perdre de bouclier"
+  },
+  "ranks": {
+    "recruit": "Recrue",
+    "scout": "Éclaireur",
+    "analyst": "Analyste",
+    "hunter": "Chasseur",
+    "defender": "Défenseur",
+    "sentinel": "Sentinelle"
+  },
+  "learn": {
+    "tracksLabel": "Choisis un parcours",
+    "trackMeta": "{units} unités • {lessons} leçons",
+    "outcome": "Objectif :",
+    "rulesOfEngagement": "Règles d'engagement",
+    "unitLabel": "Unité {n}",
+    "guidebook": "Guide",
+    "start": "Commencer",
+    "xpReward": "+{n} XP",
+    "stages": {
+      "explorer": "Étape Explorateur",
+      "practitioner": "Étape Praticien",
+      "specialist": "Étape Spécialiste"
+    },
+    "status": {
+      "current": "À suivre",
+      "locked": "Verrouillé",
+      "done": "Terminé"
+    },
+    "tracks": {
+      "track0": {
+        "tab": "Parcours 0 : Sécurité au quotidien",
+        "title": "Cybersécurité au quotidien",
+        "outcome": "Protège tes comptes, tes appareils, ton argent et ta famille en ligne."
+      },
+      "track1": {
+        "tab": "Parcours 1 : Bases de la cybersécurité",
+        "title": "Bases de la cybersécurité",
+        "outcome": "Comprends comment fonctionnent les attaques et les défenses, et réalise des analyses de sécurité simples."
+      }
+    },
+    "units": {
+      "accounts": {
+        "title": "Des comptes plus sûrs",
+        "description": "Les dangers des mots de passe réutilisés, les phrases de passe, les gestionnaires de mots de passe, la MFA et les clés d'accès.",
+        "lessons": {
+          "reuse": "Pourquoi réutiliser un mot de passe est dangereux",
+          "passphrases": "Des phrases de passe solides",
+          "managers": "Les gestionnaires de mots de passe",
+          "mfa": "MFA et clés d'accès",
+          "lab": "Labo : auditer un compte",
+          "checkpoint": "Bilan de l'unité"
+        }
+      },
+      "mindset": {
+        "title": "L'état d'esprit sécurité",
+        "description": "La triade CIA, menaces, vulnérabilités et risque, la défense en profondeur et les règles d'engagement.",
+        "lessons": {
+          "assets": "Que protégeons-nous ?",
+          "cia": "La triade CIA",
+          "risk": "Menaces, vulnérabilités et risque",
+          "attackers": "Qui attaque, et pourquoi",
+          "surface": "Surface d'attaque et étapes d'une attaque",
+          "depth": "La défense en profondeur",
+          "ethics": "Éthique et règles d'engagement",
+          "checkpoint": "Bilan de l'unité"
+        }
+      }
+    }
+  },
+  "comingSoon": {
+    "title": "Bientôt disponible",
+    "text": "Nous construisons cette partie en ce moment."
+  },
+  "lesson": {
+    "quit": "Quitter la leçon",
+    "quitConfirm": "Quitter maintenant ? Ta progression dans cette leçon sera perdue.",
+    "progress": "Progression de la leçon",
+    "check": "Vérifier",
+    "continue": "Continuer",
+    "correct": "Correct !",
+    "incorrect": "Pas tout à fait",
+    "correctAnswerIs": "Bonne réponse : {answer}",
+    "trueLabel": "Vrai",
+    "falseLabel": "Faux",
+    "pickAnswer": "Choisis la bonne réponse",
+    "fillGap": "Complète le trou",
+    "trueOrFalse": "Vrai ou faux ?",
+    "matchPairs": "Associe les paires",
+    "notTranslated": "Cette leçon n'est pas encore disponible dans ta langue, elle est donc affichée en anglais.",
+    "outTitle": "Plus de boucliers",
+    "outText": "Tu as utilisé tous tes boucliers. Ils remontent à {max} demain. Regagnes-en un dans l’Espace entraînement ou achète une recharge dans la Boutique de gemmes.",
+    "goPractice": "S’entraîner pour gagner un bouclier",
+    "goShop": "Aller à la Boutique de gemmes",
+    "backToLearn": "Retour à Apprendre",
+    "back": "Retour",
+    "emptyTitle": "Rien à réviser pour l’instant",
+    "emptyText": "Termine d’abord une leçon, puis reviens ici.",
+    "completeTitle": "Leçon terminée !",
+    "practiceCompleteTitle": "Entraînement terminé !",
+    "perfect": "Parfait, aucune erreur !",
+    "xpEarned": "XP",
+    "accuracy": "Précision",
+    "questDone": "Quête accomplie : {quest}",
+    "shieldEarned": "+1 bouclier regagné"
+  },
+  "guidebook": {
+    "title": "Guide : {unit}",
+    "intro": "Les idées clés de cette unité. Lis-les avant une leçon ou quand tu as besoin d’un rappel.",
+    "back": "Retour à Apprendre"
+  },
+  "rules": {
+    "intro": "Les hackers éthiques suivent des règles claires. Dans cette académie, tu les suis aussi.",
+    "r1": {
+      "title": "Teste seulement ce qui t’appartient ou ce que tu as le droit de tester",
+      "text": "Tester les systèmes des autres sans autorisation écrite est illégal, même juste pour regarder."
+    },
+    "r2": {
+      "title": "Entraîne-toi dans des endroits sûrs",
+      "text": "Utilise les labos de cette application et d’autres environnements conçus pour apprendre."
+    },
+    "r3": {
+      "title": "Signale les problèmes en privé",
+      "text": "Tu as trouvé une faille ? Préviens le propriétaire en privé pour qu’il puisse la corriger."
+    },
+    "r4": {
+      "title": "Respecte la vie privée",
+      "text": "Ne lis, ne copie et ne partage jamais les données des autres."
+    },
+    "r5": {
+      "title": "Ne cause pas de dégâts",
+      "text": "Ne casse, ne ralentis et ne bloque jamais un système, et arrête-toi tout de suite si quelque chose tourne mal."
+    }
+  },
+  "practice": {
+    "intro": "Refais les questions ratées et garde tes connaissances fraîches.",
+    "mistakesTitle": "Tes erreurs",
+    "mistakesCount": "{n} questions à revoir",
+    "noMistakes": "Aucune erreur en attente. Bravo !",
+    "startMistakes": "Revoir mes erreurs",
+    "reviewTitle": "Révision rapide",
+    "reviewText": "Des questions au hasard tirées des leçons terminées.",
+    "startReview": "Commencer la révision",
+    "needLesson": "Termine une leçon pour débloquer les révisions.",
+    "shieldTip": "Chaque entraînement terminé te rend 1 bouclier et rapporte {xp} XP."
+  },
+  "labs": {
+    "intro": "Entraîne-toi à de vraies tâches de sécurité dans des situations fictives et sûres.",
+    "open": "Lancer le labo",
+    "replay": "Refaire",
+    "locked": "Termine les leçons précédentes de cette unité pour débloquer ce labo.",
+    "upcoming": "Bientôt",
+    "firewall": {
+      "title": "Labo des règles de pare-feu",
+      "text": "Décide quel trafic réseau autoriser et lequel bloquer."
+    },
+    "sql": {
+      "title": "Labo d’injection SQL",
+      "text": "Découvre comment un formulaire de connexion peut être piégé, et comment le corriger."
+    }
+  },
+  "threat": {
+    "label": "Cette semaine",
+    "start": "Faire le quiz rapide",
+    "again": "Le refaire",
+    "done": "Tu as terminé le quiz de cette semaine."
+  },
+  "leagues": {
+    "intro": "Gagne de l’XP pour monter dans la ligue. Les quêtes du jour rapportent des gemmes.",
+    "weekXp": "cette semaine",
+    "table": "Classement de la ligue",
+    "serverNote": "Les autres joueurs apparaîtront quand la ligue en ligne sera prête. Pour l’instant, il n’y a que toi.",
+    "questsTitle": "Quêtes du jour",
+    "claimed": "Récompense reçue",
+    "resetNote": "Les quêtes se renouvellent chaque jour à minuit."
+  },
+  "shop": {
+    "intro": "Dépense les gemmes gagnées grâce aux quêtes du jour.",
+    "balance": "Tes gemmes",
+    "refill": {
+      "title": "Recharge de boucliers",
+      "text": "Remonte tes boucliers à {max}."
+    },
+    "freeze": {
+      "title": "Gel de série",
+      "text": "Garde ta série si tu manques un jour. Tu peux en avoir jusqu’à {max}."
+    },
+    "buy": "Acheter pour {n} gemmes",
+    "price": "Coûte {n} gemmes",
+    "owned": "Tu en as {n}",
+    "full": "Boucliers déjà pleins",
+    "maxed": "Maximum atteint",
+    "notEnough": "Pas assez de gemmes",
+    "bought": "Achat effectué !",
+    "earnTip": "Gagne des gemmes en accomplissant les quêtes du jour."
+  },
+  "profile": {
+    "intro": "Ta progression, tes badges et tes certificats.",
+    "localNote": "Ta progression est enregistrée uniquement dans ce navigateur, sur cet appareil.",
+    "lessonsDone": "Étapes terminées",
+    "perfectLessons": "Leçons parfaites",
+    "badgesTitle": "Badges",
+    "badges": {
+      "firstLesson": {
+        "title": "Premier pas",
+        "text": "Termine ta première leçon."
+      },
+      "perfect": {
+        "title": "Sans faute",
+        "text": "Termine une leçon sans erreur."
+      },
+      "streak3": {
+        "title": "En feu",
+        "text": "Atteins une série de 3 jours."
+      },
+      "unitDone": {
+        "title": "Maître de l’unité",
+        "text": "Termine toutes les étapes d’une unité."
+      },
+      "scout": {
+        "title": "Éclaireur",
+        "text": "Atteins 500 XP."
+      }
+    },
+    "certificatesTitle": "Certificats",
+    "certificateProgress": "{done} étapes sur {total}",
+    "certificateEarned": "Certificat obtenu !",
+    "reset": "Réinitialiser la progression",
+    "resetConfirm": "Supprimer toute ta progression sur cet appareil ? C’est irréversible."
+  }
+}

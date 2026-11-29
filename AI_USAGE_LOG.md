@@ -117,7 +117,127 @@ One entry per AI interaction. Each entry records:
 - **Tokens:** _fill in from `/cost`_
 - **Duration:** _fill in_ (about 1 minute, including a 24 s package install)
 - **Human review:** _fill in_
+- **Follow-up:** The user approved the first commit. The AI committed 18 files as `da6a28a`. `node_modules` and `dist` were excluded by `.gitignore`. Commits made with AI help carry a `Co-Authored-By: Claude` line, so the Git history itself shows where AI was involved.
 - **Files changed:** Edited `AI_USAGE_LOG.md`.
 - **Tokens:** _fill in from `/cost`_
 - **Duration:** _fill in_
 - **Human review:** _fill in_
+
+---
+
+## Entry 008 — Building the app layout
+
+- **Date / time:** 2026-11-28 (UTC+03:00)
+- **Prompt:** "yes start building the layout"
+- **What the AI did:**
+  1. Installed Tailwind CSS 4 (styling), lucide-react (icons), react-router 8 (pages) and Fontsource fonts (Nunito, Inter, JetBrains Mono). 0 vulnerabilities.
+  2. Removed Vite's demo files.
+  3. Rebuilt the prototype's look from scratch, following `DESIGN_NOTES.md`:
+     - a sticky header with the logo, phone-only stat pills, a language picker and a theme toggle
+     - a left sidebar (icons only on tablets, icons with labels on wide screens)
+     - a bottom tab bar on phones
+     - a right panel on big screens with streak, XP, shields, daily goal and rank
+     - the Learn page with a unit banner and a winding path of lesson nodes (current one pulsing, the rest locked)
+     - a "Coming soon" page for the parts not built yet
+  4. Wrote a small translation system and the layout text in 6 languages.
+  5. Test-built the app (OK in 2.35 s) and ran the code checker (1 harmless warning).
+- **Decisions the AI made (for the team to review):**
+  - Fonts are stored inside the project, not loaded from Google, so no visitor data goes to Google (privacy/GDPR).
+  - The "correct" green is `#22C55E`, not Duolingo's `#58CC02`.
+  - All stats start at **0**. No fake numbers like in the prototype.
+  - Menu: Learn, Practice, Labs, Profile. Leagues and Gem Shop were dropped (out of scope).
+  - The mascot "Byte" was redrawn as new SVG code in a similar style. **The team should confirm the friend agrees to reusing the idea.**
+  - Working app name `ByteGuard`, set in one place (`src/config.js`).
+  - Accessibility: a skip-to-content link, screen-reader labels, honouring the OS "reduce motion" setting, and the page's `lang` updated with the language.
+- **Translations:** English and Turkish written by the AI; **the team must check the Turkish.** Russian, French, German and Spanish are **AI translations** and are not yet checked by a human.
+- **Files changed:** `vite.config.js`, `index.html`, `public/favicon.svg`, `src/index.css`, `src/main.jsx`, `src/App.jsx`; new: `src/config.js`, `src/theme.js`, `src/progress.js`, `src/data/units.js`, `src/i18n/I18nProvider.jsx`, `src/i18n/locales/*.json` (6 files), `src/components/Mascot.jsx`, `src/components/layout/*` (6 files), `src/pages/LearnPage.jsx`, `src/pages/ComingSoonPage.jsx`. Deleted: Vite demo files.
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after testing in the browser_
+
+---
+
+## Entry 009 — Home page redesigned to match the team's reference screenshot
+
+- **Date / time:** 2026-11-28 (UTC+03:00)
+- **Prompt:** A screenshot of the friend's prototype home page: "This will how the homenu will look. The side bar features all must be added."
+- **Inputs given:** 1 screenshot
+- **Human decision:** The team **overrode** the AI's earlier suggestion to drop Leagues and Gem Shop. All 7 sidebar items are kept.
+- **What the AI did:**
+  - **Sidebar:** 7 items (Learn, Practice Hub, Hands-On Labs, Threat of the Week, Leagues & Quests, Gem Shop, Profile & Certificates); a review badge on Practice that shows only when reviews are waiting; Byte's tip card.
+  - **Phone bottom bar:** 4 items plus a "More" pop-up for Leagues, Shop and Profile, because 7 items don't fit on a phone.
+  - **Header:** added the "Academy" pill.
+  - **Learn page:** a track card with Track 0 / Track 1 tabs (choice remembered), unit and lesson counts, outcome, and a Rules of Engagement link; a gradient unit banner with stage, title, description and Guidebook button; path nodes with "STATUS • +XP" pills.
+  - **Content:** added the Track 1 "Security Mindset" unit (7 lessons and a checkpoint) from the curriculum PDF.
+  - **Right panel:** a 2×2 stats grid (streak, XP, shields, gems), a rank bar, 3 daily quests and a league card.
+  - **Numbers:** formatted per language (1,240 / 1.240).
+  - New "Coming soon" pages: Threat, Leagues, Shop, Rules, Guidebook.
+  - Ran a script check: all 6 language files have identical keys (0 missing).
+- **Differences from the screenshot, on purpose:**
+  - No fake numbers. The screenshot's 12-day streak, 1,240 XP and invented league players (Alex Rivera, Mina Patel…) are replaced by the learner's real values, all 0 for now.
+  - The league card shows only "You" and says leagues are coming soon. Real leagues would need a server with other players.
+  - Removed the broken "Packaging ZIP…" button and the "Career Switch" goal button (onboarding comes later).
+  - "Install app" is left out until the app is installable (PWA step).
+- **Translations:** English and Turkish by AI (Turkish to be checked by the team); Russian, French, German and Spanish are AI translations not yet checked by a human.
+- **Files changed:** `src/data/units.js`, `src/progress.js`, `src/App.jsx`, `src/i18n/I18nProvider.jsx`, all 6 `locales/*.json`, `components/layout/navItems.js`, `Header.jsx`, `Sidebar.jsx`, `BottomNav.jsx`, `RightRail.jsx`, `pages/LearnPage.jsx`.
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after comparing with the screenshot_
+
+---
+
+## Entry 010 — Running the app on a local port
+
+- **Date / time:** 2026-11-28 (UTC+03:00)
+- **Prompt (summary):** Asked the AI to run the website so it opens in Chrome at a localhost address, like the team's other project on `localhost:3000`.
+- **What the AI did:**
+  1. Started the dev server on port 3000, then found that the team's other project ("ChessPark") already uses port 3000, so Chrome could open the wrong site.
+  2. Moved the app to port **3001** and made that permanent in `vite.config.js`.
+  3. The first server (on port 3000) kept running after its task was stopped. The AI tried to close it, but **Claude Code's safety system blocked the action** (closing a process counts as possibly destructive), so the decision was left to the user.
+  4. Started the server on 3001 and confirmed the page loads.
+- **Files changed:** `app/vite.config.js` (port 3001).
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in_
+
+---
+
+## Entry 011 — Making every button work
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Can you start making every button interactive?"
+- **What the AI did:**
+  1. **Real progress saving** (`src/progress.jsx`). XP, streak, shields, gems, finished lessons and mistakes are now saved in the browser (localStorage).
+     - A new day resets the daily quests and refills the shields.
+     - The streak goes up once per day, and a "streak freeze" can save it.
+     - Daily quests give gems automatically.
+  2. **Lesson player** (`components/lesson/`). Four exercise types plus teaching cards: multiple choice, fill the gap, true/false and match the pairs.
+     - A wrong answer costs a shield and the question comes back at the end. It is also saved for the Practice Hub.
+     - At 0 shields the lesson stops.
+     - The end screen shows XP, accuracy, streak and any finished quests.
+  3. **Lesson content** (`src/content/en.json`, `tr.json`): 12 lessons, 1 lab ("Audit an account") and 1 Threat of the Week (fake parcel texts). There are about 80 cards and questions, in English and Turkish.
+     - Unit checkpoints pick 8 random questions from the unit.
+  4. **Pages built:** Practice Hub (redo mistakes / quick review, wins back a shield), Hands-On Labs, Threat of the Week, Leagues & Quests, Gem Shop (shield refill, streak freeze), Profile (stats, 5 badges, track certificates, reset), Guidebook and Rules of Engagement. The old "Coming soon" page was removed.
+  5. The Learn path now unlocks steps one by one. Typing the address of a locked lesson sends you back to Learn.
+  6. Added about 90 new interface texts in all 6 languages.
+- **Checks run:**
+  - A script confirmed all 6 language files have the same keys (0 missing).
+  - The English and Turkish lessons have the same questions and answers.
+  - Every text key used in the code exists.
+  - The linter found 0 errors.
+  - The production build succeeded.
+  - Every page was loaded in a hidden Chrome window to confirm it shows content.
+- **Self-correction:** the AI noticed it had used different Turkish, French and German words for "gems" and "Practice Hub" than the menu already used, and made them consistent.
+- **Not done yet / limits (stated honestly):**
+  - Lesson *content* is only in English and Turkish so far. In Russian, French, German and Spanish, the lessons show in English with a notice. The menus and buttons are in all 6 languages.
+  - The firewall and SQL labs are shown as "Coming next".
+  - The league has no other players because there is no server.
+  - Progress is saved only on the device being used.
+- **Translations:** all AI-written. Turkish should be checked by the team; the other languages have not been checked by a human yet.
+- **Files changed:**
+  - New: `src/progress.jsx` (renamed from `progress.js`), `src/content/index.js`, `src/content/en.json`, `src/content/tr.json`, `src/components/ui.jsx`, `src/components/lesson/Exercises.jsx`, `src/components/lesson/LessonPlayer.jsx`, `src/pages/LessonPage.jsx`, `PracticePage.jsx`, `LabsPage.jsx`, `ThreatPage.jsx`, `LeaguesPage.jsx`, `ShopPage.jsx`, `ProfilePage.jsx`, `GuidebookPage.jsx`, `RulesPage.jsx`.
+  - Changed: `src/data/units.js`, `src/App.jsx`, `src/main.jsx`, `pages/LearnPage.jsx`, `components/layout/RightRail.jsx`, `Header.jsx`, `Sidebar.jsx`, all 6 `locales/*.json`.
+  - Deleted: `pages/ComingSoonPage.jsx`.
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after trying the lessons_

@@ -1,0 +1,282 @@
+{
+  "a11y": {
+    "skipToContent": "Saltar al contenido principal",
+    "mainMenu": "Menú principal",
+    "mascotAlt": "Byte, nuestra mascota robot escudo"
+  },
+  "nav": {
+    "learn": "Aprender",
+    "practice": "Centro de práctica",
+    "labs": "Laboratorios prácticos",
+    "threat": "Amenaza de la semana",
+    "leagues": "Ligas y misiones",
+    "shop": "Tienda de gemas",
+    "profile": "Perfil y certificados"
+  },
+  "navShort": {
+    "learn": "Aprender",
+    "practice": "Practicar",
+    "labs": "Labs",
+    "threat": "Amenaza",
+    "more": "Más"
+  },
+  "header": {
+    "academy": "Academia",
+    "language": "Idioma",
+    "switchToDark": "Cambiar al tema oscuro",
+    "switchToLight": "Cambiar al tema claro"
+  },
+  "stats": {
+    "streak": "Días seguidos",
+    "xp": "XP total",
+    "shields": "Escudos",
+    "gems": "Gemas",
+    "dueReviews": "{n} repasos pendientes"
+  },
+  "rail": {
+    "rank": "Rango",
+    "rankProgress": "{xp} / {next} XP",
+    "maxRank": "¡Has alcanzado el rango más alto!",
+    "quests": "Misiones diarias",
+    "questProgress": "{done}/{goal}",
+    "questReward": "+{n} gemas",
+    "league": "Liga de bronce",
+    "leagueSoon": "Las ligas semanales llegarán pronto. ¡Gana XP ahora para empezar con ventaja!",
+    "you": "Tú",
+    "tipTitle": "Byte dice",
+    "tip": "Lee una dirección web de derecha a izquierda para saber a quién pertenece realmente."
+  },
+  "quests": {
+    "earnXp": "Gana {n} XP hoy",
+    "finishLab": "Completa 1 laboratorio práctico",
+    "perfectLesson": "Termina una lección sin perder ningún escudo"
+  },
+  "ranks": {
+    "recruit": "Recluta",
+    "scout": "Explorador",
+    "analyst": "Analista",
+    "hunter": "Cazador",
+    "defender": "Defensor",
+    "sentinel": "Centinela"
+  },
+  "learn": {
+    "tracksLabel": "Elige un itinerario",
+    "trackMeta": "{units} unidades • {lessons} lecciones",
+    "outcome": "Objetivo:",
+    "rulesOfEngagement": "Reglas de actuación",
+    "unitLabel": "Unidad {n}",
+    "guidebook": "Guía",
+    "start": "Empezar",
+    "xpReward": "+{n} XP",
+    "stages": {
+      "explorer": "Etapa Explorador",
+      "practitioner": "Etapa Practicante",
+      "specialist": "Etapa Especialista"
+    },
+    "status": {
+      "current": "Siguiente",
+      "locked": "Bloqueado",
+      "done": "Completado"
+    },
+    "tracks": {
+      "track0": {
+        "tab": "Itinerario 0: Seguridad diaria",
+        "title": "Ciberseguridad en el día a día",
+        "outcome": "Protege tus cuentas, tus dispositivos, tu dinero y a tu familia en internet."
+      },
+      "track1": {
+        "tab": "Itinerario 1: Fundamentos",
+        "title": "Fundamentos de ciberseguridad",
+        "outcome": "Entiende cómo funcionan los ataques y las defensas, y realiza análisis de seguridad básicos."
+      }
+    },
+    "units": {
+      "accounts": {
+        "title": "Cuentas más seguras",
+        "description": "Por qué reutilizar contraseñas es peligroso, frases de contraseña, gestores de contraseñas, MFA y llaves de acceso.",
+        "lessons": {
+          "reuse": "Por qué es peligroso reutilizar contraseñas",
+          "passphrases": "Frases de contraseña seguras",
+          "managers": "Gestores de contraseñas",
+          "mfa": "MFA y llaves de acceso",
+          "lab": "Laboratorio: revisar una cuenta",
+          "checkpoint": "Prueba de la unidad"
+        }
+      },
+      "mindset": {
+        "title": "Mentalidad de seguridad",
+        "description": "La tríada CIA, amenazas, vulnerabilidades y riesgo, la defensa en profundidad y las reglas de actuación.",
+        "lessons": {
+          "assets": "¿Qué estamos protegiendo?",
+          "cia": "La tríada CIA",
+          "risk": "Amenazas, vulnerabilidades y riesgo",
+          "attackers": "Quién ataca y por qué",
+          "surface": "Superficie de ataque y fases de un ataque",
+          "depth": "Defensa en profundidad",
+          "ethics": "Ética y reglas de actuación",
+          "checkpoint": "Prueba de la unidad"
+        }
+      }
+    }
+  },
+  "comingSoon": {
+    "title": "Próximamente",
+    "text": "Estamos construyendo esta parte ahora mismo."
+  },
+  "lesson": {
+    "quit": "Salir de la lección",
+    "quitConfirm": "¿Salir ahora? Perderás tu progreso en esta lección.",
+    "progress": "Progreso de la lección",
+    "check": "Comprobar",
+    "continue": "Continuar",
+    "correct": "¡Correcto!",
+    "incorrect": "No del todo",
+    "correctAnswerIs": "Respuesta correcta: {answer}",
+    "trueLabel": "Verdadero",
+    "falseLabel": "Falso",
+    "pickAnswer": "Elige la respuesta correcta",
+    "fillGap": "Completa el hueco",
+    "trueOrFalse": "¿Verdadero o falso?",
+    "matchPairs": "Une las parejas",
+    "notTranslated": "Esta lección aún no está disponible en tu idioma, así que se muestra en inglés.",
+    "outTitle": "Sin escudos",
+    "outText": "Has usado todos tus escudos. Mañana vuelves a tener {max}. Recupera uno en el Centro de práctica o compra una recarga en la Tienda de gemas.",
+    "goPractice": "Practicar para ganar un escudo",
+    "goShop": "Ir a la Tienda de gemas",
+    "backToLearn": "Volver a Aprender",
+    "back": "Volver",
+    "emptyTitle": "Aún no hay nada que practicar",
+    "emptyText": "Termina primero una lección y luego vuelve aquí.",
+    "completeTitle": "¡Lección completada!",
+    "practiceCompleteTitle": "¡Práctica completada!",
+    "perfect": "¡Perfecto, sin errores!",
+    "xpEarned": "XP",
+    "accuracy": "Precisión",
+    "questDone": "Misión cumplida: {quest}",
+    "shieldEarned": "+1 escudo recuperado"
+  },
+  "guidebook": {
+    "title": "Guía: {unit}",
+    "intro": "Las ideas clave de esta unidad. Léelas antes de una lección o cuando necesites recordarlas.",
+    "back": "Volver a Aprender"
+  },
+  "rules": {
+    "intro": "Los hackers éticos siguen reglas claras. En esta academia, tú también.",
+    "r1": {
+      "title": "Prueba solo lo que es tuyo o tienes permiso para probar",
+      "text": "Probar los sistemas de otros sin permiso por escrito es ilegal, aunque solo sea para mirar."
+    },
+    "r2": {
+      "title": "Practica en lugares seguros",
+      "text": "Usa los laboratorios de esta app y otros entornos de práctica creados para aprender."
+    },
+    "r3": {
+      "title": "Informa de los problemas en privado",
+      "text": "¿Has encontrado una debilidad? Díselo al propietario en privado para que pueda arreglarla."
+    },
+    "r4": {
+      "title": "Respeta la privacidad",
+      "text": "Nunca leas, copies ni compartas los datos de otras personas."
+    },
+    "r5": {
+      "title": "No hagas daño",
+      "text": "Nunca rompas, ralentices ni bloquees un sistema, y para de inmediato si algo sale mal."
+    }
+  },
+  "practice": {
+    "intro": "Repite las preguntas que fallaste y mantén fresco lo que sabes.",
+    "mistakesTitle": "Tus errores",
+    "mistakesCount": "{n} preguntas para repasar",
+    "noMistakes": "No hay errores pendientes. ¡Buen trabajo!",
+    "startMistakes": "Practicar errores",
+    "reviewTitle": "Repaso rápido",
+    "reviewText": "Preguntas al azar de las lecciones que has terminado.",
+    "startReview": "Empezar repaso",
+    "needLesson": "Termina una lección para desbloquear los repasos.",
+    "shieldTip": "Cada práctica terminada te devuelve 1 escudo y da {xp} XP."
+  },
+  "labs": {
+    "intro": "Practica tareas reales de seguridad en situaciones inventadas y seguras.",
+    "open": "Empezar laboratorio",
+    "replay": "Hacerlo otra vez",
+    "locked": "Termina las lecciones anteriores de esta unidad para desbloquear este laboratorio.",
+    "upcoming": "Próximamente",
+    "firewall": {
+      "title": "Laboratorio de reglas de cortafuegos",
+      "text": "Decide qué tráfico de red permitir y cuál bloquear."
+    },
+    "sql": {
+      "title": "Laboratorio de inyección SQL",
+      "text": "Mira cómo se puede engañar a un formulario de inicio de sesión y cómo arreglarlo."
+    }
+  },
+  "threat": {
+    "label": "Esta semana",
+    "start": "Hacer el test rápido",
+    "again": "Hacerlo otra vez",
+    "done": "Has completado el test de esta semana."
+  },
+  "leagues": {
+    "intro": "Gana XP para subir en la liga. Las misiones diarias dan gemas.",
+    "weekXp": "esta semana",
+    "table": "Clasificación de la liga",
+    "serverNote": "Aparecerán otros jugadores cuando la liga en línea esté lista. Por ahora solo estás tú.",
+    "questsTitle": "Misiones de hoy",
+    "claimed": "Recompensa recibida",
+    "resetNote": "Las misiones se renuevan cada día a medianoche."
+  },
+  "shop": {
+    "intro": "Gasta las gemas que ganas con las misiones diarias.",
+    "balance": "Tus gemas",
+    "refill": {
+      "title": "Recarga de escudos",
+      "text": "Recarga tus escudos hasta {max}."
+    },
+    "freeze": {
+      "title": "Congelar racha",
+      "text": "Mantiene tu racha si te saltas un día. Puedes tener hasta {max}."
+    },
+    "buy": "Comprar por {n} gemas",
+    "price": "Cuesta {n} gemas",
+    "owned": "Tienes {n}",
+    "full": "Escudos ya completos",
+    "maxed": "Máximo alcanzado",
+    "notEnough": "No tienes suficientes gemas",
+    "bought": "¡Compra realizada!",
+    "earnTip": "Gana gemas completando las misiones diarias."
+  },
+  "profile": {
+    "intro": "Tu progreso, tus insignias y tus certificados.",
+    "localNote": "Tu progreso solo se guarda en este navegador, en este dispositivo.",
+    "lessonsDone": "Pasos completados",
+    "perfectLessons": "Lecciones perfectas",
+    "badgesTitle": "Insignias",
+    "badges": {
+      "firstLesson": {
+        "title": "Primer paso",
+        "text": "Termina tu primera lección."
+      },
+      "perfect": {
+        "title": "Impecable",
+        "text": "Termina una lección sin errores."
+      },
+      "streak3": {
+        "title": "En racha",
+        "text": "Consigue una racha de 3 días."
+      },
+      "unitDone": {
+        "title": "Maestro de la unidad",
+        "text": "Termina todos los pasos de una unidad."
+      },
+      "scout": {
+        "title": "Explorador",
+        "text": "Llega a 500 XP."
+      }
+    },
+    "certificatesTitle": "Certificados",
+    "certificateProgress": "{done} de {total} pasos",
+    "certificateEarned": "¡Certificado conseguido!",
+    "reset": "Reiniciar progreso",
+    "resetConfirm": "¿Borrar todo tu progreso en este dispositivo? No se puede deshacer."
+  }
+}

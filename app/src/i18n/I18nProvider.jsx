@@ -1,0 +1,73 @@
+// The translation system.
+//
+// How it works:
+// 1. All the text in the app lives in JSON files, one per language (./locales).
+// 2. Components never write text directly. They call t('nav.learn'), and t()
+//    looks up "learn" inside "nav" in the current language's file.
+// 3. If a translation is missing, we fall back to English so nothing is blank.
+// 4. The chosen language is saved in the browser (localStorage), so it is
+//    remembered the next time the app opens.
+
+import { createContext, useContext, useEffect, useState } from 'react'
+import { DEFAULT_LANGUAGE, LANGUAGES } from '../config.js'
+import en from './locales/en.json'
+import tr from './locales/tr.json'
+import ru from './locales/ru.json'
+import fr from './locales/fr.json'
+import de from './locales/de.json'
+import es from './locales/es.json'
+
+const DICTIONARIES = { en, tr, ru, fr, de, es }
+const STORAGE_KEY = 'language'
+
+// Pick the starting language: the saved choice first, then the browser's language.
+function detectLanguage() {
+  const saved = localStorage.getItem(STORAGE_KEY)
+  if (saved && DICTIONARIES[saved]) return saved
+
+  for (const browserLang of navigator.languages ?? []) {
+    const code = browserLang.slice(0, 2).toLowerCase() // "tr-TR" -> "tr"
+    if (DICTIONARIES[code]) return code
+  }
+  return DEFAULT_LANGUAGE
+}
+
+// Find "a.b.c" inside a nested object. Returns undefined if any part is missing.
+function lookup(dictionary, key) {
+  return key.split('.').reduce((obj, part) => obj?.[part], dictionary)
+}
+
+const I18nContext = createContext(null)
+
+export function I18nProvider({ children }) {
+  const [language, setLanguage] = useState(detectLanguage)
+
+  // Whenever the language changes: save it and tell the browser
+  // (screen readers use the <html lang="..."> attribute to pronounce words correctly).
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, language)
+    document.documentElement.lang = language
+  }, [language])
+
+  // t('rail.nextRank', { xp: 500, rank: 'Scout' }) fills in {xp} and {rank}.
+  function t(key, values = {}) {
+    const text = lookup(DICTIONARIES[language], key) ?? lookup(en, key) ?? key
+    return text.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match)
+  }
+
+  // Numbers are written differently per language: 1,240 (en) / 1.240 (tr, de).
+  function formatNumber(number) {
+    return number.toLocaleString(language)
+  }
+
+  return (
+    <I18nContext.Provider value={{ language, setLanguage, t, formatNumber, languages: LANGUAGES }}>
+      {children}
+    </I18nContext.Provider>
+  )
+}
+
+// Any component can call useI18n() to get t() and the language controls.
+export function useI18n() {
+  return useContext(I18nContext)
+}

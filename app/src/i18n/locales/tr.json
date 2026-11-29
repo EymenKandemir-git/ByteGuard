@@ -1,0 +1,282 @@
+{
+  "a11y": {
+    "skipToContent": "Ana içeriğe geç",
+    "mainMenu": "Ana menü",
+    "mascotAlt": "Kalkan robot maskotumuz Byte"
+  },
+  "nav": {
+    "learn": "Öğren",
+    "practice": "Pratik Merkezi",
+    "labs": "Uygulamalı Laboratuvarlar",
+    "threat": "Haftanın Tehdidi",
+    "leagues": "Ligler ve Görevler",
+    "shop": "Mücevher Dükkanı",
+    "profile": "Profil ve Sertifikalar"
+  },
+  "navShort": {
+    "learn": "Öğren",
+    "practice": "Pratik",
+    "labs": "Lab",
+    "threat": "Tehdit",
+    "more": "Daha fazla"
+  },
+  "header": {
+    "academy": "Akademi",
+    "language": "Dil",
+    "switchToDark": "Koyu temaya geç",
+    "switchToLight": "Açık temaya geç"
+  },
+  "stats": {
+    "streak": "Günlük seri",
+    "xp": "Toplam XP",
+    "shields": "Kalkan",
+    "gems": "Mücevher",
+    "dueReviews": "{n} tekrar bekliyor"
+  },
+  "rail": {
+    "rank": "Rütbe",
+    "rankProgress": "{xp} / {next} XP",
+    "maxRank": "En yüksek rütbeye ulaştın!",
+    "quests": "Günlük Görevler",
+    "questProgress": "{done}/{goal}",
+    "questReward": "+{n} mücevher",
+    "league": "Bronz Lig",
+    "leagueSoon": "Haftalık ligler yakında geliyor. Önde başlamak için şimdiden XP kazan!",
+    "you": "Sen",
+    "tipTitle": "Byte diyor ki",
+    "tip": "Bir web adresinin gerçek sahibini bulmak için adresi sağdan sola oku."
+  },
+  "quests": {
+    "earnXp": "Bugün {n} XP kazan",
+    "finishLab": "1 uygulamalı laboratuvarı tamamla",
+    "perfectLesson": "Hiç kalkan kaybetmeden bir dersi bitir"
+  },
+  "ranks": {
+    "recruit": "Acemi",
+    "scout": "İzci",
+    "analyst": "Analist",
+    "hunter": "Avcı",
+    "defender": "Savunucu",
+    "sentinel": "Nöbetçi"
+  },
+  "learn": {
+    "tracksLabel": "Bir yol seç",
+    "trackMeta": "{units} ünite • {lessons} ders",
+    "outcome": "Kazanım:",
+    "rulesOfEngagement": "Etik Kurallar",
+    "unitLabel": "Ünite {n}",
+    "guidebook": "Rehber",
+    "start": "Başla",
+    "xpReward": "+{n} XP",
+    "stages": {
+      "explorer": "Kâşif aşaması",
+      "practitioner": "Uygulayıcı aşaması",
+      "specialist": "Uzman aşaması"
+    },
+    "status": {
+      "current": "Sıradaki",
+      "locked": "Kilitli",
+      "done": "Tamamlandı"
+    },
+    "tracks": {
+      "track0": {
+        "tab": "Yol 0: Günlük Güvenlik",
+        "title": "Günlük Siber Güvenlik",
+        "outcome": "Hesaplarını, cihazlarını, paranı ve aileni internette koru."
+      },
+      "track1": {
+        "tab": "Yol 1: Siber Temeller",
+        "title": "Siber Güvenlik Temelleri",
+        "outcome": "Saldırıların ve savunmaların nasıl çalıştığını anla ve temel güvenlik analizi yap."
+      }
+    },
+    "units": {
+      "accounts": {
+        "title": "Daha Güçlü Hesaplar",
+        "description": "Aynı şifreyi kullanmanın tehlikeleri, parola cümleleri, şifre yöneticileri, MFA ve geçiş anahtarları.",
+        "lessons": {
+          "reuse": "Aynı şifreyi kullanmak neden tehlikeli",
+          "passphrases": "Güçlü parola cümleleri",
+          "managers": "Şifre yöneticileri",
+          "mfa": "MFA ve geçiş anahtarları",
+          "lab": "Laboratuvar: Bir hesabı denetle",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      },
+      "mindset": {
+        "title": "Güvenlik Bakış Açısı",
+        "description": "CIA üçlüsü, tehdit, zafiyet ve risk farkı, katmanlı savunma ve etik kurallar.",
+        "lessons": {
+          "assets": "Neyi koruyoruz?",
+          "cia": "CIA üçlüsü",
+          "risk": "Tehditler, zafiyetler ve risk",
+          "attackers": "Kimler saldırır ve neden",
+          "surface": "Saldırı yüzeyi ve saldırı aşamaları",
+          "depth": "Katmanlı savunma",
+          "ethics": "Etik ve uygulama kuralları",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      }
+    }
+  },
+  "comingSoon": {
+    "title": "Yakında",
+    "text": "Bu bölümü şu anda hazırlıyoruz."
+  },
+  "lesson": {
+    "quit": "Dersten çık",
+    "quitConfirm": "Şimdi çıkılsın mı? Bu dersteki ilerlemen kaybolacak.",
+    "progress": "Ders ilerlemesi",
+    "check": "Kontrol et",
+    "continue": "Devam",
+    "correct": "Doğru!",
+    "incorrect": "Pek değil",
+    "correctAnswerIs": "Doğru cevap: {answer}",
+    "trueLabel": "Doğru",
+    "falseLabel": "Yanlış",
+    "pickAnswer": "Doğru cevabı seç",
+    "fillGap": "Boşluğu doldur",
+    "trueOrFalse": "Doğru mu, yanlış mı?",
+    "matchPairs": "Eşleri bul",
+    "notTranslated": "Bu ders henüz senin dilinde yok, bu yüzden İngilizce gösteriliyor.",
+    "outTitle": "Kalkanın kalmadı",
+    "outText": "Tüm kalkanlarını kullandın. Yarın {max} olarak yenilenir. Pratik Merkezi’nde bir tane geri kazan ya da Mücevher Dükkanı’ndan yenileme satın al.",
+    "goPractice": "Kalkan kazanmak için alıştırma yap",
+    "goShop": "Mücevher Dükkanı’na git",
+    "backToLearn": "Öğren’e dön",
+    "back": "Geri",
+    "emptyTitle": "Henüz alıştırma yok",
+    "emptyText": "Önce bir ders bitir, sonra buraya dön.",
+    "completeTitle": "Ders tamamlandı!",
+    "practiceCompleteTitle": "Alıştırma tamamlandı!",
+    "perfect": "Mükemmel, hiç hata yok!",
+    "xpEarned": "XP",
+    "accuracy": "Doğruluk",
+    "questDone": "Görev tamamlandı: {quest}",
+    "shieldEarned": "+1 kalkan geri kazanıldı"
+  },
+  "guidebook": {
+    "title": "Rehber: {unit}",
+    "intro": "Bu ünitenin temel fikirleri. Dersten önce ya da hatırlaman gerektiğinde oku.",
+    "back": "Öğren’e dön"
+  },
+  "rules": {
+    "intro": "Etik hackerlar net kurallara uyar. Bu akademide sen de uyarsın.",
+    "r1": {
+      "title": "Yalnızca sana ait olanı veya izin aldığını test et",
+      "text": "Başkalarının sistemlerini yazılı izin olmadan test etmek, sadece bakmak için bile olsa yasa dışıdır."
+    },
+    "r2": {
+      "title": "Güvenli yerlerde alıştırma yap",
+      "text": "Bu uygulamadaki laboratuvarları ve öğrenmek için yapılmış diğer alıştırma ortamlarını kullan."
+    },
+    "r3": {
+      "title": "Sorunları gizlice bildir",
+      "text": "Bir zayıflık mı buldun? Düzeltebilmesi için sahibine gizlice söyle."
+    },
+    "r4": {
+      "title": "Gizliliğe saygı göster",
+      "text": "Başkalarının verilerini asla okuma, kopyalama veya paylaşma."
+    },
+    "r5": {
+      "title": "Zarar verme",
+      "text": "Bir sistemi asla bozma, yavaşlatma veya kilitleme; bir şey ters giderse hemen dur."
+    }
+  },
+  "practice": {
+    "intro": "Yanlış yaptığın soruları tekrar çöz ve bilgini taze tut.",
+    "mistakesTitle": "Hataların",
+    "mistakesCount": "Tekrar edilecek {n} soru",
+    "noMistakes": "Bekleyen hata yok. Harika!",
+    "startMistakes": "Hatalarını çalış",
+    "reviewTitle": "Hızlı tekrar",
+    "reviewText": "Bitirdiğin derslerden rastgele sorular.",
+    "startReview": "Tekrara başla",
+    "needLesson": "Tekrarları açmak için bir ders bitir.",
+    "shieldTip": "Bitirdiğin her alıştırma 1 kalkan geri kazandırır ve {xp} XP verir."
+  },
+  "labs": {
+    "intro": "Gerçek güvenlik görevlerini güvenli, kurgusal durumlarda dene.",
+    "open": "Laboratuvarı başlat",
+    "replay": "Tekrar yap",
+    "locked": "Bu laboratuvarı açmak için ünitedeki önceki dersleri bitir.",
+    "upcoming": "Sırada",
+    "firewall": {
+      "title": "Güvenlik duvarı kuralları laboratuvarı",
+      "text": "Hangi ağ trafiğine izin verileceğine ve hangisinin engelleneceğine karar ver."
+    },
+    "sql": {
+      "title": "SQL enjeksiyonu laboratuvarı",
+      "text": "Bir giriş formunun nasıl kandırılabileceğini ve nasıl düzeltileceğini gör."
+    }
+  },
+  "threat": {
+    "label": "Bu hafta",
+    "start": "Hızlı testi çöz",
+    "again": "Tekrar çöz",
+    "done": "Bu haftanın testini tamamladın."
+  },
+  "leagues": {
+    "intro": "Ligde yükselmek için XP kazan. Günlük görevler mücevher verir.",
+    "weekXp": "bu hafta",
+    "table": "Lig tablosu",
+    "serverNote": "Çevrimiçi lig hazır olduğunda diğer oyuncular görünecek. Şimdilik sadece sen varsın.",
+    "questsTitle": "Bugünün görevleri",
+    "claimed": "Ödül alındı",
+    "resetNote": "Görevler her gün gece yarısı yenilenir."
+  },
+  "shop": {
+    "intro": "Günlük görevlerden kazandığın mücevherleri harca.",
+    "balance": "Mücevherlerin",
+    "refill": {
+      "title": "Kalkan yenileme",
+      "text": "Kalkanlarını {max} olarak doldur."
+    },
+    "freeze": {
+      "title": "Seri dondurma",
+      "text": "Bir gün kaçırırsan serini korur. En fazla {max} tane tutabilirsin."
+    },
+    "buy": "{n} mücevhere satın al",
+    "price": "Fiyatı {n} mücevher",
+    "owned": "Sende {n}",
+    "full": "Kalkanlar zaten dolu",
+    "maxed": "En fazla sayıya ulaşıldı",
+    "notEnough": "Yeterli mücevher yok",
+    "bought": "Satın alındı!",
+    "earnTip": "Günlük görevleri tamamlayarak mücevher kazan."
+  },
+  "profile": {
+    "intro": "İlerlemen, rozetlerin ve sertifikaların.",
+    "localNote": "İlerlemen yalnızca bu cihazdaki bu tarayıcıda kayıtlıdır.",
+    "lessonsDone": "Tamamlanan adımlar",
+    "perfectLessons": "Kusursuz dersler",
+    "badgesTitle": "Rozetler",
+    "badges": {
+      "firstLesson": {
+        "title": "İlk adım",
+        "text": "İlk dersini bitir."
+      },
+      "perfect": {
+        "title": "Kusursuz",
+        "text": "Bir dersi hatasız bitir."
+      },
+      "streak3": {
+        "title": "Alev aldın",
+        "text": "3 günlük seriye ulaş."
+      },
+      "unitDone": {
+        "title": "Ünite ustası",
+        "text": "Bir ünitenin tüm adımlarını bitir."
+      },
+      "scout": {
+        "title": "Gözcü",
+        "text": "500 XP’ye ulaş."
+      }
+    },
+    "certificatesTitle": "Sertifikalar",
+    "certificateProgress": "{total} adımdan {done} tanesi",
+    "certificateEarned": "Sertifika kazanıldı!",
+    "reset": "İlerlemeyi sıfırla",
+    "resetConfirm": "Bu cihazdaki tüm ilerlemen silinsin mi? Bu geri alınamaz."
+  }
+}

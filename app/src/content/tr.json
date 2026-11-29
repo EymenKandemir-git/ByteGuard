@@ -1,0 +1,111 @@
+{
+  "accounts": {
+    "reuse": [
+      { "type": "info", "title": "Bir sızıntı, birçok kapı", "text": "Bir web sitesi hacklendiğinde suçlular genellikle e-posta ve şifre listesini çalar. Sonra aynı e-posta ve şifreyi başka sitelerde dener: e-postan, bankan ve sosyal medyan. Buna kimlik bilgisi doldurma (credential stuffing) denir." },
+      { "type": "info", "title": "Her hesaba ayrı şifre", "text": "Her hesabın kendi şifresi varsa, bir sitedeki sızıntı o sitede kalır. Diğer kapılar kilitli kalır." },
+      { "type": "mc", "question": "Kullandığın bir alışveriş sitesi hacklendi. E-postanda da aynı şifreyi kullanıyordun. En büyük risk nedir?", "options": ["Saldırganlar e-postana da girebilir", "Bilgisayarına virüs bulaşır", "Site hesabını siler"], "answer": 0, "explain": "Saldırganlar sızan şifreleri başka sitelerde dener. E-postanı ele geçirirlerse diğer hesaplarının şifrelerini sıfırlayabilirler." },
+      { "type": "tf", "statement": "Kimlik bilgisi doldurma, saldırganların sızan şifreleri birçok başka sitede denemesidir.", "answer": true, "explain": "Evet. Binlerce sızmış e-posta ve şifre çiftini otomatik olarak deneyen programlar kullanırlar." },
+      { "type": "fill", "sentence": "Aynı şifreyi birçok sitede kullanmaya şifre ___ denir.", "options": ["tekrarı", "rotasyonu", "şifrelemesi"], "answer": 0, "explain": "Şifre tekrarı, tek bir sızıntıyı birçok hacklenmiş hesaba dönüştürür." },
+      { "type": "mc", "question": "Kullandığın bir sitenin veri ihlaline uğradığını duydun. İlk ne yapmalısın?", "options": ["O şifreyi ve aynı şifreyi kullanan tüm hesapları değiştir", "Bekle ve bir şey olacak mı gör", "E-posta hesabını sil"], "answer": 0, "explain": "Saldırganlar denemeden önce sızan şifreyi kullandığın her yerde değiştir." }
+    ],
+    "passphrases": [
+      { "type": "info", "title": "Uzunluk, numaralardan iyidir", "text": "Uzun bir şifreyi tahmin etmek, sembollerle dolu kısa bir şifreden çok daha zordur. \"P@ss1!\" saniyeler içinde kırılabilir. \"lamba-kaktüs-nehir-keman\" gibi dört rastgele kelime çok daha uzun sürer." },
+      { "type": "info", "title": "Parola cümlesi oluştur", "text": "Birbiriyle ilgisi olmayan dört veya daha fazla rastgele kelime seç. İsimler, doğum günleri, şarkı sözleri ve ünlü sözlerden kaçın: saldırganlar önce bunları dener." },
+      { "type": "mc", "question": "Hangi şifre en güçlüdür?", "options": ["yörünge-kalem-buzul-tuba", "Yaz2026!", "P@ssw0rd", "Ali2010"], "answer": 0, "explain": "Dört rastgele kelime, tahmin edilmesi zor uzun bir şifre oluşturur. Diğerleri kırma araçlarının önce denediği kalıplara uyar." },
+      { "type": "tf", "statement": "Harfleri sembollerle değiştirmek (a → @, o → 0) zayıf bir şifreyi güçlü yapar.", "answer": false, "explain": "Kırma araçları bu değişiklikleri otomatik olarak dener. Uzunluk ve rastgelelik çok daha önemlidir." },
+      { "type": "fill", "sentence": "İyi bir parola cümlesi en az ___ rastgele kelime kullanır.", "options": ["dört", "bir", "iki"], "answer": 0, "explain": "Dört veya daha fazla rastgele kelime, hatırlaması kolay ama güçlü bir parola cümlesi verir." },
+      { "type": "mc", "question": "Bunlardan hangisi parola cümlende OLMAMALI?", "options": ["Evcil hayvanının adı", "\"kaktüs\" gibi rastgele bir kelime", "Kelimeler arasında tireler"], "answer": 0, "explain": "Evcil hayvan adı gibi kişisel bilgiler sosyal medyada kolayca bulunur." }
+    ],
+    "managers": [
+      { "type": "info", "title": "Şifrelerin için bir kasa", "text": "Şifre yöneticisi tüm şifrelerini şifrelenmiş bir kasada saklar. Sadece tek bir güçlü ana şifreyi hatırlaman gerekir. Senin için uzun, rastgele şifreler de oluşturabilir." },
+      { "type": "info", "title": "Sahte siteleri fark edebilir", "text": "Şifre yöneticisi şifreyi yalnızca gerçek web adresinde doldurur. Doldurmayı önermiyorsa adrese dikkatlice bak: sahte bir site olabilir." },
+      { "type": "mc", "question": "Şifre yöneticisi kullanırken neyi hatırlaman gerekir?", "options": ["Tek bir güçlü ana şifre", "Şifrelerinin hepsini", "Hiçbir şeyi"], "answer": 0, "explain": "Ana şifre kasayı açar; bu yüzden uzun bir parola cümlesi yap ve asla başka yerde kullanma." },
+      { "type": "tf", "statement": "Şifre yöneticisi, benzer görünen bir oltalama sitesinde şifreni doldurmayı reddedebilir.", "answer": true, "explain": "Gerçek web adresini kontrol eder; sahte bir site bu adresi birebir kopyalayamaz." },
+      { "type": "match", "prompt": "Her terimi anlamıyla eşleştir", "pairs": [["Ana şifre", "Kasanı açar"], ["Kasa", "Şifreler için şifreli depo"], ["Oluşturucu", "Uzun rastgele şifreler üretir"], ["Otomatik doldurma", "Şifreyi doğru sitede girer"]] },
+      { "type": "mc", "question": "Şifrelerini saklamak için en kötü yer hangisi?", "options": ["Ekranına yapıştırılmış bir not kâğıdı", "Tanınmış bir şifre yöneticisi", "Tarayıcının şifre yöneticisi"], "answer": 0, "explain": "Yanından geçen herkes not kâğıdını okuyabilir." }
+    ],
+    "mfa": [
+      { "type": "info", "title": "İkinci bir kilit", "text": "Çok faktörlü kimlik doğrulama (MFA), şifrenden fazlasını ister: bir uygulamadan gelen kod, bir güvenlik anahtarı veya parmak izin. Böylece çalınan bir şifre tek başına yetmez." },
+      { "type": "info", "title": "Geçiş anahtarları (passkey)", "text": "Geçiş anahtarı, şifrenin yerine cihazında saklanan ve parmak izin, yüzün veya PIN'inle açılan bir anahtar kullanır. Yalnızca gerçek web sitesinde çalışır, bu yüzden oltalamayla çalınamaz." },
+      { "type": "match", "prompt": "Her faktörü bir örnekle eşleştir", "pairs": [["Bildiğin bir şey", "Şifre veya PIN"], ["Sahip olduğun bir şey", "Telefonun veya güvenlik anahtarı"], ["Olduğun bir şey", "Parmak izin veya yüzün"]] },
+      { "type": "mc", "question": "Hangi ikinci faktörü oltalamayla ele geçirmek en zordur?", "options": ["Geçiş anahtarı veya güvenlik anahtarı", "SMS ile gelen kod", "Güvenlik sorusu"], "answer": 0, "explain": "Geçiş anahtarları ve güvenlik anahtarları gerçek web adresini kontrol eder; sahte bir site bunları kullanamaz." },
+      { "type": "tf", "statement": "Arayan kişi bankadan olduğunu söylüyorsa, az önce gelen giriş kodunu ona okuyabilirsin.", "answer": false, "explain": "Giriş kodunu asla paylaşma. Gerçek bankalar bunu asla istemez. Kodu isteyen kişi hesabına girmeye çalışıyordur." },
+      { "type": "fill", "sentence": "MFA, çok faktörlü kimlik ___ anlamına gelir.", "options": ["doğrulama", "yetkilendirme", "şifreleme"], "answer": 0, "explain": "Kimlik doğrulama, kim olduğunu kanıtlamak demektir." }
+    ],
+    "lab": [
+      { "type": "info", "title": "Görevin", "text": "Arkadaşın Sam, e-posta hesabının güvenliğini kontrol etmeni istiyor. Bulduğun her şeye bak ve en iyi çözümü seç." },
+      { "type": "mc", "question": "Sam'in şifresi \"sam2009\". Ne önerirsin?", "options": ["Uzun ve benzersiz bir parola cümlesiyle değiştir", "Sonuna ünlem işareti ekle", "Kalsın, hatırlaması kolay"], "answer": 0, "explain": "İsim artı yıl, saldırganların ilk denediği şeylerden biridir." },
+      { "type": "mc", "question": "Ayarlar MFA'nın kapalı olduğunu gösteriyor. En iyi çözüm nedir?", "options": ["Bir doğrulama uygulaması veya geçiş anahtarıyla aç", "Giriş daha hızlı olsun diye kapalı bırak", "Şifreyi telefon kılıfına yaz"], "answer": 0, "explain": "MFA, saldırganlar şifreyi ele geçirse bile onları durdurur." },
+      { "type": "tf", "statement": "Kurtarma telefon numarası, Sam'in artık kullanmadığı eski bir numara. Bu bir güvenlik riskidir.", "answer": true, "explain": "O numarayı şimdi kim alırsa Sam'in şifresini sıfırlamak için kullanabilir." },
+      { "type": "mc", "question": "Son etkinlikler, Sam'in hiç gitmediği bir ülkeden giriş yapıldığını gösteriyor. Sam ilk ne yapmalı?", "options": ["Şifreyi değiştirip diğer tüm oturumlardan çıkış yapmalı", "Görmezden gelmeli", "Bunu internette paylaşmalı"], "answer": 0, "explain": "Şifreyi değiştirmek ve her yerden çıkış yapmak saldırganı dışarı atar." },
+      { "type": "match", "prompt": "Her sorunu çözümüyle eşleştir", "pairs": [["Zayıf şifre", "Uzun, benzersiz parola cümlesi"], ["MFA kapalı", "MFA'yı aç"], ["Eski kurtarma numarası", "Kurtarma bilgilerini güncelle"], ["Bilinmeyen giriş", "Diğer oturumlardan çıkış yap"]] }
+    ]
+  },
+  "mindset": {
+    "assets": [
+      { "type": "info", "title": "Varlık nedir?", "text": "Varlık, korunması gereken değerli her şeydir: veriler (fotoğraflar, notlar, banka bilgileri), cihazlar (telefon, dizüstü bilgisayar), hesaplar ve hatta itibarın." },
+      { "type": "info", "title": "Önemli olandan başla", "text": "Güvenlik, varlıklarını listeleyip şunu sormakla başlar: çalınsa, değiştirilse veya kaybolsa en çok neye üzülürdüm?" },
+      { "type": "mc", "question": "Bunlardan hangisi bir varlıktır?", "options": ["Telefonundaki fotoğraflar", "Herkese açık hava durumu", "Ücretsiz bir internet reklamı"], "answer": 0, "explain": "Fotoğrafların değerli ve kişiseldir, bu yüzden korunmaları gerekir." },
+      { "type": "tf", "statement": "İtibar, korunmaya değer bir varlık olabilir.", "answer": true, "explain": "Hacklenmiş bir sosyal medya hesabı, insanların seni veya bir şirketi görme biçimine zarar verebilir." },
+      { "type": "mc", "question": "Bir hastanenin korunması gereken en değerli varlığı nedir?", "options": ["Hastaların tıbbi kayıtları", "Otopark", "Eski afişler"], "answer": 0, "explain": "Tıbbi kayıtlar özeldir ve hastaları tedavi etmek için gereklidir." },
+      { "type": "fill", "sentence": "Korunması gereken değerli her şeye ___ denir.", "options": ["varlık", "saldırı", "alarm"], "answer": 0, "explain": "Güvenliğin koruduğu şey varlıklardır." }
+    ],
+    "cia": [
+      { "type": "info", "title": "CIA üçlüsü", "text": "Güvenlik üç şeyi korur. Gizlilik (Confidentiality): yalnızca doğru kişiler görebilir. Bütünlük (Integrity): kimse izinsiz değiştiremez. Erişilebilirlik (Availability): ihtiyaç duyduğunda çalışır." },
+      { "type": "info", "title": "Örnekler", "text": "Sızdırılan bir günlük gizliliği bozar. Değiştirilen bir sınav notu bütünlüğü bozar. Çökertilen bir web sitesi erişilebilirliği bozar." },
+      { "type": "match", "prompt": "Üçlünün her parçasını anlamıyla eşleştir", "pairs": [["Gizlilik", "Yalnızca doğru kişiler görebilir"], ["Bütünlük", "İzinsiz değiştirilmez"], ["Erişilebilirlik", "Gerektiğinde çalışır"]] },
+      { "type": "mc", "question": "Biri bir internet mağazasının veritabanındaki fiyatları değiştiriyor. Üçlünün hangi parçası bozuldu?", "options": ["Bütünlük", "Gizlilik", "Erişilebilirlik"], "answer": 0, "explain": "Veriler izinsiz değiştirildi, bu yüzden bütünlükleri bozuldu." },
+      { "type": "mc", "question": "Bir okulun web sitesi aşırı trafikle dolduruluyor ve açılmıyor. Hangi parça bozuldu?", "options": ["Erişilebilirlik", "Bütünlük", "Gizlilik"], "answer": 0, "explain": "İnsanlar siteyi kullanamıyor, yani erişilebilirlik bozuldu." },
+      { "type": "tf", "statement": "Dosyaları şifrelemek esas olarak gizliliği korur.", "answer": true, "explain": "Şifreleme, verileri anahtarı olmayan herkes için okunamaz hale getirir." }
+    ],
+    "risk": [
+      { "type": "info", "title": "Üç önemli kelime", "text": "Tehdit, hırsız gibi zarar verebilecek bir şeydir. Zafiyet, kilitlenmemiş bir kapı gibi bir zayıflıktır. Risk, zararın ne kadar olası ve ne kadar kötü olacağıdır." },
+      { "type": "info", "title": "Riski azaltmak", "text": "Tehditleri genellikle ortadan kaldıramazsın ama zafiyetleri giderebilir ve zararı azaltabilirsin: güncellemeleri yükle, cihazlarını kilitle ve yedek al." },
+      { "type": "match", "prompt": "Her kelimeyi anlamıyla eşleştir", "pairs": [["Tehdit", "Zarar verebilecek bir şey"], ["Zafiyet", "Kullanılabilecek bir zayıflık"], ["Risk", "Zararın olasılığı ve büyüklüğü"]] },
+      { "type": "mc", "question": "Yıllardır güncellenmeyen bir uygulamada bilinen bir hata var. Bu hata bir…", "options": ["Zafiyettir", "Tehdittir", "Varlıktır"], "answer": 0, "explain": "Bir saldırganın kullanabileceği bir zayıflıktır." },
+      { "type": "tf", "statement": "Bir tehdit olasıysa ve zarar ciddi olacaksa risk yüksektir.", "answer": true, "explain": "Risk, olasılığı ve etkiyi birleştirir." },
+      { "type": "mc", "question": "Telefonundaki riski azaltmanın en kolay yolu nedir?", "options": ["Güncellemeleri yüklemek", "Ekran kilidini kapatmak", "Bilinmeyen sitelerden uygulama yüklemek"], "answer": 0, "explain": "Güncellemeler bilinen zafiyetleri giderir." }
+    ],
+    "attackers": [
+      { "type": "info", "title": "Kim saldırır?", "text": "Siber suçlular para ister. Hacktivistler siyasi bir mesaj vermek ister. Devlet destekli gruplar hükümetler için casusluk yapar. İçerideki kişiler zaten sahip oldukları erişimi kötüye kullanır." },
+      { "type": "info", "title": "Neden önemli?", "text": "Kimin ve neden saldırabileceğini bilmek, nasıl saldıracaklarını ve neyin peşinde olduklarını tahmin etmene yardımcı olur." },
+      { "type": "match", "prompt": "Her saldırganı genel amacıyla eşleştir", "pairs": [["Siber suçlu", "Para"], ["Hacktivist", "Siyasi veya toplumsal bir dava"], ["Devlet destekli grup", "Bir hükümet için casusluk"], ["İçerideki kişi", "Kendi erişimini kötüye kullanmak"]] },
+      { "type": "mc", "question": "Fidye yazılımı dosyaları kilitler ve ödeme ister. Arkasında büyük olasılıkla kim vardır?", "options": ["Bir siber suç grubu", "Bir hacktivist", "Bir devlet casusu"], "answer": 0, "explain": "Amaç para, bu da siber suçluları gösterir." },
+      { "type": "tf", "statement": "Yalnızca büyük şirketler saldırıya uğrar. Sıradan insanlar asla hedef olmaz.", "answer": false, "explain": "Birçok saldırı otomatiktir ve herkesi vurur: oltalama, şifre doldurma ve dolandırıcılık." },
+      { "type": "mc", "question": "Bir çalışan şirketten ayrılmadan hemen önce müşteri verilerini kopyalıyor. Bu…", "options": ["Bir iç tehdittir", "Bir hacktivist saldırısıdır", "Bir erişilebilirlik sorunudur"], "answer": 0, "explain": "Zaten sahip olduğu erişimi kötüye kullandı." }
+    ],
+    "surface": [
+      { "type": "info", "title": "Saldırı yüzeyi", "text": "Saldırı yüzeyi, bir saldırganın içeri girmeyi deneyebileceği her yerdir: uygulamalar, hesaplar, cihazlar, ağ hizmetleri ve hatta insanlar. Yüzey ne kadar büyükse o kadar çok fırsat vardır." },
+      { "type": "info", "title": "Saldırı aşamaları", "text": "Saldırılar genellikle adım adım ilerler: hedefi araştır, içeri gir, kontrolü ele geçir, sonra amaca ulaş (çal, kilitle veya casusluk yap). Savunucular saldırıyı her adımda durdurabilir." },
+      { "type": "mc", "question": "Hangi eylem saldırı yüzeyini küçültür?", "options": ["Artık kullanmadığın uygulamaları silmek", "Daha fazla tarayıcı eklentisi yüklemek", "Her yerde tek şifre kullanmak"], "answer": 0, "explain": "Kullanılmayan her uygulama, zayıflığı olabilecek bir şey daha demektir." },
+      { "type": "tf", "statement": "İnsanlar saldırı yüzeyinin bir parçası olabilir.", "answer": true, "explain": "Oltalama ve dolandırıcılık aramaları bilgisayarlara değil insanlara saldırır." },
+      { "type": "fill", "sentence": "Çoğu saldırının ilk aşaması hedefi ___.", "options": ["araştırmaktır", "şifrelemektir", "yeniden başlatmaktır"], "answer": 0, "explain": "Saldırganlar önce bilgi toplar, örneğin sosyal medyadan." },
+      { "type": "mc", "question": "Bir saldırıyı erken durdurmak neden işe yarar?", "options": ["Saldırgan amacına asla ulaşamaz", "Bilgisayarı hızlandırır", "Yaramaz, yalnızca son adım önemlidir"], "answer": 0, "explain": "Her aşama, zarar oluşmadan saldırıyı durdurmak için bir fırsattır." }
+    ],
+    "depth": [
+      { "type": "info", "title": "Savunma katmanları", "text": "Derinlemesine savunma, birkaç koruma katmanı kullanmak demektir; biri başarısız olursa diğeri seni korumaya devam eder. Surları, hendeği ve muhafızları olan bir kale düşün." },
+      { "type": "info", "title": "Zaten bildiğin katmanlar", "text": "Güçlü şifreler, MFA, güncellemeler, güvenlik duvarı, antivirüs ve yedekler birer katmandır." },
+      { "type": "mc", "question": "Şifren çalındı ama saldırgan yine de giriş yapamıyor. Onu büyük olasılıkla hangi katman durdurdu?", "options": ["MFA", "Yedekler", "Ekran parlaklığı"], "answer": 0, "explain": "MFA, saldırganın sahip olmadığı ikinci bir kanıt ister." },
+      { "type": "tf", "statement": "Derinlemesine savunmada tek bir mükemmel güvenlik aracı yeterlidir.", "answer": false, "explain": "Hiçbir araç mükemmel değildir. Birden fazla katman birbirinin açıklarını kapatır." },
+      { "type": "match", "prompt": "Her katmanı yaptığı işle eşleştir", "pairs": [["Güvenlik duvarı", "İstenmeyen ağ trafiğini engeller"], ["Yedek", "Kayıptan sonra dosyaları geri getirir"], ["Güncelleme", "Bilinen zayıflıkları giderir"], ["MFA", "Yalnızca şifreyle girişi durdurur"]] },
+      { "type": "mc", "question": "Hangi ikili iki farklı katman ekler?", "options": ["Güvenlik duvarı ve yedekler", "Aynı şifrenin iki kopyası", "Dizüstü bilgisayarda iki çıkartma"], "answer": 0, "explain": "Güvenlik duvarı saldırıları engeller; biri geçerse yedekler toparlanmana yardım eder." }
+    ],
+    "ethics": [
+      { "type": "info", "title": "Önce izin", "text": "Birinin güvenliğini izinsiz test etmek, \"sadece bakmak için\" bile olsa yasa dışıdır. Etik hackerlar her zaman yazılı izin alır ve kararlaştırılan sınırlar içinde kalır." },
+      { "type": "info", "title": "Angajman kuralları", "text": "Bir testten önce herkes neyin, ne zaman, nasıl test edileceği ve bir şey ters giderse ne yapılacağı konusunda anlaşır. Bir sorun mu buldun? Sahibine gizlice bildir." },
+      { "type": "tf", "statement": "Bir şeyi bozmadığın sürece okulunun ağını güvenliğini kontrol etmek için taramak sorun değildir.", "answer": false, "explain": "Yazılı izin olmadan, iyi niyetli olsan bile yasa dışıdır." },
+      { "type": "mc", "question": "Bir web sitesinde güvenlik açığı buldun. Etik olan nedir?", "options": ["Sahibine gizlice bildirmek", "Sosyal medyada paylaşmak", "Notlarını değiştirmek için kullanmak"], "answer": 0, "explain": "Gizli bildirim, sahibinin açığı kimse kötüye kullanmadan kapatmasını sağlar." },
+      { "type": "fill", "sentence": "Etik hackerlar test etmeden önce her zaman yazılı ___ alır.", "options": ["izin", "şifre", "ödeme"], "answer": 0, "explain": "Yazılı izin, etik hackerlığı suçtan ayıran şeydir." },
+      { "type": "mc", "question": "Angajman kuralları neyi tanımlar?", "options": ["Neyin, ne zaman ve nasıl test edilebileceğini", "En iyi hackleme araçlarını", "Yakalanmamanın yollarını"], "answer": 0, "explain": "Testten önce herkesin kabul ettiği net sınırlar koyar." }
+    ]
+  },
+  "threat": {
+    "smishing": [
+      { "type": "info", "title": "Sahte kargo mesajları", "text": "Suçlular \"Kargonuz bekliyor, 1,99 € gümrük ücreti ödeyin\" gibi bağlantılı SMS'ler gönderir. Bağlantı, kart bilgilerini çalan sahte bir site açar. Buna smishing (SMS oltalaması) denir." },
+      { "type": "info", "title": "Nasıl anlaşılır?", "text": "Beklenmedik bir mesaj, acele ettiren bir dil, küçük bir ödeme ve garip bir bağlantıya dikkat et. Gerçek kargo şirketleri takip bilgisini resmi uygulama veya sitelerinde gösterir; bağlantıya tıklamak yerine oraya kendin git." },
+      { "type": "mc", "question": "Bir SMS aldın: \"Kargonuz bekletiliyor. Hemen 1,99 € ödeyin: bit.ly/x7k2\". Ne yaparsın?", "options": ["Tıklamam; kargo şirketinin resmi uygulamasından veya sitesinden kontrol ederim", "Kargo geri gönderilmesin diye hemen öderim", "Numaraya DUR yazarım"], "answer": 0, "explain": "Cevap vermek, suçlulara numaranın aktif olduğunu söyler. Resmi uygulamayı veya siteyi kendin kontrol et." },
+      { "type": "tf", "statement": "Smishing, SMS yoluyla yapılan oltalama demektir.", "answer": true, "explain": "SMS + phishing (oltalama) = smishing." },
+      { "type": "mc", "question": "Hangi işaret en şüphelidir?", "options": ["Kart bilgisi isteyen, bilinmeyen bir siteye giden kısa bağlantı", "Kendi siparişine ait bir takip numarası", "Resmi kargo uygulamasının içindeki bir mesaj"], "answer": 0, "explain": "Ödeme bilgisi isteyen bilinmeyen bağlantılar, klasik smishing işaretidir." }
+    ]
+  }
+}

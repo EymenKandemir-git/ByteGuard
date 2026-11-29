@@ -1,0 +1,282 @@
+{
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "mainMenu": "Main menu",
+    "mascotAlt": "Byte, the shield robot mascot"
+  },
+  "nav": {
+    "learn": "Learn",
+    "practice": "Practice Hub",
+    "labs": "Hands-On Labs",
+    "threat": "Threat of the Week",
+    "leagues": "Leagues & Quests",
+    "shop": "Gem Shop",
+    "profile": "Profile & Certificates"
+  },
+  "navShort": {
+    "learn": "Learn",
+    "practice": "Practice",
+    "labs": "Labs",
+    "threat": "Threat",
+    "more": "More"
+  },
+  "header": {
+    "academy": "Academy",
+    "language": "Language",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
+  },
+  "stats": {
+    "streak": "Day streak",
+    "xp": "Total XP",
+    "shields": "Shields",
+    "gems": "Gems",
+    "dueReviews": "{n} reviews waiting"
+  },
+  "rail": {
+    "rank": "Rank",
+    "rankProgress": "{xp} / {next} XP",
+    "maxRank": "Highest rank reached!",
+    "quests": "Daily Quests",
+    "questProgress": "{done}/{goal}",
+    "questReward": "+{n} gems",
+    "league": "Bronze League",
+    "leagueSoon": "Weekly leagues are coming soon. Earn XP now to get a head start!",
+    "you": "You",
+    "tipTitle": "Byte says",
+    "tip": "Read a web address from right to left to find who really owns it."
+  },
+  "quests": {
+    "earnXp": "Earn {n} XP today",
+    "finishLab": "Complete 1 hands-on lab",
+    "perfectLesson": "Finish a lesson without losing a shield"
+  },
+  "ranks": {
+    "recruit": "Recruit",
+    "scout": "Scout",
+    "analyst": "Analyst",
+    "hunter": "Hunter",
+    "defender": "Defender",
+    "sentinel": "Sentinel"
+  },
+  "learn": {
+    "tracksLabel": "Choose a track",
+    "trackMeta": "{units} units • {lessons} lessons",
+    "outcome": "Outcome:",
+    "rulesOfEngagement": "Rules of Engagement",
+    "unitLabel": "Unit {n}",
+    "guidebook": "Guidebook",
+    "start": "Start",
+    "xpReward": "+{n} XP",
+    "stages": {
+      "explorer": "Explorer stage",
+      "practitioner": "Practitioner stage",
+      "specialist": "Specialist stage"
+    },
+    "status": {
+      "current": "Up next",
+      "locked": "Locked",
+      "done": "Completed"
+    },
+    "tracks": {
+      "track0": {
+        "tab": "Track 0: Everyday Safety",
+        "title": "Everyday Cyber Safety",
+        "outcome": "Protect your accounts, devices, money and family online."
+      },
+      "track1": {
+        "tab": "Track 1: Cyber Foundations",
+        "title": "Cyber Foundations",
+        "outcome": "Understand how attacks and defences work, and do basic security analysis."
+      }
+    },
+    "units": {
+      "accounts": {
+        "title": "Stronger Accounts",
+        "description": "Why reused passwords are dangerous, passphrases, password managers, MFA and passkeys.",
+        "lessons": {
+          "reuse": "Why reused passwords are dangerous",
+          "passphrases": "Strong passphrases",
+          "managers": "Password managers",
+          "mfa": "MFA and passkeys",
+          "lab": "Lab: Audit an account",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "mindset": {
+        "title": "Security Mindset",
+        "description": "The CIA triad, threats vs. vulnerabilities vs. risk, defence in depth and rules of engagement.",
+        "lessons": {
+          "assets": "What are we protecting?",
+          "cia": "The CIA triad",
+          "risk": "Threats, vulnerabilities and risk",
+          "attackers": "Who attacks and why",
+          "surface": "Attack surface and attack stages",
+          "depth": "Defence in depth",
+          "ethics": "Ethics and rules of engagement",
+          "checkpoint": "Unit checkpoint"
+        }
+      }
+    }
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "text": "We are building this part right now."
+  },
+  "lesson": {
+    "quit": "Quit lesson",
+    "quitConfirm": "Quit now? Your progress in this lesson will be lost.",
+    "progress": "Lesson progress",
+    "check": "Check",
+    "continue": "Continue",
+    "correct": "Correct!",
+    "incorrect": "Not quite",
+    "correctAnswerIs": "Correct answer: {answer}",
+    "trueLabel": "True",
+    "falseLabel": "False",
+    "pickAnswer": "Choose the right answer",
+    "fillGap": "Fill in the gap",
+    "trueOrFalse": "True or false?",
+    "matchPairs": "Match the pairs",
+    "notTranslated": "This lesson isn't available in your language yet, so it is shown in English.",
+    "outTitle": "Out of shields",
+    "outText": "You have used all your shields. They refill to {max} tomorrow. Win one back in the Practice Hub, or buy a refill in the Gem Shop.",
+    "goPractice": "Practise to win a shield",
+    "goShop": "Go to the Gem Shop",
+    "backToLearn": "Back to Learn",
+    "back": "Back",
+    "emptyTitle": "Nothing to practise yet",
+    "emptyText": "Finish a lesson first, then come back here.",
+    "completeTitle": "Lesson complete!",
+    "practiceCompleteTitle": "Practice complete!",
+    "perfect": "Perfect, no mistakes!",
+    "xpEarned": "XP",
+    "accuracy": "Accuracy",
+    "questDone": "Quest complete: {quest}",
+    "shieldEarned": "+1 shield won back"
+  },
+  "guidebook": {
+    "title": "Guidebook: {unit}",
+    "intro": "The key ideas of this unit. Read them before a lesson or whenever you need a reminder.",
+    "back": "Back to Learn"
+  },
+  "rules": {
+    "intro": "Ethical hackers follow clear rules. In this academy, you follow them too.",
+    "r1": {
+      "title": "Only test what you own or have permission for",
+      "text": "Testing other people's systems without written permission is illegal, even just to look."
+    },
+    "r2": {
+      "title": "Practise in safe places",
+      "text": "Use the labs in this app and other practice environments made for learning."
+    },
+    "r3": {
+      "title": "Report problems privately",
+      "text": "Found a weakness? Tell the owner privately so they can fix it."
+    },
+    "r4": {
+      "title": "Respect privacy",
+      "text": "Never read, copy or share other people's data."
+    },
+    "r5": {
+      "title": "Do no harm",
+      "text": "Never break, slow down or lock a system, and stop straight away if something goes wrong."
+    }
+  },
+  "practice": {
+    "intro": "Redo questions you got wrong and keep your knowledge fresh.",
+    "mistakesTitle": "Your mistakes",
+    "mistakesCount": "{n} questions to review",
+    "noMistakes": "No mistakes waiting. Nice work!",
+    "startMistakes": "Practise mistakes",
+    "reviewTitle": "Quick review",
+    "reviewText": "Random questions from lessons you've finished.",
+    "startReview": "Start review",
+    "needLesson": "Finish a lesson to unlock reviews.",
+    "shieldTip": "Each finished practice session wins back 1 shield and gives {xp} XP."
+  },
+  "labs": {
+    "intro": "Practise real security tasks in safe, made-up situations.",
+    "open": "Start lab",
+    "replay": "Do it again",
+    "locked": "Finish the earlier lessons in this unit to unlock this lab.",
+    "upcoming": "Coming next",
+    "firewall": {
+      "title": "Firewall rules lab",
+      "text": "Decide which network traffic to allow and which to block."
+    },
+    "sql": {
+      "title": "SQL injection lab",
+      "text": "See how a login form can be tricked, and how to fix it."
+    }
+  },
+  "threat": {
+    "label": "This week",
+    "start": "Take the quick check",
+    "again": "Take it again",
+    "done": "You've completed this week's check."
+  },
+  "leagues": {
+    "intro": "Earn XP to climb the league. Daily quests give you gems.",
+    "weekXp": "this week",
+    "table": "League table",
+    "serverNote": "Other players will appear once the online league is ready. For now it's just you.",
+    "questsTitle": "Today's quests",
+    "claimed": "Reward received",
+    "resetNote": "Quests reset every day at midnight."
+  },
+  "shop": {
+    "intro": "Spend the gems you earn from daily quests.",
+    "balance": "Your gems",
+    "refill": {
+      "title": "Shield refill",
+      "text": "Refill your shields to {max}."
+    },
+    "freeze": {
+      "title": "Streak freeze",
+      "text": "Keeps your streak alive if you miss a day. You can hold up to {max}."
+    },
+    "buy": "Buy for {n} gems",
+    "price": "Costs {n} gems",
+    "owned": "You have {n}",
+    "full": "Shields already full",
+    "maxed": "Maximum reached",
+    "notEnough": "Not enough gems",
+    "bought": "Purchase complete!",
+    "earnTip": "Earn gems by completing daily quests."
+  },
+  "profile": {
+    "intro": "Your progress, badges and certificates.",
+    "localNote": "Your progress is saved only in this browser, on this device.",
+    "lessonsDone": "Steps completed",
+    "perfectLessons": "Perfect lessons",
+    "badgesTitle": "Badges",
+    "badges": {
+      "firstLesson": {
+        "title": "First step",
+        "text": "Finish your first lesson."
+      },
+      "perfect": {
+        "title": "Flawless",
+        "text": "Finish a lesson without a mistake."
+      },
+      "streak3": {
+        "title": "On fire",
+        "text": "Reach a 3-day streak."
+      },
+      "unitDone": {
+        "title": "Unit master",
+        "text": "Finish every step of a unit."
+      },
+      "scout": {
+        "title": "Scout",
+        "text": "Reach 500 XP."
+      }
+    },
+    "certificatesTitle": "Certificates",
+    "certificateProgress": "{done} of {total} steps",
+    "certificateEarned": "Certificate earned!",
+    "reset": "Reset progress",
+    "resetConfirm": "Delete all your progress on this device? This can't be undone."
+  }
+}
