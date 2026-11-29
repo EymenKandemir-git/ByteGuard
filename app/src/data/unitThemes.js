@@ -15,6 +15,10 @@ import {
   Terminal,
   Users,
   Fish,
+  Bug,
+  Fingerprint,
+  Trophy,
+  Wifi,
 } from 'lucide-react'
 
 const palette = {
@@ -41,6 +45,10 @@ export const UNIT_THEMES = {
   crypto: { icon: Lock, ...palette.violet },
   webapps: { icon: Globe, ...palette.amber },
   incident: { icon: Siren, ...palette.rose },
+  internet: { icon: Wifi, ...palette.emerald },
+  malware: { icon: Bug, ...palette.rose },
+  iam: { icon: Fingerprint, ...palette.teal },
+  capstone: { icon: Trophy, ...palette.amber },
   threat: { icon: Radar, ...palette.rose },
 }
 

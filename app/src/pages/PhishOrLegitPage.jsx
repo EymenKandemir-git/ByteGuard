@@ -8,7 +8,7 @@ import Mascot from '../components/Mascot.jsx'
 import { FinishScreen } from '../components/lesson/LessonPlayer.jsx'
 import { primaryButton, secondaryButton } from '../components/ui.jsx'
 import { shuffle } from '../content/index.js'
-import { MESSAGES } from '../data/phishOrLegit.js'
+import { usePhishMessages } from '../data/localized.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useProgress } from '../progress.jsx'
 import { useSettings } from '../settings.jsx'
@@ -23,6 +23,7 @@ export default function PhishOrLegitPage() {
   const progress = useProgress()
   const { sound } = useSettings()
 
+  const MESSAGES = usePhishMessages()
   const [mode, setMode] = useState(null) // null = start screen, 'relaxed' | 'speed'
   const [deck, setDeck] = useState([])
   const [index, setIndex] = useState(0)

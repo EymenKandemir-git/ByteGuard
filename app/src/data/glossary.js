@@ -1,7 +1,7 @@
 // The glossary: plain-language definitions of security words.
 // In lessons, these words get a dotted underline; tapping one shows its meaning.
 // "match" lists the spellings to look for in lesson text (case doesn't matter).
-// English for now; translated in the final translation step.
+// English here; other languages in data/translations/<language>.js (see localized.js).
 
 export const GLOSSARY = [
   { id: 'phishing', term: 'Phishing', match: ['phishing'], text: 'A fake message that pretends to come from someone you trust, to steal passwords, money or data.' },

@@ -5,7 +5,7 @@
 // The flags themselves are NOT in this file: only their SHA-256 hash
 // (of the flag in lowercase). The page hashes what the learner types and
 // compares - the same trick websites should use for passwords (with salt).
-// English for now; translated in the final translation step.
+// English here; other languages in data/translations/<language>.js (see localized.js).
 
 export const CTF = [
   {

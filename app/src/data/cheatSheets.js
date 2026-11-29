@@ -1,6 +1,6 @@
 // Printable quick references (blueprint #76: cheat sheets and reference library).
 // Each sheet is a list of [term, meaning] rows, grouped in sections.
-// English for now; translated in the final translation step.
+// English here; other languages in data/translations/<language>.js (see localized.js).
 
 export const CHEAT_SHEETS = [
   {

@@ -3,7 +3,7 @@
 import { Bug, CheckCircle2, ShieldCheck, Wrench } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { SNIPPETS } from '../../data/codeLab.js'
+import { useSnippets } from '../../data/localized.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useProgress } from '../../progress.jsx'
 import { useSettings } from '../../settings.jsx'
@@ -17,6 +17,7 @@ export default function CodeLab({ finish, exitTo }) {
   const progress = useProgress()
   const { sound } = useSettings()
 
+  const SNIPPETS = useSnippets()
   const [index, setIndex] = useState(0)
   const [phase, setPhase] = useState('line') // line | fix | done
   const [wrongLine, setWrongLine] = useState(null)

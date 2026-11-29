@@ -2,7 +2,7 @@
 // Each role lists the units and extra labs that build its skills. The page
 // compares them with the learner's progress and shows what is missing.
 // Certifications are common examples, not endorsements.
-// English for now; translated in the final translation step.
+// English here; other languages in data/translations/<language>.js (see localized.js).
 
 export const CAREERS = [
   {

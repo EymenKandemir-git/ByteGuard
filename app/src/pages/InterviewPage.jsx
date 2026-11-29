@@ -6,11 +6,12 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
-import { INTERVIEW } from '../data/interview.js'
+import { useInterview } from '../data/localized.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 
 export default function InterviewPage() {
   const { t } = useI18n()
+  const INTERVIEW = useInterview()
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState('')
   const [revealed, setRevealed] = useState(false)

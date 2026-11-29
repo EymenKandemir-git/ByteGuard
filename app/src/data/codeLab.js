@@ -1,6 +1,6 @@
 // The Code review lab (blueprint #19, vulnerable code spotter): short pieces of
 // code with one dangerous line. The learner taps the line, then picks the fix.
-// English for now; translated in the final translation step.
+// English here; other languages in data/translations/<language>.js (see localized.js).
 // (Code is not translated: programmers read code in English everywhere.)
 
 export const SNIPPETS = [

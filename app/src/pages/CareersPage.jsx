@@ -6,8 +6,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { usePartOn } from '../admin/Part.jsx'
 import { Card, PageHeader, ProgressBar, primaryButton, secondaryButton } from '../components/ui.jsx'
-import { CAREERS } from '../data/careers.js'
-import { RESUME_BULLETS } from '../data/interview.js'
+import { useCareers, useResumeBullets } from '../data/localized.js'
 import { TRACKS, findUnit, isUnitComplete, stepKey } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useProgress } from '../progress.jsx'
@@ -122,7 +121,10 @@ function ResumeHelper() {
   const { t } = useI18n()
   const { completed } = useProgress()
   const done = TRACKS.flatMap((track) => track.units).filter((unit) => isUnitComplete(unit, completed))
-  const [text, setText] = useState(() => done.map((unit) => `• ${RESUME_BULLETS[unit.id]}`).join('\n'))
+  const RESUME_BULLETS = useResumeBullets()
+  // Follows the language until the learner edits it.
+  const [edited, setEdited] = useState(null)
+  const text = edited ?? done.map((unit) => `• ${RESUME_BULLETS[unit.id]}`).join('\n')
   const [copied, setCopied] = useState(false)
   return (
     <Card className="space-y-3 p-5">
@@ -132,7 +134,7 @@ function ResumeHelper() {
       <p className="text-sm text-slate-600 dark:text-slate-400">{done.length ? t('careers.resumeText') : t('careers.resumeEmpty')}</p>
       {done.length > 0 && (
         <>
-          <textarea value={text} onChange={(e) => { setText(e.target.value); setCopied(false) }} rows={Math.min(10, done.length + 2)} className="w-full rounded-2xl border-2 border-slate-300 bg-white p-3 text-sm dark:border-slate-600 dark:bg-midnight" aria-label={t('careers.resumeTitle')} />
+          <textarea value={text} onChange={(e) => { setEdited(e.target.value); setCopied(false) }} rows={Math.min(10, done.length + 2)} className="w-full rounded-2xl border-2 border-slate-300 bg-white p-3 text-sm dark:border-slate-600 dark:bg-midnight" aria-label={t('careers.resumeTitle')} />
           <button type="button" className={secondaryButton} onClick={() => navigator.clipboard?.writeText(text).then(() => setCopied(true))}>
             {copied ? t('careers.copied') : t('careers.copy')}
           </button>
@@ -145,6 +147,7 @@ function ResumeHelper() {
 export default function CareersPage() {
   const { t } = useI18n()
   const partOn = usePartOn()
+  const CAREERS = useCareers()
   const [openId, setOpenId] = useState(CAREERS[0].id)
 
   return (

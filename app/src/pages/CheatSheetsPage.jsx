@@ -3,12 +3,13 @@ import { FileText, Printer } from 'lucide-react'
 import { useState } from 'react'
 import { usePartOn } from '../admin/Part.jsx'
 import { Card, PageHeader, secondaryButton } from '../components/ui.jsx'
-import { CHEAT_SHEETS } from '../data/cheatSheets.js'
+import { useCheatSheets } from '../data/localized.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 
 export default function CheatSheetsPage() {
   const { t } = useI18n()
   const partOn = usePartOn()
+  const CHEAT_SHEETS = useCheatSheets()
   const sheets = CHEAT_SHEETS.filter((item) => partOn(`cheatsheets.${item.id}`))
   const [sheetId, setSheetId] = useState(CHEAT_SHEETS[0].id)
   const sheet = sheets.find((item) => item.id === sheetId) ?? sheets[0]

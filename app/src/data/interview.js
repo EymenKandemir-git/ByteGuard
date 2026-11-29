@@ -1,7 +1,7 @@
 // Mock interview practice (blueprint #67) and resume helper (blueprint #65).
 // Scripted questions: the learner answers in their own words, then compares
 // with the key points a good answer covers.
-// English for now; translated in the final translation step.
+// English here; other languages in data/translations/<language>.js (see localized.js).
 
 export const INTERVIEW = [
   {

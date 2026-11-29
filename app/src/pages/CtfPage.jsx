@@ -5,7 +5,8 @@ import { CheckCircle2, ChevronDown, Code2, Flag, Lightbulb, Wrench } from 'lucid
 import { useEffect, useState } from 'react'
 import { usePartOn } from '../admin/Part.jsx'
 import { Card, PageHeader, ProgressBar, primaryButton, secondaryButton } from '../components/ui.jsx'
-import { CTF, caesar, fromBase64, fromHex, sha256 } from '../data/ctf.js'
+import { caesar, fromBase64, fromHex, sha256 } from '../data/ctf.js'
+import { useCtf } from '../data/localized.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useProgress } from '../progress.jsx'
 import { useSettings } from '../settings.jsx'
@@ -235,6 +236,7 @@ export default function CtfPage() {
   const { t } = useI18n()
   const progress = useProgress()
   const partOn = usePartOn()
+  const CTF = useCtf()
   const solvedIds = (progress.extras ?? []).filter((id) => id.startsWith('ctf/')).map((id) => id.slice(4))
   const [openId, setOpenId] = useState(() => CTF.find((c) => !solvedIds.includes(c.id))?.id ?? null)
   const total = CTF.reduce((sum, c) => sum + c.points, 0)

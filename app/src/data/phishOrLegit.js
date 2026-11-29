@@ -1,6 +1,6 @@
 // Messages for the "Phish or Legit?" game. All senders and links are invented
 // (the .test domains can never exist on the real internet).
-// English for now; translated in the final translation step.
+// English here; other languages in data/translations/<language>.js (see localized.js).
 
 export const MESSAGES = [
   { kind: 'email', from: 'Nimbus Bank <alerts@nimbus-bank-secure.test>', text: 'Your account is suspended. Verify within 12 hours: nimbus-bank-secure.test/verify', phish: true, why: 'A look-alike domain plus a deadline.' },

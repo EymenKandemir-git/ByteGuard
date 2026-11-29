@@ -2,16 +2,17 @@
 import { BookA, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Card, PageHeader } from '../components/ui.jsx'
-import { GLOSSARY } from '../data/glossary.js'
+import { useGlossary } from '../data/localized.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 
 export default function GlossaryPage() {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
+  const GLOSSARY = useGlossary()
   const [query, setQuery] = useState('')
-  const q = query.trim().toLowerCase()
+  const q = query.trim().toLocaleLowerCase(language)
   const entries = [...GLOSSARY]
-    .sort((a, b) => a.term.localeCompare(b.term))
-    .filter((entry) => !q || entry.term.toLowerCase().includes(q) || entry.text.toLowerCase().includes(q))
+    .sort((a, b) => a.term.localeCompare(b.term, language))
+    .filter((entry) => !q || entry.term.toLocaleLowerCase(language).includes(q) || entry.text.toLocaleLowerCase(language).includes(q))
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
