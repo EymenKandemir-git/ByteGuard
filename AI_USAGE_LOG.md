@@ -625,3 +625,77 @@ One entry per AI interaction. Each entry records:
 - **New text is English only:** translation into the other 5 languages is planned as the final step, as the team decided.
 - **Commit:** `4d6ccd8` and the documentation commit after it.
 - **Tokens / Duration / Human review:** _fill in_
+
+## Entry 024 — Browser-only features, more lessons, and the "zip file" question
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Can you code the remaining browser only features and also start expanding the lessons in the main section there are so less lessons right now." Later in the same turn the team asked whether a friend could run the project from a zip file, or whether anything was set up only for this computer.
+- **Inputs given:** the two PDFs from Entry 001.
+- **Built (blueprint feature number or curriculum section in brackets):**
+  - **Course expansion** (commit `419806b`):
+    - Track 1 now follows the curriculum's order, with 4 new units: How the Internet Works, Malware and Threats, Identity and Access, and a Capstone [curriculum units 2, 9, 11, 13];
+    - existing units got new lessons: segmentation, IDS, Wi-Fi security, network attacks, hardening, Windows, why crypto, crypto mistakes, XSS, sessions, access control, security headers, incident communication and post-incident review;
+    - Track 0 got recovery options, lost phones and credit freezes;
+    - 36 new lessons in total (from 62 to 98).
+  - **3 new labs:**
+    - malware triage, static and defanged: nothing runs [#27];
+    - a roles design project: 10 admins down to 1 [curriculum Unit 11];
+    - a capstone incident report graded with a rubric [curriculum capstone].
+  - Packet Detective became the Internet unit's lab.
+  - A unit the learner has already started stays open when new units are added before it.
+  - **Browser-only features** (commit `87b5830`):
+    - the Threat of the Week library: 3 new threats, an archive with search, and links to the lesson that teaches the skill [#22];
+    - fresh generated drills: new questions every time about domains, passwords, ports and messages [#16];
+    - "example for you" boxes for home, work or school on teaching cards [curriculum personalisation];
+    - a private portfolio of lab write-ups, with Markdown export and print [#66];
+    - a notification centre in the header [#50];
+    - a yearly refresher quiz for the certificate [curriculum §10].
+- **The zip question:**
+  - Nothing in the project depends on this computer: there are no fixed paths, no secret keys and no accounts.
+  - Steps for a friend:
+    1. Install Node.js 22.12 or newer.
+    2. Unzip the project.
+    3. Inside the `app` folder, run `npm install`, then `npm run dev`.
+  - Leave the `node_modules` and `dist` folders out of the zip. They are large and are rebuilt automatically.
+  - Progress and admin settings live in each browser, not in the files. Use the Backup export to move them.
+  - These steps are written in a new `README.md`. `package.json` now states the Node version.
+- **Fixed:** the 4 new units showed the default brain icon; they now have their own colour and icon (commit `e5c0af5`).
+- **Checks:**
+  - 0 lint errors; the build succeeded.
+  - Click tests with 0 page errors covered:
+    - the malware triage;
+    - the roles lab (10 admins → 1);
+    - the report rubric (0/10, then 9/10);
+    - the example boxes;
+    - notifications;
+    - generated drills;
+    - the portfolio;
+    - the threat search;
+    - the refresher at 100%.
+- **Tokens / Duration / Human review:** _fill in_
+
+## Entry 025 — Fixing the Turkish/English mix and translating into Turkish
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Fix the problem with the Turkish Translations and English Translations overlapping … the topic writes in turkish but mainly the parts where explain the topic are written in English … after doing these make the translations as well."
+- **Cause:** the earlier batches added new text in English only, because the team had decided to translate at the end. The app shows English whenever a Turkish text is missing, so a lesson's title could be Turkish while its teaching cards were English.
+- **Done:**
+  - **Interface:** all 1,321 missing Turkish texts were translated, so every key in English now exists in Turkish (commit `9ef052b`).
+  - **Lessons:** all 98 lessons were translated into Turkish, including the "example for you" boxes. Four older lessons were missing their last items in Turkish; those were added (commit `f88f18a`). A script checked that every Turkish lesson has the same questions in the same order as the English one, because the app identifies questions by their position.
+  - **Texts inside data files** (commit `e5c0af5`):
+    - the glossary (47 terms);
+    - Phish or Legit (16 messages);
+    - the CTF stories;
+    - the cheat sheets;
+    - the careers;
+    - the mock interview;
+    - the résumé bullets;
+    - the code review lab;
+    - the malware lab's file details.
+  - These now follow the chosen language through `data/localized.js`. A language's file downloads only when someone picks that language, and English fills any gap.
+  - **Left in English on purpose:** code, commands, addresses, flags and simulated tool output (terminal text, strings found in the malware sample). They look like this in every language in real life.
+- **Checks:**
+  - 0 lint errors; the build succeeded.
+  - Screenshots of the Learn page and a lesson in Turkish show no English.
+  - A browser test of the glossary, CTF, cheat sheets, careers, interview, Phish or Legit and the code lab in Turkish: 8 of 8 passed, 0 page errors.
+- **Tokens / Duration / Human review:** _fill in_ (a Turkish speaker should read the lessons for tone and correctness).
