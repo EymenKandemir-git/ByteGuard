@@ -11,20 +11,29 @@
     "threat": "Haftanın Tehdidi",
     "leagues": "Ligler ve Görevler",
     "shop": "Mücevher Dükkanı",
-    "profile": "Profil ve Sertifikalar"
+    "profile": "Profil ve Sertifikalar",
+    "glossary": "Sözlük",
+    "settings": "Ayarlar",
+    "ctf": "Mini-CTF",
+    "careers": "Kariyer Yol Haritaları",
+    "cheatsheets": "Kopya Kâğıtları",
+    "puzzles": "Bulmacalar",
+    "portfolio": "Portfolyo"
   },
   "navShort": {
     "learn": "Öğren",
     "practice": "Pratik",
     "labs": "Lab",
     "threat": "Tehdit",
-    "more": "Daha fazla"
+    "more": "Daha fazla",
+    "puzzles": "Bulmaca"
   },
   "header": {
     "academy": "Akademi",
     "language": "Dil",
     "switchToDark": "Koyu temaya geç",
-    "switchToLight": "Açık temaya geç"
+    "switchToLight": "Açık temaya geç",
+    "install": "Uygulamayı yükle"
   },
   "stats": {
     "streak": "Günlük seri",
@@ -49,7 +58,11 @@
   "quests": {
     "earnXp": "Bugün {n} XP kazan",
     "finishLab": "1 uygulamalı laboratuvarı tamamla",
-    "perfectLesson": "Hiç kalkan kaybetmeden bir dersi bitir"
+    "perfectLesson": "Hiç kalkan kaybetmeden bir dersi bitir",
+    "weekXp": "Bu hafta {n} XP kazan",
+    "weekLessons": "Bu hafta {n} ders bitir",
+    "weekLabs": "Bu hafta {n} lab tamamla",
+    "weekPuzzles": "Bu hafta {n} bulmaca çöz"
   },
   "ranks": {
     "recruit": "Acemi",
@@ -76,7 +89,8 @@
     "status": {
       "current": "Sıradaki",
       "locked": "Kilitli",
-      "done": "Tamamlandı"
+      "done": "Tamamlandı",
+      "open": "Açık"
     },
     "tracks": {
       "track0": {
@@ -100,7 +114,8 @@
           "managers": "Şifre yöneticileri",
           "mfa": "MFA ve geçiş anahtarları",
           "lab": "Laboratuvar: Bir hesabı denetle",
-          "checkpoint": "Ünite kontrol noktası"
+          "checkpoint": "Ünite kontrol noktası",
+          "recovery": "Kurtarma seçenekleri"
         }
       },
       "mindset": {
@@ -116,8 +131,200 @@
           "ethics": "Etik ve uygulama kuralları",
           "checkpoint": "Ünite kontrol noktası"
         }
+      },
+      "scams": {
+        "title": "Dolandırıcılığı Fark Et",
+        "description": "Oltalama, sahte bağlantılar, baskı taktikleri, sahte destek aramaları ve tıkladıysan ne yapmalı.",
+        "lessons": {
+          "phishing": "Oltalama nedir?",
+          "links": "Bağlantıları okumak",
+          "pressure": "Baskı taktikleri",
+          "calls": "Sahte aramalar",
+          "clicked": "Eyvah, tıkladım",
+          "lab": "Lab: Oltalama gelen kutusu",
+          "checkpoint": "Ünite sınavı"
+        }
+      },
+      "devices": {
+        "title": "Güvenli Cihazlar",
+        "description": "Güncellemeler, ekran kilitleri, halka açık Wi-Fi, yedekler ve uygulama izinleri.",
+        "lessons": {
+          "updates": "Güncellemeler neden önemli",
+          "locks": "Ekran kilitleri",
+          "wifi": "Halka açık Wi-Fi",
+          "backups": "Yedekler",
+          "apps": "Uygulamalar ve izinler",
+          "checkpoint": "Ünite sınavı",
+          "lost": "Telefonunu kaybedersen"
+        }
+      },
+      "network": {
+        "title": "Ağlar ve Güvenlik Duvarları",
+        "description": "Veri nasıl taşınır, IP adresleri, portlar ve bir güvenlik duvarı neyin içeri girdiğine nasıl karar verir.",
+        "lessons": {
+          "internet": "Veri nasıl taşınır",
+          "ports": "Portlar ve servisler",
+          "firewalls": "Güvenlik duvarı ne yapar",
+          "lab": "Lab: Güvenlik duvarı kuralları",
+          "checkpoint": "Ünite sınavı",
+          "segmentation": "Ağ bölümleme ve DMZ",
+          "ids": "IDS ve IPS",
+          "wifisec": "Wi-Fi güvenliği",
+          "attacks": "Ağ saldırıları ve savunmaları"
+        }
+      },
+      "webapps": {
+        "title": "Web Uygulamaları ve SQL",
+        "description": "İstemciler ve sunucular, veritabanları, SQL temelleri, SQL enjeksiyonu ve nasıl durdurulur.",
+        "lessons": {
+          "web": "Web nasıl çalışır",
+          "databases": "Veritabanları",
+          "sql": "SQL temelleri",
+          "injection": "SQL enjeksiyonu",
+          "defences": "SQL enjeksiyonunu durdurmak",
+          "checkpoint": "Ünite sınavı",
+          "lab": "Lab: Bir girişi kır ve düzelt",
+          "xss": "Siteler arası betik çalıştırma (XSS)",
+          "auth": "Girişler ve oturumlar",
+          "access": "Bozuk erişim kontrolü ve IDOR",
+          "headers": "Güvenlik başlıkları ve güvenli ayarlar"
+        }
+      },
+      "homenet": {
+        "title": "Güvenli Ağlar",
+        "description": "Ev modemin, sade bir dille VPN, akıllı ev cihazları ve paylaşım ayarları.",
+        "lessons": {
+          "router": "Ev modemin",
+          "vpn": "Sade dille VPN",
+          "smarthome": "Akıllı ev cihazları",
+          "sharing": "Paylaşım ayarları",
+          "checkpoint": "Ünite sınavı"
+        }
+      },
+      "money": {
+        "title": "Para ve Kimlik",
+        "description": "Güvenli internet alışverişi, kart güvenliği, veri sızıntısından sonra ne yapmalı ve kimlik hırsızlığı.",
+        "lessons": {
+          "shopping": "Güvenli internet alışverişi",
+          "cards": "Kart güvenliği",
+          "breach": "Veri sızıntısından sonra",
+          "identity": "Kimlik hırsızlığı",
+          "checkpoint": "Ünite sınavı",
+          "freeze": "Kredi dondurma ve bildirimler"
+        }
+      },
+      "family": {
+        "title": "Aile ve Çocuklar",
+        "description": "Gizlilik ayarları, aşırı paylaşım, yaşlı akrabaları hedefleyen dolandırıcılıklar ve çocuklarla konuşmak.",
+        "lessons": {
+          "privacy": "Gizlilik ayarları",
+          "oversharing": "Paylaşmadan önce düşün",
+          "seniors": "Yaşlı akrabaları korumak",
+          "kids": "Çocuklarla konuşmak",
+          "checkpoint": "Ünite sınavı"
+        }
+      },
+      "linux": {
+        "title": "Linux Temelleri",
+        "description": "Terminal, dosyalar ve klasörler, izinler, süreçler ve kayıtlar: savunucunun araç kutusu.",
+        "lessons": {
+          "whylinux": "Savunucular neden Linux kullanır",
+          "files": "Dosyalar ve klasörler",
+          "permissions": "Kullanıcılar ve izinler",
+          "processes": "Süreçler ve servisler",
+          "logs": "Kayıtlar nerede durur",
+          "lab": "Lab: İzinleri düzelt",
+          "checkpoint": "Ünite sınavı",
+          "hardening": "Güncelleme ve sıkılaştırma",
+          "windows": "Savunucular için Windows temelleri"
+        }
+      },
+      "crypto": {
+        "title": "Kriptografi Temelleri",
+        "description": "Özetleme (hash), parolaları saklamak, simetrik ve açık anahtarlı şifreleme, imzalar ve sertifikalar.",
+        "lessons": {
+          "hashing": "Özetleme ve bütünlük",
+          "storing": "Parolaları saklamak",
+          "symmetric": "Simetrik şifreleme",
+          "publickey": "Açık anahtarlı şifreleme",
+          "certificates": "İmzalar ve sertifikalar",
+          "lab": "Lab: Hash ve sertifika denetleyici",
+          "checkpoint": "Ünite sınavı",
+          "whycrypto": "Neden kriptografi?",
+          "mistakes": "Sık yapılan kripto hataları"
+        }
+      },
+      "incident": {
+        "title": "Olay Müdahalesi",
+        "description": "Neyin olay sayıldığı, müdahale yaşam döngüsü, önceliklendirme, kayıt okumak ve sınırlama.",
+        "lessons": {
+          "what": "Olay nedir?",
+          "lifecycle": "Müdahale yaşam döngüsü",
+          "triage": "Önceliklendirme ve ciddiyet",
+          "readlogs": "Kayıtlardan hikâyeyi çıkarmak",
+          "contain": "Sınırlama kararları",
+          "lab": "Lab: Kayıt Dedektifi",
+          "checkpoint": "Ünite sınavı",
+          "communication": "İletişim ve raporlama",
+          "review": "Olay sonrası değerlendirme"
+        }
+      },
+      "internet": {
+        "title": "İnternet Nasıl Çalışır",
+        "description": "DNS, HTTP, HTTPS ve TLS, web adreslerini okumak ve incelenecek bir paket kaydı.",
+        "lessons": {
+          "dns": "DNS: internetin telefon rehberi",
+          "http": "HTTP istekleri ve yanıtları",
+          "tls": "HTTPS ve asma kilit",
+          "urls": "Bir URL'nin yapısı",
+          "lab": "Lab: Paket Dedektifi",
+          "checkpoint": "Ünite sınavı"
+        }
+      },
+      "malware": {
+        "title": "Zararlı Yazılımlar ve Tehditler",
+        "description": "Zararlı yazılım aileleri, bulaşmalar nasıl olur, fidye yazılımı, botnetler, tehdit istihbaratı ve güvenlik bültenleri.",
+        "lessons": {
+          "families": "Zararlı yazılım aileleri",
+          "infection": "Bulaşmalar nasıl olur",
+          "ransomware": "Fidye yazılımı",
+          "botnets": "Botnetler ve DDoS",
+          "intel": "Göstergeler, CVE ve CVSS",
+          "advisory": "Bir güvenlik bültenini okumak",
+          "lab": "Lab: Zararlı yazılım ön incelemesi",
+          "checkpoint": "Ünite sınavı"
+        }
+      },
+      "iam": {
+        "title": "Kimlik ve Erişim",
+        "description": "Kimlik doğrulama ve yetkilendirme, en az yetki, tek oturum açma, yönetici hesapları ve gizli bilgiler, sıfır güven.",
+        "lessons": {
+          "aaa": "Kimlik doğrulama, yetkilendirme, kayıt tutma",
+          "leastpriv": "En az yetki ve roller",
+          "sso": "Tek oturum açma, OAuth ve OIDC",
+          "privileged": "Yönetici hesapları ve gizli bilgiler",
+          "jml": "İşe giren, görev değiştiren, ayrılan",
+          "zerotrust": "Sıfır güven",
+          "lab": "Proje: Rolleri tasarla",
+          "checkpoint": "Ünite sınavı"
+        }
+      },
+      "capstone": {
+        "title": "Bitirme Projesi: Brightleaf Olayı",
+        "description": "Hepsini bir araya getir: gerçekçi bir iş e-postası ele geçirme olayını incele, durdur ve raporu yaz.",
+        "lessons": {
+          "briefing": "Brifing",
+          "investigation": "İnceleme",
+          "containment": "Sınırlama ve düzeltmeler",
+          "lab": "Olay raporu"
+        }
       }
-    }
+    },
+    "review": "Tekrar et",
+    "lockedHint": "Açmak için önceki adımları bitir.",
+    "testOut": "Sınavla geç",
+    "testOutHint": "Bunu zaten biliyor musun? Bir sınavı geçerek bu üniteye atla.",
+    "unitProgress": "{total} adımdan {done} tamam"
   },
   "comingSoon": {
     "title": "Yakında",
@@ -153,7 +360,25 @@
     "xpEarned": "XP",
     "accuracy": "Doğruluk",
     "questDone": "Görev tamamlandı: {quest}",
-    "shieldEarned": "+1 kalkan geri kazanıldı"
+    "shieldEarned": "+1 kalkan geri kazanıldı",
+    "combo": "Arka arkaya {n}!",
+    "time": "Süre",
+    "dailyGoal": "Günlük hedef",
+    "goalReached": "Günlük hedefe ulaştın!",
+    "goalProgress": "Bugün {xp} / {goal} XP",
+    "streakUp": "{n} günlük seri!",
+    "perfectBonus": "Kusursuz ders için +{n} XP bonus",
+    "badgeUnlocked": "Yeni rozet: {badge}",
+    "share": "Paylaş",
+    "shareText": "ByteGuard'da bir siber güvenlik dersi bitirdim. Serim: {streak} gün!",
+    "unitChest": "Ünite tamamlandı: {unit}! Bonus sandık: +{n} mücevher",
+    "checkpointFailed": "Henüz olmadı",
+    "checkpointFailedText": "İlk denemede %{score} doğru yaptın. Bu sınavı geçmek için %{pass} gerekiyor. Hatalarını gözden geçir, sonra tekrar dene.",
+    "tryAgain": "Tekrar dene",
+    "goPracticeFirst": "Önce hatalarımı çalışayım",
+    "hint": "İpucu",
+    "hintRemoved": "Yanlış cevaplardan biri üstü çizildi.",
+    "remediation": "Önce telafi dersi"
   },
   "guidebook": {
     "title": "Rehber: {unit}",
@@ -193,19 +418,39 @@
     "reviewText": "Bitirdiğin derslerden rastgele sorular.",
     "startReview": "Tekrara başla",
     "needLesson": "Tekrarları açmak için bir ders bitir.",
-    "shieldTip": "Bitirdiğin her alıştırma 1 kalkan geri kazandırır ve {xp} XP verir."
+    "shieldTip": "Bitirdiğin her alıştırma 1 kalkan geri kazandırır ve {xp} XP verir.",
+    "dueTitle": "Tekrar zamanı gelenler",
+    "dueCount": "{n} soru tekrar için hazır",
+    "noneDue": "Bugün tekrar edilecek bir şey yok. Yarın tekrar gel!",
+    "dueExplain": "Sorular, unutmak üzere olduğun anda geri gelir (aralıklı tekrar): önce 1 gün sonra, sonra 6 gün, sonra giderek daha uzun aralarla.",
+    "startDue": "Şimdi tekrar et",
+    "weakTitle": "Zayıf noktan",
+    "weakText": "{unit}: ilk cevaplarının %{n}'i doğruydu. Kalıcı olması için bu üniteden soru çöz.",
+    "startWeak": "Bu üniteyi çalış",
+    "readGuidebook": "Rehberi oku"
   },
   "labs": {
     "intro": "Gerçek güvenlik görevlerini güvenli, kurgusal durumlarda dene.",
     "open": "Laboratuvarı başlat",
     "replay": "Tekrar yap",
-    "locked": "Bu laboratuvarı açmak için ünitedeki önceki dersleri bitir."
+    "locked": "Bu laboratuvarı açmak için ünitedeki önceki dersleri bitir.",
+    "extraTitle": "Ek lablar",
+    "extraText": "Öğrenme yolunun dışında, herkese açık. Her biri gerçek bir iş becerisini çalıştırır.",
+    "challenge": "Meydan okuma (+{n} XP)",
+    "challengeHint": "Meydan okuma modu: sadece hedefler, ipucu yok. İlk seferde ek XP.",
+    "challengeChip": "Meydan okuma modu"
   },
   "threat": {
     "label": "Bu hafta",
     "start": "Hızlı testi çöz",
     "again": "Tekrar çöz",
-    "done": "Bu haftanın testini tamamladın."
+    "done": "Bu haftanın testini tamamladın.",
+    "archiveLabel": "Arşivden",
+    "week": "{date} haftası",
+    "archiveTitle": "Önceki tehditler",
+    "search": "Arşivde ara, ör. QR veya MFA",
+    "noResults": "Aramana uyan tehdit yok.",
+    "skillLink": "Savunmayı öğren: {lesson}"
   },
   "leagues": {
     "intro": "Ligde yükselmek için XP kazan. Günlük görevler mücevher verir.",
@@ -214,7 +459,9 @@
     "serverNote": "Çevrimiçi lig hazır olduğunda diğer oyuncular görünecek. Şimdilik sadece sen varsın.",
     "questsTitle": "Bugünün görevleri",
     "claimed": "Ödül alındı",
-    "resetNote": "Görevler her gün gece yarısı yenilenir."
+    "resetNote": "Görevler her gün gece yarısı yenilenir.",
+    "weeklyTitle": "Haftalık görevler",
+    "weeklyNote": "Haftalık görevler her pazartesi yeniden başlar."
   },
   "shop": {
     "intro": "Günlük görevlerden kazandığın mücevherleri harca.",
@@ -234,7 +481,30 @@
     "maxed": "En fazla sayıya ulaşıldı",
     "notEnough": "Yeterli mücevher yok",
     "bought": "Satın alındı!",
-    "earnTip": "Günlük görevleri tamamlayarak mücevher kazan."
+    "earnTip": "Günlük görevleri tamamlayarak mücevher kazan.",
+    "wardrobe": "Byte'ın gardırobu",
+    "wardrobeText": "Mücevherlerini Byte için renklere ve aksesuarlara harca.",
+    "colors": "Renkler",
+    "accessories": "Aksesuarlar",
+    "wear": "Giy",
+    "wearing": "Giyiyor",
+    "outfits": {
+      "teal": "Turkuaz",
+      "violet": "Mor",
+      "amber": "Kehribar",
+      "rose": "Gül",
+      "sky": "Gök mavisi",
+      "none": "Hiçbiri",
+      "glasses": "Gözlük",
+      "cap": "Şapka",
+      "headphones": "Kulaklık",
+      "crown": "Taç"
+    },
+    "repair": {
+      "title": "Seri onarımı",
+      "text": "{n} günlük serin bitti. 2 gün içinde onar ve saymaya devam et.",
+      "status": "Kısa bir süre için mevcut"
+    }
   },
   "profile": {
     "intro": "İlerlemen, rozetlerin ve sertifikaların.",
@@ -262,12 +532,1553 @@
       "scout": {
         "title": "Gözcü",
         "text": "500 XP’ye ulaş."
+      },
+      "perfectionist": {
+        "title": "Mükemmeliyetçi",
+        "text": "5 dersi hatasız bitir."
+      },
+      "streak7": {
+        "title": "Haftanın savaşçısı",
+        "text": "7 günlük seriye ulaş."
+      },
+      "phishHunter": {
+        "title": "Oltalama Avcısı",
+        "text": "Dolandırıcılığı Fark Et ünitesini bitir."
+      },
+      "firewallBuilder": {
+        "title": "Duvar Ustası",
+        "text": "Güvenlik duvarı labını tamamla."
+      },
+      "sqlDefender": {
+        "title": "SQL Savunucusu",
+        "text": "SQL enjeksiyonu labını tamamla."
+      },
+      "labRat": {
+        "title": "Lab Faresi",
+        "text": "Bütün labları tamamla."
+      },
+      "nightOwl": {
+        "title": "Gece Kuşu",
+        "text": "Gece yarısından sonra bir ders bitir."
+      },
+      "analyst": {
+        "title": "Analist",
+        "text": "2.000 XP'ye ulaş."
+      },
+      "firstBlood": {
+        "title": "İlk Kan",
+        "text": "İlk CTF bayrağını yakala"
+      },
+      "ctfChampion": {
+        "title": "CTF Şampiyonu",
+        "text": "Bütün CTF bayraklarını yakala"
+      },
+      "examReady": {
+        "title": "Sınava Hazır",
+        "text": "Deneme sınavında %80 veya üstü al"
+      },
+      "puzzler": {
+        "title": "Bulmacacı",
+        "text": "25 bulmaca çöz"
+      },
+      "rating1000": {
+        "title": "1000 Puan",
+        "text": "Bulmaca puanını 1000'e çıkar"
+      },
+      "eventScamSeason": {
+        "title": "Tatil Bekçisi 2026",
+        "text": "Sınırlı: Tatil Dolandırıcılık Sezonu etkinliğini kazan"
+      },
+      "eventPasswordMonth": {
+        "title": "Parola Ayı 2027",
+        "text": "Sınırlı: Parola Ayı etkinliğini kazan"
+      },
+      "eventPhishingMonth": {
+        "title": "Oltalama Şubatı 2027",
+        "text": "Sınırlı: Oltalama Şubatı etkinliğini kazan"
       }
     },
     "certificatesTitle": "Sertifikalar",
     "certificateProgress": "{total} adımdan {done} tanesi",
     "certificateEarned": "Sertifika kazanıldı!",
     "reset": "İlerlemeyi sıfırla",
-    "resetConfirm": "Bu cihazdaki tüm ilerlemen silinsin mi? Bu geri alınamaz."
+    "resetConfirm": "Bu cihazdaki tüm ilerlemen silinsin mi? Bu geri alınamaz.",
+    "demo": {
+      "section": "Geliştirici seçenekleri",
+      "toggle": "Demo modu: bütün dersleri ve labları aç",
+      "text": "Test ve sunumlar için. Her şey istenen sırayla açılabilir. XP ve ilerleme normal şekilde sayılır.",
+      "banner": "Demo modu açık: bütün dersler açık.",
+      "turnOff": "Profil'den kapat"
+    },
+    "bestStreak": "Günlük seri (en iyi {n})",
+    "skillsTitle": "Becerilerin",
+    "skillsText": "Ünite başına ilk cevabının ne sıklıkla doğru olduğu.",
+    "skillTooltip": "{answered} ilk cevaptan {correct} doğru",
+    "notStarted": "Başlanmadı",
+    "viewCertificate": "Sertifikayı gör",
+    "calendarTitle": "Seri takvimi",
+    "weekTitle": "Bu hafta XP",
+    "xpThatDay": "{n} XP",
+    "noActivity": "ders yok",
+    "score": {
+      "title": "Güvenlik Puanı",
+      "outOf": "1000 üzerinden",
+      "text": "Bilgin, doğruluğun, düzenliliğin ve uygulamalı çalışman için tek bir sayı.",
+      "parts": {
+        "knowledge": "Bilgi",
+        "accuracy": "Doğruluk",
+        "consistency": "Düzenlilik",
+        "handsOn": "Uygulama"
+      },
+      "knowledgeText": "Öğrenme yolunun %{n}'i bitti",
+      "accuracyText": "Doğru ilk cevaplar (40 cevaptan sonra tam ağırlık)",
+      "consistencyText": "Son 4 haftada {n} aktif gün (20 = tam puan)",
+      "handsOnText": "Tamamlanan lablar ve CTF bayrakları",
+      "levels": {
+        "starter": "Başlangıç",
+        "developing": "Gelişiyor",
+        "capable": "Yetkin",
+        "strong": "Güçlü",
+        "expert": "Uzman"
+      }
+    },
+    "mastered": "Ustalaştın",
+    "mastery": "ustalık %{n}",
+    "share": "Paylaş",
+    "shareName": "Bir ByteGuard öğrencisi",
+    "shareFooter": "Her gün bir dersle internette güvende kalmayı öğreniyorum.",
+    "shareText": "Siber güvenlik öğrenerek {xp} XP kazandım!",
+    "shareStatus": {
+      "shared": "Paylaşıldı!",
+      "downloaded": "İlerleme resmin indirildi.",
+      "cancelled": "Paylaşım iptal edildi."
+    }
+  },
+  "firewall": {
+    "title": "Güvenlik duvarı labı",
+    "missionLabel": "Görev {n} / {total}",
+    "howItWorks": "Nasıl çalışır: her bağlantı kurallarınla yukarıdan aşağıya karşılaştırılır. Eşleşen ilk kural karar verir. Hiçbir kural eşleşmezse varsayılan kural engeller.",
+    "rulesTitle": "Güvenlik duvarı kuralları",
+    "ruleNumber": "Kural {n}",
+    "columns": {
+      "action": "işlem",
+      "service": "servis",
+      "source": "kimden"
+    },
+    "action": {
+      "allow": "İzin ver",
+      "block": "Engelle"
+    },
+    "service": {
+      "https": "HTTPS (443): güvenli web sitesi",
+      "http": "HTTP (80): web sitesi",
+      "ssh": "SSH (22): uzaktan yönetim",
+      "db": "Veritabanı (3306)",
+      "any": "Her servis"
+    },
+    "source": {
+      "any": "Herkesten",
+      "school": "Okul ağından (10.0.0.0/24)",
+      "webserver": "Web sunucusundan (10.0.0.5)",
+      "attacker": "Saldırgandan (203.0.113.66)"
+    },
+    "origin": {
+      "internet": "İnternetteki ziyaretçi (198.51.100.7)",
+      "laptop": "Okuldaki öğrenci dizüstü bilgisayarı (10.0.0.23)",
+      "webserver": "Okulun web sunucusu (10.0.0.5)",
+      "attacker": "Saldırgan (203.0.113.66)"
+    },
+    "defaultRule": "Geri kalan her şeyi engelle (varsayılan kural)",
+    "addRule": "Kural ekle",
+    "moveUp": "Kuralı yukarı taşı",
+    "moveDown": "Kuralı aşağı taşı",
+    "remove": "Kuralı sil",
+    "trafficTitle": "Test trafiği",
+    "should": {
+      "allow": "Olması gereken: izin verilir",
+      "block": "Olması gereken: engellenir"
+    },
+    "result": {
+      "allow": "İzin verildi",
+      "block": "Engellendi"
+    },
+    "matched": "Kural {n} karar verdi",
+    "matchedDefault": "Varsayılan kural karar verdi",
+    "portsNote": "Portlar: HTTPS {https}, HTTP {http}, SSH {ssh}, veritabanı {db}.",
+    "run": "Testi çalıştır",
+    "pass": "Görev tamam! Her test doğru sonucu aldı.",
+    "fail": "{n} test yanlış sonuç aldı. Kuralları değiştir ve testi tekrar çalıştır.",
+    "next": "Sonraki görev",
+    "finish": "Labı bitir",
+    "hintButton": "İpucu ister misin?",
+    "missions": {
+      "website": {
+        "title": "Web sitesini aç",
+        "goal": "Okulun sunucusunu sen yönetiyorsun. Şu an güvenlik duvarı her şeyi engelliyor, bu yüzden kimse okulun web sitesini göremiyor. Herkesin web sitesine HTTPS ile ulaşmasına izin ver, geri kalan her şeyi engelli tut.",
+        "hint": "Tek bir kural ekle: İzin ver + HTTPS + Herkesten."
+      },
+      "admins": {
+        "title": "Sadece yöneticiler",
+        "goal": "BT ekibinin sunucuyu yönetmek için SSH'a ihtiyacı var, ama sadece okulun içinden. İnternetteki insanlar SSH erişimi almamalı.",
+        "hint": "SSH'a izin ver, ama herkesten değil, sadece okul ağından."
+      },
+      "attacker": {
+        "title": "Saldırganı durdur",
+        "goal": "203.0.113.66 adresi web sitesine sürekli saldırıyor. Onu tamamen engelle, ama web sitesini diğer herkese açık tut.",
+        "hint": "Saldırgandan gelen her servisi engelle. Sonra unutma: eşleşen ilk kural kazanır, peki engelleme kuralı nereye gitmeli?"
+      },
+      "database": {
+        "title": "Veritabanını kilitle",
+        "goal": "Web sitesinin veritabanını okuması gerekiyor. Veritabanına sadece web sunucusunun kendisi bağlanabilmeli; öğrenci dizüstü bilgisayarları ve internet değil.",
+        "hint": "\"Okul ağı\" öğrenci dizüstü bilgisayarlarını da içerir. Hangi kaynak daha kesin?"
+      }
+    }
+  },
+  "sqlLab": {
+    "title": "SQL enjeksiyonu labı",
+    "ethics": "Bu, ByteGuard içinde alıştırma için yapılmış hayali bir web sitesidir. Bunu gerçek bir web sitesinde yazılı izin olmadan denemek yasa dışıdır.",
+    "appTitle": "OkulPortalı: giriş yap",
+    "username": "Kullanıcı adı",
+    "password": "Parola",
+    "logIn": "Giriş yap",
+    "queryTitle": "Sunucunun veritabanına gönderdiği",
+    "weakNote": "Vurgulanan kısımlar tam olarak senin yazdıkların, SQL'in içine yapıştırılmış. Tırnak işareti yazınca ne olduğuna bak: '",
+    "safeNote": "Değerler ayrı gönderilir ve her zaman sadece metin olarak işlenir: kullanıcı adı = \"{username}\", parola = \"{password}\".",
+    "codeTitle": "Giriş kodu sorguyu nasıl kuruyor",
+    "weakMode": "Girdiyi SQL'e yapıştır (zayıf)",
+    "safeMode": "Parametreli sorgu (güvenli)",
+    "loginFailed": "Giriş başarısız: eşleşen kullanıcı yok.",
+    "loggedIn": "{user} olarak giriş yapıldı ({role})",
+    "rowsReturned": "Veritabanı {n} satır döndürdü. Uygulama ilk satırdaki kişi olarak giriş yapar.",
+    "errors": {
+      "unterminated": "Veritabanı hatası: \"{near}\" yakınında kapanmamış tırnak işareti",
+      "syntax": "Veritabanı hatası: \"{near}\" yakınında söz dizimi hatası",
+      "column": "Veritabanı hatası: bilinmeyen sütun \"{near}\"",
+      "unsupported": "Bu alıştırma veritabanı \"{near}\" ifadesini anlamıyor. Sadece =, AND, OR, parantezler ve -- yorumlarını biliyor.",
+      "stacked": "Engellendi: bu alıştırma veritabanı aynı anda sadece bir komut çalıştırır."
+    },
+    "missionDone": "Görev tamam!",
+    "missions": {
+      "normal": {
+        "title": "Normal giriş yap",
+        "goal": "Önce girişin nasıl çalıştığını gör. \"{username}\" öğrencisi olarak \"{password}\" parolasıyla giriş yap ve aşağıdaki sorguyu izle.",
+        "hint": "Kullanıcı adına {username}, parolaya {password} yaz, sonra Giriş yap'a bas.",
+        "lesson": "Girdin sorgudaki tırnakların içine yerleşti. Uygulama ona tamamen güveniyor."
+      },
+      "quote": {
+        "title": "Zayıf noktayı bul",
+        "goal": "Saldırganlar önce girdinin tırnaklardan \"kaçıp kaçamayacağına\" bakar. Veritabanının hata göstermesini sağla.",
+        "hint": "Kullanıcı adının bir yerine tek tırnak ' yaz. Metni erken kapatır ve sorgunun geri kalanı anlamsız hale gelir.",
+        "lesson": "Tırnak yazdıktan sonra çıkan hata, girdinin SQL'e yapıştırıldığının klasik bir işaretidir."
+      },
+      "bypass": {
+        "title": "Yönetici olarak giriş yap",
+        "goal": "Yöneticinin parolasını bilmeden \"admin\" olarak giriş yap.",
+        "hint": "Kullanıcı adı metnini bir tırnakla bitir, sonra sorgunun geri kalanını (parola kontrolünü) yoruma çevirmek için -- kullan. Dene: admin' --",
+        "lesson": "Parola kontrolü yoruma dönüştü, bu yüzden veritabanı sadece kullanıcı adını kontrol etti. Bir sorgunun anlamını böyle değiştirmek SQL enjeksiyonudur."
+      },
+      "fix": {
+        "title": "Kodu düzelt",
+        "goal": "Şimdi geliştirici sensin. Girişi parametreli sorguya çevir, sonra saldırını tekrar dene ve artık çalışmadığını göster.",
+        "hint": "\"Parametreli sorgu (güvenli)\" seçeneğini seç, kullanıcı adına yine admin' -- yaz ve Giriş yap'a bas.",
+        "lesson": "Parametreli sorguda girdi her zaman sadece metindir. Veritabanı adı tam olarak \"admin' --\" olan bir kullanıcı aradı ve kimseyi bulamadı."
+      }
+    }
+  },
+  "exercise": {
+    "simulation": "Simülasyon: gerçek bir mesaj değil",
+    "scenario": "Sen ne yapardın?",
+    "build": "Cevabı oluştur",
+    "order": "Bunları sıraya koy",
+    "inspect": "Tehlike işaretlerini bul",
+    "spotCode": "Hatayı bul",
+    "spotLog": "Kaydı oku",
+    "yourAnswer": "Cevabın",
+    "tapTiles": "Aşağıdaki kutucuklara dokun",
+    "from": "Kimden",
+    "to": "Kime",
+    "subject": "Konu",
+    "lines": "Satır(lar) {lines}"
+  },
+  "report": {
+    "link": "Sorun bildir",
+    "title": "Sorun bildir",
+    "reasons": {
+      "wrong": "Cevap yanlış",
+      "unclear": "Soru anlaşılmıyor",
+      "typo": "Yazım hatası var",
+      "other": "Başka bir şey"
+    },
+    "note": "Biraz daha anlat (isteğe bağlı)",
+    "cancel": "İptal",
+    "send": "Gönder",
+    "thanks": "Teşekkürler! Bu, düzeltmemize yardım ediyor."
+  },
+  "settings": {
+    "intro": "Uygulamayı istediğin gibi çalıştır.",
+    "learning": "Öğrenme",
+    "dailyGoal": "Günlük hedef",
+    "unlimitedShields": "Sınırsız kalkan",
+    "unlimitedShieldsText": "Hatalar bir dersi asla durdurmaz. Zaman baskısı ya da kaybetmek öğrenmeni zorlaştırıyorsa faydalı.",
+    "soundMotion": "Ses ve hareket",
+    "sound": "Ses efektleri",
+    "soundText": "Doğru ve yanlış cevaplar ve kutlamalar için kısa sesler.",
+    "motionOff": "Animasyonları kapat",
+    "motionText": "Hareketi ve konfetiyi durdurur. Cihazının \"hareketi azalt\" ayarına da her zaman uyulur.",
+    "reading": "Okuma",
+    "textSize": "Yazı boyutu",
+    "sizes": {
+      "normal": "Normal",
+      "large": "Büyük",
+      "xlarge": "Çok büyük"
+    },
+    "readableFont": "Disleksi dostu yazı tipi",
+    "readableFontText": "Disleksisi olan kişilerin daha kolay okuması için tasarlanmış OpenDyslexic yazı tipini kullanır.",
+    "data": "Verilerin",
+    "dataText": "İlerlemen sadece bu tarayıcıda saklanır. İndirebilir, başka bir cihaza taşıyabilir ya da tamamen silebilirsin.",
+    "export": "Verilerimi indir",
+    "import": "Dosyadan yükle",
+    "imported": "Verilerin yüklendi.",
+    "importFailed": "Bu dosya bir ByteGuard veri dosyası değil.",
+    "delete": "Her şeyi sil",
+    "deleteConfirm": "Bu cihazdaki bütün ilerlemen, cevapların ve ayarların silinsin mi? Bu geri alınamaz.",
+    "deleted": "Her şey silindi.",
+    "reports": "Bu cihazda kayıtlı {n} sorun bildirimi",
+    "copyReports": "Kopyala",
+    "reportsCopied": "Bildirimler kopyalandı. Ekibe bir mesajla yapıştır.",
+    "adminLink": "Yönetim paneli (ekip için)",
+    "lineSpacing": "Satır aralığı",
+    "spacings": {
+      "normal": "Normal",
+      "relaxed": "Daha geniş",
+      "loose": "En geniş"
+    },
+    "dataSaver": "Veri tasarrufu",
+    "dataSaverText": "Animasyon, konfeti ve ses yok. Yavaş veya sınırlı internet için iyi."
+  },
+  "onboarding": {
+    "back": "Geri",
+    "start": "İlk dersime başla",
+    "hello": {
+      "title": "Merhaba! Ben Byte. {app}'e hoş geldin!",
+      "text": "Günde 5 dakikayla dolandırıcılıkları fark etmeyi, hesaplarını korumayı ve saldırıların ve savunmaların gerçekte nasıl çalıştığını öğreneceksin."
+    },
+    "goal": {
+      "title": "Siber güvenliği neden öğrenmek istiyorsun?",
+      "options": {
+        "protect": "Kendimi ve ailemi internette korumak için",
+        "career": "Siber güvenlikte kariyere başlamak için",
+        "school": "Okul ya da bir yarışma için",
+        "it": "BT'de çalışıyorum ve kendimi geliştirmek istiyorum"
+      }
+    },
+    "experience": {
+      "title": "Şimdiden ne kadar biliyorsun?",
+      "options": {
+        "new": {
+          "title": "Tamamen yeniyim",
+          "text": "En baştan başla."
+        },
+        "some": {
+          "title": "Biraz biliyorum",
+          "text": "Parolalar, oltalama, bu tür şeyler."
+        },
+        "experienced": {
+          "title": "Epey biliyorum",
+          "text": "Zaten bildiğin üniteleri sınavla geçebilirsin."
+        }
+      }
+    },
+    "daily": {
+      "title": "Bir günlük hedef seç",
+      "levels": {
+        "0": "Rahat",
+        "1": "Düzenli",
+        "2": "Ciddi",
+        "3": "Yoğun"
+      },
+      "xp": "Günde {xp} XP (yaklaşık {minutes} dk)"
+    },
+    "sound": {
+      "title": "Ses efektleri açık mı olsun?",
+      "text": "Bunu istediğin zaman Ayarlar'dan değiştirebilirsin.",
+      "on": "Evet, sesler açık",
+      "off": "Hayır, sessiz kalsın"
+    },
+    "pledge": {
+      "title": "Başlamadan önce bir söz",
+      "text": "Etik hackerlar angajman kurallarına uyar. Biz de uyarız.",
+      "agree": "Sadece bana ait olan ya da test etmek için yazılı izin aldığım sistemleri test edeceğime söz veriyorum."
+    }
+  },
+  "glossary": {
+    "intro": "Sade bir dille açıklanmış {n} güvenlik terimi. Derslerde altı çizili bir kelimeye dokunarak anlamını görebilirsin.",
+    "search": "Sözlükte ara",
+    "none": "Aramana uyan kelime yok."
+  },
+  "certificate": {
+    "notYet": "Sertifikasını kazanmak için bu yolun her adımını bitir.",
+    "nameLabel": "Sertifikada görünmesi gereken adın",
+    "title": "Tamamlama Sertifikası",
+    "awardedTo": "Bu belge,",
+    "forCompleting": "adlı kişinin şu yolu tamamladığını onaylar:",
+    "date": "Tarih",
+    "id": "Sertifika numarası",
+    "note": "ByteGuard Academy tarafından verilmiştir; InfoMatrix için bir öğrenci projesidir. Çevrim içi doğrulama kullanıcı hesaplarıyla birlikte gelecek.",
+    "print": "Yazdır veya PDF olarak kaydet"
+  },
+  "terminal": {
+    "title": "Linux labı: İzinleri düzelt",
+    "welcome": "Lab makinesine hoş geldin. Kullanabileceğin komutları görmek için \"help\" yaz.",
+    "mission": "Paylaşılan klasör fazla açık",
+    "goal": "Alex, ekibin paylaşılan klasörü /srv/shared'in güvensiz izinleri olduğunu söylüyor. Sorunlu dosyaları bul ve yedekleme betiğini bozmadan düzelt.",
+    "objectives": "Hedefler",
+    "objectives_": {
+      "cd": "Paylaşılan klasör /srv/shared'e git",
+      "list": "Dosyaları izinleriyle birlikte listele",
+      "salaries": "salaries.csv dosyasını \"diğerleri\" için okunamaz yap",
+      "backup": "Grubun ve diğerlerinin backup.sh'ı değiştirmesini engelle (sahibi hâlâ çalıştırabilmeli)",
+      "verify": "Düzeltmeni kontrol etmek için dosyaları tekrar listele"
+    },
+    "hint": "İpucu ({n}/2)",
+    "hints": {
+      "cd": {
+        "nudge": "\"Klasör değiştir\" komutu cd'dir.",
+        "command": "cd /srv/shared"
+      },
+      "list": {
+        "nudge": "ls dosyaları listeler. Uzun biçim için bir seçenek ekle.",
+        "command": "ls -l"
+      },
+      "salaries": {
+        "nudge": "Son üç harf \"diğerleri\" içindir. Hepsini kaldırmak için chmod kullan.",
+        "command": "chmod 660 salaries.csv   (veya: chmod o-rwx salaries.csv)"
+      },
+      "backup": {
+        "nudge": "Grup ve diğerleri için \"w\"yi kaldır, ama sahip için \"x\"i bırak.",
+        "command": "chmod 755 backup.sh   (veya: chmod go-w backup.sh)"
+      },
+      "verify": {
+        "nudge": "Uzun listeyi tekrar çalıştır.",
+        "command": "ls -l"
+      }
+    },
+    "rules": "Simüle edilmiş lab makinesi. Sahibi ya da yöneticisi olmadığın sistemlerde izinleri asla değiştirme.",
+    "doneTitle": "Klasör güvende!",
+    "doneText": "Maaşlar yeniden gizli ve yedekleme betiğini artık başka kimse kurcalayamaz.",
+    "helpText": "Kullanabileceğin komutlar:\n  pwd            nerede olduğunu göster\n  ls [-l] [yol]  dosyaları listele (-l izinleri gösterir)\n  cd <yol>       bir klasöre git (cd .. = bir üst klasör)\n  cat <dosya>    bir dosyayı göster\n  chmod <mod> <dosya>  izinleri değiştir (ör. 640 veya o-rwx)\n  whoami         kullanıcı adını göster\n  clear          ekranı temizle",
+    "noDir": "cd: {path}: Böyle bir klasör yok",
+    "notFound": "{path}: Böyle bir dosya veya klasör yok",
+    "isDir": "cat: {path}: Bu bir klasör",
+    "chmodUsage": "kullanım: chmod <mod> <dosya>   örneğin: chmod 640 rapor.txt",
+    "badMode": "chmod: geçersiz mod \"{mode}\". 640 gibi bir sayı ya da o-rwx gibi harfler dene",
+    "unknown": "{command}: komut bulunamadı. Komutları görmek için \"help\" yaz."
+  },
+  "hashLab": {
+    "title": "Kripto labı: Hash'ler ve sertifikalar",
+    "avalanche": {
+      "title": "Çığ etkisi",
+      "goal": "Aşağıda \"ByteGuard\" kelimesinin SHA-256 hash'i var. Sadece bir harfi değiştir ve hash'i izle.",
+      "label": "Buraya yaz",
+      "yours": "senin metnin",
+      "lesson": "Minicik bir değişiklik bambaşka bir hash verdi. Bu yüzden hash'ler her türlü kurcalamayı ortaya çıkarır."
+    },
+    "download": {
+      "title": "İndirmeyi doğrula",
+      "goal": "Resmî web sitesi ByteGuard-Setup.exe dosyasının SHA-256 hash'ini veriyor. Üç yansı (mirror) site bu dosyayı sunuyor. Her birinin hash'ini hesapla ve sadece gerçek olanı yükle.",
+      "official": "Resmî SHA-256 (yayıncının web sitesinden)",
+      "mirror": "Yansı {n}",
+      "calculate": "SHA-256 hesapla",
+      "install": "Yükle",
+      "lesson": "Dosyanın yayıncının çıkardığı dosya olduğunu sadece birebir eşleşen bir hash kanıtlar."
+    },
+    "certs": {
+      "title": "Sertifikaları kontrol et",
+      "goal": "https://shop.example.test adresini dört kez ziyaret ediyorsun ve dört farklı sertifika görüyorsun. Tarayıcının seni uyarması gereken her sertifikaya dokun, sonra Kontrol et'e bas.",
+      "card": "Sertifika",
+      "issuedTo": "Verildiği site",
+      "issuer": "İmzalayan",
+      "valid": "Geçerlilik",
+      "lesson": "Bir sertifika sitenin tam adıyla eşleşmeli, süresi dolmamış olmalı ve güvenilir bir kuruluş tarafından imzalanmış olmalı."
+    },
+    "downloadRight": "Doğru! Hash'i resmî olanla birebir eşleşiyor.",
+    "downloadWrong": "Dikkat: bu dosyanın hash'i resmî olanla eşleşmiyor, yani değiştirilmiş. Hash'leri hesapla ve karşılaştır.",
+    "certsRight": "Doğru: süresi dolmuş, yanlış ad ve güvenilmeyen imzacı, hepsi \"güvenme\" demek.",
+    "certsWrong": "Pek değil. Her birinde üç şeye bak: tam ad, tarihler ve kimin imzaladığı."
+  },
+  "logLab": {
+    "title": "Kayıt Dedektifi",
+    "mission": "Dün gece bir şey oldu",
+    "goal": "Web sunucusunun giriş kaydında yaklaşık 200 satır var. Ne olduğunu bulmak için aramayı ve filtreyi kullan.",
+    "rules": "Uydurma kayıt verisi. Gerçek kayıtlar kişisel veri içerir: sadece görmeye yetkili olduğun kayıtları incele.",
+    "viewer": "Kayıt görüntüleyici: auth.log",
+    "search": "Kayıtta ara, ör. Failed veya mara",
+    "onlyFailures": "Sadece başarısızlar",
+    "count": "{total} satırdan {shown}",
+    "noMatches": "Aramana uyan satır yok.",
+    "doneTitle": "Dava çözüldü!",
+    "doneText": "Kaba kuvvet saldırısını, ele geçirilen hesabı ve içeri girme zamanını buldun ve doğru müdahaleyi seçtin.",
+    "questions": {
+      "ip": {
+        "q": "Hangi IP adresi saldırıyor?",
+        "tip": "Başarısızlara göre filtrele. Kısa sürede tekrar tekrar görünen adres hangisi?",
+        "why": "198.51.100.23'ten iki dakikada yaklaşık 45 hatalı parola: bir kaba kuvvet saldırısı."
+      },
+      "account": {
+        "q": "Saldırgan hangi hesaba girdi?",
+        "tip": "\"Accepted password\" ifadesini ara ve saldırganın adresine bak.",
+        "why": "Hatalardan hemen sonra aynı adres mara hesabına giriş yaptı."
+      },
+      "time": {
+        "q": "Saldırgan saat kaçta giriş yaptı?",
+        "tip": "Saldırganın IP'sini ara ve Accepted yazan satırı bul.",
+        "why": "\"Accepted password\" satırı 02:16:41'de. Bir dakika sonra customers.csv dosyasını kopyaladılar."
+      },
+      "action": {
+        "q": "İlk olarak ne yapmalısın?",
+        "tip": "\"Sınırla\" diye düşün: kanıtları yok etmeden saldırganı durdur.",
+        "why": "Önce sınırla: saldırganı dışarıda bırak ve kayıtları kanıt olarak sakla."
+      }
+    },
+    "actions": {
+      "contain": "mara hesabını devre dışı bırak, parolayı sıfırla ve 198.51.100.23'ü engelle",
+      "deleteLogs": "Saldırgan iz bırakmasın diye auth.log'u sil",
+      "wait": "Tekrar olacak mı görmek için yarına kadar bekle"
+    }
+  },
+  "phishGame": {
+    "title": "Oltalama mı, Gerçek mi?",
+    "intro": "{n} mesaj. Her biri için karar ver: oltalama mı, gerçek mi? Her cevap açıklanır.",
+    "short": "10 hızlı mesaj: her oltalamayı yakalayabilir misin?",
+    "play": "Oyna",
+    "best": "En iyi skor: {n}",
+    "newBest": "Yeni rekor!",
+    "score": "{total} üzerinden {score} yaptın",
+    "relaxed": "Rahat (süre yok)",
+    "speed": "Hız turu ({s} saniye)",
+    "keys": "Klavye: ← veya P = Oltalama, → veya L = Gerçek, Enter = sonraki",
+    "progress": "{n} / {total}",
+    "points": "{n} puan",
+    "phish": "Oltalama",
+    "legit": "Gerçek",
+    "wasPhish": "Bu bir oltalamaydı.",
+    "wasLegit": "Bu gerçek bir mesajdı."
+  },
+  "quiz": {
+    "next": "Sonraki",
+    "timeLeft": "Kalan süre: {time}"
+  },
+  "exam": {
+    "title": "Deneme sınavı",
+    "short": "20 soru, 15 dakika, her ünite için bir puan",
+    "open": "Aç",
+    "intro": "Başladığın ünitelerden {minutes} dakikada {n} soru. Sınava hazır olmak için %{pass} gerekiyor.",
+    "needLesson": "Önce bir ders bitir: sınav, başladığın ünitelerin sorularını kullanır.",
+    "rule1": "{minutes} dakikan var. Süresinde cevaplanmayan sorular yanlış sayılır.",
+    "rule2": "Tıpkı gerçek bir sınav gibi, sona kadar geri bildirim yok.",
+    "units": "Üniteler: {units}",
+    "best": "En iyi skor: %{n}",
+    "start": "Sınava başla",
+    "back": "Pratik Merkezi'ne dön",
+    "passed": "Sınava hazırsın!",
+    "notYet": "Henüz sınava hazır değilsin",
+    "resultText": "{total} sorudan {right} doğru. Geçme notu %{pass}.",
+    "perUnit": "Ünite başına puan",
+    "reviewTitle": "{n} yanlış cevabını gözden geçir",
+    "timedOut": "Süresinde cevaplanmadı.",
+    "again": "Tekrar çöz"
+  },
+  "placement": {
+    "title": "Seviye belirleme sınavı",
+    "intro": "\"{track}\" yolunun her ünitesi hakkında birkaç soru cevapla. Zaten bildiğin her ünite atlanır. Yaklaşık 5 dakika sürer ve yanlış cevapların hiçbir bedeli yok.",
+    "start": "Sınava başla",
+    "skip": "Atla: en baştan başlayacağım",
+    "unitLabel": "Ünite {n} / {total}: {unit}",
+    "resultTitle": "Harika, ileri atlayabilirsin!",
+    "resultText": "{n} üniteyi zaten biliyorsun ({questions} soru cevaplandı). Artık tamamlandı olarak işaretlendiler.",
+    "fromStart": "En baştan başlayalım",
+    "fromStartText": "Sorun değil! İlk ünite kısa, hızla geçeceksin.",
+    "skipped": "atlandı",
+    "toLearn": "öğrenilecek",
+    "startAt": "{unit} ile başla",
+    "allKnown": "Hepsini biliyorsun! Yola göz at",
+    "seePath": "Öğrenme yolunu gör"
+  },
+  "today": {
+    "title": "Bugünün planı",
+    "session": "Bugünün oturumu",
+    "sessionText": "Tekrarlar, hatalar ve bir uygulamalı görev ({n} bekliyor)",
+    "start": "Başla",
+    "next": "Sonraki ders: {lesson}",
+    "go": "Git",
+    "trackDone": "Bu yolu bitirdin!",
+    "weak": "Zayıf nokta: {unit}",
+    "weakText": "İlk cevaplarının %{n}'i doğruydu. Kısa bir alıştırma iyi gelir.",
+    "practise": "Çalış",
+    "goal": "Günlük hedef: {xp}/{goal} XP",
+    "placement": "Bunların bir kısmını zaten biliyor musun?",
+    "placementLink": "Seviye belirleme sınavına gir"
+  },
+  "extraLabs": {
+    "packets": {
+      "title": "Paket Dedektifi",
+      "text": "ARP sahteciliğini ve DNS içine gizlenmiş veriyi yakalamak için yakalanan ağ trafiğini filtrele."
+    },
+    "cloud": {
+      "title": "Bulut yanlış yapılandırması",
+      "text": "Hayali bir bulut konsolunda herkese açık depolamayı, fazla yetkileri ve sızmış bir anahtarı düzelt."
+    },
+    "code": {
+      "title": "Kod incelemesi",
+      "text": "Beş kod parçasındaki tehlikeli satırı bul ve doğru düzeltmeyi seç."
+    }
+  },
+  "packetLab": {
+    "title": "Paket Dedektifi",
+    "mission": "Ev ağında bir şeyler ters gidiyor",
+    "goal": "İşte bir ev ağından yakalanmış trafik (yaklaşık 50 paket). İki sorunu bulmak için protokol filtresini ve aramayı kullan.",
+    "rules": "Uydurma trafik. Sadece sana ait ya da izlemene izin verilen ağlardaki trafiği yakala.",
+    "viewer": "Paket görüntüleyici",
+    "protocol": "Protokol filtresi",
+    "all": "Hepsi",
+    "search": "Ara, ör. 192.168.1.1 veya query",
+    "columns": {
+      "no": "No.",
+      "time": "Zaman",
+      "source": "Kaynak",
+      "destination": "Hedef",
+      "protocol": "Protokol",
+      "info": "Bilgi"
+    },
+    "showPacket": "{n} numaralı paketi göster",
+    "clickPacket": "Ayrıntılarını burada görmek için bir pakete tıkla.",
+    "questions": {
+      "spoofer": {
+        "q": "Hangi MAC adresi modem (192.168.1.1) gibi davranıyor?",
+        "tip": "ARP'ye göre filtrele. İki farklı MAC adresi 192.168.1.1 olduğunu söylüyor. Hangisi kimse sormadan bunu tekrarlayıp duruyor?",
+        "why": "de:ad:be:ef:66:66 kendini sürekli modem olarak duyuruyor. Bu ARP sahteciliğidir: saldırganın diğer cihazların trafiğini okumasını sağlar."
+      },
+      "tunnel": {
+        "q": "Hangi cihaz veriyi DNS isteklerinin içine gizliyor?",
+        "tip": "DNS'e göre filtrele. Hangi cihaz çok uzun, rastgele görünen adlar soruyor?",
+        "why": "192.168.1.37 rastgele adlarla çok sayıda sorgu gönderiyor: parçalara bölünüp dışarı kaçırılan veri. Buna DNS tüneli denir."
+      },
+      "domain": {
+        "q": "Gizli veriyi hangi alan adı alıyor?",
+        "tip": "Uzun rastgele adların sonuna bak.",
+        "why": "Her rastgele ad, saldırganın sunucusu olan x7.exfil-cdn.test ile bitiyor."
+      },
+      "action": {
+        "q": "İlk olarak ne yapmalısın?",
+        "tip": "\"Sınırla\" diye düşün: zararı durdur ve kanıtları sakla.",
+        "why": "Önce sınırla: iki cihazı da ağdan çıkar ve kaydı kanıt olarak sakla."
+      }
+    },
+    "actions": {
+      "isolate": "192.168.1.37'yi ve MAC adresi de:ad:be:ef:66:66 olan cihazı ağdan çıkar, kaydı kanıt olarak sakla",
+      "reboot": "Modemi yeniden başlat ve kaydı sil",
+      "ignore": "Hiçbir şey: ARP ve DNS normal protokoller"
+    },
+    "doneTitle": "Ağ temizlendi!",
+    "doneText": "Gerçek analistlerin peşine düştüğü iki şeyi yakaladın: ARP sahteciliği ve bir DNS tüneli."
+  },
+  "cloudLab": {
+    "title": "Bulut labı: Yanlış yapılandırmaları düzelt",
+    "mission": "NovaCart'ın bulutu ardına kadar açık",
+    "goal": "Bir güvenlik incelemesi NovaCart bulut hesabında beş sorun buldu. Hepsini düzelt, ama web sitesi ve otomatik güncellemeleri çalışmaya devam etsin.",
+    "rules": "Hayali bir konsol. Yönetimi sana ait olmayan bir bulut hesabında ayarları asla değiştirme.",
+    "console": "NovaCart Bulut Konsolu (simülasyon)",
+    "tabs": {
+      "storage": "Depolama",
+      "users": "Kullanıcılar",
+      "keys": "Erişim anahtarları",
+      "security": "Güvenlik"
+    },
+    "storageHelp": "Herkese açık depolar internetteki herkes tarafından okunabilir.",
+    "usersHelp": "Her kullanıcıya sadece işinin gerektirdiği yetkileri ver (en az yetki).",
+    "keysHelp": "Erişim anahtarları programların giriş yapmasını sağlar. Eski veya sızmış anahtarlar kapatılmalı.",
+    "public": "Herkese açık",
+    "private": "Özel",
+    "publicSwitch": "{name} için herkese açık erişim",
+    "jobs": {
+      "admin": "Bulut yöneticisi",
+      "intern": "Stajyer: sadece izleme panolarını okur",
+      "robot": "Web sitesini yükleyen robot"
+    },
+    "roles": {
+      "admin": "Yönetici (her şey)",
+      "deploy": "Dağıtım (web sitesini yükle)",
+      "readonly": "Salt okunur (bak, değiştirme)"
+    },
+    "roleFor": "{name} için rol",
+    "keyInfo": "Sahibi: {owner} • {age} günlük • son kullanım {last}",
+    "lastUsed": {
+      "unknown": "2 saat önce bilinmeyen bir ülkeden",
+      "build": "bugün, derleme sunucumuzdan"
+    },
+    "active": "Etkin",
+    "inactive": "Kapalı",
+    "keySwitch": "{name} erişim anahtarı etkin",
+    "mfa": "Kök hesapta MFA",
+    "mfaHelp": "Kök hesap her şeyi yapabilir. İkinci bir faktör, çalınan bir parolanın yetmemesi demektir.",
+    "logging": "Denetim kaydı",
+    "loggingHelp": "Kimin neyi değiştirdiğini kaydeder. O olmadan kimse bir olayı inceleyemez.",
+    "objectives": {
+      "bucket": "Müşteri dışa aktarım deposunu özel yap",
+      "intern": "Stajyere sadece ihtiyacı olan yetkileri ver",
+      "key": "Sızan erişim anahtarını kapat",
+      "mfa": "Kök hesap için MFA'yı aç",
+      "logging": "Denetim kaydını aç"
+    },
+    "broken": {
+      "website": "Web sitesi logosunu ve stillerini kaybetti: website-assets herkese açık kalmalı!",
+      "role": "{user} artık işine uymayan bir role sahip.",
+      "deploys": "Web sitesi güncellemeleri durdu: derleme robotunun hâlâ anahtarına ihtiyacı var."
+    },
+    "doneTitle": "Bulut kilitlendi!",
+    "doneText": "Müşteri verileri gizli, yetkiler her işe uyuyor, sızan anahtar kapalı ve her değişiklik kaydediliyor."
+  },
+  "codeLab": {
+    "title": "Kod incelemesi",
+    "count": "Parça {n} / {total}",
+    "findLine": "Tehlikeli satıra dokun",
+    "pickFix": "Şimdi doğru düzeltmeyi seç",
+    "goal": "Her kod parçasında saldırganların kötüye kullanabileceği bir satır var. Onu bul, sonra bir güvenlik mühendisinin seçeceği düzeltmeyi seç.",
+    "code": "{language} kodu",
+    "lineLabel": "Satır {n}: {code}",
+    "empty": "(boş satır)",
+    "notThatLine": "O satır değil.",
+    "whichFix": "{n}. satırı hangi değişiklik düzeltir?",
+    "notThatFix": "Bu hâlâ güvensiz. Seçenekleri tekrar oku.",
+    "fixed": "{name} düzeltildi!",
+    "next": "Sonraki parça",
+    "rules": "Öğrenmek için uydurulmuş kod. Gerçek bir yazılımda güvenlik açığı bulursan sorumlu bir şekilde bildir."
+  },
+  "ctf": {
+    "intro": "Bayrağı Yakala: her görev bir bayrak saklıyor. Onu bul ve yaz. Bayraklar BG{...} şeklindedir.",
+    "flagsFound": "{total} bayraktan {n} bulundu",
+    "rules": "Buradaki her şey uydurmadır ve sadece tarayıcında çalışır. Sadece test etme iznin olan şeyleri hackle.",
+    "toolbox": "Araç kutusu",
+    "toolInput": "Metni buraya yapıştır",
+    "toolOutput": "Sonuç",
+    "toolError": "Bu, bu araç için geçerli bir girdi gibi görünmüyor.",
+    "shift": "Sezar kaydırması",
+    "viewSource": "Kaynağı gör",
+    "wordlist": "Yaygın parolalar (kelime listesi)",
+    "flagLabel": "Bayrak",
+    "submit": "Bayrağı gönder",
+    "correct": "Bayrak yakalandı! +{xp} XP",
+    "wrong": "Doğru bayrak değil. Aramaya devam!",
+    "format": "Bayraklar BG{...} şeklindedir.",
+    "paused": "{s} sn bekle",
+    "solved": "Çözüldü!",
+    "allDone": "Bütün bayraklar yakalandı. Artık gerçek bir CTF oyuncususun!",
+    "collapse": "Hepsini kapat",
+    "categories": {
+      "crypto": "Kriptografi",
+      "web": "Web",
+      "forensics": "Adli bilişim",
+      "osint": "OSINT (açık kaynaklar)"
+    }
+  },
+  "cheatsheets": {
+    "intro": "Yanında tutman için kısa başvuru kâğıtları. Birini seç ve yazdır.",
+    "print": "Yazdır",
+    "footer": "ByteGuard Academy kopya kâğıdı. Bu becerileri sadece sana ait ya da test etme iznin olan sistemlerde kullan."
+  },
+  "careers": {
+    "intro": "Hangi becerilere zaten sahip olduğunu ve neyin eksik olduğunu görmek için bir güvenlik mesleği seç.",
+    "readiness": "%{n} hazır",
+    "dayToDay": "Sıradan bir gün",
+    "skills": "Bu rol için beceriler",
+    "unitDone": "%{n} tamam",
+    "accuracy": "%{n} doğru",
+    "labTodo": "yapılacak lab",
+    "certs": "Sık alınan sertifikalar",
+    "next": "Sıradaki: {unit}",
+    "nextLab": "Sıradaki: {lab}",
+    "ready": "Bu yol haritasındaki her beceriyi tamamladın. Portfolyo oluşturma zamanı!",
+    "disclaimer": "Yol haritaları bir rehberdir, garanti değil. Sertifikalar örnektir: güncel şartları onları veren kuruluşlardan kontrol et.",
+    "resumeTitle": "CV yardımcısı",
+    "resumeText": "Bitirdiğin ünitelerden madde fikirleri. Senin gibi duyulmaları için düzenle, sonra CV'ne kopyala.",
+    "resumeEmpty": "Bir üniteyi tamamen bitir; CV'n için madde fikirleri burada görünecek.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı!"
+  },
+  "lessonScene": {
+    "steps": "Bu dersteki yolun",
+    "state": {
+      "done": "Adım {n}: tamam",
+      "wrong": "Adım {n}: kaçırıldı, geri gelecek",
+      "current": "Adım {n}: şimdi",
+      "todo": "Adım {n}: sırada"
+    },
+    "words": "Bilinmesi gereken kelimeler",
+    "sidebar": "Bu ders hakkında",
+    "right": "doğru",
+    "combo": "arka arkaya",
+    "best": "en iyi seri",
+    "newIdea": "Yeni fikir",
+    "questionOf": "Soru {n} / {total}",
+    "practiceTitle": "Alıştırma oturumu",
+    "practiceGoal": "Öğrendiklerini taze tut. Her doğru cevap biraz daha kalıcı hale getirir.",
+    "testOutTitle": "Sınavla geç: {unit}",
+    "niceWork": "Güzel iş! Nedenini oku, sonra devam et.",
+    "onFire": "Arka arkaya {n}! Alev aldın.",
+    "keepGoing": "Dert etme, hatalarla öğreniriz. Bu soru sonunda tekrar gelecek.",
+    "streakTip": "Arka arkaya {n} doğru. Devam ettirebilir misin?",
+    "tips": {
+      "info": "Yeni bir fikir! Sakince oku, daha fazlasını öğrenmek için bir kelimeye dokun, sonra Devam'a bas.",
+      "mc": "Seçmeden önce her seçeneği oku. Zor olanlar neredeyse doğru görünür.",
+      "fill": "Boşluğa en iyi hangi kelime uyar? Cümleyi sesli söylemeyi dene.",
+      "tf": "Her zaman doğru mu? Doğru olmayacağı bir örnek düşün.",
+      "scenario": "Bunun gerçekten başına geldiğini hayal et. Dikkatli biri ne yapardı?",
+      "build": "Kutucuklara doğru sırayla dokun. Geri almak için yerleştirdiğin kutucuğa dokun.",
+      "order": "Adımları ilkinden sonuncusuna doğru sırala.",
+      "inspect": "Şüpheli görünen her şeye dokun. Birden fazla olabilir!",
+      "spot": "Satır satır oku ve tehlikeli görünen her birine dokun.",
+      "match": "Soldaki bir kelimeye, sonra sağdaki eşine dokun."
+    },
+    "retry": "İkinci deneme",
+    "forYou": {
+      "home": "Evde senin için bir örnek",
+      "work": "İşte senin için bir örnek",
+      "school": "Okulda senin için bir örnek"
+    }
+  },
+  "puzzles": {
+    "intro": "Soru havuzundan, satranç bulmacaları gibi senin seviyene göre seçilen sorular. Birini çözersen puanın artar; kaçırırsan biraz düşer.",
+    "short": "Seviyene uygun, puanlı sorular. Senin puanın: {n}",
+    "open": "Aç",
+    "yourRating": "Bulmaca puanın",
+    "stats": "{played} oynandı • {solved} çözüldü • en iyi seri {best}",
+    "playMixed": "Karışık bulmaca oyna",
+    "recent": "Son puan değişimlerin",
+    "rushTitle": "Bulmaca Yarışı",
+    "rushText": "{minutes} dakikada çözebildiğin kadar bulmaca. Her seferinde zorlaşır. 3 hata ve biter.",
+    "rushRules": "{minutes} dakikan ve {strikes} canın var. Çözülen her bulmaca bir sonrakini zorlaştırır. Hazır mısın?",
+    "rushBest": "En iyi skor: {n}",
+    "rushStart": "Yarışı başlat",
+    "rushScore": "{n} tane çözdün!",
+    "seeScore": "Skorumu gör",
+    "livesLeft": "{n} can kaldı",
+    "topicRating": "Puan {n}",
+    "unrated": "Henüz oynanmadı",
+    "mixed": "Karışık bulmacalar",
+    "puzzleRating": "Bulmaca {n}",
+    "sessionLine": "Bu oturum: {total} bulmacadan {solved} çözüldü. Her bulmaca senin seviyene göre seçilir.",
+    "next": "Sonraki bulmaca",
+    "finish": "Bitir",
+    "emptyTitle": "Burada bulmaca yok",
+    "emptyText": "Bu konuda henüz yayınlanmış soru yok. Bir yönetici soru havuzuna ekleyebilir.",
+    "howItWorks": "Puanlar nasıl çalışır: herkes {start} ile başlar. Her sorunun da bir zorluk puanı vardır. Daha zor bir soruyu çözmek daha çok puan kazandırır; kolay bir soruyu kaçırmak daha çok kaybettirir. Bu, satranç puanlarında kullanılan Elo sistemidir."
+  },
+  "admin": {
+    "title": "Yönetim paneli",
+    "backToSite": "Web sitesine dön",
+    "lock": "Yönetim panelini kilitle",
+    "open": "Aç",
+    "saved": "Kaydedildi!",
+    "sections": {
+      "overview": "Genel bakış",
+      "pages": "Sayfalar ve bölümler",
+      "units": "Üniteler",
+      "pool": "Soru havuzu",
+      "texts": "Metinler",
+      "rules": "Kurallar",
+      "announce": "Duyuru",
+      "reports": "Bildirimler",
+      "stats": "İstatistikler",
+      "backup": "Yedek ve PIN"
+    },
+    "pin": {
+      "title": "Yönetim paneli",
+      "text": "Devam etmek için yönetici PIN'ini gir.",
+      "createTitle": "Bir yönetici PIN'i oluştur",
+      "createText": "Bu tarayıcıda yönetim paneline ilk ziyaretin. En az 4 karakterlik bir PIN seç.",
+      "label": "PIN",
+      "repeat": "PIN'i tekrarla",
+      "create": "PIN oluştur",
+      "unlock": "Kilidi aç",
+      "tooShort": "En az 4 karakter kullan.",
+      "noMatch": "İki PIN farklı.",
+      "wrong": "Yanlış PIN.",
+      "note": "Sunucu olmadığı için bu PIN sadece meraklı ziyaretçileri dışarıda tutar. Bu tarayıcıda SHA-256 hash'i olarak saklanır."
+    },
+    "overview": {
+      "units": "Üniteler",
+      "hidden": "gizli",
+      "lessons": "Yoldaki adımlar",
+      "custom": "Kendi soruların",
+      "edited": "Düzenlenen sorular",
+      "hiddenPages": "Gizli sayfalar",
+      "parts": "bölüm gizli",
+      "reports": "Açık bildirimler",
+      "total": "toplam",
+      "howTitle": "Yönetim paneli nasıl çalışır",
+      "how1": "Her değişiklik hemen bu tarayıcıya kaydedilir ve bu tarayıcıyı kullanan herkes için web sitesinde anında görünür.",
+      "how2": "Değişikliklerini her ziyaretçi için varsayılan yapmak üzere \"Yedek ve PIN\"e git, ayarları dışa aktar ve dosyayı projeye app/src/admin/defaults.json olarak koy. Web sitesinin bir sonraki derlemesi onu kullanır."
+    },
+    "pages": {
+      "intro": "Bütün bir sayfayı kapat (menüden kaybolur ve adresi ziyaretçileri Öğren'e gönderir) ya da bir sayfanın tek tek bölümlerini aç ve kapat.",
+      "allOn": "Her şeyi tekrar aç",
+      "pageSwitch": "{page} sayfasını göster",
+      "locked": "Bu sayfa her zaman açık: uygulamanın ona ihtiyacı var.",
+      "names": {
+        "learn": "Öğren",
+        "practice": "Pratik Merkezi",
+        "puzzles": "Bulmacalar",
+        "labs": "Uygulamalı Laboratuvarlar",
+        "threat": "Haftanın Tehdidi",
+        "ctf": "Mini-CTF",
+        "careers": "Kariyer Yol Haritaları",
+        "cheatsheets": "Kopya Kâğıtları",
+        "leagues": "Ligler ve Görevler",
+        "shop": "Mücevher Dükkanı",
+        "profile": "Profil",
+        "glossary": "Sözlük",
+        "settings": "Ayarlar",
+        "layout": "Menüler ve yan paneller (her sayfa)",
+        "lesson": "Ders ekranı",
+        "portfolio": "Portfolyo"
+      }
+    },
+    "parts": {
+      "learn": {
+        "announcement": "Duyuru bandı",
+        "todayPlan": "Bugünün planı",
+        "trackCard": "Yol seçici",
+        "pathMascot": "Mevcut dersin yanında Byte",
+        "whatsNew": "\"Yenilikler\" penceresi",
+        "streakRisk": "Seri uyarısı",
+        "event": "Aylık etkinlik kartı"
+      },
+      "practice": {
+        "due": "Tekrar zamanı gelenler",
+        "mistakes": "Hataların",
+        "review": "Hızlı tekrar",
+        "weak": "Zayıf nokta",
+        "puzzles": "Bulmaca kartı",
+        "exam": "Deneme sınavı",
+        "phishGame": "Oltalama mı, Gerçek mi oyunu",
+        "shieldTip": "Kalkan ipucu",
+        "generated": "Taze alıştırmalar"
+      },
+      "puzzles": {
+        "rated": "Puanlı bulmacalar",
+        "rush": "Bulmaca Yarışı",
+        "topics": "Konu listesi"
+      },
+      "labs": {
+        "pathLabs": "Öğrenme yolundaki lablar",
+        "extra_packets": "Ek lab: Paket Dedektifi",
+        "extra_cloud": "Ek lab: Bulut yanlış yapılandırması",
+        "extra_code": "Ek lab: Kod incelemesi"
+      },
+      "ctf": {
+        "toolbox": "Araç kutusu",
+        "c_base64": "Görev: \"şifreli\" not",
+        "c_caesar": "Görev: Julius'un kartpostalı",
+        "c_source": "Görev: Çok yakında",
+        "c_metadata": "Görev: Tatil fotoğrafı",
+        "c_osint": "Görev: Güvenlik sorusu",
+        "c_hash": "Görev: Sızan parola hash'i"
+      },
+      "careers": {
+        "soc": "SOC Analisti",
+        "pentester": "Sızma Testi Uzmanı",
+        "cloud": "Bulut Güvenliği Mühendisi",
+        "appsec": "Uygulama Güvenliği Mühendisi",
+        "grc": "Yönetişim, Risk ve Uyum (GRC) ve Gizlilik Analisti",
+        "forensics": "Dijital Adli Bilişim Analisti",
+        "interview": "Deneme mülakatı",
+        "resume": "CV yardımcısı"
+      },
+      "cheatsheets": {
+        "everyday": "Günlük güvenlik kontrol listesi",
+        "linux": "Linux komutları",
+        "ports": "Yaygın portlar",
+        "owasp": "OWASP Top 10",
+        "incident": "Olay müdahalesi"
+      },
+      "leagues": {
+        "league": "Bu haftanın ligi",
+        "quests": "Günlük görevler",
+        "weekly": "Haftalık görevler"
+      },
+      "shop": {
+        "refill": "Kalkan yenileme",
+        "freeze": "Seri dondurma",
+        "wardrobe": "Byte'ın gardırobu",
+        "repair": "Seri onarımı"
+      },
+      "profile": {
+        "stats": "İstatistikler",
+        "calendar": "Seri takvimi",
+        "week": "Bu hafta XP",
+        "score": "Güvenlik Puanı",
+        "skills": "Beceri grafiği",
+        "badges": "Rozetler",
+        "certificates": "Sertifikalar",
+        "demo": "Geliştirici seçenekleri (demo modu)",
+        "reset": "Sıfırlama düğmesi"
+      },
+      "layout": {
+        "headerStats": "Üst çubuktaki istatistikler (telefonlar)",
+        "language": "Dil seçici",
+        "theme": "Açık / koyu düğmesi",
+        "install": "Yükleme düğmesi",
+        "rail": "Sağ panel (büyük ekranlar)",
+        "railQuests": "Sağ panel: görevler",
+        "railLeague": "Sağ panel: lig",
+        "sidebarTip": "Sol menü: Byte'ın ipucu",
+        "notifications": "Bildirim zili"
+      },
+      "lesson": {
+        "coach": "Byte'ın koçluk ipuçları",
+        "stepDots": "Adım noktaları",
+        "sidebar": "Yan panel (büyük ekranlar)",
+        "wordChips": "Bilinmesi gereken kelimeler",
+        "hints": "İpucu düğmesi",
+        "report": "Sorun bildir"
+      }
+    },
+    "units": {
+      "intro": "Gizlenen bir ünite öğrenme yolundan, lablardan ve bulmacalardan kaybolur ve kendinden sonraki üniteleri artık engellemez.",
+      "steps": "{n} adım • {stage}",
+      "questions": "Sorular"
+    },
+    "texts": {
+      "intro": "Web sitesindeki herhangi bir metni değiştir. Bir kelime veya anahtar ara, yeni metni yaz ve kaydetmek için kutunun dışına tıkla. Orijinale dönmek için kutuyu boş bırak.",
+      "search": "Metinlerde ara, ör. \"Labı başlat\" veya nav.learn",
+      "language": "Dil",
+      "allLanguages": "Bütün diller",
+      "onlyChanged": "Sadece değişenler ({n})",
+      "placeholder": "Yeni metin (boş = orijinal)",
+      "newText": "{key} için yeni metin",
+      "undo": "Geri al",
+      "more": "Sadece ilk 60 sonuç gösteriliyor. Daha özel bir şey ara."
+    },
+    "rules": {
+      "intro": "Öğrenme kuralları. Kaydetmek sayfayı yeniler, böylece uygulamanın her parçası yeni değerleri kullanır.",
+      "default": "Varsayılan: {n}",
+      "save": "Kaydet ve yenile",
+      "defaults": "Varsayılanlara dön",
+      "names": {
+        "maxShields": "Günlük kalkan",
+        "checkpointPass": "Ünite sınavı geçme notu (%)",
+        "unitChestGems": "Ünite sandığındaki mücevher",
+        "practiceSize": "Alıştırma başına soru",
+        "examSize": "Deneme sınavındaki soru",
+        "examMinutes": "Sınav süresi (dakika)",
+        "puzzleStart": "Başlangıç bulmaca puanı",
+        "puzzleK": "Bulmaca puanı hızı (K)",
+        "rushSeconds": "Bulmaca Yarışı süresi (saniye)"
+      }
+    },
+    "announce": {
+      "intro": "Öğren sayfasının üstünde kısa bir mesaj, örneğin bir yarışma tarihi veya yeni içerik. Kaldırmak için boş bırak.",
+      "text": "Duyuru metni",
+      "placeholder": "ör. Bu hafta yeni: Bulut labı!",
+      "tone": "Renk",
+      "tones": {
+        "info": "Bilgi (mavi)",
+        "success": "İyi haber (yeşil)",
+        "warning": "Önemli (kehribar)"
+      },
+      "save": "Duyuruyu kaydet"
+    },
+    "reports": {
+      "none": "Henüz bildirim yok. Öğrenciler cevapladıktan sonra \"Sorun bildir\" ile bir soruyu bildirebilir.",
+      "open": "Soru havuzunda aç",
+      "resolve": "Düzeltildi olarak işaretle",
+      "reopen": "Tekrar aç",
+      "delete": "Sil"
+    },
+    "stats": {
+      "intro": "Sunucu olmadığı için istatistikler sadece bu cihazdaki öğrenciden gelir. Yine de hangi konuların ve soruların en zor olduğunu gösterir.",
+      "perUnit": "Ünite başına ilk cevap doğruluğu",
+      "hardest": "En zor sorular (aralıklı tekrar)",
+      "ease": "kolaylık {n}",
+      "noData": "Henüz cevap yok."
+    },
+    "backup": {
+      "exportTitle": "Ayarları dışa aktar",
+      "exportText": "Burada değiştirdiğin her şeyi (sayfalar, metinler, kurallar, sorular) defaults.json olarak indirir. Bu dosyayı app/src/admin/ klasörüne koyarak her ziyaretçi için web sitesinin varsayılanı yap. PIN asla dışa aktarılmaz.",
+      "export": "defaults.json indir",
+      "importTitle": "Ayarları içe aktar",
+      "imported": "Ayarlar içe aktarıldı.",
+      "badFile": "Bu dosya okunamadı.",
+      "dangerTitle": "PIN ve sıfırlama",
+      "changePin": "PIN'i değiştir",
+      "reset": "Bütün yönetici ayarlarını sıfırla",
+      "resetConfirm": "Bu tarayıcıdaki her yönetici değişikliği (sayfalar, metinler, kurallar, soruların) silinsin mi? Bu geri alınamaz."
+    },
+    "pool": {
+      "intro": "Her konunun her sorusu. Her birinin Bulmacalar'da kullanılan bir zorluk puanı var. Öğrencilere sadece yayınlanmış sorular ulaşır: taslaklar ve devre dışı olanlar derslerin, tekrarların, ünite sınavlarının ve bulmacaların dışında kalır.",
+      "topics": "Konular",
+      "search": "Sorularda veya kimliklerde ara",
+      "type": "Tür",
+      "allTypes": "Bütün türler",
+      "status": "Durum",
+      "statusOf": "{id} durumu",
+      "allStatuses": "Bütün durumlar",
+      "sort": "Sırala",
+      "sortOrder": "Ders sırası",
+      "sortEasy": "Önce en kolay",
+      "sortHard": "Önce en zor",
+      "add": "Yeni soru",
+      "export": "Konuyu dışa aktar",
+      "import": "İçe aktar",
+      "imported": "{n} soru taslak olarak içe aktarıldı.",
+      "showing": "{total} sorudan {n} gösteriliyor",
+      "rating": "Puan",
+      "custom": "senin sorun",
+      "edited": "düzenlendi",
+      "edit": "{id} sorusunu düzenle",
+      "delete": "{id} sorusunu sil",
+      "deleteConfirm": "Bu soru silinsin mi?",
+      "newTitle": "Yeni soru",
+      "editTitle": "{id} sorusunu düzenle",
+      "close": "Kapat",
+      "save": "Soruyu kaydet",
+      "restore": "Orijinal metni geri yükle",
+      "preview": "Canlı önizleme",
+      "previewWaiting": "Önizlemeyi görmek için soruyu doldur.",
+      "noPreview": "Eşleştirme soruları dersin kendisinde önizlenir.",
+      "json": "Soru (JSON)",
+      "badJson": "Bu henüz geçerli bir JSON değil.",
+      "markRight": "{n}. seçenek doğru cevap",
+      "option": "Seçenek {n}",
+      "addOption": "Seçenek ekle",
+      "removeOption": "Bu seçeneği kaldır",
+      "types": {
+        "mc": "Seçmeli",
+        "tf": "Doğru/yanlış",
+        "fill": "Boşluk doldurma",
+        "scenario": "Senaryo",
+        "match": "Eşleştirme",
+        "build": "Oluşturma",
+        "order": "Sıralama",
+        "inspect": "İnceleme",
+        "spot": "Satır bulma"
+      },
+      "statuses": {
+        "published": "Yayında",
+        "draft": "Taslak",
+        "disabled": "Devre dışı"
+      },
+      "fields": {
+        "question": "Soru",
+        "statement": "İfade",
+        "sentence": "Cümle (boşluk için ___ yaz)",
+        "story": "Hikâye",
+        "options": "Seçenekler (doğru olanı seç)",
+        "answer": "Doğru cevap",
+        "choices": "Seçimler (doğru olanı seç)",
+        "choiceText": "Öğrencinin yaptığı",
+        "outcome": "Sonra ne olur (cevaptan sonra gösterilir)",
+        "explain": "Açıklama (cevaptan sonra gösterilir)",
+        "hint": "İpucu (isteğe bağlı)"
+      },
+      "errors": {
+        "needQuestion": "Soruyu yaz.",
+        "needOptions": "En az 2 seçenek ekle.",
+        "needAnswer": "Doğru cevabı seç.",
+        "needGap": "Cümlede bir boşluk olmalı: ___",
+        "needStatement": "İfadeyi yaz.",
+        "needStory": "Hikâyeyi ve soruyu yaz.",
+        "needOneCorrect": "Tam olarak bir seçim doğru olmalı.",
+        "needPairs": "En az 2 eş ekle.",
+        "needTokens": "En az 2 parça ekle.",
+        "needItems": "En az 2 adım ekle.",
+        "needParts": "En az bir bölüm şüpheli olmalı (bad: true).",
+        "needLines": "Satırları ekle ve kötü olanları işaretle.",
+        "badType": "Bilinmeyen soru türü."
+      }
+    }
+  },
+  "streakRisk": {
+    "early": "{n} günlük serin bugünün dersini bekliyor.",
+    "late": "{n} günlük serin gece yarısı bitiyor! Hızlı bir ders onu kurtarır.",
+    "freeze": "(Her ihtimale karşı {n} seri dondurma hazır.)"
+  },
+  "events": {
+    "label": "Aylık etkinlik",
+    "daysLeft": "{n} gün kaldı",
+    "progress": "{xp} / {goal} XP",
+    "won": "Etkinlik rozeti kazanıldı: {badge}!",
+    "scamSeason2026": {
+      "title": "Tatil Dolandırıcılık Sezonu",
+      "text": "Dolandırıcılıklar tatillerden önce zirve yapar: sahte kargolar, sahte mağazalar, sahte bağış kampanyaları. Sınırlı süreli bir rozet kazanmak için 31 Aralık'tan önce {goal} XP kazan."
+    },
+    "passwordMonth2027": {
+      "title": "Parola Ayı",
+      "text": "Yıla güçlü hesaplarla başla. Parola Ayı rozetini kazanmak için ocakta {goal} XP kazan."
+    },
+    "phishingFeb2027": {
+      "title": "Oltalama Şubatı",
+      "text": "Dolandırıcılık radarını keskinleştir. Oltalama Şubatı rozetini kazanmak için şubatta {goal} XP kazan."
+    }
+  },
+  "whatsNew": {
+    "title": "Yenilikler",
+    "version": "{version} güncellemesi",
+    "close": "Kapat",
+    "ok": "Anladım!",
+    "tryPuzzles": "Yeni Bulmacaları dene",
+    "items": {
+      "lessons": {
+        "title": "Daha canlı dersler:",
+        "text": "resimli kartlar, bilinmesi gereken kelimeler, sana koçluk yapan Byte ve ne kadar ilerlediğini gösteren noktalar."
+      },
+      "look": {
+        "title": "Yeni görünüm:",
+        "text": "her ünitenin kendi rengi ve simgesi var, yol daha sade."
+      },
+      "puzzles": {
+        "title": "Bulmacalar:",
+        "text": "satranç bulmacaları gibi seviyene uygun puanlı sorular, ayrıca Bulmaca Yarışı."
+      },
+      "weekly": {
+        "title": "Haftalık görevler:",
+        "text": "her hafta daha büyük hedefler ve daha büyük mücevher ödülleri."
+      },
+      "repair": {
+        "title": "Seri onarımı:",
+        "text": "bir gün mü kaçırdın? 2 gün içinde dükkândan serini geri al."
+      },
+      "event": {
+        "title": "Aylık etkinlikler:",
+        "text": "sınırlı süreli bir rozet kazanmak için etkinlik boyunca XP kazan."
+      },
+      "labsMode": {
+        "title": "Lablar için meydan okuma modu:",
+        "text": "ipucu yok, ek XP var."
+      },
+      "careers": {
+        "title": "Kariyer araçları:",
+        "text": "deneme mülakatı alıştırması ve bir CV yardımcısı."
+      },
+      "mastery": {
+        "title": "Ustalık:",
+        "text": "profilin artık hangi ünitelerde ustalaştığını gösteriyor."
+      },
+      "admin": {
+        "title": "Öğretmenler ve ekip için:",
+        "text": "sayfaları, metinleri ve soru havuzunu yönetmek için bir yönetim paneli."
+      }
+    }
+  },
+  "interview": {
+    "title": "Deneme mülakatı",
+    "short": "İyi bir cevabın ana noktalarıyla birlikte 8 gerçek mülakat sorusu.",
+    "start": "Alıştırma yap",
+    "intro": "Cevabını sesli söyle ya da yaz, sonra iyi bir cevabın içermesi gereken ana noktalarla karşılaştır.",
+    "count": "Soru {n} / {total}",
+    "kinds": {
+      "behavioural": "Seninle ilgili",
+      "technical": "Teknik"
+    },
+    "yourAnswer": "Cevabın (isteğe bağlı)",
+    "placeholder": "Cevabını buraya yaz ya da sesli söyle…",
+    "show": "Ana noktaları göster",
+    "keyPoints": "İyi bir cevap şunları içerir…",
+    "covered": "{total} noktadan {n} tanesine değindin",
+    "next": "Sonraki soru",
+    "doneTitle": "Ana noktaların %{n}'ine değindin",
+    "doneText": "Birkaç gün sonra tekrar çalış. Cevapları sesli söylemek gerçek mülakatları çok kolaylaştırır.",
+    "back": "Kariyer Yol Haritaları'na dön",
+    "privacy": "Cevapların bu sayfada kalır; kaydedilmez ve hiçbir yere gönderilmez."
+  },
+  "malwareLab": {
+    "title": "Zararlı yazılım ön incelemesi",
+    "mission": "Bu ek dosya ne?",
+    "goal": "Muhasebe e-postayla Invoice_2026-11.pdf.exe dosyasını aldı. Dosya ayrıntılarına, içe aktardığı fonksiyonlara ve metin dizelerine bak ve analist sorularını cevapla. Hiçbir şey çalıştırılmaz.",
+    "rules": "Zararsızlaştırılmış ve uydurma: dosya yok ve bağlantılar hxxp ve [.] olarak yazıldı. Gerçek örnekler sadece izole, onaylı lablarda incelenir.",
+    "viewer": "Örnek görüntüleyici",
+    "defanged": "Zararsızlaştırıldı",
+    "tabs": {
+      "file": "Dosya ayrıntıları",
+      "imports": "İçe aktarılanlar",
+      "strings": "Metin dizeleri"
+    },
+    "fields": {
+      "name": "Ad",
+      "size": "Boyut",
+      "type": "Gerçek tür",
+      "sha256": "SHA-256",
+      "compiled": "Derlenme",
+      "signed": "İmza",
+      "packer": "Paketleme"
+    },
+    "importsHelp": "Bu programın istediği Windows fonksiyonları. İpucu için bir satırın üzerine gel veya dokun.",
+    "function": "Fonksiyon",
+    "library": "Kütüphane",
+    "importNotes": {
+      "keyboard": "Klavyeyi okur veya izler",
+      "registry": "Windows kayıt defterine yazar",
+      "network": "İnternetle konuşur",
+      "files": "Dosya oluşturur veya açar",
+      "normal": "Birçok programda yaygın"
+    },
+    "search": "Dizelerde ara, ör. http veya Run",
+    "answers": {
+      "pdf": "Bir PDF fatura",
+      "exe": "PDF gibi görünen bir Windows programı",
+      "image": "Bir resim",
+      "keylogger": "Tuş vuruşlarını kaydedip dışarı gönderiyor (tuş kaydedici)",
+      "viewer": "Sadece bir fatura gösteriyor",
+      "cleaner": "Bilgisayarı hızlandırıyor",
+      "run": "Kendini kayıt defterindeki Run anahtarına ekliyor, böylece Windows'la birlikte başlıyor",
+      "none": "Kalıcı olmaya çalışmıyor",
+      "wallpaper": "Duvar kâğıdını değiştiriyor",
+      "iocs": "SHA-256 hash'i ve C2 alan adı (ihlal göstergeleri)",
+      "file": "Dosyanın kendisi, herkese e-postayla",
+      "nothing": "Hiçbir şey: gizli tut"
+    },
+    "questions": {
+      "type": {
+        "q": "Bu gerçekte ne tür bir dosya?",
+        "tip": "Tam ada ve Gerçek tür alanına bak.",
+        "why": ".pdf.exe çift uzantısı bir programı belge adının arkasına saklıyor."
+      },
+      "purpose": {
+        "q": "Büyük ihtimalle ne yapıyor?",
+        "tip": "İçe aktarılanlara bak ve dizelerde log veya klavye kelimelerini ara.",
+        "why": "GetAsyncKeyState, bir tuş kayıt dosyası ve [ENTER]/[BACKSPACE] işaretleri bir tuş kaydediciyi gösteriyor."
+      },
+      "persist": {
+        "q": "Yeniden başlatmadan nasıl sağ çıkıyor?",
+        "tip": "Dizelerde Run ara.",
+        "why": "...\\CurrentVersion\\Run'a yazmak, Windows'un onu her girişte başlatmasını sağlar."
+      },
+      "ioc": {
+        "q": "Güvenlik duvarında hangi göstergeyi engellemelisin?",
+        "tip": "Dizelerde http ara.",
+        "why": "update-check.cdn-sync.test, çalınan tuş vuruşlarını yüklediği yer (C2 sunucusu)."
+      },
+      "share": {
+        "q": "Diğer savunucularla ne paylaşırsın?",
+        "tip": "Zararlı yazılımı yaymadan, başkalarının onu tespit etmesine yardım edeni paylaş.",
+        "why": "Hash'ler ve alan adları başkalarının onu engellemesini sağlar; dosyanın kendisi labda kalır."
+      }
+    },
+    "doneTitle": "Ön inceleme tamam!",
+    "doneText": "Sadece statik analizle gizlenmiş bir tuş kaydediciyi, nasıl saklandığını ve veriyi nereye gönderdiğini buldun."
+  },
+  "rolesLab": {
+    "title": "Proje: Rolleri tasarla",
+    "mission": "Herkes yönetici",
+    "goal": "Brightleaf on çalışanının hepsine tam yönetici yetkisi vermiş. Her kişiye, işini hâlâ karşılayan en küçük rolü ver (en az yetki).",
+    "rules": "Uydurma bir şirket. Gerçek hayatta erişimi değiştirmeden önce her kişinin yöneticisiyle kontrol et.",
+    "rolesTitle": "Roller ve neleri açtıkları",
+    "roles": {
+      "admin": "Yönetici",
+      "finance": "Finans",
+      "hr": "İK",
+      "sales": "Satış",
+      "web": "Web",
+      "staff": "Personel"
+    },
+    "resources": {
+      "email": "e-posta",
+      "customers": "müşteri listesi",
+      "accounting": "muhasebe",
+      "payroll": "bordro",
+      "website": "web sitesi",
+      "servers": "sunucular"
+    },
+    "adminCount": "Şu an yönetici sayısı: {n} (hedef 1)",
+    "people": "Kişiler",
+    "roleFor": "{name} için rol",
+    "result": {
+      "missing": "Eksik erişim: bu kişi işini yapamaz.",
+      "tooMuch": "Fazla erişim: işin gerektirdiğinden fazla."
+    },
+    "people_": {
+      "sam": {
+        "name": "Sam",
+        "job": "BT yöneticisi: sunuculara ve bütün sistemlere bakar"
+      },
+      "lea": {
+        "name": "Lea",
+        "job": "Muhasebeci: muhasebe sisteminde çalışır"
+      },
+      "omar": {
+        "name": "Omar",
+        "job": "İK görevlisi: bordroyu hazırlar"
+      },
+      "ines": {
+        "name": "Ines",
+        "job": "Satış: müşterileri arar"
+      },
+      "tom": {
+        "name": "Tom",
+        "job": "Satış: müşterileri ziyaret eder"
+      },
+      "yara": {
+        "name": "Yara",
+        "job": "Web tasarımcısı: web sitesini günceller"
+      },
+      "ben": {
+        "name": "Ben",
+        "job": "Dükkânda fırıncı: sadece e-postaya ihtiyacı var"
+      },
+      "mia": {
+        "name": "Mia",
+        "job": "Satış stajyeri: müşteri listesini okur"
+      },
+      "leo": {
+        "name": "Leo",
+        "job": "Teslimat şoförü: sadece e-postaya ihtiyacı var"
+      },
+      "nora": {
+        "name": "Nora",
+        "job": "Müdür: muhasebede ödemeleri onaylar (ve \"patron benim\" diye yönetici yetkisi istiyor)"
+      }
+    },
+    "doneTitle": "En az yetki sağlandı!",
+    "doneText": "Bir yönetici var ve diğer herkes işinin tam olarak gerektirdiğine sahip. Çalınan bir hesap artık çok daha az zarar verir."
+  },
+  "reportLab": {
+    "title": "Bitirme raporu",
+    "mission": "Brightleaf olay raporunu yaz",
+    "goal": "Raporu bir müdahale uzmanı gibi doldur. Bir değerlendirme ölçeği en fazla 10 puan verir; geçmek için {pass} gerekiyor. Geliştirip tekrar değerlendirebilirsin.",
+    "pickOne": "(birini seç)",
+    "pickAll": "(uyanların hepsini seç)",
+    "words": "{n} kelime (en az {min})",
+    "grade": "Raporumu değerlendir",
+    "print": "Yazdır",
+    "passed": "{n}/10 ile geçtin!",
+    "notYet": "{n}/10: {pass} gerekiyor. Geri bildirimi oku ve tekrar dene.",
+    "summaryTitle": "6. Özet",
+    "summaryHelp": "Kendi kelimelerinle: ne oldu, ne zaman, kimler etkilendi ve ne yapıldı. En az {n} kelime.",
+    "summaryFeedback": "Ne, ne zaman, kim ve müdahaleyi anlatan en az {n} kelime yaz.",
+    "reflectionTitle": "7. Değerlendirme",
+    "reflectionHelp": "Bir dahaki sefere neyi farklı yapardın ya da ne öğrendin? En az {n} kelime.",
+    "reflectionFeedback": "Ne öğrendiğin hakkında en az {n} kelime yaz.",
+    "sections": {
+      "what": {
+        "title": "Ne oldu?",
+        "feedback": "Oltalama e-postasına, giriş kayıtlarına ve sahte banka bilgilerine tekrar bak.",
+        "options": {
+          "bec": "İş e-postası ele geçirme: oltalamayla çalınan bir parola, saldırganın Lena'nın posta kutusundan sahte banka bilgileri göndermesini sağladı",
+          "ransomware": "Fidye yazılımı fırının dosyalarını şifreledi",
+          "laptop": "Lena dizüstü bilgisayarını kaybetti"
+        }
+      },
+      "affected": {
+        "title": "Kim veya ne etkilendi?",
+        "feedback": "İki taraf etkilendi; web sitesi ve diğer parolalar etkilenmedi.",
+        "options": {
+          "lena": "Lena'nın posta kutusu",
+          "supplier": "4.800 euro ödeyen tedarikçi",
+          "website": "Fırının web sitesi",
+          "allStaff": "Bütün personel parolaları"
+        }
+      },
+      "cause": {
+        "title": "Asıl neden neydi?",
+        "feedback": "Saldırgan neden sadece bir parolayla giriş yapabildi?",
+        "options": {
+          "phishNoMfa": "Lena parolasını bir oltalama sayfasına girdi ve hesabında MFA yoktu",
+          "wifi": "Zayıf bir Wi-Fi parolası",
+          "printer": "Güncellenmemiş bir yazıcı"
+        }
+      },
+      "actions": {
+        "title": "Hangi adımlar atıldı?",
+        "feedback": "İncelemedeki sınırlama adımlarını seç, zararlı olanları değil.",
+        "options": {
+          "reset": "Lena'nın parolası sıfırlandı ve bütün oturumları kapatıldı",
+          "rule": "Gizli gelen kutusu kuralı kaldırıldı",
+          "block": "Oltalama alan adı engellendi",
+          "bank": "Ödeme için bankayla ve polisle iletişime geçildi",
+          "wipe": "Şirketteki bütün bilgisayarlar silindi",
+          "logs": "Kayıtlar silindi"
+        }
+      },
+      "improve": {
+        "title": "Ne değişmeli?",
+        "feedback": "Bu saldırının tekrar işe yaramasını engelleyecek iyileştirmeleri seç.",
+        "options": {
+          "mfa": "Her hesapta MFA",
+          "training": "Oltalama farkındalık eğitimi ve kolay bir bildirme düğmesi",
+          "callback": "Bir kural: banka bilgisi değişiklikleri her zaman telefonla doğrulanır",
+          "newEmail": "Lena'ya yeni bir e-posta adresi ver"
+        }
+      }
+    }
+  },
+  "gen": {
+    "title": "Taze alıştırmalar",
+    "short": "Her seferinde şablonlardan yapılan yeni sorular: adresler, parolalar, portlar ve mesajlar.",
+    "start": "Alıştırmaya başla",
+    "domain": {
+      "q": "{url} adresini gerçekte kim kontrol ediyor?",
+      "explain": "Kayıtlı alan adı {owner}: adresi ilk tek eğik çizgiden geriye doğru oku."
+    },
+    "strongest": {
+      "q": "Hangi parola en güçlü?",
+      "explain": "{pass} bir parola cümlesi: uzun, rastgele kelimeler. Adlar, yıllar ve yaygın kelimeler ilk önce tahmin edilir."
+    },
+    "port": {
+      "q": "Hangi servis normalde {port} portunu kullanır?",
+      "explain": "{port} portu {service} içindir."
+    },
+    "message": {
+      "statement": "Bu mesaj bir oltalama: \"{text}\"",
+      "phish": "{brand}: hesabın kilitlendi. Bilgilerini {hours} saat içinde {link} adresinde onayla",
+      "legit": "{brand}: aylık hesap özetin hazır. Görmek için {brand} uygulamasını aç. Senden asla parolanı istemeyiz.",
+      "whyPhish": "Bir son tarih ve taklit bir alan adına bağlantı: klasik oltalama.",
+      "whyLegit": "Bağlantı yok, son tarih yok ve seni resmî uygulamaya yönlendiriyor."
+    }
+  },
+  "portfolio": {
+    "intro": "Bitirdiğin labları yaz: hedef neydi, ne yaptın, ne buldun ve nasıl savunulur. CV ya da mülakat için harika.",
+    "empty": "Önce bir lab bitir, sonra burada yaz.",
+    "count": "{total} labdan {n} tanesi yazıldı",
+    "export": "Markdown olarak indir",
+    "written": "Yazıldı",
+    "notYet": "Henüz yazılmadı",
+    "private": "Özel: sadece bu tarayıcıda kaydedilir. Dışa aktarmadıkça hiçbir şey paylaşılmaz.",
+    "fileTitle": "Lab yazılarım",
+    "fields": {
+      "goal": "Hedef",
+      "did": "Ne yaptım",
+      "found": "Ne buldum",
+      "defend": "Nasıl tespit edilir ve savunulur"
+    },
+    "hints": {
+      "goal": "ör. Saldırganın posta kutusuna nasıl girdiğini bul.",
+      "did": "ör. Giriş kayıtlarını filtreledim ve IP adreslerini karşılaştırdım.",
+      "found": "ör. 23:41'de yeni bir ülkeden giriş, sonra gizli bir gelen kutusu kuralı.",
+      "defend": "ör. Her hesapta MFA ve yeni gelen kutusu kuralları için uyarılar."
+    }
+  },
+  "notify": {
+    "title": "Bildirimler ({n} yeni)",
+    "heading": "Bildirimler",
+    "empty": "Henüz bir şey yok. Rozetler, görevler ve sandıklar burada görünecek.",
+    "clear": "Hepsini temizle",
+    "badge": "Yeni rozet: {badge}",
+    "quest": "Görev tamam: {quest} (+{n} mücevher)",
+    "chest": "Ünite tamamlandı: {unit}. Bonus sandık: +{n} mücevher",
+    "event": "Etkinlik kazanıldı: {event}!",
+    "streak": "{n} günlük seri! Devam et.",
+    "repair": "Seri onarıldı: {n} gün."
+  },
+  "refresher": {
+    "title": "Yıllık tazeleme",
+    "never": "Henüz tazeleme yapılmadı.",
+    "last": "Son tazeleme {date} tarihinde geçildi.",
+    "due": "Tazeleme zamanı geldi: sertifikanı güncel tutar.",
+    "start": "10 soruluk tazelemeyi çöz",
+    "passed": "Tazeleme geçildi: %{n}",
+    "passedText": "Sertifikan bir yıl daha güncel.",
+    "failed": "%{n}: henüz geçilmedi",
+    "failedText": "%{pass} gerekiyor. Pratik Merkezi'nde tekrar et ve yeniden dene.",
+    "back": "Sertifikaya dön"
   }
 }
