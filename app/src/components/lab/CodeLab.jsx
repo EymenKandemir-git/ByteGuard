@@ -123,7 +123,7 @@ export default function CodeLab({ finish, exitTo }) {
 
         {wrongLine !== null && phase === 'line' && (
           <p className="text-sm font-semibold text-alert" role="status">
-            {t('codeLab.notThatLine')} {snippet.tip}
+            {t('codeLab.notThatLine')} {!finish.challenge && snippet.tip}
           </p>
         )}
 

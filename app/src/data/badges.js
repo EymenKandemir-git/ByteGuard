@@ -1,5 +1,6 @@
 // Badges (achievements). Each has a test that says whether it is earned,
 // given the learner's progress. Text: profile.badges.<id>.title / .text
+import { EVENTS } from './events.js'
 import { CTF_IDS } from './extras.js'
 import { TRACKS, allSteps, stepKey } from './units.js'
 
@@ -29,4 +30,8 @@ export const BADGES = [
   { id: 'firstBlood', icon: 'Flag', earned: (p) => (p.extras ?? []).some((id) => id.startsWith('ctf/')) },
   { id: 'ctfChampion', icon: 'Crown', earned: (p) => (p.extras ?? []).filter((id) => id.startsWith('ctf/')).length >= CTF_COUNT },
   { id: 'examReady', icon: 'ClipboardCheck', earned: (p) => (p.bestExam ?? 0) >= 80 },
+  { id: 'puzzler', icon: 'Puzzle', earned: (p) => (p.puzzles?.solved ?? 0) >= 25 },
+  { id: 'rating1000', icon: 'TrendingUp', earned: (p) => (p.puzzles?.ratings?.all ?? 0) >= 1000 },
+  // Limited-time badges from the monthly events
+  ...EVENTS.map((event) => ({ id: event.badge, icon: event.icon, limited: true, earned: (p) => (p.eventBadges ?? []).includes(event.id) })),
 ]

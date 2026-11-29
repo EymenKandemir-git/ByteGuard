@@ -1,9 +1,10 @@
 // /labs  every hands-on lab in the course.
-import { Check, FlaskConical, Lock, Terminal } from 'lucide-react'
+import { Check, FlaskConical, Lock, Swords, Terminal } from 'lucide-react'
 import { Link } from 'react-router'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { usePartOn } from '../admin/Part.jsx'
 import { isUnitOn } from '../admin/store.js'
+import { CHALLENGE_BONUS_XP } from '../components/lab/labMode.jsx'
 import { EXTRA_LABS } from '../data/extras.js'
 import { STEP_XP, allSteps, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
@@ -43,6 +44,9 @@ export default function LabsPage() {
                 <Link to={`/lesson/${unit.id}/${step.id}`} className={status === 'done' ? secondaryButton : primaryButton}>
                   {t(status === 'done' ? 'labs.replay' : 'labs.open')}
                 </Link>
+                <Link to={`/lesson/${unit.id}/${step.id}?mode=challenge`} className={secondaryButton} title={t('labs.challengeHint')}>
+                  <Swords className="h-4 w-4" aria-hidden="true" /> {t('labs.challenge', { n: CHALLENGE_BONUS_XP })}
+                </Link>
                 {status === 'done' && (
                   <span className="flex items-center gap-1 text-sm font-bold text-success-dark dark:text-success">
                     <Check className="h-4 w-4" aria-hidden="true" /> {t('learn.status.done')}
@@ -74,6 +78,9 @@ export default function LabsPage() {
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <Link to={`/labs/extra/${id}`} className={done ? secondaryButton : primaryButton}>
                 {t(done ? 'labs.replay' : 'labs.open')}
+              </Link>
+              <Link to={`/labs/extra/${id}?mode=challenge`} className={secondaryButton} title={t('labs.challengeHint')}>
+                <Swords className="h-4 w-4" aria-hidden="true" /> {t('labs.challenge', { n: CHALLENGE_BONUS_XP })}
               </Link>
               {done && (
                 <span className="flex items-center gap-1 text-sm font-bold text-success-dark dark:text-success">

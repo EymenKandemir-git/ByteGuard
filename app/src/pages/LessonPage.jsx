@@ -3,6 +3,7 @@
 // /practice/session/:mode    plays a practice session ("due", "mistakes" or "review").
 import { lazy, useState } from 'react'
 import { Navigate, useParams } from 'react-router'
+import { ChallengeChip, useChallenge, withMode } from '../components/lab/labMode.jsx'
 import LessonPlayer from '../components/lesson/LessonPlayer.jsx'
 import { buildCheckpoint, buildFromIds, buildLesson, questionIds, shuffle } from '../content/index.js'
 import { findStep, findUnit, stepKey, withStatus } from '../data/units.js'
@@ -40,6 +41,7 @@ function LessonSession({ unitId, lessonId, type }) {
 
 export function LessonPage() {
   const { unitId, lessonId } = useParams()
+  const challenge = useChallenge()
   const { completed, unlockAll } = useProgress()
   const found = findStep(unitId, lessonId)
 
@@ -49,13 +51,18 @@ export function LessonPage() {
     const status = withStatus(found.unit, completed, unlockAll).find((step) => step.id === lessonId).status
     if (status === 'locked') return <Navigate to="/learn" replace />
   }
-  const key = `${unitId}/${lessonId}`
-  const finish = { key: stepKey(unitId, lessonId), type: 'lab' }
-  if (found.step.kind === 'firewall') return <FirewallLab key={key} finish={finish} exitTo="/learn" />
-  if (found.step.kind === 'sql') return <SqlLab key={key} finish={finish} exitTo="/learn" />
-  if (found.step.kind === 'terminal') return <TerminalLab key={key} finish={finish} exitTo="/learn" />
-  if (found.step.kind === 'hash') return <HashLab key={key} finish={finish} exitTo="/learn" />
-  if (found.step.kind === 'logs') return <LogLab key={key} finish={finish} exitTo="/learn" />
+  const key = `${unitId}/${lessonId}/${challenge ? 'challenge' : 'guided'}`
+  const finish = withMode({ key: stepKey(unitId, lessonId), type: 'lab' }, challenge)
+  const LABS = { firewall: FirewallLab, sql: SqlLab, terminal: TerminalLab, hash: HashLab, logs: LogLab }
+  const Lab = LABS[found.step.kind]
+  if (Lab) {
+    return (
+      <>
+        {challenge && <ChallengeChip />}
+        <Lab key={key} finish={finish} exitTo={challenge ? "/labs" : "/learn"} />
+      </>
+    )
+  }
   return <LessonSession key={key} unitId={unitId} lessonId={lessonId} type={found.step.type} />
 }
 
@@ -118,6 +125,12 @@ function PracticeSession({ mode }) {
     else if (mode === 'due') ids = shuffle(dueCards)
     else if (mode === 'today') ids = todayIds(progress)
     else if (mode === 'weak') ids = shuffle(unitQuestionIds(weakestUnit(skills)?.unit.id, completed))
+    else if (mode.startsWith('fix-')) {
+      // Remediation: this unit's mistakes first, then its other questions.
+      const unitId = mode.slice(4)
+      const own = mistakes.filter((id) => id.startsWith(`${unitId}/`))
+      ids = [...shuffle(own), ...shuffle(unitQuestionIds(unitId, completed).filter((id) => !own.includes(id)))]
+    }
     else ids = shuffle(questionIds(completed))
     return buildFromIds(language, ids.slice(0, PRACTICE_SIZE))
   })
@@ -133,6 +146,7 @@ function PracticeSession({ mode }) {
 
 export function PracticeSessionPage() {
   const { mode } = useParams()
-  if (!['mistakes', 'review', 'due', 'today', 'weak'].includes(mode)) return <Navigate to="/practice" replace />
+  const known = ['mistakes', 'review', 'due', 'today', 'weak'].includes(mode) || (mode.startsWith('fix-') && findUnit(mode.slice(4)))
+  if (!known) return <Navigate to="/practice" replace />
   return <PracticeSession key={mode} mode={mode} />
 }

@@ -16,7 +16,7 @@ export default function LogLab({ finish, exitTo }) {
   const navigate = useNavigate()
   const progress = useProgress()
   const { sound } = useSettings()
-  const log = useMemo(buildLog, [])
+  const log = useMemo(() => buildLog(), [])
 
   const [query, setQuery] = useState('')
   const [onlyFailures, setOnlyFailures] = useState(false)
@@ -117,7 +117,7 @@ export default function LogLab({ finish, exitTo }) {
                     )
                   })}
                 </div>
-                {wrong[question.id] && <p className="mt-2 text-sm text-alert">{t(`logLab.questions.${question.id}.tip`)}</p>}
+                {wrong[question.id] && !finish.challenge && <p className="mt-2 text-sm text-alert">{t(`logLab.questions.${question.id}.tip`)}</p>}
                 {isSolved && <p className="mt-2 text-sm text-success-dark dark:text-success">{t(`logLab.questions.${question.id}.why`)}</p>}
               </section>
             )

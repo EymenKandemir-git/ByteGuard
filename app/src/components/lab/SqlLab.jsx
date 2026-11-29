@@ -140,6 +140,7 @@ export default function SqlLab({ finish, exitTo }) {
           </p>
           <h1 className="mt-1 font-display text-2xl font-black">{t(`sqlLab.missions.${mission.id}.title`)}</h1>
           <p className="mt-2 leading-relaxed">{t(`sqlLab.missions.${mission.id}.goal`, DEMO_LOGIN)}</p>
+          {!finish.challenge && (<>
           <button
             type="button"
             onClick={openHint}
@@ -149,6 +150,7 @@ export default function SqlLab({ finish, exitTo }) {
             <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t('firewall.hintButton')}
           </button>
           {showHint && <p className="mt-2 rounded-xl bg-black/20 px-3 py-2 text-sm">{t(`sqlLab.missions.${mission.id}.hint`, DEMO_LOGIN)}</p>}
+          </>)}
         </section>
 
         <p className="flex items-start gap-2 rounded-xl bg-xp/15 px-4 py-2 text-sm font-semibold text-xp-dark dark:text-xp">

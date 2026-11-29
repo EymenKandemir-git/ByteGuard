@@ -13,6 +13,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { rule } from './admin/store.js'
 import { BADGES } from './data/badges.js'
+import { EVENTS, eventXp } from './data/events.js'
 import { STEP_XP, TRACKS, findStep, isUnitComplete, stepKey } from './data/units.js'
 
 export const DAILY_GOALS = [20, 50, 100, 150] // XP per day: casual, regular, serious, intense
@@ -21,7 +22,8 @@ export const MAX_SHIELDS = rule('maxShields')
 export const REPLAY_XP = 20 // XP for doing a finished lesson again
 export const PRACTICE_XP = 10 // XP for a practice session
 export const PERFECT_BONUS_XP = 10 // extra XP for a lesson without mistakes
-export const PRICES = { refill: 20, freeze: 50 } // gem prices in the shop
+export const PRICES = { refill: 20, freeze: 50, repair: 100 } // gem prices in the shop
+const REPAIR_DAYS = 2 // a lost streak can be repaired for this many days
 export const MAX_FREEZES = 2
 export const UNIT_CHEST_GEMS = rule('unitChestGems') // bonus chest for finishing every step of a unit
 export const CHECKPOINT_PASS = rule('checkpointPass') // % of first answers right needed to pass a checkpoint (curriculum)
@@ -93,7 +95,10 @@ const EMPTY = {
   // Things outside the learning path: extra labs ("lab/packets") and CTF flags ("ctf/base64")
   extras: [],
   day: { date: null, xp: 0, labs: 0, perfect: 0, claimed: [] }, // today's counters
-  week: { id: null, xp: 0 }, // this week's XP (for the league)
+  week: { id: null, xp: 0, lessons: 0, labs: 0, puzzles: 0, claimed: [] }, // this week's counters (league, weekly quests)
+  lostStreak: null, // { value, day } when a streak was just lost (it can be repaired in the shop)
+  eventBadges: [], // ids of the monthly events won
+  checkpointFails: {}, // failed checkpoint attempts per unit (2 fails = remediation lesson)
   // Shop cosmetics for Byte
   owned: ['teal', 'none'],
   equipped: { color: 'teal', accessory: 'none' },
@@ -127,13 +132,31 @@ function refresh(state) {
         // Streak freezes cover the missed days, so the streak is kept.
         next = { ...next, freezes: next.freezes - missedDays, lastActiveDay: yesterday }
       } else {
-        next = { ...next, streak: 0 }
+        // Remember the lost streak for a couple of days, so it can be repaired.
+        next = { ...next, lostStreak: next.streak > 0 ? { value: next.streak, day: today } : next.lostStreak, streak: 0 }
       }
     }
   }
 
-  if (state.week.id !== weekKey()) next = { ...next, week: { id: weekKey(), xp: 0 } }
+  if (state.week.id !== weekKey()) next = { ...next, week: { ...EMPTY.week, id: weekKey() } }
+  if (next.lostStreak && daysBetween(next.lostStreak.day, today) > REPAIR_DAYS) next = { ...next, lostStreak: null }
   return next
+}
+
+// True when a lost streak can still be bought back in the shop.
+export function canRepairStreak(progress) {
+  return Boolean(progress.lostStreak) && daysBetween(progress.lostStreak.day, dayKey()) <= REPAIR_DAYS
+}
+
+// Weekly quests (blueprint #38): bigger goals that reset every Monday.
+export function getWeeklyQuests(progress) {
+  const week = { ...EMPTY.week, ...progress.week }
+  return [
+    { id: 'weekXp', done: week.xp, goal: 500, reward: 50 },
+    { id: 'weekLessons', done: week.lessons, goal: 7, reward: 40 },
+    { id: 'weekLabs', done: week.labs, goal: 2, reward: 40 },
+    { id: 'weekPuzzles', done: week.puzzles, goal: 15, reward: 30 },
+  ]
 }
 
 // The daily quests. "done" is how far the learner is; "goal" is the target.
@@ -249,13 +272,25 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
       perfect: s.day.perfect + (countsAsPerfect ? 1 : 0),
       session: Boolean(s.day.session || session),
     },
-    week: { ...s.week, xp: s.week.xp + xpGained },
+    week: {
+      ...EMPTY.week,
+      ...s.week,
+      xp: s.week.xp + xpGained,
+      lessons: (s.week.lessons ?? 0) + (['lesson', 'checkpoint', 'threat'].includes(type) && !practice ? 1 : 0),
+      labs: (s.week.labs ?? 0) + (type === 'lab' ? 1 : 0),
+    },
   }
+
+  // Monthly event: enough XP inside the event's dates wins its badge.
+  const wonEvents = EVENTS.filter((event) => today >= event.start && today <= event.end && !s.eventBadges.includes(event.id) && eventXp(event, history) >= event.goal)
+  if (wonEvents.length) s = { ...s, eventBadges: [...s.eventBadges, ...wonEvents.map((event) => event.id)] }
 
   // Give gems for any daily quest that has just been reached.
   const newQuests = getDailyQuests(s).filter((quest) => quest.done >= quest.goal && !s.day.claimed.includes(quest.id))
   const reward = newQuests.reduce((total, quest) => total + quest.reward, 0)
   s = { ...s, gems: s.gems + reward, day: { ...s.day, claimed: [...s.day.claimed, ...newQuests.map((q) => q.id)] } }
+  const newWeekly = getWeeklyQuests(s).filter((quest) => quest.done >= quest.goal && !s.week.claimed.includes(quest.id))
+  s = { ...s, gems: s.gems + newWeekly.reduce((total, quest) => total + quest.reward, 0), week: { ...s.week, claimed: [...s.week.claimed, ...newWeekly.map((q) => q.id)] } }
 
   // Bonus chest: this finish completed every step of its unit for the first time.
   const found = key ? findStep(...key.split('/')) : null
@@ -272,7 +307,7 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
       bonusXp,
       streak,
       streakExtended,
-      quests: newQuests,
+      quests: [...newQuests, ...newWeekly],
       shieldEarned: practice,
       firstTime,
       newBadges,
@@ -317,6 +352,16 @@ export function ProgressProvider({ children }) {
       if (state.gems < price) return false
       if (item === 'refill' && state.shields >= MAX_SHIELDS) return false
       if (item === 'freeze' && state.freezes >= MAX_FREEZES) return false
+      if (item === 'repair') {
+        if (!canRepairStreak(state)) return false
+        // The lost days count as covered: the old streak continues.
+        setState((s) => {
+          const yesterday = addDays(dayKey(), -1)
+          const streak = s.lostStreak.value + s.streak
+          return { ...s, gems: s.gems - price, streak, bestStreak: Math.max(s.bestStreak, streak), lostStreak: null, lastActiveDay: s.lastActiveDay && s.lastActiveDay > yesterday ? s.lastActiveDay : yesterday }
+        })
+        return true
+      }
       setState((s) => ({
         ...s,
         gems: s.gems - price,
@@ -356,9 +401,10 @@ export function ProgressProvider({ children }) {
         recent: [id, ...puzzles.recent].slice(0, 40),
         log: [{ topic, rating: ratings[topic], delta, date: dayKey() }, ...puzzles.log].slice(0, 30),
       }
-      setState((s) => ({ ...s, puzzles: next }))
+      setState((s) => ({ ...s, puzzles: next, week: { ...EMPTY.week, ...s.week, puzzles: (s.week.puzzles ?? 0) + 1 } }))
       return { delta, rating: ratings[topic] }
     },
+    recordCheckpointFail: (unitId) => setState((s) => ({ ...s, checkpointFails: { ...s.checkpointFails, [unitId]: (s.checkpointFails?.[unitId] ?? 0) + 1 } })),
     recordRush: (score) => setState((s) => ({ ...s, puzzles: { ...EMPTY.puzzles, ...s.puzzles, rushBest: Math.max(s.puzzles?.rushBest ?? 0, score) } })),
     equip: (kind, id) => setState((s) => ({ ...s, equipped: { ...s.equipped, [kind]: id } })),
     setUnlockAll: (on) => setState((s) => ({ ...s, unlockAll: on })),

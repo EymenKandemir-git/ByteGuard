@@ -44,6 +44,8 @@ export default function CloudLab({ finish, exitTo }) {
   const { sound } = useSettings()
 
   const [cloud, setCloud] = useState(newCloud)
+  // Challenge mode: the explanations are hidden, only the objectives stay.
+  const help = (key) => (finish.challenge ? null : t(key))
   const [tab, setTab] = useState('storage')
   const [mistakes, setMistakes] = useState(0)
   const [changed, setChanged] = useState(false)
@@ -140,7 +142,7 @@ export default function CloudLab({ finish, exitTo }) {
           <div className="p-4" role="tabpanel">
             {tab === 'storage' && (
               <>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{t('cloudLab.storageHelp')}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400">{help('cloudLab.storageHelp')}</p>
                 {cloud.buckets.map((bucket) => (
                   <div key={bucket.id} className={row}>
                     {bucket.public ? <Globe className="h-5 w-5 shrink-0 text-alert" aria-hidden="true" /> : <Lock className="h-5 w-5 shrink-0 text-success" aria-hidden="true" />}
@@ -157,7 +159,7 @@ export default function CloudLab({ finish, exitTo }) {
 
             {tab === 'users' && (
               <>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{t('cloudLab.usersHelp')}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400">{help('cloudLab.usersHelp')}</p>
                 {cloud.users.map((user) => (
                   <div key={user.id} className={row}>
                     <div className="min-w-0 flex-1">
@@ -177,7 +179,7 @@ export default function CloudLab({ finish, exitTo }) {
 
             {tab === 'keys' && (
               <>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{t('cloudLab.keysHelp')}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400">{help('cloudLab.keysHelp')}</p>
                 {cloud.keys.map((key) => (
                   <div key={key.id} className={row}>
                     <div className="min-w-0 flex-1">
@@ -196,14 +198,14 @@ export default function CloudLab({ finish, exitTo }) {
                 <div className={row}>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{t('cloudLab.mfa')}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{t('cloudLab.mfaHelp')}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{help('cloudLab.mfaHelp')}</p>
                   </div>
                   <Switch on={cloud.rootMfa} onChange={(on) => change({ ...cloud, rootMfa: on })} label={t('cloudLab.mfa')} />
                 </div>
                 <div className={row}>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{t('cloudLab.logging')}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{t('cloudLab.loggingHelp')}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{help('cloudLab.loggingHelp')}</p>
                   </div>
                   <Switch on={cloud.auditLog} onChange={(on) => change({ ...cloud, auditLog: on })} label={t('cloudLab.logging')} />
                 </div>

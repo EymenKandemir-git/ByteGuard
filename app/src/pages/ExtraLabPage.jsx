@@ -3,6 +3,7 @@
 // "hands-on" part of the Security Score.
 import { lazy } from 'react'
 import { Navigate, useParams } from 'react-router'
+import { ChallengeChip, useChallenge, withMode } from '../components/lab/labMode.jsx'
 import { EXTRA_LABS } from '../data/extras.js'
 
 const LABS = {
@@ -13,7 +14,13 @@ const LABS = {
 
 export default function ExtraLabPage() {
   const { labId } = useParams()
+  const challenge = useChallenge()
   const Lab = LABS[labId]
   if (!Lab || !EXTRA_LABS.some((lab) => lab.id === labId)) return <Navigate to="/labs" replace />
-  return <Lab key={labId} finish={{ key: null, type: 'lab', extra: `lab/${labId}` }} exitTo="/labs" />
+  return (
+    <>
+      {challenge && <ChallengeChip />}
+      <Lab key={`${labId}-${challenge}`} finish={withMode({ key: null, type: 'lab', extra: `lab/${labId}` }, challenge)} exitTo="/labs" />
+    </>
+  )
 }

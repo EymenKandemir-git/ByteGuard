@@ -1,11 +1,11 @@
 // /shop  spend gems: shield refill, streak freeze, and outfits for Byte.
 import { Part, usePartOn } from '../admin/Part.jsx'
-import { Check, Gem, Shield, Snowflake } from 'lucide-react'
+import { Check, Gem, Shield, Snowflake, Wrench } from 'lucide-react'
 import { useState } from 'react'
 import Mascot, { MASCOT_COLORS } from '../components/Mascot.jsx'
 import { Card, PageHeader, primaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
-import { MAX_FREEZES, MAX_SHIELDS, PRICES, useProgress } from '../progress.jsx'
+import { MAX_FREEZES, MAX_SHIELDS, PRICES, canRepairStreak, useProgress } from '../progress.jsx'
 import { useSettings } from '../settings.jsx'
 import { play } from '../sound.js'
 
@@ -86,6 +86,10 @@ export default function ShopPage() {
       status: t('shop.owned', { n: `${progress.freezes}/${MAX_FREEZES}` }),
       blocked: progress.freezes >= MAX_FREEZES ? t('shop.maxed') : null,
     },
+    // Only shown for two days after a streak was lost (blueprint #33: streak repair)
+    ...(canRepairStreak(progress)
+      ? [{ id: 'repair', icon: Wrench, tone: 'bg-xp/15 text-xp-dark dark:text-xp', text: t('shop.repair.text', { n: progress.lostStreak.value }), status: t('shop.repair.status'), blocked: null }]
+      : []),
   ]
 
   function buy(id) {

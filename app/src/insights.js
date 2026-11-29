@@ -77,3 +77,20 @@ export function securityScore(progress) {
   for (const entry of SCORE_LEVELS) if (score >= entry.min) level = entry
   return { score, level: level.id, parts, activeDays }
 }
+
+// ---------- Skill mastery (curriculum "mastery rules") ----------
+// A number from 0 to 1 per unit: first-answer accuracy x share of the unit
+// finished x freshness (reviews not left overdue for more than a week).
+// A unit counts as mastered at 0.85 or more; spaced review keeps it there.
+export const MASTERED = 0.85
+
+export function unitMastery(unit, progress) {
+  const skill = progress.skills[unit.id]
+  if (!skill?.answered) return null
+  const accuracy = skill.correct / skill.answered
+  const share = unit.steps.filter((step) => progress.completed.includes(stepKey(unit.id, step.id))).length / unit.steps.length
+  const weekAgo = dayKey(new Date(Date.now() - 7 * 86400000))
+  const cards = Object.entries(progress.cards).filter(([id]) => id.startsWith(`${unit.id}/`))
+  const fresh = cards.length ? cards.filter(([, card]) => card.due >= weekAgo).length / cards.length : 1
+  return accuracy * share * (0.7 + 0.3 * fresh)
+}

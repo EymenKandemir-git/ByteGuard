@@ -57,7 +57,11 @@
   "quests": {
     "earnXp": "Earn {n} XP today",
     "finishLab": "Complete 1 hands-on lab",
-    "perfectLesson": "Finish a lesson without losing a shield"
+    "perfectLesson": "Finish a lesson without losing a shield",
+    "weekXp": "Earn {n} XP this week",
+    "weekLessons": "Finish {n} lessons this week",
+    "weekLabs": "Complete {n} labs this week",
+    "weekPuzzles": "Solve {n} puzzles this week"
   },
   "ranks": {
     "recruit": "Recruit",
@@ -305,7 +309,8 @@
     "tryAgain": "Try again",
     "goPracticeFirst": "Practise my mistakes first",
     "hint": "Hint",
-    "hintRemoved": "One wrong answer has been crossed out."
+    "hintRemoved": "One wrong answer has been crossed out.",
+    "remediation": "Remediation lesson first"
   },
   "guidebook": {
     "title": "Guidebook: {unit}",
@@ -362,7 +367,10 @@
     "replay": "Do it again",
     "locked": "Finish the earlier lessons in this unit to unlock this lab.",
     "extraTitle": "Extra labs",
-    "extraText": "Open to everyone, outside the learning path. Each one practises a real job skill."
+    "extraText": "Open to everyone, outside the learning path. Each one practises a real job skill.",
+    "challenge": "Challenge (+{n} XP)",
+    "challengeHint": "Challenge mode: only the objectives, no hints or tips. Extra XP the first time.",
+    "challengeChip": "Challenge mode"
   },
   "threat": {
     "label": "This week",
@@ -377,7 +385,9 @@
     "serverNote": "Other players will appear once the online league is ready. For now it's just you.",
     "questsTitle": "Today's quests",
     "claimed": "Reward received",
-    "resetNote": "Quests reset every day at midnight."
+    "resetNote": "Quests reset every day at midnight.",
+    "weeklyTitle": "Weekly quests",
+    "weeklyNote": "Weekly quests start again every Monday."
   },
   "shop": {
     "intro": "Spend the gems you earn from daily quests.",
@@ -415,6 +425,11 @@
       "cap": "Cap",
       "headphones": "Headphones",
       "crown": "Crown"
+    },
+    "repair": {
+      "title": "Streak repair",
+      "text": "Your {n}-day streak ended. Repair it within 2 days and keep counting.",
+      "status": "Available for a short time"
     }
   },
   "profile": {
@@ -487,6 +502,26 @@
       "examReady": {
         "title": "Exam-Ready",
         "text": "Score 80% or more in the practice exam"
+      },
+      "puzzler": {
+        "title": "Puzzler",
+        "text": "Solve 25 puzzles"
+      },
+      "rating1000": {
+        "title": "Rated 1000",
+        "text": "Reach a puzzle rating of 1000"
+      },
+      "eventScamSeason": {
+        "title": "Holiday Guard 2026",
+        "text": "Limited: win the Holiday Scam Season event"
+      },
+      "eventPasswordMonth": {
+        "title": "Password Month 2027",
+        "text": "Limited: win the Password Month event"
+      },
+      "eventPhishingMonth": {
+        "title": "Phishing February 2027",
+        "text": "Limited: win the Phishing February event"
       }
     },
     "certificatesTitle": "Certificates",
@@ -532,6 +567,17 @@
         "strong": "Strong",
         "expert": "Expert"
       }
+    },
+    "mastered": "Mastered",
+    "mastery": "mastery {n}%",
+    "share": "Share",
+    "shareName": "A ByteGuard learner",
+    "shareFooter": "Learning to stay safe online, one lesson a day.",
+    "shareText": "I have earned {xp} XP learning cybersecurity!",
+    "shareStatus": {
+      "shared": "Shared!",
+      "downloaded": "Your progress picture was downloaded.",
+      "cancelled": "Sharing was cancelled."
     }
   },
   "firewall": {
@@ -726,7 +772,15 @@
     "reports": "{n} problem report(s) saved on this device",
     "copyReports": "Copy them",
     "reportsCopied": "Reports copied. Paste them in a message to the team.",
-    "adminLink": "Admin panel (for the team)"
+    "adminLink": "Admin panel (for the team)",
+    "lineSpacing": "Line spacing",
+    "spacings": {
+      "normal": "Normal",
+      "relaxed": "Wider",
+      "loose": "Widest"
+    },
+    "dataSaver": "Data saver",
+    "dataSaverText": "No animations, confetti or sounds. Good for slow or limited internet."
   },
   "onboarding": {
     "back": "Back",
@@ -1170,7 +1224,12 @@
     "next": "Next: {unit}",
     "nextLab": "Next: {lab}",
     "ready": "You have covered every skill in this roadmap. Time to build a portfolio!",
-    "disclaimer": "Roadmaps are a guide, not a guarantee. The certifications are examples: check the current requirements with the organisations that run them."
+    "disclaimer": "Roadmaps are a guide, not a guarantee. The certifications are examples: check the current requirements with the organisations that run them.",
+    "resumeTitle": "Resume helper",
+    "resumeText": "Bullet ideas from the units you have finished. Edit them so they sound like you, then copy them into your CV.",
+    "resumeEmpty": "Finish a whole unit and bullet ideas for your CV will appear here.",
+    "copy": "Copy",
+    "copied": "Copied!"
   },
   "lessonScene": {
     "steps": "Your way through this lesson",
@@ -1205,7 +1264,8 @@
       "inspect": "Tap everything that looks suspicious. There can be more than one!",
       "spot": "Read line by line and tap each one that looks dangerous.",
       "match": "Tap a word on the left, then its partner on the right."
-    }
+    },
+    "retry": "Second try"
   },
   "puzzles": {
     "intro": "Questions from the question pool, served at your level like chess puzzles. Solve one and your rating goes up; miss one and it goes down a little.",
@@ -1308,7 +1368,10 @@
         "announcement": "Announcement banner",
         "todayPlan": "Today's plan",
         "trackCard": "Track picker",
-        "pathMascot": "Byte next to the current lesson"
+        "pathMascot": "Byte next to the current lesson",
+        "whatsNew": "\"What's new\" window",
+        "streakRisk": "Streak warning",
+        "event": "Monthly event card"
       },
       "practice": {
         "due": "Due for review",
@@ -1346,7 +1409,9 @@
         "cloud": "Cloud Security Engineer",
         "appsec": "Application Security Engineer",
         "grc": "GRC and Privacy Analyst",
-        "forensics": "Digital Forensics Analyst"
+        "forensics": "Digital Forensics Analyst",
+        "interview": "Mock interview",
+        "resume": "Resume helper"
       },
       "cheatsheets": {
         "everyday": "Everyday safety checklist",
@@ -1357,12 +1422,14 @@
       },
       "leagues": {
         "league": "This week's league",
-        "quests": "Daily quests"
+        "quests": "Daily quests",
+        "weekly": "Weekly quests"
       },
       "shop": {
         "refill": "Shield refill",
         "freeze": "Streak freeze",
-        "wardrobe": "Byte's wardrobe"
+        "wardrobe": "Byte's wardrobe",
+        "repair": "Streak repair"
       },
       "profile": {
         "stats": "Stats",
@@ -1548,5 +1615,98 @@
         "badType": "Unknown question type."
       }
     }
+  },
+  "streakRisk": {
+    "early": "Your {n}-day streak is waiting for today's lesson.",
+    "late": "Your {n}-day streak ends at midnight! One quick lesson saves it.",
+    "freeze": "({n} streak freeze ready, just in case.)"
+  },
+  "events": {
+    "label": "Monthly event",
+    "daysLeft": "{n} days left",
+    "progress": "{xp} / {goal} XP",
+    "won": "Event badge won: {badge}!",
+    "scamSeason2026": {
+      "title": "Holiday Scam Season",
+      "text": "Scams peak before the holidays: fake parcels, fake shops, fake charities. Earn {goal} XP before 31 December to win a limited-time badge."
+    },
+    "passwordMonth2027": {
+      "title": "Password Month",
+      "text": "Start the year with strong accounts. Earn {goal} XP in January to win the Password Month badge."
+    },
+    "phishingFeb2027": {
+      "title": "Phishing February",
+      "text": "Sharpen your scam radar. Earn {goal} XP in February to win the Phishing February badge."
+    }
+  },
+  "whatsNew": {
+    "title": "What's new",
+    "version": "Update of {version}",
+    "close": "Close",
+    "ok": "Got it!",
+    "tryPuzzles": "Try the new Puzzles",
+    "items": {
+      "lessons": {
+        "title": "Livelier lessons:",
+        "text": "picture cards, words to know, Byte coaching you and dots that show how far you are."
+      },
+      "look": {
+        "title": "New look:",
+        "text": "every unit has its own colour and icon, and the path is cleaner."
+      },
+      "puzzles": {
+        "title": "Puzzles:",
+        "text": "questions at your level with a rating, like chess puzzles, plus Puzzle Rush."
+      },
+      "weekly": {
+        "title": "Weekly quests:",
+        "text": "bigger goals with bigger gem rewards, every week."
+      },
+      "repair": {
+        "title": "Streak repair:",
+        "text": "missed a day? Buy your streak back in the shop within 2 days."
+      },
+      "event": {
+        "title": "Monthly events:",
+        "text": "earn XP during the event to win a limited-time badge."
+      },
+      "labsMode": {
+        "title": "Challenge mode for labs:",
+        "text": "no hints, extra XP."
+      },
+      "careers": {
+        "title": "Career tools:",
+        "text": "mock interview practice and a resume helper."
+      },
+      "mastery": {
+        "title": "Mastery:",
+        "text": "your profile now shows which units you have mastered."
+      },
+      "admin": {
+        "title": "For teachers and the team:",
+        "text": "an admin panel to manage pages, texts and the question pool."
+      }
+    }
+  },
+  "interview": {
+    "title": "Mock interview",
+    "short": "8 real interview questions with the key points of a good answer.",
+    "start": "Practise",
+    "intro": "Answer out loud or type your answer, then compare it with the key points a good answer covers.",
+    "count": "Question {n} of {total}",
+    "kinds": {
+      "behavioural": "About you",
+      "technical": "Technical"
+    },
+    "yourAnswer": "Your answer (optional)",
+    "placeholder": "Type your answer here, or say it out loud…",
+    "show": "Show the key points",
+    "keyPoints": "A good answer covers…",
+    "covered": "You covered {n} of {total}",
+    "next": "Next question",
+    "doneTitle": "You covered {n}% of the key points",
+    "doneText": "Practise again in a few days. Saying answers out loud makes real interviews much easier.",
+    "back": "Back to Career Roadmaps",
+    "privacy": "Your answers stay on this page and are not saved or sent anywhere."
   }
 }

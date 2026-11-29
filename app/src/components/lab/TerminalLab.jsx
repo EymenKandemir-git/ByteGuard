@@ -109,7 +109,7 @@ export default function TerminalLab({ finish, exitTo }) {
                 </li>
               ))}
             </ul>
-            {current && (
+            {current && !finish.challenge && (
               <div className="mt-4">
                 <button type="button" onClick={hint} disabled={hintLevel >= 2} className="inline-flex items-center gap-1.5 rounded-lg bg-xp/15 px-3 py-1.5 text-sm font-bold text-xp-dark disabled:opacity-60 dark:text-xp">
                   <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t('terminal.hint', { n: hintLevel + 1 })}

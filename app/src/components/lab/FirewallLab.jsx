@@ -184,6 +184,7 @@ export default function FirewallLab({ finish, exitTo }) {
           </p>
           <h1 className="mt-1 font-display text-2xl font-black">{t(`firewall.missions.${mission.id}.title`)}</h1>
           <p className="mt-2 leading-relaxed">{t(`firewall.missions.${mission.id}.goal`)}</p>
+          {!finish.challenge && (<>
           <button
             type="button"
             onClick={() => setShowHint(!showHint)}
@@ -193,6 +194,7 @@ export default function FirewallLab({ finish, exitTo }) {
             <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t('firewall.hintButton')}
           </button>
           {showHint && <p className="mt-2 rounded-xl bg-black/20 px-3 py-2 text-sm">{t(`firewall.missions.${mission.id}.hint`)}</p>}
+          </>)}
         </section>
 
         <p className="text-sm text-slate-600 dark:text-slate-400">{t('firewall.howItWorks')}</p>

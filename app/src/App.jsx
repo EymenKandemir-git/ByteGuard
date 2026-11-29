@@ -18,6 +18,7 @@ const AdminPage = lazy(() => import('./admin/AdminPage.jsx'))
 const PuzzlesPage = lazy(() => import('./pages/PuzzlesPage.jsx'))
 const PuzzlePlayPage = lazy(() => import('./pages/PuzzlePlayPage.jsx').then((m) => ({ default: m.PuzzlePlayPage })))
 const RushPage = lazy(() => import('./pages/PuzzlePlayPage.jsx').then((m) => ({ default: m.RushPage })))
+const InterviewPage = lazy(() => import('./pages/InterviewPage.jsx'))
 const CareersPage = lazy(() => import('./pages/CareersPage.jsx'))
 const CertificatePage = lazy(() => import('./pages/CertificatePage.jsx'))
 const CheatSheetsPage = lazy(() => import('./pages/CheatSheetsPage.jsx'))
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="/puzzles" element={<PageGate page="puzzles"><PuzzlesPage /></PageGate>} />
           <Route path="/ctf" element={<PageGate page="ctf"><CtfPage /></PageGate>} />
           <Route path="/careers" element={<PageGate page="careers"><CareersPage /></PageGate>} />
+          <Route path="/careers/interview" element={<PageGate page="careers"><InterviewPage /></PageGate>} />
           <Route path="/cheatsheets" element={<PageGate page="cheatsheets"><CheatSheetsPage /></PageGate>} />
         </Route>
 

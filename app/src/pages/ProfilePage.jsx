@@ -14,27 +14,35 @@ import {
   FlaskConical,
   Footprints,
   Gem,
+  Gift,
   GraduationCap,
+  KeyRound,
   Medal,
   Moon,
+  Puzzle,
   Search,
+  Share2,
   ShieldCheck,
   Sparkles,
   Star,
+  TrendingUp,
   Trophy,
   Zap,
 } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
+import { APP_NAME } from '../config.js'
+import { makeShareCard, shareOrDownload } from '../shareCard.js'
 import { Card, ProgressBar } from '../components/ui.jsx'
 import { BADGES } from '../data/badges.js'
 import { TRACKS, stepKey } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
-import { SCORE_WEIGHTS, securityScore } from '../insights.js'
+import { MASTERED, SCORE_WEIGHTS, securityScore, unitMastery } from '../insights.js'
 import { dayKey, getRank, useProgress } from '../progress.jsx'
 
 // Badge icon names (from data/badges.js) to icon components.
-const BADGE_ICONS = { Footprints, Sparkles, Gem, Flame, CalendarCheck, Medal, Fish, BrickWall, Database, FlaskConical, Moon, Star, Search, Flag, Crown, ClipboardCheck }
+const BADGE_ICONS = { Footprints, Sparkles, Gem, Flame, CalendarCheck, Medal, Fish, BrickWall, Database, FlaskConical, Moon, Star, Search, Flag, Crown, ClipboardCheck, Puzzle, TrendingUp, Gift, KeyRound }
 
 const unitSteps = (unit) => unit.steps.map((step) => stepKey(unit.id, step.id))
 
@@ -53,7 +61,7 @@ function Stat({ icon: Icon, value, label, tone }) {
 // The last 35 days as a calendar grid. A flame = XP earned that day.
 function ActivityCalendar({ history }) {
   const { t, language } = useI18n()
-  const today = new Date()
+  const [today] = useState(() => new Date()) // read once, so drawing stays pure
   const days = Array.from({ length: 35 }, (_, i) => {
     const date = new Date(today)
     date.setDate(today.getDate() - (34 - i))
@@ -87,8 +95,9 @@ function ActivityCalendar({ history }) {
 // XP per day for the last 7 days. One series: one colour, values on the bars, no legend.
 function WeekChart({ history }) {
   const { t, language } = useI18n()
+  const [today] = useState(() => new Date())
   const days = Array.from({ length: 7 }, (_, i) => {
-    const date = new Date()
+    const date = new Date(today)
     date.setDate(date.getDate() - (6 - i))
     return { date, xp: history[dayKey(date)] ?? 0 }
   })
@@ -111,20 +120,27 @@ function WeekChart({ history }) {
 
 // Skill chart: one bar per unit = share of first answers that were right.
 // Single series, so no legend; every bar has its name and value as text.
-function SkillChart({ skills }) {
+function SkillChart({ progress }) {
   const { t } = useI18n()
+  const { skills } = progress
   const units = TRACKS.flatMap((track) => track.units)
   return (
     <ul className="mt-4 space-y-3">
       {units.map((unit) => {
         const skill = skills[unit.id]
         const percent = skill?.answered ? Math.round((skill.correct / skill.answered) * 100) : null
+        const mastery = unitMastery(unit, progress)
         return (
           <li key={unit.id} title={skill ? t('profile.skillTooltip', { correct: skill.correct, answered: skill.answered }) : undefined}>
             <div className="mb-1 flex items-center justify-between gap-2 text-sm">
-              <span className="font-semibold">{t(`learn.units.${unit.id}.title`)}</span>
+              <span className="flex items-center gap-2 font-semibold">
+                {t(`learn.units.${unit.id}.title`)}
+                {mastery !== null && mastery >= MASTERED && (
+                  <span className="rounded-full bg-xp/20 px-2 py-0.5 text-[11px] font-black uppercase text-xp-dark dark:text-xp">{t('profile.mastered')}</span>
+                )}
+              </span>
               <span className="shrink-0 tabular-nums text-slate-600 dark:text-slate-400">
-                {percent === null ? t('profile.notStarted') : `${percent}%`}
+                {percent === null ? t('profile.notStarted') : `${percent}% • ${t('profile.mastery', { n: Math.round(mastery * 100) })}`}
               </span>
             </div>
             <div className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">
@@ -191,6 +207,24 @@ export default function ProfilePage() {
   const progress = useProgress()
   const rank = getRank(progress.xp)
 
+  // Draws a progress picture, then shares or downloads it.
+  const [shareStatus, setShareStatus] = useState(null)
+  async function shareCard() {
+    const blob = await makeShareCard({
+      app: APP_NAME,
+      name: progress.name.trim() || t('profile.shareName'),
+      rank: t(`ranks.${rank.current.id}`),
+      stats: [
+        [t('stats.xp'), formatNumber(progress.xp)],
+        [t('stats.streak'), progress.streak],
+        [t('profile.score.title'), securityScore(progress).score],
+        [t('profile.badgesTitle'), BADGES.filter((badge) => badge.earned(progress)).length],
+      ],
+      footer: t('profile.shareFooter'),
+    })
+    setShareStatus(await shareOrDownload(blob, 'byteguard-progress.png', t('profile.shareText', { xp: progress.xp })))
+  }
+
   function reset() {
     if (window.confirm(t('profile.resetConfirm'))) progress.resetProgress()
   }
@@ -206,7 +240,20 @@ export default function ProfilePage() {
             <Trophy className="h-4 w-4" aria-hidden="true" /> {t(`ranks.${rank.current.id}`)}
           </p>
         </div>
+        <button
+          type="button"
+          onClick={shareCard}
+          className="ml-auto flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-slate-200 px-3 py-2 text-sm font-bold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+          aria-label={t('profile.share')}
+        >
+          <Share2 className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">{t('profile.share')}</span>
+        </button>
       </header>
+      {shareStatus && (
+        <p className="text-sm font-bold text-success-dark dark:text-success" role="status">
+          {t(`profile.shareStatus.${shareStatus}`)}
+        </p>
+      )}
 
       <Part id="profile.stats">
       <Card className="p-5">
@@ -242,7 +289,7 @@ export default function ProfilePage() {
       <Card className="p-5">
         <h2 className="font-display text-lg font-black">{t('profile.skillsTitle')}</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">{t('profile.skillsText')}</p>
-        <SkillChart skills={progress.skills} />
+        <SkillChart progress={progress} />
       </Card>
       </Part>
 

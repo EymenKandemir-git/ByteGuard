@@ -107,7 +107,7 @@ export default function PacketLab({ finish, exitTo }) {
                     )
                   })}
                 </div>
-                {wrong[question.id] && <p className="mt-2 text-sm text-alert">{t(`packetLab.questions.${question.id}.tip`)}</p>}
+                {wrong[question.id] && !finish.challenge && <p className="mt-2 text-sm text-alert">{t(`packetLab.questions.${question.id}.tip`)}</p>}
                 {isSolved && <p className="mt-2 text-sm text-success-dark dark:text-success">{t(`packetLab.questions.${question.id}.why`)}</p>}
               </section>
             )

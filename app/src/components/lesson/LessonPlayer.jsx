@@ -380,6 +380,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
       const score = questionCount ? Math.round(((questionCount - wrongIds.length) / questionCount) * 100) : 100
       if (finish.type === 'checkpoint' && score < CHECKPOINT_PASS) {
         setFailed(score)
+        if (!finish.testOut) progress.recordCheckpointFail(keyUnit)
         return
       }
       setSummary(progress.finishStep({ ...finish, perfect: wrongIds.length === 0, answers: firstAnswers }))
@@ -445,7 +446,11 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
   if (failed !== null) {
     return (
       <MessageScreen title={t('lesson.checkpointFailed')} text={t('lesson.checkpointFailedText', { score: failed, pass: CHECKPOINT_PASS })} mood="worried">
-        <button type="button" className={primaryButton} onClick={() => window.location.reload()}>{t('lesson.tryAgain')}</button>
+        {/* Curriculum: after two failed attempts, offer a remediation lesson first */}
+        {(progress.checkpointFails?.[keyUnit] ?? 0) >= 2 && !finish.testOut && (
+          <Link to={`/practice/session/fix-${keyUnit}`} className={primaryButton}>{t('lesson.remediation')}</Link>
+        )}
+        <button type="button" className={(progress.checkpointFails?.[keyUnit] ?? 0) >= 2 ? secondaryButton : primaryButton} onClick={() => window.location.reload()}>{t('lesson.tryAgain')}</button>
         <Link to="/practice" className={secondaryButton}>{t('lesson.goPracticeFirst')}</Link>
         <Link to="/learn" className={secondaryButton}>{t('lesson.backToLearn')}</Link>
       </MessageScreen>
@@ -510,7 +515,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
           <span className="truncate">{lessonTitle}</span>
           {item.type !== 'info' && (
             <span className="ml-auto shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs text-slate-600 shadow-sm dark:bg-card-dark dark:text-slate-300">
-              {t('lessonScene.questionOf', { n: questionNumber, total: questionCount })}
+              {position >= total ? t('lessonScene.retry') : t('lessonScene.questionOf', { n: questionNumber, total: questionCount })}
             </span>
           )}
         </div>

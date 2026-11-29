@@ -117,3 +117,7 @@
   background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.22) 1px, transparent 0);
   background-size: 22px 22px;
 }
+
+/* Line spacing (Settings > Reading) */
+.spacing-relaxed :is(p, li, dd, label, button) { line-height: 1.85; }
+.spacing-loose :is(p, li, dd, label, button) { line-height: 2.2; letter-spacing: 0.01em; }

@@ -1,13 +1,14 @@
 // /settings  learning, sound and motion, reading, and "your data"
 // (export, import and delete: the blueprint asks to make data control easy).
-import { Download, Settings, ShieldCheck, Trash2, Upload } from 'lucide-react'
+import { Download, Settings, ShieldCheck, Sparkles, Trash2, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { WhatsNewDialog } from '../components/LearnExtras.jsx'
 import { Card, PageHeader, secondaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { DAILY_GOALS, useProgress } from '../progress.jsx'
 import { clearReports, loadReports } from '../reports.js'
-import { TEXT_SIZES, useSettings } from '../settings.jsx'
+import { LINE_SPACINGS, TEXT_SIZES, useSettings } from '../settings.jsx'
 import { play } from '../sound.js'
 
 // An on/off switch with a label and explanation.
@@ -53,6 +54,7 @@ function Choice({ label, options, value, onChange }) {
 }
 
 export default function SettingsPage() {
+  const [showNews, setShowNews] = useState(false)
   const { t } = useI18n()
   const settings = useSettings()
   const progress = useProgress()
@@ -162,6 +164,18 @@ export default function SettingsPage() {
           title={t('settings.readableFont')}
           text={t('settings.readableFontText')}
         />
+        <Choice
+          label={t('settings.lineSpacing')}
+          value={settings.lineSpacing}
+          onChange={(lineSpacing) => settings.update({ lineSpacing })}
+          options={LINE_SPACINGS.map((spacing) => ({ value: spacing, label: t(`settings.spacings.${spacing}`) }))}
+        />
+        <Toggle
+          checked={settings.dataSaver}
+          onChange={(dataSaver) => settings.update({ dataSaver })}
+          title={t('settings.dataSaver')}
+          text={t('settings.dataSaverText')}
+        />
       </Card>
 
       <Card className="space-y-3 p-5">
@@ -194,11 +208,15 @@ export default function SettingsPage() {
       </Card>
 
       {/* For the team: the admin panel (PIN protected) */}
-      <p className="pb-4 text-center text-sm">
+      <p className="flex flex-wrap justify-center gap-5 pb-4 text-center text-sm">
+        <button type="button" onClick={() => setShowNews(true)} className="inline-flex items-center gap-1.5 font-bold text-slate-500 hover:underline dark:text-slate-400">
+          <Sparkles className="h-4 w-4" aria-hidden="true" /> {t('whatsNew.title')}
+        </button>
         <Link to="/admin" className="inline-flex items-center gap-1.5 font-bold text-slate-500 hover:underline dark:text-slate-400">
           <ShieldCheck className="h-4 w-4" aria-hidden="true" /> {t('settings.adminLink')}
         </Link>
       </p>
+      <WhatsNewDialog open={showNews} onClose={() => setShowNews(false)} />
     </div>
   )
 }

@@ -1,13 +1,14 @@
 // /careers  career roadmaps with a skill-gap check (blueprint #59 and #70).
 // For each role: what the job is, which units and labs build its skills, how
 // far the learner is ("readiness"), and the next thing to learn.
-import { Check, ChevronDown, Cloud, Code2, Fingerprint, FlaskConical, GraduationCap, Map as MapIcon, MonitorSmartphone, Scale, Swords } from 'lucide-react'
+import { Check, ChevronDown, Cloud, Code2, FileText, Fingerprint, FlaskConical, GraduationCap, Map as MapIcon, MessagesSquare, MonitorSmartphone, Scale, Swords } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { usePartOn } from '../admin/Part.jsx'
-import { Card, PageHeader, ProgressBar, primaryButton } from '../components/ui.jsx'
+import { Card, PageHeader, ProgressBar, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { CAREERS } from '../data/careers.js'
-import { findUnit, stepKey } from '../data/units.js'
+import { RESUME_BULLETS } from '../data/interview.js'
+import { TRACKS, findUnit, isUnitComplete, stepKey } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useProgress } from '../progress.jsx'
 
@@ -116,6 +117,31 @@ function Role({ career, open, onToggle }) {
   )
 }
 
+// Resume helper (blueprint #65): bullet ideas from the units the learner finished.
+function ResumeHelper() {
+  const { t } = useI18n()
+  const { completed } = useProgress()
+  const done = TRACKS.flatMap((track) => track.units).filter((unit) => isUnitComplete(unit, completed))
+  const [text, setText] = useState(() => done.map((unit) => `• ${RESUME_BULLETS[unit.id]}`).join('\n'))
+  const [copied, setCopied] = useState(false)
+  return (
+    <Card className="space-y-3 p-5">
+      <h2 className="flex items-center gap-2 font-display text-lg font-black">
+        <FileText className="h-5 w-5 text-brand" aria-hidden="true" /> {t('careers.resumeTitle')}
+      </h2>
+      <p className="text-sm text-slate-600 dark:text-slate-400">{done.length ? t('careers.resumeText') : t('careers.resumeEmpty')}</p>
+      {done.length > 0 && (
+        <>
+          <textarea value={text} onChange={(e) => { setText(e.target.value); setCopied(false) }} rows={Math.min(10, done.length + 2)} className="w-full rounded-2xl border-2 border-slate-300 bg-white p-3 text-sm dark:border-slate-600 dark:bg-midnight" aria-label={t('careers.resumeTitle')} />
+          <button type="button" className={secondaryButton} onClick={() => navigator.clipboard?.writeText(text).then(() => setCopied(true))}>
+            {copied ? t('careers.copied') : t('careers.copy')}
+          </button>
+        </>
+      )}
+    </Card>
+  )
+}
+
 export default function CareersPage() {
   const { t } = useI18n()
   const partOn = usePartOn()
@@ -129,6 +155,19 @@ export default function CareersPage() {
           <Role key={career.id} career={career} open={openId === career.id} onToggle={() => setOpenId(openId === career.id ? null : career.id)} />
         ))}
       </div>
+      {partOn('careers.interview') && (
+        <Card className="flex flex-wrap items-center justify-between gap-4 bg-linear-to-br from-brand/10 to-lab/10 p-5">
+          <div className="flex items-center gap-3">
+            <MessagesSquare className="h-8 w-8 text-brand" aria-hidden="true" />
+            <div>
+              <h2 className="font-display text-lg font-black">{t('interview.title')}</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400">{t('interview.short')}</p>
+            </div>
+          </div>
+          <Link to="/careers/interview" className={primaryButton}>{t('interview.start')}</Link>
+        </Card>
+      )}
+      {partOn('careers.resume') && <ResumeHelper />}
       <p className="pb-4 text-xs text-slate-500 dark:text-slate-400">{t('careers.disclaimer')}</p>
     </div>
   )

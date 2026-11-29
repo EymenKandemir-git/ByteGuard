@@ -7,6 +7,7 @@ import { Link, useNavigate } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
 import { STEP_XP, TRACKS, trackStats, visibleUnits, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
+import { EventCard, StreakRisk, WhatsNewDialog } from '../components/LearnExtras.jsx'
 import { themeOf } from '../data/unitThemes.js'
 import { nextStep, weakestUnit } from '../insights.js'
 import { REPLAY_XP, useProgress } from '../progress.jsx'
@@ -343,8 +344,17 @@ export default function LearnPage() {
         </p>
       )}
       <AnnouncementBanner />
+      <Part id="learn.whatsNew">
+        <WhatsNewDialog />
+      </Part>
+      <Part id="learn.streakRisk">
+        <StreakRisk />
+      </Part>
       <Part id="learn.todayPlan">
       <TodayPlan trackId={trackId} />
+      </Part>
+      <Part id="learn.event">
+        <EventCard />
       </Part>
       <Part id="learn.trackCard">
       <TrackCard track={track} selectedId={trackId} onSelect={selectTrack} />

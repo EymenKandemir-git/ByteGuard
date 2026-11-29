@@ -12,23 +12,28 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { textOverride, useAdmin } from '../admin/store.js'
 import { DEFAULT_LANGUAGE, LANGUAGES } from '../config.js'
 import en from './locales/en.json'
-import tr from './locales/tr.json'
-import ru from './locales/ru.json'
-import fr from './locales/fr.json'
-import de from './locales/de.json'
-import es from './locales/es.json'
 
-const DICTIONARIES = { en, tr, ru, fr, de, es }
+// English is built in (it is also the fallback). The other languages are
+// downloaded only when someone picks them, so the first visit loads less.
+const LOADERS = {
+  tr: () => import('./locales/tr.json'),
+  ru: () => import('./locales/ru.json'),
+  fr: () => import('./locales/fr.json'),
+  de: () => import('./locales/de.json'),
+  es: () => import('./locales/es.json'),
+}
+const DICTIONARIES = { en }
+const KNOWN = new Set(['en', ...Object.keys(LOADERS)])
 const STORAGE_KEY = 'language'
 
 // Pick the starting language: the saved choice first, then the browser's language.
 function detectLanguage() {
   const saved = localStorage.getItem(STORAGE_KEY)
-  if (saved && DICTIONARIES[saved]) return saved
+  if (saved && KNOWN.has(saved)) return saved
 
   for (const browserLang of navigator.languages ?? []) {
     const code = browserLang.slice(0, 2).toLowerCase() // "tr-TR" -> "tr"
-    if (DICTIONARIES[code]) return code
+    if (KNOWN.has(code)) return code
   }
   return DEFAULT_LANGUAGE
 }
@@ -42,6 +47,20 @@ const I18nContext = createContext(null)
 
 export function I18nProvider({ children }) {
   const [language, setLanguage] = useState(detectLanguage)
+  const [, setLoaded] = useState(0) // bumps when a language file arrives
+
+  // Download the language file the first time it is needed.
+  useEffect(() => {
+    if (DICTIONARIES[language] || !LOADERS[language]) return
+    let current = true
+    LOADERS[language]().then((module) => {
+      DICTIONARIES[language] = module.default
+      if (current) setLoaded((n) => n + 1)
+    })
+    return () => {
+      current = false
+    }
+  }, [language])
 
   // Whenever the language changes: save it and tell the browser
   // (screen readers use the <html lang="..."> attribute to pronounce words correctly).
