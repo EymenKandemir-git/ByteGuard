@@ -2605,7 +2605,7 @@
           {
             "text": "Nothing, sessions never last long",
             "correct": false,
-            "outcome": "Some sessions last days. The next person could be you."
+            "outcome": "Some sessions last for days. The next person on that computer could use your account."
           },
           {
             "text": "Clear your own browser at home",
