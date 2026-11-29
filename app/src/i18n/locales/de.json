@@ -199,12 +199,7 @@
     "intro": "Übe echte Sicherheitsaufgaben in sicheren, erfundenen Situationen.",
     "open": "Labor starten",
     "replay": "Nochmal machen",
-    "locked": "Schließe die vorherigen Lektionen dieser Einheit ab, um dieses Labor freizuschalten.",
-    "upcoming": "Demnächst",
-    "sql": {
-      "title": "Labor: SQL-Injection",
-      "text": "Sieh, wie ein Anmeldeformular ausgetrickst werden kann und wie man das behebt."
-    }
+    "locked": "Schließe die vorherigen Lektionen dieser Einheit ab, um dieses Labor freizuschalten."
   },
   "threat": {
     "label": "Diese Woche",

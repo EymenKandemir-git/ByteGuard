@@ -291,3 +291,33 @@ One entry per AI interaction. Each entry records:
 - **Tokens:** _fill in from `/cost`_
 - **Duration:** _fill in_
 - **Human review:** _fill in_
+
+---
+
+## Entry 014 — SQL injection lab
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Build the SQL injection lab next."
+- **Safety design:** the lab is a pretend login ("SchoolPortal") with a tiny pretend database written in JavaScript, running only inside the page. It never contacts a real database or website.
+  - A notice on screen says that trying this on real sites without written permission is illegal.
+  - The lab ends by teaching the fix, so the learner finishes as a defender.
+- **What the AI did:**
+  1. Wrote a mini SQL engine (`data/sqlLab.js`): text in quotes (including `''`), numbers, columns, `=`, `AND`/`OR` (AND checked first, like real SQL), brackets and `--`/`#` comments.
+     - It gives realistic error messages (for example, an unclosed quotation mark).
+     - It refuses commands such as DROP or UNION, and more than one statement at a time.
+  2. Built the lab screen (`components/lab/SqlLab.jsx`). The query the server builds updates live as you type, with your input highlighted. There are 4 missions:
+     - log in normally;
+     - cause a database error with a quote;
+     - log in as admin without the password (`admin' --`);
+     - switch to a parameterized query and show that the same attack now fails.
+  3. Added the lab to Unit 3 (*Web Apps and SQL*) and to the Labs page. The "coming next" section was removed, because both planned labs now exist.
+- **Checks run:**
+  - The engine was tested with 15 inputs. Classic attacks work, and `' OR '1'='1` without `--` fails because of AND/OR order, as in real databases. Stacked `DROP TABLE` is blocked, and the safe mode blocks every attack.
+  - The linter found 0 errors, and the build succeeded.
+  - A click test in a hidden Chrome window typed into the form and completed all 4 missions. The lab finished with +200 XP, and progress saved correctly.
+- **Files changed:**
+  - New: `src/data/sqlLab.js`, `src/components/lab/SqlLab.jsx`.
+  - Changed: `src/data/units.js`, `src/pages/LessonPage.jsx`, `src/pages/LabsPage.jsx`, `src/i18n/locales/*.json` (English lab text; unused "coming next" text removed).
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after trying the lab_

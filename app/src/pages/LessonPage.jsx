@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Navigate, useParams } from 'react-router'
 import FirewallLab from '../components/lab/FirewallLab.jsx'
+import SqlLab from '../components/lab/SqlLab.jsx'
 import LessonPlayer from '../components/lesson/LessonPlayer.jsx'
 import { buildCheckpoint, buildFromIds, buildLesson, questionIds, shuffle } from '../content/index.js'
 import { findStep, stepKey, withStatus } from '../data/units.js'
@@ -41,6 +42,9 @@ export function LessonPage() {
   }
   if (found.step.kind === 'firewall') {
     return <FirewallLab key={`${unitId}/${lessonId}`} finish={{ key: stepKey(unitId, lessonId), type: 'lab' }} exitTo="/learn" />
+  }
+  if (found.step.kind === 'sql') {
+    return <SqlLab key={`${unitId}/${lessonId}`} finish={{ key: stepKey(unitId, lessonId), type: 'lab' }} exitTo="/learn" />
   }
   return <LessonSession key={`${unitId}/${lessonId}`} unitId={unitId} lessonId={lessonId} type={found.step.type} />
 }

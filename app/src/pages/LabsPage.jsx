@@ -1,13 +1,10 @@
-// /labs  every hands-on lab in the course, plus the labs that are coming next.
-import { Check, Database, FlaskConical, Lock, Terminal } from 'lucide-react'
+// /labs  every hands-on lab in the course.
+import { Check, FlaskConical, Lock, Terminal } from 'lucide-react'
 import { Link } from 'react-router'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { STEP_XP, allSteps, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useProgress } from '../progress.jsx'
-
-// Labs planned in the curriculum but not built yet.
-const UPCOMING = [{ id: 'sql', icon: Database }]
 
 export default function LabsPage() {
   const { t } = useI18n()
@@ -53,19 +50,6 @@ export default function LabsPage() {
         )
       })}
 
-      <h2 className="pt-2 font-display text-lg font-black">{t('labs.upcoming')}</h2>
-      {UPCOMING.map(({ id, icon: Icon }) => (
-        <Card key={id} className="flex items-start gap-4 border-dashed opacity-80">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-            <Icon className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <div>
-            <h3 className="font-display font-black">{t(`labs.${id}.title`)}</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{t(`labs.${id}.text`)}</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-500">{t('comingSoon.title')}</p>
-          </div>
-        </Card>
-      ))}
     </div>
   )
 }

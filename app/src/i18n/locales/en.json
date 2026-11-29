@@ -163,7 +163,8 @@
           "sql": "SQL basics",
           "injection": "SQL injection",
           "defences": "Stopping SQL injection",
-          "checkpoint": "Unit checkpoint"
+          "checkpoint": "Unit checkpoint",
+          "lab": "Lab: Break and fix a login"
         }
       }
     }
@@ -248,12 +249,7 @@
     "intro": "Practise real security tasks in safe, made-up situations.",
     "open": "Start lab",
     "replay": "Do it again",
-    "locked": "Finish the earlier lessons in this unit to unlock this lab.",
-    "upcoming": "Coming next",
-    "sql": {
-      "title": "SQL injection lab",
-      "text": "See how a login form can be tricked, and how to fix it."
-    }
+    "locked": "Finish the earlier lessons in this unit to unlock this lab."
   },
   "threat": {
     "label": "This week",
@@ -408,6 +404,57 @@
         "title": "Lock the database",
         "goal": "The website needs to read its database. Only the web server itself may connect to the database, not student laptops and not the internet.",
         "hint": "\"School network\" also includes the student laptops. Which source is more exact?"
+      }
+    }
+  },
+  "sqlLab": {
+    "title": "SQL injection lab",
+    "ethics": "This is a pretend website inside ByteGuard, made for practice. Trying this on a real website without written permission is illegal.",
+    "appTitle": "SchoolPortal: log in",
+    "username": "Username",
+    "password": "Password",
+    "logIn": "Log in",
+    "queryTitle": "What the server sends to the database",
+    "weakNote": "The highlighted parts are exactly what you typed, glued into the SQL. Watch what happens when you type a quote: '",
+    "safeNote": "The values are sent separately and are only ever treated as text: username = \"{username}\", password = \"{password}\".",
+    "codeTitle": "How the login code builds the query",
+    "weakMode": "Glue the input into the SQL (weak)",
+    "safeMode": "Parameterized query (safe)",
+    "loginFailed": "Login failed: no user matches.",
+    "loggedIn": "Logged in as {user} ({role})",
+    "rowsReturned": "The database returned {n} row(s). The app logs in as the first one.",
+    "errors": {
+      "unterminated": "Database error: unclosed quotation mark near \"{near}\"",
+      "syntax": "Database error: syntax error near \"{near}\"",
+      "column": "Database error: unknown column \"{near}\"",
+      "unsupported": "This practice database does not understand \"{near}\". It only knows =, AND, OR, brackets and -- comments.",
+      "stacked": "Blocked: this practice database runs only one command at a time."
+    },
+    "missionDone": "Mission complete!",
+    "missions": {
+      "normal": {
+        "title": "Log in normally",
+        "goal": "First, see how the login works. Log in as the student \"{username}\" with the password \"{password}\", and watch the query below.",
+        "hint": "Type {username} as the username and {password} as the password, then press Log in.",
+        "lesson": "Your input landed inside the quotes of the query. The app trusts it completely."
+      },
+      "quote": {
+        "title": "Find the weak spot",
+        "goal": "Attackers first check whether input can \"escape\" the quotes. Make the database show an error.",
+        "hint": "Type a single quote ' somewhere in the username. It closes the text early, and the rest of the query no longer makes sense.",
+        "lesson": "An error after typing a quote is a classic sign that input is glued into SQL."
+      },
+      "bypass": {
+        "title": "Log in as the admin",
+        "goal": "Log in as \"admin\" without knowing the admin's password.",
+        "hint": "End the username text with a quote, then use -- to turn the rest of the query (the password check) into a comment. Try: admin' --",
+        "lesson": "The password check was turned into a comment, so the database only checked the username. Changing the meaning of a query like this is SQL injection."
+      },
+      "fix": {
+        "title": "Fix the code",
+        "goal": "Now you are the developer. Switch the login to a parameterized query, then try your attack again and show that it no longer works.",
+        "hint": "Choose \"Parameterized query (safe)\", type admin' -- as the username again, and press Log in.",
+        "lesson": "With a parameterized query, the input is only ever text. The database looked for a user literally named \"admin' --\" and found nobody."
       }
     }
   }

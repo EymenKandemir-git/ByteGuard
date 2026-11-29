@@ -99,6 +99,8 @@ export const TRACKS = [
           { id: 'sql', type: 'lesson' },
           { id: 'injection', type: 'lesson' },
           { id: 'defences', type: 'lesson' },
+          // kind: 'sql' = the interactive SQL injection lab
+          { id: 'lab', type: 'lab', kind: 'sql' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },

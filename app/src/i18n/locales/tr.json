@@ -199,12 +199,7 @@
     "intro": "Gerçek güvenlik görevlerini güvenli, kurgusal durumlarda dene.",
     "open": "Laboratuvarı başlat",
     "replay": "Tekrar yap",
-    "locked": "Bu laboratuvarı açmak için ünitedeki önceki dersleri bitir.",
-    "upcoming": "Sırada",
-    "sql": {
-      "title": "SQL enjeksiyonu laboratuvarı",
-      "text": "Bir giriş formunun nasıl kandırılabileceğini ve nasıl düzeltileceğini gör."
-    }
+    "locked": "Bu laboratuvarı açmak için ünitedeki önceki dersleri bitir."
   },
   "threat": {
     "label": "Bu hafta",

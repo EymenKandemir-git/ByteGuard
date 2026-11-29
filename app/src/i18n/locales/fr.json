@@ -199,12 +199,7 @@
     "intro": "Entraîne-toi à de vraies tâches de sécurité dans des situations fictives et sûres.",
     "open": "Lancer le labo",
     "replay": "Refaire",
-    "locked": "Termine les leçons précédentes de cette unité pour débloquer ce labo.",
-    "upcoming": "Bientôt",
-    "sql": {
-      "title": "Labo d’injection SQL",
-      "text": "Découvre comment un formulaire de connexion peut être piégé, et comment le corriger."
-    }
+    "locked": "Termine les leçons précédentes de cette unité pour débloquer ce labo."
   },
   "threat": {
     "label": "Cette semaine",

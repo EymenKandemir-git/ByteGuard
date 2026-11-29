@@ -199,12 +199,7 @@
     "intro": "Practica tareas reales de seguridad en situaciones inventadas y seguras.",
     "open": "Empezar laboratorio",
     "replay": "Hacerlo otra vez",
-    "locked": "Termina las lecciones anteriores de esta unidad para desbloquear este laboratorio.",
-    "upcoming": "Próximamente",
-    "sql": {
-      "title": "Laboratorio de inyección SQL",
-      "text": "Mira cómo se puede engañar a un formulario de inicio de sesión y cómo arreglarlo."
-    }
+    "locked": "Termina las lecciones anteriores de esta unidad para desbloquear este laboratorio."
   },
   "threat": {
     "label": "Esta semana",
