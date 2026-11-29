@@ -201,10 +201,6 @@
     "replay": "Tekrar yap",
     "locked": "Bu laboratuvarı açmak için ünitedeki önceki dersleri bitir.",
     "upcoming": "Sırada",
-    "firewall": {
-      "title": "Güvenlik duvarı kuralları laboratuvarı",
-      "text": "Hangi ağ trafiğine izin verileceğine ve hangisinin engelleneceğine karar ver."
-    },
     "sql": {
       "title": "SQL enjeksiyonu laboratuvarı",
       "text": "Bir giriş formunun nasıl kandırılabileceğini ve nasıl düzeltileceğini gör."

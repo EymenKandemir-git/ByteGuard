@@ -241,3 +241,33 @@ One entry per AI interaction. Each entry records:
 - **Tokens:** _fill in from `/cost`_
 - **Duration:** _fill in_
 - **Human review:** _fill in after trying the lessons_
+
+---
+
+## Entry 012 — Four new units and the firewall lab
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Please add more units first and we will translate at the end of everything. You may also try to build the firewall lab."
+- **Human decision:** the team chose to write new content in English only and translate everything in one final step.
+- **What the AI did:**
+  1. **4 new units (English):**
+     - Track 0: *Spot the Scam* (phishing, reading links, pressure tricks, fake calls, "I clicked", a phishing inbox lab) and *Safe Devices* (updates, screen locks, public Wi-Fi, backups, app permissions).
+     - Track 1: *Networks and Firewalls* (packets and IP addresses, ports, firewalls, firewall lab) and *Web Apps and SQL* (client/server, databases, SQL basics, SQL injection, defences).
+     - That makes 19 new lessons/labs, about 110 new cards and questions, plus a checkpoint for every unit.
+  2. **Units unlock in order:** a unit stays locked until the earlier units in the same track are finished.
+  3. **Interactive firewall lab** (`components/lab/FirewallLab.jsx`, `data/firewallLab.js`). The learner writes allow/block rules (service + source), changes their order, and runs test traffic. Each result shows which rule decided it.
+     - 4 missions: open the website, SSH for admins only, block an attacker (teaches that rule order matters), lock down the database (teaches being exact).
+     - The rules work like real firewalls: top to bottom, the first match wins, and anything left over is blocked by default ("default deny").
+  4. The SQL injection lab stays "Coming next".
+- **Checks run:**
+  - A script solved all 4 firewall missions and confirmed that the typical mistakes (wrong rule order, too-wide source) fail as intended.
+  - A content check of 186 items found 0 problems (answers, gaps, duplicates, titles).
+  - The linter found 0 errors, and the build succeeded.
+  - **New: click-through test.** A script drove a hidden Chrome window: it completed firewall mission 1, played a full lesson with wrong and right answers, and reached the "Out of shields" screen in another run. The saved progress was checked afterwards (XP 100, streak 1, mistakes saved, quest gems given).
+- **Accuracy note for reviewers:** the security facts follow standard guidance (port numbers, the 3-2-1 backup rule, parameterized queries against SQL injection, HTTPS not proving a site is honest). A human should still read the lessons before the competition.
+- **Files changed:**
+  - New: `src/components/lab/FirewallLab.jsx`, `src/data/firewallLab.js`.
+  - Changed: `src/data/units.js`, `src/content/en.json`, `src/i18n/locales/*.json` (English names and firewall text added; the old "firewall coming soon" text removed), `src/pages/LessonPage.jsx`, `LabsPage.jsx`, `GuidebookPage.jsx`, `src/components/lesson/LessonPlayer.jsx`.
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after trying the firewall lab_

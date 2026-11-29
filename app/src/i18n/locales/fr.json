@@ -201,10 +201,6 @@
     "replay": "Refaire",
     "locked": "Termine les leçons précédentes de cette unité pour débloquer ce labo.",
     "upcoming": "Bientôt",
-    "firewall": {
-      "title": "Labo des règles de pare-feu",
-      "text": "Décide quel trafic réseau autoriser et lequel bloquer."
-    },
     "sql": {
       "title": "Labo d’injection SQL",
       "text": "Découvre comment un formulaire de connexion peut être piégé, et comment le corriger."

@@ -2,6 +2,7 @@
 // /practice/session/:mode    plays a practice session ("mistakes" or "review").
 import { useState } from 'react'
 import { Navigate, useParams } from 'react-router'
+import FirewallLab from '../components/lab/FirewallLab.jsx'
 import LessonPlayer from '../components/lesson/LessonPlayer.jsx'
 import { buildCheckpoint, buildFromIds, buildLesson, questionIds, shuffle } from '../content/index.js'
 import { findStep, stepKey, withStatus } from '../data/units.js'
@@ -37,6 +38,9 @@ export function LessonPage() {
   if (found.unit) {
     const status = withStatus(found.unit, completed).find((step) => step.id === lessonId).status
     if (status === 'locked') return <Navigate to="/learn" replace />
+  }
+  if (found.step.kind === 'firewall') {
+    return <FirewallLab key={`${unitId}/${lessonId}`} finish={{ key: stepKey(unitId, lessonId), type: 'lab' }} exitTo="/learn" />
   }
   return <LessonSession key={`${unitId}/${lessonId}`} unitId={unitId} lessonId={lessonId} type={found.step.type} />
 }

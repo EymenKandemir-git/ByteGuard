@@ -1,5 +1,5 @@
 // /labs  every hands-on lab in the course, plus the labs that are coming next.
-import { Check, Database, FlaskConical, Lock, ShieldBan, Terminal } from 'lucide-react'
+import { Check, Database, FlaskConical, Lock, Terminal } from 'lucide-react'
 import { Link } from 'react-router'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { STEP_XP, allSteps, withStatus } from '../data/units.js'
@@ -7,10 +7,7 @@ import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useProgress } from '../progress.jsx'
 
 // Labs planned in the curriculum but not built yet.
-const UPCOMING = [
-  { id: 'firewall', icon: ShieldBan },
-  { id: 'sql', icon: Database },
-]
+const UPCOMING = [{ id: 'sql', icon: Database }]
 
 export default function LabsPage() {
   const { t } = useI18n()

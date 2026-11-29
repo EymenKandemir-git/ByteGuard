@@ -29,6 +29,33 @@ export const TRACKS = [
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },
+      {
+        id: 'scams',
+        number: 2,
+        stage: 'explorer',
+        steps: [
+          { id: 'phishing', type: 'lesson' },
+          { id: 'links', type: 'lesson' },
+          { id: 'pressure', type: 'lesson' },
+          { id: 'calls', type: 'lesson' },
+          { id: 'clicked', type: 'lesson' },
+          { id: 'lab', type: 'lab' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'devices',
+        number: 3,
+        stage: 'explorer',
+        steps: [
+          { id: 'updates', type: 'lesson' },
+          { id: 'locks', type: 'lesson' },
+          { id: 'wifi', type: 'lesson' },
+          { id: 'backups', type: 'lesson' },
+          { id: 'apps', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
     ],
   },
   {
@@ -46,6 +73,32 @@ export const TRACKS = [
           { id: 'surface', type: 'lesson' },
           { id: 'depth', type: 'lesson' },
           { id: 'ethics', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'network',
+        number: 2,
+        stage: 'explorer',
+        steps: [
+          { id: 'internet', type: 'lesson' },
+          { id: 'ports', type: 'lesson' },
+          { id: 'firewalls', type: 'lesson' },
+          // kind: 'firewall' = the interactive firewall rules lab, not a quiz
+          { id: 'lab', type: 'lab', kind: 'firewall' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'webapps',
+        number: 3,
+        stage: 'practitioner',
+        steps: [
+          { id: 'web', type: 'lesson' },
+          { id: 'databases', type: 'lesson' },
+          { id: 'sql', type: 'lesson' },
+          { id: 'injection', type: 'lesson' },
+          { id: 'defences', type: 'lesson' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },
@@ -96,10 +149,19 @@ export function trackStats(track) {
   return { units: track.units.length, lessons }
 }
 
+// True when every step of the unit is finished.
+export function isUnitComplete(unit, completed = []) {
+  return unit.steps.every((step) => completed.includes(stepKey(unit.id, step.id)))
+}
+
 // Works out whether each step is done, current (the next one to do) or locked.
 // completed: list of finished step keys ("unitId/stepId").
+// A unit stays locked until every earlier unit in its track is finished.
 export function withStatus(unit, completed = []) {
-  let currentFound = false
+  const track = TRACKS.find((item) => item.units.some((other) => other.id === unit.id))
+  const earlierUnits = track.units.slice(0, track.units.findIndex((other) => other.id === unit.id))
+  const unlocked = earlierUnits.every((other) => isUnitComplete(other, completed))
+  let currentFound = !unlocked // when locked, no step can be "current"
   return unit.steps.map((step) => {
     if (completed.includes(stepKey(unit.id, step.id))) return { ...step, status: 'done' }
     if (!currentFound) {

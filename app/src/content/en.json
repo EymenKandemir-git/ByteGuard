@@ -1,111 +1,1823 @@
 {
   "accounts": {
     "reuse": [
-      { "type": "info", "title": "One leak, many doors", "text": "When a website is hacked, criminals often steal its list of emails and passwords. Then they try the same email and password on other sites: your email, bank and social media. This is called credential stuffing." },
-      { "type": "info", "title": "One password per account", "text": "If every account has its own password, a leak at one site stays at that site. The other doors stay locked." },
-      { "type": "mc", "question": "A shopping site you use was hacked. You used the same password for your email. What is the biggest risk?", "options": ["Attackers may log in to your email too", "Your computer gets a virus", "The shop deletes your account"], "answer": 0, "explain": "Attackers try leaked passwords on other sites. With your email, they can reset the passwords of your other accounts." },
-      { "type": "tf", "statement": "Credential stuffing means attackers try leaked passwords on many other websites.", "answer": true, "explain": "Yes. They use programs that try thousands of leaked email and password pairs automatically." },
-      { "type": "fill", "sentence": "Using the same password on many sites is called password ___.", "options": ["reuse", "rotation", "encryption"], "answer": 0, "explain": "Password reuse turns one leak into many hacked accounts." },
-      { "type": "mc", "question": "You hear that a site you use was breached. What should you do first?", "options": ["Change that password, and every other account that uses it", "Wait and see if anything happens", "Delete your email account"], "answer": 0, "explain": "Change the leaked password everywhere you used it, before attackers try it." }
+      {
+        "type": "info",
+        "title": "One leak, many doors",
+        "text": "When a website is hacked, criminals often steal its list of emails and passwords. Then they try the same email and password on other sites: your email, bank and social media. This is called credential stuffing."
+      },
+      {
+        "type": "info",
+        "title": "One password per account",
+        "text": "If every account has its own password, a leak at one site stays at that site. The other doors stay locked."
+      },
+      {
+        "type": "mc",
+        "question": "A shopping site you use was hacked. You used the same password for your email. What is the biggest risk?",
+        "options": [
+          "Attackers may log in to your email too",
+          "Your computer gets a virus",
+          "The shop deletes your account"
+        ],
+        "answer": 0,
+        "explain": "Attackers try leaked passwords on other sites. With your email, they can reset the passwords of your other accounts."
+      },
+      {
+        "type": "tf",
+        "statement": "Credential stuffing means attackers try leaked passwords on many other websites.",
+        "answer": true,
+        "explain": "Yes. They use programs that try thousands of leaked email and password pairs automatically."
+      },
+      {
+        "type": "fill",
+        "sentence": "Using the same password on many sites is called password ___.",
+        "options": [
+          "reuse",
+          "rotation",
+          "encryption"
+        ],
+        "answer": 0,
+        "explain": "Password reuse turns one leak into many hacked accounts."
+      },
+      {
+        "type": "mc",
+        "question": "You hear that a site you use was breached. What should you do first?",
+        "options": [
+          "Change that password, and every other account that uses it",
+          "Wait and see if anything happens",
+          "Delete your email account"
+        ],
+        "answer": 0,
+        "explain": "Change the leaked password everywhere you used it, before attackers try it."
+      }
     ],
     "passphrases": [
-      { "type": "info", "title": "Length beats tricks", "text": "A long password is much harder to guess than a short one full of symbols. \"P@ss1!\" can be cracked in seconds. Four random words like \"lamp-cactus-river-violin\" would take far longer." },
-      { "type": "info", "title": "Make a passphrase", "text": "Pick four or more random words that have nothing to do with each other. Avoid names, birthdays, song lyrics and famous quotes: attackers try those first." },
-      { "type": "mc", "question": "Which password is the strongest?", "options": ["orbit-pencil-glacier-tuba", "Summer2026!", "P@ssw0rd", "Alex2010"], "answer": 0, "explain": "Four random words make a long password that is hard to guess. The others follow patterns that cracking tools try first." },
-      { "type": "tf", "statement": "Swapping letters for symbols (a → @, o → 0) turns a weak password into a strong one.", "answer": false, "explain": "Cracking tools try these swaps automatically. Length and randomness matter much more." },
-      { "type": "fill", "sentence": "A good passphrase uses at least ___ random words.", "options": ["four", "one", "two"], "answer": 0, "explain": "Four or more random words give a long, strong passphrase that is still easy to remember." },
-      { "type": "mc", "question": "Which of these should NOT be part of your passphrase?", "options": ["Your pet's name", "A random word like \"cactus\"", "Hyphens between the words"], "answer": 0, "explain": "Personal details like a pet's name are easy to find on social media." }
+      {
+        "type": "info",
+        "title": "Length beats tricks",
+        "text": "A long password is much harder to guess than a short one full of symbols. \"P@ss1!\" can be cracked in seconds. Four random words like \"lamp-cactus-river-violin\" would take far longer."
+      },
+      {
+        "type": "info",
+        "title": "Make a passphrase",
+        "text": "Pick four or more random words that have nothing to do with each other. Avoid names, birthdays, song lyrics and famous quotes: attackers try those first."
+      },
+      {
+        "type": "mc",
+        "question": "Which password is the strongest?",
+        "options": [
+          "orbit-pencil-glacier-tuba",
+          "Summer2026!",
+          "P@ssw0rd",
+          "Alex2010"
+        ],
+        "answer": 0,
+        "explain": "Four random words make a long password that is hard to guess. The others follow patterns that cracking tools try first."
+      },
+      {
+        "type": "tf",
+        "statement": "Swapping letters for symbols (a → @, o → 0) turns a weak password into a strong one.",
+        "answer": false,
+        "explain": "Cracking tools try these swaps automatically. Length and randomness matter much more."
+      },
+      {
+        "type": "fill",
+        "sentence": "A good passphrase uses at least ___ random words.",
+        "options": [
+          "four",
+          "one",
+          "two"
+        ],
+        "answer": 0,
+        "explain": "Four or more random words give a long, strong passphrase that is still easy to remember."
+      },
+      {
+        "type": "mc",
+        "question": "Which of these should NOT be part of your passphrase?",
+        "options": [
+          "Your pet's name",
+          "A random word like \"cactus\"",
+          "Hyphens between the words"
+        ],
+        "answer": 0,
+        "explain": "Personal details like a pet's name are easy to find on social media."
+      }
     ],
     "managers": [
-      { "type": "info", "title": "A vault for your passwords", "text": "A password manager keeps all your passwords in an encrypted vault. You only need to remember one strong master password. It can also create long random passwords for you." },
-      { "type": "info", "title": "It can spot fake sites", "text": "A password manager fills in a password only on the real website address. If it does not offer to fill, look closely at the address: it may be a fake site." },
-      { "type": "mc", "question": "What do you need to remember when you use a password manager?", "options": ["One strong master password", "Every one of your passwords", "Nothing at all"], "answer": 0, "explain": "The master password opens the vault, so make it a long passphrase and never reuse it." },
-      { "type": "tf", "statement": "A password manager may refuse to fill your password on a look-alike phishing site.", "answer": true, "explain": "It checks the real web address, which a fake site cannot copy exactly." },
-      { "type": "match", "prompt": "Match each term with its meaning", "pairs": [["Master password", "Opens your vault"], ["Vault", "Encrypted storage for passwords"], ["Generator", "Creates long random passwords"], ["Autofill", "Enters passwords on the right site"]] },
-      { "type": "mc", "question": "Which is the worst place to keep your passwords?", "options": ["A sticky note on your screen", "A well-known password manager", "Your browser's password manager"], "answer": 0, "explain": "Anyone who walks past can read a sticky note." }
+      {
+        "type": "info",
+        "title": "A vault for your passwords",
+        "text": "A password manager keeps all your passwords in an encrypted vault. You only need to remember one strong master password. It can also create long random passwords for you."
+      },
+      {
+        "type": "info",
+        "title": "It can spot fake sites",
+        "text": "A password manager fills in a password only on the real website address. If it does not offer to fill, look closely at the address: it may be a fake site."
+      },
+      {
+        "type": "mc",
+        "question": "What do you need to remember when you use a password manager?",
+        "options": [
+          "One strong master password",
+          "Every one of your passwords",
+          "Nothing at all"
+        ],
+        "answer": 0,
+        "explain": "The master password opens the vault, so make it a long passphrase and never reuse it."
+      },
+      {
+        "type": "tf",
+        "statement": "A password manager may refuse to fill your password on a look-alike phishing site.",
+        "answer": true,
+        "explain": "It checks the real web address, which a fake site cannot copy exactly."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "Master password",
+            "Opens your vault"
+          ],
+          [
+            "Vault",
+            "Encrypted storage for passwords"
+          ],
+          [
+            "Generator",
+            "Creates long random passwords"
+          ],
+          [
+            "Autofill",
+            "Enters passwords on the right site"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which is the worst place to keep your passwords?",
+        "options": [
+          "A sticky note on your screen",
+          "A well-known password manager",
+          "Your browser's password manager"
+        ],
+        "answer": 0,
+        "explain": "Anyone who walks past can read a sticky note."
+      }
     ],
     "mfa": [
-      { "type": "info", "title": "A second lock", "text": "Multi-factor authentication (MFA) asks for more than your password: a code from an app, a security key or your fingerprint. A stolen password alone is then not enough." },
-      { "type": "info", "title": "Passkeys", "text": "A passkey replaces the password with a key stored on your device, unlocked with your fingerprint, face or PIN. It only works on the real website, so it cannot be phished." },
-      { "type": "match", "prompt": "Match each factor with an example", "pairs": [["Something you know", "A password or PIN"], ["Something you have", "Your phone or a security key"], ["Something you are", "Your fingerprint or face"]] },
-      { "type": "mc", "question": "Which second factor is the hardest to phish?", "options": ["A passkey or security key", "A code sent by SMS", "A security question"], "answer": 0, "explain": "Passkeys and security keys check the real website address, so a fake site cannot use them." },
-      { "type": "tf", "statement": "If a caller says they are from your bank, it is fine to read them the login code you just received.", "answer": false, "explain": "Never share a login code. Real banks never ask for it. A caller who wants it is trying to get into your account." },
-      { "type": "fill", "sentence": "MFA stands for multi-factor ___.", "options": ["authentication", "authorization", "encryption"], "answer": 0, "explain": "Authentication means proving who you are." }
+      {
+        "type": "info",
+        "title": "A second lock",
+        "text": "Multi-factor authentication (MFA) asks for more than your password: a code from an app, a security key or your fingerprint. A stolen password alone is then not enough."
+      },
+      {
+        "type": "info",
+        "title": "Passkeys",
+        "text": "A passkey replaces the password with a key stored on your device, unlocked with your fingerprint, face or PIN. It only works on the real website, so it cannot be phished."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each factor with an example",
+        "pairs": [
+          [
+            "Something you know",
+            "A password or PIN"
+          ],
+          [
+            "Something you have",
+            "Your phone or a security key"
+          ],
+          [
+            "Something you are",
+            "Your fingerprint or face"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which second factor is the hardest to phish?",
+        "options": [
+          "A passkey or security key",
+          "A code sent by SMS",
+          "A security question"
+        ],
+        "answer": 0,
+        "explain": "Passkeys and security keys check the real website address, so a fake site cannot use them."
+      },
+      {
+        "type": "tf",
+        "statement": "If a caller says they are from your bank, it is fine to read them the login code you just received.",
+        "answer": false,
+        "explain": "Never share a login code. Real banks never ask for it. A caller who wants it is trying to get into your account."
+      },
+      {
+        "type": "fill",
+        "sentence": "MFA stands for multi-factor ___.",
+        "options": [
+          "authentication",
+          "authorization",
+          "encryption"
+        ],
+        "answer": 0,
+        "explain": "Authentication means proving who you are."
+      }
     ],
     "lab": [
-      { "type": "info", "title": "Your mission", "text": "Your friend Sam asks you to check the security of their email account. Look at each thing you find and choose the best fix." },
-      { "type": "mc", "question": "Sam's password is \"sam2009\". What do you recommend?", "options": ["Replace it with a long, unique passphrase", "Add an exclamation mark at the end", "Keep it, it is easy to remember"], "answer": 0, "explain": "A name plus a year is one of the first things attackers try." },
-      { "type": "mc", "question": "The settings show that MFA is turned off. What is the best fix?", "options": ["Turn it on with an authenticator app or a passkey", "Leave it off so logging in is faster", "Write the password on the phone case"], "answer": 0, "explain": "MFA stops attackers even if they get the password." },
-      { "type": "tf", "statement": "The recovery phone number is an old number Sam no longer has. This is a security risk.", "answer": true, "explain": "Whoever gets that number now could use it to reset Sam's password." },
-      { "type": "mc", "question": "Recent activity shows a login from a country Sam has never visited. What should Sam do first?", "options": ["Change the password and sign out all other sessions", "Ignore it", "Post about it online"], "answer": 0, "explain": "Changing the password and signing out everywhere kicks the attacker out." },
-      { "type": "match", "prompt": "Match each problem with its fix", "pairs": [["Weak password", "Long, unique passphrase"], ["MFA off", "Turn on MFA"], ["Old recovery number", "Update recovery info"], ["Unknown login", "Sign out other sessions"]] }
+      {
+        "type": "info",
+        "title": "Your mission",
+        "text": "Your friend Sam asks you to check the security of their email account. Look at each thing you find and choose the best fix."
+      },
+      {
+        "type": "mc",
+        "question": "Sam's password is \"sam2009\". What do you recommend?",
+        "options": [
+          "Replace it with a long, unique passphrase",
+          "Add an exclamation mark at the end",
+          "Keep it, it is easy to remember"
+        ],
+        "answer": 0,
+        "explain": "A name plus a year is one of the first things attackers try."
+      },
+      {
+        "type": "mc",
+        "question": "The settings show that MFA is turned off. What is the best fix?",
+        "options": [
+          "Turn it on with an authenticator app or a passkey",
+          "Leave it off so logging in is faster",
+          "Write the password on the phone case"
+        ],
+        "answer": 0,
+        "explain": "MFA stops attackers even if they get the password."
+      },
+      {
+        "type": "tf",
+        "statement": "The recovery phone number is an old number Sam no longer has. This is a security risk.",
+        "answer": true,
+        "explain": "Whoever gets that number now could use it to reset Sam's password."
+      },
+      {
+        "type": "mc",
+        "question": "Recent activity shows a login from a country Sam has never visited. What should Sam do first?",
+        "options": [
+          "Change the password and sign out all other sessions",
+          "Ignore it",
+          "Post about it online"
+        ],
+        "answer": 0,
+        "explain": "Changing the password and signing out everywhere kicks the attacker out."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each problem with its fix",
+        "pairs": [
+          [
+            "Weak password",
+            "Long, unique passphrase"
+          ],
+          [
+            "MFA off",
+            "Turn on MFA"
+          ],
+          [
+            "Old recovery number",
+            "Update recovery info"
+          ],
+          [
+            "Unknown login",
+            "Sign out other sessions"
+          ]
+        ]
+      }
     ]
   },
   "mindset": {
     "assets": [
-      { "type": "info", "title": "What is an asset?", "text": "An asset is anything valuable that needs protecting: data (photos, grades, bank details), devices (phone, laptop), accounts, and even your reputation." },
-      { "type": "info", "title": "Start with what matters", "text": "Security starts by listing your assets and asking: what would hurt most if it were stolen, changed or lost?" },
-      { "type": "mc", "question": "Which of these is an asset?", "options": ["The photos on your phone", "A public weather forecast", "A free online advert"], "answer": 0, "explain": "Your photos are valuable and personal, so they need protecting." },
-      { "type": "tf", "statement": "Reputation can be an asset worth protecting.", "answer": true, "explain": "A hacked social media account can damage how people see you or a company." },
-      { "type": "mc", "question": "What is a hospital's most valuable asset to protect?", "options": ["Patient medical records", "The car park", "Old posters"], "answer": 0, "explain": "Medical records are private and needed to treat patients." },
-      { "type": "fill", "sentence": "Anything valuable that needs protection is called an ___.", "options": ["asset", "attack", "alert"], "answer": 0, "explain": "Assets are what security protects." }
+      {
+        "type": "info",
+        "title": "What is an asset?",
+        "text": "An asset is anything valuable that needs protecting: data (photos, grades, bank details), devices (phone, laptop), accounts, and even your reputation."
+      },
+      {
+        "type": "info",
+        "title": "Start with what matters",
+        "text": "Security starts by listing your assets and asking: what would hurt most if it were stolen, changed or lost?"
+      },
+      {
+        "type": "mc",
+        "question": "Which of these is an asset?",
+        "options": [
+          "The photos on your phone",
+          "A public weather forecast",
+          "A free online advert"
+        ],
+        "answer": 0,
+        "explain": "Your photos are valuable and personal, so they need protecting."
+      },
+      {
+        "type": "tf",
+        "statement": "Reputation can be an asset worth protecting.",
+        "answer": true,
+        "explain": "A hacked social media account can damage how people see you or a company."
+      },
+      {
+        "type": "mc",
+        "question": "What is a hospital's most valuable asset to protect?",
+        "options": [
+          "Patient medical records",
+          "The car park",
+          "Old posters"
+        ],
+        "answer": 0,
+        "explain": "Medical records are private and needed to treat patients."
+      },
+      {
+        "type": "fill",
+        "sentence": "Anything valuable that needs protection is called an ___.",
+        "options": [
+          "asset",
+          "attack",
+          "alert"
+        ],
+        "answer": 0,
+        "explain": "Assets are what security protects."
+      }
     ],
     "cia": [
-      { "type": "info", "title": "The CIA triad", "text": "Security protects three things. Confidentiality: only the right people can see it. Integrity: nobody changes it without permission. Availability: it works when you need it." },
-      { "type": "info", "title": "Examples", "text": "A leaked diary breaks confidentiality. A changed exam grade breaks integrity. A website knocked offline breaks availability." },
-      { "type": "match", "prompt": "Match each part of the triad with its meaning", "pairs": [["Confidentiality", "Only the right people can see it"], ["Integrity", "Not changed without permission"], ["Availability", "Works when it is needed"]] },
-      { "type": "mc", "question": "Someone changes prices in a web shop's database. Which part of the triad is broken?", "options": ["Integrity", "Confidentiality", "Availability"], "answer": 0, "explain": "The data was changed without permission, so its integrity is broken." },
-      { "type": "mc", "question": "A school website is flooded with traffic and will not load. Which part is broken?", "options": ["Availability", "Integrity", "Confidentiality"], "answer": 0, "explain": "People cannot use the site, so availability is broken." },
-      { "type": "tf", "statement": "Encrypting files mainly protects confidentiality.", "answer": true, "explain": "Encryption makes data unreadable to anyone without the key." }
+      {
+        "type": "info",
+        "title": "The CIA triad",
+        "text": "Security protects three things. Confidentiality: only the right people can see it. Integrity: nobody changes it without permission. Availability: it works when you need it."
+      },
+      {
+        "type": "info",
+        "title": "Examples",
+        "text": "A leaked diary breaks confidentiality. A changed exam grade breaks integrity. A website knocked offline breaks availability."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each part of the triad with its meaning",
+        "pairs": [
+          [
+            "Confidentiality",
+            "Only the right people can see it"
+          ],
+          [
+            "Integrity",
+            "Not changed without permission"
+          ],
+          [
+            "Availability",
+            "Works when it is needed"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Someone changes prices in a web shop's database. Which part of the triad is broken?",
+        "options": [
+          "Integrity",
+          "Confidentiality",
+          "Availability"
+        ],
+        "answer": 0,
+        "explain": "The data was changed without permission, so its integrity is broken."
+      },
+      {
+        "type": "mc",
+        "question": "A school website is flooded with traffic and will not load. Which part is broken?",
+        "options": [
+          "Availability",
+          "Integrity",
+          "Confidentiality"
+        ],
+        "answer": 0,
+        "explain": "People cannot use the site, so availability is broken."
+      },
+      {
+        "type": "tf",
+        "statement": "Encrypting files mainly protects confidentiality.",
+        "answer": true,
+        "explain": "Encryption makes data unreadable to anyone without the key."
+      }
     ],
     "risk": [
-      { "type": "info", "title": "Three key words", "text": "A threat is something that could cause harm, like a thief. A vulnerability is a weakness, like an unlocked door. Risk is how likely the harm is and how bad it would be." },
-      { "type": "info", "title": "Lowering risk", "text": "You usually cannot remove threats, but you can fix vulnerabilities and reduce the damage: install updates, lock your devices and keep backups." },
-      { "type": "match", "prompt": "Match each word with its meaning", "pairs": [["Threat", "Something that could cause harm"], ["Vulnerability", "A weakness that can be used"], ["Risk", "How likely and how bad the harm is"]] },
-      { "type": "mc", "question": "An app that has not been updated for years has a known bug. That bug is a…", "options": ["Vulnerability", "Threat", "Asset"], "answer": 0, "explain": "It is a weakness an attacker could use." },
-      { "type": "tf", "statement": "Risk is high when a threat is likely and the damage would be serious.", "answer": true, "explain": "Risk combines likelihood and impact." },
-      { "type": "mc", "question": "What is the easiest way to lower the risk on your phone?", "options": ["Install updates", "Turn off the screen lock", "Install apps from unknown websites"], "answer": 0, "explain": "Updates fix known vulnerabilities." }
+      {
+        "type": "info",
+        "title": "Three key words",
+        "text": "A threat is something that could cause harm, like a thief. A vulnerability is a weakness, like an unlocked door. Risk is how likely the harm is and how bad it would be."
+      },
+      {
+        "type": "info",
+        "title": "Lowering risk",
+        "text": "You usually cannot remove threats, but you can fix vulnerabilities and reduce the damage: install updates, lock your devices and keep backups."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each word with its meaning",
+        "pairs": [
+          [
+            "Threat",
+            "Something that could cause harm"
+          ],
+          [
+            "Vulnerability",
+            "A weakness that can be used"
+          ],
+          [
+            "Risk",
+            "How likely and how bad the harm is"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "An app that has not been updated for years has a known bug. That bug is a…",
+        "options": [
+          "Vulnerability",
+          "Threat",
+          "Asset"
+        ],
+        "answer": 0,
+        "explain": "It is a weakness an attacker could use."
+      },
+      {
+        "type": "tf",
+        "statement": "Risk is high when a threat is likely and the damage would be serious.",
+        "answer": true,
+        "explain": "Risk combines likelihood and impact."
+      },
+      {
+        "type": "mc",
+        "question": "What is the easiest way to lower the risk on your phone?",
+        "options": [
+          "Install updates",
+          "Turn off the screen lock",
+          "Install apps from unknown websites"
+        ],
+        "answer": 0,
+        "explain": "Updates fix known vulnerabilities."
+      }
     ],
     "attackers": [
-      { "type": "info", "title": "Who attacks?", "text": "Cybercriminals want money. Hacktivists want to make a political point. Nation-state groups spy for governments. Insiders misuse access they already have." },
-      { "type": "info", "title": "Why it matters", "text": "Knowing who might attack and why helps you guess how they will attack and what they are after." },
-      { "type": "match", "prompt": "Match each attacker with their usual goal", "pairs": [["Cybercriminal", "Money"], ["Hacktivist", "A political or social cause"], ["Nation-state group", "Spying for a government"], ["Insider", "Misusing their own access"]] },
-      { "type": "mc", "question": "Ransomware locks files and demands payment. Who is most likely behind it?", "options": ["A cybercriminal group", "A hacktivist", "A nation-state spy"], "answer": 0, "explain": "The goal is money, which points to cybercriminals." },
-      { "type": "tf", "statement": "Only big companies get attacked. Ordinary people are never targets.", "answer": false, "explain": "Many attacks are automated and hit everyone: phishing, password stuffing and scams." },
-      { "type": "mc", "question": "An employee copies customer data just before leaving the company. This is…", "options": ["An insider threat", "A hacktivist attack", "An availability problem"], "answer": 0, "explain": "They misused access they already had." }
+      {
+        "type": "info",
+        "title": "Who attacks?",
+        "text": "Cybercriminals want money. Hacktivists want to make a political point. Nation-state groups spy for governments. Insiders misuse access they already have."
+      },
+      {
+        "type": "info",
+        "title": "Why it matters",
+        "text": "Knowing who might attack and why helps you guess how they will attack and what they are after."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each attacker with their usual goal",
+        "pairs": [
+          [
+            "Cybercriminal",
+            "Money"
+          ],
+          [
+            "Hacktivist",
+            "A political or social cause"
+          ],
+          [
+            "Nation-state group",
+            "Spying for a government"
+          ],
+          [
+            "Insider",
+            "Misusing their own access"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Ransomware locks files and demands payment. Who is most likely behind it?",
+        "options": [
+          "A cybercriminal group",
+          "A hacktivist",
+          "A nation-state spy"
+        ],
+        "answer": 0,
+        "explain": "The goal is money, which points to cybercriminals."
+      },
+      {
+        "type": "tf",
+        "statement": "Only big companies get attacked. Ordinary people are never targets.",
+        "answer": false,
+        "explain": "Many attacks are automated and hit everyone: phishing, password stuffing and scams."
+      },
+      {
+        "type": "mc",
+        "question": "An employee copies customer data just before leaving the company. This is…",
+        "options": [
+          "An insider threat",
+          "A hacktivist attack",
+          "An availability problem"
+        ],
+        "answer": 0,
+        "explain": "They misused access they already had."
+      }
     ],
     "surface": [
-      { "type": "info", "title": "Attack surface", "text": "The attack surface is every place an attacker could try to get in: apps, accounts, devices, network services and even people. The bigger the surface, the more chances." },
-      { "type": "info", "title": "Attack stages", "text": "Attacks usually happen in steps: research the target, get in, take control, then reach the goal (steal, lock or spy). Defenders can stop an attack at any step." },
-      { "type": "mc", "question": "Which action makes your attack surface smaller?", "options": ["Deleting apps you no longer use", "Installing more browser extensions", "Using one password everywhere"], "answer": 0, "explain": "Every unused app is one more thing that could have a weakness." },
-      { "type": "tf", "statement": "People can be part of the attack surface.", "answer": true, "explain": "Phishing and scam calls attack people instead of computers." },
-      { "type": "fill", "sentence": "The first stage of most attacks is ___ the target.", "options": ["researching", "encrypting", "restarting"], "answer": 0, "explain": "Attackers first gather information, for example from social media." },
-      { "type": "mc", "question": "Why does stopping an attack early help?", "options": ["The attacker never reaches their goal", "It makes the computer faster", "It doesn't, only the last step matters"], "answer": 0, "explain": "Every stage is a chance to stop the attack before damage is done." }
+      {
+        "type": "info",
+        "title": "Attack surface",
+        "text": "The attack surface is every place an attacker could try to get in: apps, accounts, devices, network services and even people. The bigger the surface, the more chances."
+      },
+      {
+        "type": "info",
+        "title": "Attack stages",
+        "text": "Attacks usually happen in steps: research the target, get in, take control, then reach the goal (steal, lock or spy). Defenders can stop an attack at any step."
+      },
+      {
+        "type": "mc",
+        "question": "Which action makes your attack surface smaller?",
+        "options": [
+          "Deleting apps you no longer use",
+          "Installing more browser extensions",
+          "Using one password everywhere"
+        ],
+        "answer": 0,
+        "explain": "Every unused app is one more thing that could have a weakness."
+      },
+      {
+        "type": "tf",
+        "statement": "People can be part of the attack surface.",
+        "answer": true,
+        "explain": "Phishing and scam calls attack people instead of computers."
+      },
+      {
+        "type": "fill",
+        "sentence": "The first stage of most attacks is ___ the target.",
+        "options": [
+          "researching",
+          "encrypting",
+          "restarting"
+        ],
+        "answer": 0,
+        "explain": "Attackers first gather information, for example from social media."
+      },
+      {
+        "type": "mc",
+        "question": "Why does stopping an attack early help?",
+        "options": [
+          "The attacker never reaches their goal",
+          "It makes the computer faster",
+          "It doesn't, only the last step matters"
+        ],
+        "answer": 0,
+        "explain": "Every stage is a chance to stop the attack before damage is done."
+      }
     ],
     "depth": [
-      { "type": "info", "title": "Layers of defence", "text": "Defence in depth means using several layers of protection, so if one fails another still protects you. Think of a castle with walls, a moat and guards." },
-      { "type": "info", "title": "Layers you already know", "text": "Strong passwords, MFA, updates, a firewall, antivirus and backups are all layers." },
-      { "type": "mc", "question": "Your password is stolen, but the attacker still cannot log in. Which layer probably stopped them?", "options": ["MFA", "Backups", "Screen brightness"], "answer": 0, "explain": "MFA asks for a second proof the attacker does not have." },
-      { "type": "tf", "statement": "With defence in depth, one perfect security tool is enough.", "answer": false, "explain": "No tool is perfect. Several layers cover each other's gaps." },
-      { "type": "match", "prompt": "Match each layer with what it does", "pairs": [["Firewall", "Blocks unwanted network traffic"], ["Backup", "Restores files after a loss"], ["Update", "Fixes known weaknesses"], ["MFA", "Stops logins with only a password"]] },
-      { "type": "mc", "question": "Which pair adds two different layers?", "options": ["A firewall and backups", "Two copies of the same password", "Two stickers on your laptop"], "answer": 0, "explain": "A firewall blocks attacks; backups help you recover if one gets through." }
+      {
+        "type": "info",
+        "title": "Layers of defence",
+        "text": "Defence in depth means using several layers of protection, so if one fails another still protects you. Think of a castle with walls, a moat and guards."
+      },
+      {
+        "type": "info",
+        "title": "Layers you already know",
+        "text": "Strong passwords, MFA, updates, a firewall, antivirus and backups are all layers."
+      },
+      {
+        "type": "mc",
+        "question": "Your password is stolen, but the attacker still cannot log in. Which layer probably stopped them?",
+        "options": [
+          "MFA",
+          "Backups",
+          "Screen brightness"
+        ],
+        "answer": 0,
+        "explain": "MFA asks for a second proof the attacker does not have."
+      },
+      {
+        "type": "tf",
+        "statement": "With defence in depth, one perfect security tool is enough.",
+        "answer": false,
+        "explain": "No tool is perfect. Several layers cover each other's gaps."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each layer with what it does",
+        "pairs": [
+          [
+            "Firewall",
+            "Blocks unwanted network traffic"
+          ],
+          [
+            "Backup",
+            "Restores files after a loss"
+          ],
+          [
+            "Update",
+            "Fixes known weaknesses"
+          ],
+          [
+            "MFA",
+            "Stops logins with only a password"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which pair adds two different layers?",
+        "options": [
+          "A firewall and backups",
+          "Two copies of the same password",
+          "Two stickers on your laptop"
+        ],
+        "answer": 0,
+        "explain": "A firewall blocks attacks; backups help you recover if one gets through."
+      }
     ],
     "ethics": [
-      { "type": "info", "title": "Permission first", "text": "Testing someone's security without permission is illegal, even \"just to look\". Ethical hackers always get written permission and stay within the agreed limits." },
-      { "type": "info", "title": "Rules of engagement", "text": "Before a test, everyone agrees on what may be tested, when, how, and what to do if something goes wrong. Found a problem? Report it privately to the owner." },
-      { "type": "tf", "statement": "Scanning your school's network to check its security is fine, as long as you don't break anything.", "answer": false, "explain": "Without written permission it is illegal, even if you mean well." },
-      { "type": "mc", "question": "You find a security bug on a website. What is the ethical thing to do?", "options": ["Report it privately to the owner", "Post it on social media", "Use it to change your grades"], "answer": 0, "explain": "Private reporting lets the owner fix it before anyone misuses it." },
-      { "type": "fill", "sentence": "Ethical hackers always get written ___ before testing.", "options": ["permission", "passwords", "payment"], "answer": 0, "explain": "Written permission is what separates ethical hacking from a crime." },
-      { "type": "mc", "question": "What do rules of engagement describe?", "options": ["What may be tested, when and how", "The best hacking tools", "How to avoid getting caught"], "answer": 0, "explain": "They set clear limits that everyone agrees on before a test." }
+      {
+        "type": "info",
+        "title": "Permission first",
+        "text": "Testing someone's security without permission is illegal, even \"just to look\". Ethical hackers always get written permission and stay within the agreed limits."
+      },
+      {
+        "type": "info",
+        "title": "Rules of engagement",
+        "text": "Before a test, everyone agrees on what may be tested, when, how, and what to do if something goes wrong. Found a problem? Report it privately to the owner."
+      },
+      {
+        "type": "tf",
+        "statement": "Scanning your school's network to check its security is fine, as long as you don't break anything.",
+        "answer": false,
+        "explain": "Without written permission it is illegal, even if you mean well."
+      },
+      {
+        "type": "mc",
+        "question": "You find a security bug on a website. What is the ethical thing to do?",
+        "options": [
+          "Report it privately to the owner",
+          "Post it on social media",
+          "Use it to change your grades"
+        ],
+        "answer": 0,
+        "explain": "Private reporting lets the owner fix it before anyone misuses it."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ethical hackers always get written ___ before testing.",
+        "options": [
+          "permission",
+          "passwords",
+          "payment"
+        ],
+        "answer": 0,
+        "explain": "Written permission is what separates ethical hacking from a crime."
+      },
+      {
+        "type": "mc",
+        "question": "What do rules of engagement describe?",
+        "options": [
+          "What may be tested, when and how",
+          "The best hacking tools",
+          "How to avoid getting caught"
+        ],
+        "answer": 0,
+        "explain": "They set clear limits that everyone agrees on before a test."
+      }
+    ]
+  },
+  "scams": {
+    "phishing": [
+      {
+        "type": "info",
+        "title": "What is phishing?",
+        "text": "Phishing is a fake message that pretends to come from someone you trust, like a bank, your school, a delivery company or a friend. It tries to trick you into giving away passwords, money or personal details."
+      },
+      {
+        "type": "info",
+        "title": "Many forms, one trick",
+        "text": "Phishing can come by email, text message (smishing), phone call (vishing), social media or even a QR code. The trick is always the same: pretend to be trusted, then ask for something."
+      },
+      {
+        "type": "mc",
+        "question": "What is the main goal of a phishing message?",
+        "options": [
+          "To trick you into giving away information or money",
+          "To fix a problem with your account",
+          "To send you a free gift"
+        ],
+        "answer": 0,
+        "explain": "Phishing always wants something from you: a password, a code, card details or money."
+      },
+      {
+        "type": "tf",
+        "statement": "Phishing messages only arrive by email.",
+        "answer": false,
+        "explain": "They also come by text, phone call, social media and QR codes."
+      },
+      {
+        "type": "fill",
+        "sentence": "Phishing by phone call is called ___.",
+        "options": [
+          "vishing",
+          "smishing",
+          "spoofing"
+        ],
+        "answer": 0,
+        "explain": "Voice + phishing = vishing."
+      },
+      {
+        "type": "mc",
+        "question": "An email from \"your school\" asks for your password to \"keep your account active\". What is it most likely?",
+        "options": [
+          "A phishing attempt",
+          "A normal school message",
+          "A software update"
+        ],
+        "answer": 0,
+        "explain": "Real organisations never ask for your password by email."
+      }
+    ],
+    "links": [
+      {
+        "type": "info",
+        "title": "Find the real owner",
+        "text": "The real owner of a web address is the part just before the first single \"/\". In \"login.mybank.com.secure-check.ru/account\", the real site is secure-check.ru, not mybank.com."
+      },
+      {
+        "type": "info",
+        "title": "Check before you click",
+        "text": "On a computer, hover over a link to see where it really goes. On a phone, press and hold it. Watch out for misspellings like \"paypa1.com\" or \"arnazon.com\"."
+      },
+      {
+        "type": "mc",
+        "question": "Which address really belongs to mybank.com?",
+        "options": [
+          "https://online.mybank.com/login",
+          "https://mybank.com.verify-user.net",
+          "https://mybank-secure.com"
+        ],
+        "answer": 0,
+        "explain": "Only the first one ends in mybank.com before the first \"/\". The others belong to verify-user.net and mybank-secure.com."
+      },
+      {
+        "type": "tf",
+        "statement": "A padlock icon (HTTPS) proves that a website is real and safe.",
+        "answer": false,
+        "explain": "The padlock only means the connection is encrypted. Scam sites can have a padlock too."
+      },
+      {
+        "type": "mc",
+        "question": "Which of these is a look-alike address?",
+        "options": [
+          "arnazon.com",
+          "amazon.com",
+          "amazon.de"
+        ],
+        "answer": 0,
+        "explain": "\"rn\" next to each other looks almost like \"m\"."
+      },
+      {
+        "type": "fill",
+        "sentence": "On a phone, you can press and ___ a link to see where it goes.",
+        "options": [
+          "hold",
+          "swipe",
+          "shake"
+        ],
+        "answer": 0,
+        "explain": "Pressing and holding shows the real address without opening it."
+      }
+    ],
+    "pressure": [
+      {
+        "type": "info",
+        "title": "Pressure is a red flag",
+        "text": "Scammers want you to act before you think. Watch for urgency (\"within 24 hours!\"), fear (\"your account will be closed\"), greed (\"you won!\") and authority (\"this is the police\")."
+      },
+      {
+        "type": "info",
+        "title": "Slow down",
+        "text": "When a message makes you feel rushed or scared, stop. Contact the organisation yourself, using its official app, website or a phone number you already know."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each trick with an example",
+        "pairs": [
+          [
+            "Urgency",
+            "\"Act within 1 hour!\""
+          ],
+          [
+            "Fear",
+            "\"Your account will be deleted\""
+          ],
+          [
+            "Greed",
+            "\"You won a new phone!\""
+          ],
+          [
+            "Authority",
+            "\"Message from the police\""
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "A message says your account will be closed in 2 hours unless you log in through a link. What is the best response?",
+        "options": [
+          "Open the official app or website yourself to check",
+          "Click the link quickly",
+          "Forward it to your friends"
+        ],
+        "answer": 0,
+        "explain": "Going to the official site yourself avoids the fake link completely."
+      },
+      {
+        "type": "tf",
+        "statement": "Manipulating people instead of hacking computers is called social engineering.",
+        "answer": true,
+        "explain": "Social engineering attacks human trust instead of technology."
+      },
+      {
+        "type": "mc",
+        "question": "A \"friend\" messages you from a new number, asking for money urgently. What do you do?",
+        "options": [
+          "Call your friend on the number you know",
+          "Send the money",
+          "Send them your bank details"
+        ],
+        "answer": 0,
+        "explain": "Scammers often pretend to be friends or family with a \"new number\"."
+      }
+    ],
+    "calls": [
+      {
+        "type": "info",
+        "title": "Fake support calls",
+        "text": "Scammers call pretending to be your bank, a tech company or the police. They may know some details about you to seem real, and the number shown on your screen can be faked."
+      },
+      {
+        "type": "info",
+        "title": "Golden rules",
+        "text": "Never give codes, passwords or card details to a caller. Never install an app a caller asks for. Hang up and call back on the official number."
+      },
+      {
+        "type": "tf",
+        "statement": "If the caller ID shows your bank's real number, the call must be real.",
+        "answer": false,
+        "explain": "Caller ID can be faked. This is called spoofing."
+      },
+      {
+        "type": "mc",
+        "question": "A caller says your computer has a virus and asks you to install a remote access app. What do you do?",
+        "options": [
+          "Hang up",
+          "Install the app so they can help",
+          "Give them your password instead"
+        ],
+        "answer": 0,
+        "explain": "Remote access apps let the scammer control your computer."
+      },
+      {
+        "type": "fill",
+        "sentence": "Faking the number that shows up when someone calls is called ___.",
+        "options": [
+          "spoofing",
+          "encrypting",
+          "patching"
+        ],
+        "answer": 0,
+        "explain": "Spoofing makes a call or message look like it comes from someone else."
+      },
+      {
+        "type": "mc",
+        "question": "What is the safest way to check whether a call from your bank is real?",
+        "options": [
+          "Hang up and call the number on your bank card",
+          "Ask the caller for their name",
+          "Trust them if they know your address"
+        ],
+        "answer": 0,
+        "explain": "Calling a number you already trust means you are really talking to your bank."
+      }
+    ],
+    "clicked": [
+      {
+        "type": "info",
+        "title": "It happens to anyone",
+        "text": "If you clicked a phishing link or typed your password into a fake site, act fast. Scammers count on shame; speed is what protects you."
+      },
+      {
+        "type": "info",
+        "title": "What to do",
+        "text": "Change the password (and anywhere you reused it), turn on MFA, call your bank if you shared card details, tell a trusted adult or your IT team, and report the message."
+      },
+      {
+        "type": "mc",
+        "question": "You typed your email password into a fake site. What do you do first?",
+        "options": [
+          "Change the password right away",
+          "Wait and see if anything happens",
+          "Delete the email and forget about it"
+        ],
+        "answer": 0,
+        "explain": "Changing it quickly locks the attacker out before they use it."
+      },
+      {
+        "type": "tf",
+        "statement": "Telling your school's IT team or a trusted adult helps protect other people too.",
+        "answer": true,
+        "explain": "They can warn others and block the scam."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each situation with the right action",
+        "pairs": [
+          [
+            "Shared a password",
+            "Change it and turn on MFA"
+          ],
+          [
+            "Shared card details",
+            "Call your bank"
+          ],
+          [
+            "Got a phishing email",
+            "Report it as phishing"
+          ],
+          [
+            "Installed a strange app",
+            "Remove it and run a scan"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Why is it important to report phishing?",
+        "options": [
+          "It helps block the scam for other people",
+          "You get a reward",
+          "It is not important"
+        ],
+        "answer": 0,
+        "explain": "Reports help email providers and organisations block the scam."
+      }
+    ],
+    "lab": [
+      {
+        "type": "info",
+        "title": "Your mission",
+        "text": "You are checking your family's inbox. For each message, decide whether it is safe or phishing."
+      },
+      {
+        "type": "mc",
+        "question": "Email from \"Netf1ix Support <help@netf1ix-billing.com>\": \"Your payment failed. Update your card within 24 hours.\" What is it?",
+        "options": [
+          "Phishing",
+          "Safe"
+        ],
+        "answer": 0,
+        "explain": "A look-alike sender (\"1\" instead of \"l\") plus urgency are classic phishing signs."
+      },
+      {
+        "type": "mc",
+        "question": "A message in your school's official app: \"Reminder: parents' evening on Thursday.\" What is it?",
+        "options": [
+          "Safe",
+          "Phishing"
+        ],
+        "answer": 0,
+        "explain": "It is expected, comes through the official app and asks for nothing."
+      },
+      {
+        "type": "mc",
+        "question": "Email: \"You won a €500 gift card! Enter your bank details to claim it.\" What is it?",
+        "options": [
+          "Phishing",
+          "Safe"
+        ],
+        "answer": 0,
+        "explain": "Too good to be true, and it asks for bank details."
+      },
+      {
+        "type": "mc",
+        "question": "Your mum's colleague sends an unexpected file called \"invoice.zip\" with only the text \"see attached\". What is best?",
+        "options": [
+          "Check with the colleague another way before opening it",
+          "Open it right away",
+          "Forward it to everyone"
+        ],
+        "answer": 0,
+        "explain": "Accounts get hacked too. Unexpected attachments should be checked first."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each red flag with an example",
+        "pairs": [
+          [
+            "Look-alike sender",
+            "netf1ix-billing.com"
+          ],
+          [
+            "Urgency",
+            "\"within 24 hours\""
+          ],
+          [
+            "Too good to be true",
+            "\"You won €500!\""
+          ],
+          [
+            "Unexpected attachment",
+            "invoice.zip"
+          ]
+        ]
+      }
+    ]
+  },
+  "devices": {
+    "updates": [
+      {
+        "type": "info",
+        "title": "Updates fix holes",
+        "text": "Updates do not just add features. They fix security weaknesses that attackers already know about. An old, unpatched phone or app is an easy target."
+      },
+      {
+        "type": "info",
+        "title": "Turn on automatic updates",
+        "text": "Let your phone, computer, browser and apps update automatically, and restart when asked. Replace devices that no longer get security updates when you can."
+      },
+      {
+        "type": "mc",
+        "question": "Why are security updates important?",
+        "options": [
+          "They fix known weaknesses",
+          "They only change the colours",
+          "They slow down attackers' internet"
+        ],
+        "answer": 0,
+        "explain": "Once a weakness is public, attackers try it on devices that have not updated."
+      },
+      {
+        "type": "tf",
+        "statement": "If a device works fine, you can ignore its updates.",
+        "answer": false,
+        "explain": "A device can work perfectly and still have dangerous security holes."
+      },
+      {
+        "type": "mc",
+        "question": "Your laptop asks to restart to finish an update. What is best?",
+        "options": [
+          "Save your work and restart soon",
+          "Postpone it forever",
+          "Turn off updates"
+        ],
+        "answer": 0,
+        "explain": "Many updates only protect you after the restart."
+      },
+      {
+        "type": "fill",
+        "sentence": "A small update that fixes a security problem is often called a ___.",
+        "options": [
+          "patch",
+          "cookie",
+          "pixel"
+        ],
+        "answer": 0,
+        "explain": "Like a patch on a hole in your clothes."
+      }
+    ],
+    "locks": [
+      {
+        "type": "info",
+        "title": "Lock the front door",
+        "text": "A screen lock (PIN, password, fingerprint or face) stops someone who picks up your device from reading your messages and getting into your accounts."
+      },
+      {
+        "type": "info",
+        "title": "Make it strong",
+        "text": "Use at least a 6-digit PIN or a password, not 1234 or your birthday. Set the screen to lock automatically after a short time."
+      },
+      {
+        "type": "mc",
+        "question": "Which screen lock is the weakest?",
+        "options": [
+          "1234",
+          "A random 6-digit PIN",
+          "Fingerprint with a strong backup PIN"
+        ],
+        "answer": 0,
+        "explain": "1234 is one of the first PINs anyone would try."
+      },
+      {
+        "type": "tf",
+        "statement": "Setting your phone to lock automatically after a minute improves security.",
+        "answer": true,
+        "explain": "A device left unlocked is open to anyone nearby."
+      },
+      {
+        "type": "mc",
+        "question": "You leave your laptop on a library table for a minute. What should you do first?",
+        "options": [
+          "Lock the screen",
+          "Nothing, it is only a minute",
+          "Turn up the volume"
+        ],
+        "answer": 0,
+        "explain": "A minute is enough for someone to read or send messages."
+      },
+      {
+        "type": "fill",
+        "sentence": "Most phones can find, lock or ___ a lost device remotely.",
+        "options": [
+          "erase",
+          "charge",
+          "repair"
+        ],
+        "answer": 0,
+        "explain": "Erasing a lost phone remotely keeps your data out of the wrong hands."
+      }
+    ],
+    "wifi": [
+      {
+        "type": "info",
+        "title": "Public Wi-Fi",
+        "text": "Free Wi-Fi in cafés and stations is handy but shared with strangers. Attackers can even create fake hotspots with names like \"Free_Airport_WiFi\"."
+      },
+      {
+        "type": "info",
+        "title": "Stay safe on the go",
+        "text": "Ask staff for the exact network name, use sites with HTTPS, avoid banking on public Wi-Fi, or use your mobile data or a trusted VPN."
+      },
+      {
+        "type": "mc",
+        "question": "You are in a café. Which is the safest choice for online banking?",
+        "options": [
+          "Your mobile data",
+          "The open Wi-Fi \"Free_Cafe_WiFi\"",
+          "A network called \"Bank_Secure\""
+        ],
+        "answer": 0,
+        "explain": "Mobile data is not shared with the strangers around you."
+      },
+      {
+        "type": "tf",
+        "statement": "Anyone can create a Wi-Fi hotspot with a trusted-sounding name.",
+        "answer": true,
+        "explain": "The name of a network proves nothing about who runs it."
+      },
+      {
+        "type": "fill",
+        "sentence": "A ___ encrypts your internet traffic on an untrusted network.",
+        "options": [
+          "VPN",
+          "USB",
+          "GPS"
+        ],
+        "answer": 0,
+        "explain": "VPN stands for Virtual Private Network."
+      },
+      {
+        "type": "mc",
+        "question": "What should your home Wi-Fi have?",
+        "options": [
+          "A strong password and WPA2 or WPA3 security",
+          "No password, so guests can join easily",
+          "The router's default password"
+        ],
+        "answer": 0,
+        "explain": "Default passwords are often printed online for every router model."
+      }
+    ],
+    "backups": [
+      {
+        "type": "info",
+        "title": "Backups save the day",
+        "text": "If your phone breaks, gets stolen, or ransomware locks your files, a recent backup means you lose nothing."
+      },
+      {
+        "type": "info",
+        "title": "The 3-2-1 rule",
+        "text": "Keep 3 copies of important files, on 2 different types of storage, with 1 copy somewhere else, like the cloud."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each number of the 3-2-1 rule",
+        "pairs": [
+          [
+            "3",
+            "Copies of your important files"
+          ],
+          [
+            "2",
+            "Different types of storage"
+          ],
+          [
+            "1",
+            "Copy kept somewhere else"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Ransomware has locked all the files on your laptop. What helps most?",
+        "options": [
+          "A recent backup",
+          "Paying the ransom",
+          "Restarting the laptop"
+        ],
+        "answer": 0,
+        "explain": "With a backup you can restore your files. Paying does not guarantee you get them back."
+      },
+      {
+        "type": "tf",
+        "statement": "A backup on a USB drive that is always plugged in is safe from ransomware.",
+        "answer": false,
+        "explain": "Ransomware can lock connected drives too. Unplug backup drives after use."
+      },
+      {
+        "type": "mc",
+        "question": "How often should you back up important files?",
+        "options": [
+          "Regularly, ideally automatically",
+          "Once, when you buy the device",
+          "Never"
+        ],
+        "answer": 0,
+        "explain": "Automatic backups mean you never forget."
+      }
+    ],
+    "apps": [
+      {
+        "type": "info",
+        "title": "Apps from trusted stores",
+        "text": "Download apps only from official stores like the App Store or Google Play. Apps from random websites can hide malware."
+      },
+      {
+        "type": "info",
+        "title": "Check permissions",
+        "text": "Apps ask for permissions like your camera, location or contacts. Ask yourself: does this app really need it? A torch app does not need your contacts."
+      },
+      {
+        "type": "mc",
+        "question": "A torch app asks for access to your contacts and microphone. What do you do?",
+        "options": [
+          "Deny the permissions or uninstall it",
+          "Allow everything",
+          "Recommend it to friends"
+        ],
+        "answer": 0,
+        "explain": "A torch app has no reason to need your contacts or microphone."
+      },
+      {
+        "type": "tf",
+        "statement": "Apps from official stores are always 100% safe.",
+        "answer": false,
+        "explain": "They are much safer, but bad apps sometimes get through. Check reviews and permissions."
+      },
+      {
+        "type": "mc",
+        "question": "Which permission makes sense for a map app?",
+        "options": [
+          "Location",
+          "Contacts",
+          "Microphone"
+        ],
+        "answer": 0,
+        "explain": "A map needs to know where you are."
+      },
+      {
+        "type": "fill",
+        "sentence": "Harmful software hidden inside an app is called ___.",
+        "options": [
+          "malware",
+          "firmware",
+          "hardware"
+        ],
+        "answer": 0,
+        "explain": "Malware = malicious software."
+      }
+    ]
+  },
+  "network": {
+    "internet": [
+      {
+        "type": "info",
+        "title": "Data travels in packets",
+        "text": "When you open a website, your data is split into small pieces called packets. Each packet travels across many networks to reach its destination."
+      },
+      {
+        "type": "info",
+        "title": "IP addresses",
+        "text": "Every device on a network has an IP address, like a street address for data, for example 192.168.1.10. Each packet carries the sender's and the receiver's address."
+      },
+      {
+        "type": "mc",
+        "question": "What are packets?",
+        "options": [
+          "Small pieces of data sent across a network",
+          "Viruses that infect computers",
+          "Boxes for network cables"
+        ],
+        "answer": 0,
+        "explain": "Big messages are split into packets and put back together at the other end."
+      },
+      {
+        "type": "fill",
+        "sentence": "An ___ address identifies a device on a network.",
+        "options": [
+          "IP",
+          "email",
+          "home"
+        ],
+        "answer": 0,
+        "explain": "IP stands for Internet Protocol."
+      },
+      {
+        "type": "tf",
+        "statement": "Data on the internet usually travels through one single cable from you to the website.",
+        "answer": false,
+        "explain": "Packets hop through many routers and networks on the way."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "Packet",
+            "A small piece of data"
+          ],
+          [
+            "IP address",
+            "A device's network address"
+          ],
+          [
+            "Router",
+            "Sends packets on their way"
+          ],
+          [
+            "Server",
+            "A computer that offers a service"
+          ]
+        ]
+      }
+    ],
+    "ports": [
+      {
+        "type": "info",
+        "title": "Ports are doors",
+        "text": "One server can run many services. Each service listens on a numbered port, like doors in a building: secure websites use 443 (HTTPS), plain websites 80 (HTTP), remote admin 22 (SSH)."
+      },
+      {
+        "type": "info",
+        "title": "Open ports = attack surface",
+        "text": "Every open port is a door an attacker can try. Close the ones you do not need, and keep the services behind the open ones up to date."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each port with its service",
+        "pairs": [
+          [
+            "443",
+            "HTTPS (secure websites)"
+          ],
+          [
+            "80",
+            "HTTP (websites)"
+          ],
+          [
+            "22",
+            "SSH (remote admin)"
+          ],
+          [
+            "3306",
+            "MySQL database"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which port does a secure website (HTTPS) normally use?",
+        "options": [
+          "443",
+          "22",
+          "3306"
+        ],
+        "answer": 0,
+        "explain": "HTTPS uses port 443 by default."
+      },
+      {
+        "type": "tf",
+        "statement": "Closing ports you do not need makes the attack surface smaller.",
+        "answer": true,
+        "explain": "Fewer open doors means fewer ways in."
+      },
+      {
+        "type": "mc",
+        "question": "Why should a database port not be open to the whole internet?",
+        "options": [
+          "Attackers could try to reach the data directly",
+          "It makes websites load slower",
+          "Databases do not use ports"
+        ],
+        "answer": 0,
+        "explain": "Only the systems that need the database should be able to reach it."
+      }
+    ],
+    "firewalls": [
+      {
+        "type": "info",
+        "title": "What is a firewall?",
+        "text": "A firewall checks network traffic and uses rules to decide what may pass and what is blocked, like a security guard at a door."
+      },
+      {
+        "type": "info",
+        "title": "How rules work",
+        "text": "Rules are checked from top to bottom, and the first rule that matches decides. A good firewall ends with \"block everything else\" (default deny), so only what you allowed can pass."
+      },
+      {
+        "type": "mc",
+        "question": "What does a firewall do?",
+        "options": [
+          "Allows or blocks network traffic based on rules",
+          "Removes viruses from files",
+          "Makes the internet faster"
+        ],
+        "answer": 0,
+        "explain": "A firewall controls which connections are allowed."
+      },
+      {
+        "type": "tf",
+        "statement": "Firewall rules are checked from top to bottom, and the first match decides.",
+        "answer": true,
+        "explain": "That is why the order of rules matters so much."
+      },
+      {
+        "type": "fill",
+        "sentence": "Blocking everything that is not explicitly allowed is called default ___.",
+        "options": [
+          "deny",
+          "allow",
+          "delete"
+        ],
+        "answer": 0,
+        "explain": "Default deny is the safest starting point."
+      },
+      {
+        "type": "mc",
+        "question": "Rule 1: allow HTTPS from anyone. Rule 2: block 203.0.113.66. Can 203.0.113.66 still reach the website over HTTPS?",
+        "options": [
+          "Yes, because rule 1 matches first",
+          "No, rule 2 blocks it",
+          "Only at night"
+        ],
+        "answer": 0,
+        "explain": "Rule 1 matches first and allows it. The block rule must go above the allow rule."
+      }
+    ]
+  },
+  "webapps": {
+    "web": [
+      {
+        "type": "info",
+        "title": "Clients and servers",
+        "text": "Your browser (the client) sends a request to a server, and the server sends back a response, like a web page. This conversation uses a language called HTTP."
+      },
+      {
+        "type": "info",
+        "title": "HTTPS",
+        "text": "HTTPS is HTTP with encryption. It stops people on the network from reading or changing what you send, like passwords. It does not prove that a site is honest."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "Client",
+            "Your browser, which sends requests"
+          ],
+          [
+            "Server",
+            "The computer that answers"
+          ],
+          [
+            "HTTP",
+            "The language of the web"
+          ],
+          [
+            "HTTPS",
+            "HTTP with encryption"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "What does HTTPS protect?",
+        "options": [
+          "Data travelling between you and the site",
+          "The site from having bugs",
+          "You from every scam"
+        ],
+        "answer": 0,
+        "explain": "HTTPS protects data on the way, not what the site does with it."
+      },
+      {
+        "type": "tf",
+        "statement": "A web server can only handle one visitor at a time.",
+        "answer": false,
+        "explain": "Servers handle many requests at once."
+      },
+      {
+        "type": "fill",
+        "sentence": "Your browser sends a ___ and the server sends back a response.",
+        "options": [
+          "request",
+          "password",
+          "virus"
+        ],
+        "answer": 0,
+        "explain": "Request and response: the basic conversation of the web."
+      }
+    ],
+    "databases": [
+      {
+        "type": "info",
+        "title": "Where apps keep data",
+        "text": "A database stores an app's data: users, posts, grades, orders. Most databases organise data in tables with rows and columns, like a spreadsheet."
+      },
+      {
+        "type": "info",
+        "title": "An example table",
+        "text": "A table called \"users\" might have the columns id, username and email, with one row per user. Passwords should never be stored as plain text, only as a hash."
+      },
+      {
+        "type": "mc",
+        "question": "In a database table, what does one row usually represent?",
+        "options": [
+          "One record, like one user",
+          "One column name",
+          "The whole database"
+        ],
+        "answer": 0,
+        "explain": "Each row is one record; each column is one kind of information."
+      },
+      {
+        "type": "fill",
+        "sentence": "A database organises data in ___ made of rows and columns.",
+        "options": [
+          "tables",
+          "folders",
+          "pixels"
+        ],
+        "answer": 0,
+        "explain": "Tables are the basic building block of most databases."
+      },
+      {
+        "type": "tf",
+        "statement": "Passwords should be stored as plain text so they can be recovered.",
+        "answer": false,
+        "explain": "They should be stored as a hash, so a leak does not reveal them."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "Table",
+            "A set of related data"
+          ],
+          [
+            "Row",
+            "One record"
+          ],
+          [
+            "Column",
+            "One kind of information"
+          ],
+          [
+            "Hash",
+            "A one-way scrambled password"
+          ]
+        ]
+      }
+    ],
+    "sql": [
+      {
+        "type": "info",
+        "title": "SQL talks to databases",
+        "text": "SQL (Structured Query Language) is used to ask a database for data. For example, SELECT username FROM users WHERE id = 7; gets the username of user number 7."
+      },
+      {
+        "type": "info",
+        "title": "Key words",
+        "text": "SELECT chooses the columns, FROM chooses the table, and WHERE filters the rows. Text goes inside quotes: WHERE username = 'sam'."
+      },
+      {
+        "type": "mc",
+        "question": "What does SELECT email FROM users; do?",
+        "options": [
+          "Gets the email of every user",
+          "Deletes all users",
+          "Creates a new table"
+        ],
+        "answer": 0,
+        "explain": "With no WHERE, it returns the email column for every row."
+      },
+      {
+        "type": "fill",
+        "sentence": "SELECT * FROM users ___ id = 3; returns only user 3.",
+        "options": [
+          "WHERE",
+          "WHEN",
+          "WHO"
+        ],
+        "answer": 0,
+        "explain": "WHERE filters the rows."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each SQL word with its job",
+        "pairs": [
+          [
+            "SELECT",
+            "Chooses the columns"
+          ],
+          [
+            "FROM",
+            "Chooses the table"
+          ],
+          [
+            "WHERE",
+            "Filters the rows"
+          ],
+          [
+            "*",
+            "Means all columns"
+          ]
+        ]
+      },
+      {
+        "type": "tf",
+        "statement": "In SQL, text values like 'sam' are written inside quotes.",
+        "answer": true,
+        "explain": "Quotes show where the text starts and ends. That detail matters in the next lesson."
+      }
+    ],
+    "injection": [
+      {
+        "type": "info",
+        "title": "When input becomes code",
+        "text": "Some apps build SQL by gluing your input straight into a query: ... WHERE username = ' + input + '. If the input contains SQL, the database runs it. This is SQL injection."
+      },
+      {
+        "type": "info",
+        "title": "The classic trick",
+        "text": "Typing ' OR '1'='1 into a weak login box can turn the query into WHERE username = '' OR '1'='1', which is always true. Only ever try this in labs you are allowed to use."
+      },
+      {
+        "type": "mc",
+        "question": "What is SQL injection?",
+        "options": [
+          "Tricking an app into running SQL typed in by an attacker",
+          "A vaccine for databases",
+          "A fast way to install SQL"
+        ],
+        "answer": 0,
+        "explain": "The attacker's input is treated as part of the query."
+      },
+      {
+        "type": "tf",
+        "statement": "SQL injection happens when user input is mixed directly into an SQL query.",
+        "answer": true,
+        "explain": "Mixing data and code is the root cause."
+      },
+      {
+        "type": "mc",
+        "question": "Why does ' OR '1'='1 work against a weak login?",
+        "options": [
+          "It makes the WHERE condition always true",
+          "It guesses the password",
+          "It switches off the server"
+        ],
+        "answer": 0,
+        "explain": "'1'='1' is always true, so the check passes for any user."
+      },
+      {
+        "type": "fill",
+        "sentence": "Testing a real website for SQL injection without ___ is illegal.",
+        "options": [
+          "permission",
+          "a mouse",
+          "coffee"
+        ],
+        "answer": 0,
+        "explain": "Remember the rules of engagement: written permission first."
+      }
+    ],
+    "defences": [
+      {
+        "type": "info",
+        "title": "Keep code and data apart",
+        "text": "The main fix is parameterized queries (prepared statements): the query has placeholders, and the input is sent separately, so the database never treats it as code."
+      },
+      {
+        "type": "info",
+        "title": "More layers",
+        "text": "Check that input looks right (an age must be a number), give the app's database account only the rights it needs (least privilege), and never show detailed database errors to users."
+      },
+      {
+        "type": "mc",
+        "question": "What is the best defence against SQL injection?",
+        "options": [
+          "Parameterized queries",
+          "Hiding the login page",
+          "A longer admin password"
+        ],
+        "answer": 0,
+        "explain": "They keep input separate from the SQL code."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each defence with what it does",
+        "pairs": [
+          [
+            "Parameterized query",
+            "Keeps input apart from code"
+          ],
+          [
+            "Input validation",
+            "Checks input looks right"
+          ],
+          [
+            "Least privilege",
+            "Gives only the rights needed"
+          ],
+          [
+            "Generic errors",
+            "Hide database details"
+          ]
+        ]
+      },
+      {
+        "type": "tf",
+        "statement": "Removing a few dangerous characters is enough to stop all SQL injection.",
+        "answer": false,
+        "explain": "Attackers find ways around filters. Parameterized queries fix the real problem."
+      },
+      {
+        "type": "mc",
+        "question": "Least privilege for a website's database account means…",
+        "options": [
+          "It can only do what the website needs",
+          "It can delete any table",
+          "It knows the admin password"
+        ],
+        "answer": 0,
+        "explain": "If the account is misused, the damage stays small."
+      }
     ]
   },
   "threat": {
     "smishing": [
-      { "type": "info", "title": "Fake parcel texts", "text": "Criminals send text messages like \"Your parcel is waiting, pay a €1.99 customs fee\" with a link. The link opens a fake site that steals your card details. This is called smishing (SMS phishing)." },
-      { "type": "info", "title": "How to spot it", "text": "Look for an unexpected message, an urgent tone, a small payment and a strange link. Real delivery companies show tracking in their official app or website, so go there yourself instead of clicking." },
-      { "type": "mc", "question": "You get a text: \"Parcel on hold. Pay €1.99 now: bit.ly/x7k2\". What do you do?", "options": ["Don't click; check in the courier's official app or website", "Pay quickly so the parcel isn't sent back", "Reply STOP to the number"], "answer": 0, "explain": "Replying tells the criminals your number is active. Check the official app or site yourself." },
-      { "type": "tf", "statement": "Smishing means phishing through text messages.", "answer": true, "explain": "SMS + phishing = smishing." },
-      { "type": "mc", "question": "Which sign is the most suspicious?", "options": ["A short link to an unknown site asking for card details", "A tracking number from your own order", "A message inside the official courier app"], "answer": 0, "explain": "Unknown links asking for payment details are the classic smishing sign." }
+      {
+        "type": "info",
+        "title": "Fake parcel texts",
+        "text": "Criminals send text messages like \"Your parcel is waiting, pay a €1.99 customs fee\" with a link. The link opens a fake site that steals your card details. This is called smishing (SMS phishing)."
+      },
+      {
+        "type": "info",
+        "title": "How to spot it",
+        "text": "Look for an unexpected message, an urgent tone, a small payment and a strange link. Real delivery companies show tracking in their official app or website, so go there yourself instead of clicking."
+      },
+      {
+        "type": "mc",
+        "question": "You get a text: \"Parcel on hold. Pay €1.99 now: bit.ly/x7k2\". What do you do?",
+        "options": [
+          "Don't click; check in the courier's official app or website",
+          "Pay quickly so the parcel isn't sent back",
+          "Reply STOP to the number"
+        ],
+        "answer": 0,
+        "explain": "Replying tells the criminals your number is active. Check the official app or site yourself."
+      },
+      {
+        "type": "tf",
+        "statement": "Smishing means phishing through text messages.",
+        "answer": true,
+        "explain": "SMS + phishing = smishing."
+      },
+      {
+        "type": "mc",
+        "question": "Which sign is the most suspicious?",
+        "options": [
+          "A short link to an unknown site asking for card details",
+          "A tracking number from your own order",
+          "A message inside the official courier app"
+        ],
+        "answer": 0,
+        "explain": "Unknown links asking for payment details are the classic smishing sign."
+      }
     ]
   }
 }

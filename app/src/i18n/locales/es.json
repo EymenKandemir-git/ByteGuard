@@ -201,10 +201,6 @@
     "replay": "Hacerlo otra vez",
     "locked": "Termina las lecciones anteriores de esta unidad para desbloquear este laboratorio.",
     "upcoming": "Próximamente",
-    "firewall": {
-      "title": "Laboratorio de reglas de cortafuegos",
-      "text": "Decide qué tráfico de red permitir y cuál bloquear."
-    },
     "sql": {
       "title": "Laboratorio de inyección SQL",
       "text": "Mira cómo se puede engañar a un formulario de inicio de sesión y cómo arreglarlo."

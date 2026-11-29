@@ -20,7 +20,7 @@ import { ChoiceExercise, InfoCard, MatchExercise } from './Exercises.jsx'
 const primaryButton = `${primary} w-full`
 const secondaryButton = `${secondary} w-full`
 
-function TopBar({ percent, shields, practice, onQuit }) {
+export function TopBar({ percent, shields, practice, onQuit }) {
   const { t } = useI18n()
   return (
     <div className="mx-auto flex w-full max-w-2xl items-center gap-4 px-4 pt-5">
@@ -76,7 +76,7 @@ function ResultTile({ icon: Icon, label, value, tone }) {
   )
 }
 
-function FinishScreen({ summary, accuracy, perfect, practice, exitTo }) {
+export function FinishScreen({ summary, accuracy, perfect, practice, exitTo }) {
   const { t } = useI18n()
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-5 px-6 py-12 text-center">

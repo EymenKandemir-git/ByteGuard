@@ -12,7 +12,10 @@ export default function GuidebookPage() {
   const found = findUnit(unitId)
   if (!found) return <Navigate to="/learn" replace />
 
-  const steps = found.unit.steps.filter((step) => step.type !== 'checkpoint')
+  // Only steps that have teaching cards (the firewall lab has none).
+  const steps = found.unit.steps
+    .map((step) => ({ ...step, cards: infoCards(language, unitId, step.id) }))
+    .filter((step) => step.cards.length > 0)
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -30,7 +33,7 @@ export default function GuidebookPage() {
             {index + 1}. {t(`learn.units.${unitId}.lessons.${step.id}`)}
           </h2>
           <div className="mt-3 space-y-3">
-            {infoCards(language, unitId, step.id).map((card) => (
+            {step.cards.map((card) => (
               <div key={card.title}>
                 <h3 className="font-bold text-brand-dark dark:text-brand">{card.title}</h3>
                 <p className="mt-0.5 leading-relaxed text-slate-700 dark:text-slate-300">{card.text}</p>

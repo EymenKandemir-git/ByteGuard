@@ -116,6 +116,54 @@
           "ethics": "Ethics and rules of engagement",
           "checkpoint": "Unit checkpoint"
         }
+      },
+      "scams": {
+        "title": "Spot the Scam",
+        "description": "Phishing, fake links, pressure tricks, fake support calls and what to do if you clicked.",
+        "lessons": {
+          "phishing": "What is phishing?",
+          "links": "Reading links",
+          "pressure": "Pressure tricks",
+          "calls": "Fake calls",
+          "clicked": "Oops, I clicked",
+          "lab": "Lab: The phishing inbox",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "devices": {
+        "title": "Safe Devices",
+        "description": "Updates, screen locks, public Wi-Fi, backups and app permissions.",
+        "lessons": {
+          "updates": "Why updates matter",
+          "locks": "Screen locks",
+          "wifi": "Public Wi-Fi",
+          "backups": "Backups",
+          "apps": "Apps and permissions",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "network": {
+        "title": "Networks and Firewalls",
+        "description": "How data travels, IP addresses, ports, and how a firewall decides what gets in.",
+        "lessons": {
+          "internet": "How data travels",
+          "ports": "Ports and services",
+          "firewalls": "What a firewall does",
+          "lab": "Lab: Firewall rules",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "webapps": {
+        "title": "Web Apps and SQL",
+        "description": "Clients and servers, databases, SQL basics, SQL injection and how to stop it.",
+        "lessons": {
+          "web": "How the web works",
+          "databases": "Databases",
+          "sql": "SQL basics",
+          "injection": "SQL injection",
+          "defences": "Stopping SQL injection",
+          "checkpoint": "Unit checkpoint"
+        }
       }
     }
   },
@@ -201,10 +249,6 @@
     "replay": "Do it again",
     "locked": "Finish the earlier lessons in this unit to unlock this lab.",
     "upcoming": "Coming next",
-    "firewall": {
-      "title": "Firewall rules lab",
-      "text": "Decide which network traffic to allow and which to block."
-    },
     "sql": {
       "title": "SQL injection lab",
       "text": "See how a login form can be tricked, and how to fix it."
@@ -278,5 +322,85 @@
     "certificateEarned": "Certificate earned!",
     "reset": "Reset progress",
     "resetConfirm": "Delete all your progress on this device? This can't be undone."
+  },
+  "firewall": {
+    "title": "Firewall lab",
+    "missionLabel": "Mission {n} of {total}",
+    "howItWorks": "How it works: every connection is checked against your rules from top to bottom. The first rule that matches decides. If no rule matches, the default rule blocks it.",
+    "rulesTitle": "Firewall rules",
+    "ruleNumber": "Rule {n}",
+    "columns": {
+      "action": "action",
+      "service": "service",
+      "source": "from"
+    },
+    "action": {
+      "allow": "Allow",
+      "block": "Block"
+    },
+    "service": {
+      "https": "HTTPS (443): secure website",
+      "http": "HTTP (80): website",
+      "ssh": "SSH (22): remote admin",
+      "db": "Database (3306)",
+      "any": "Any service"
+    },
+    "source": {
+      "any": "From anyone",
+      "school": "From the school network (10.0.0.0/24)",
+      "webserver": "From the web server (10.0.0.5)",
+      "attacker": "From the attacker (203.0.113.66)"
+    },
+    "origin": {
+      "internet": "Visitor on the internet (198.51.100.7)",
+      "laptop": "Student laptop at school (10.0.0.23)",
+      "webserver": "School web server (10.0.0.5)",
+      "attacker": "Attacker (203.0.113.66)"
+    },
+    "defaultRule": "Block everything else (default rule)",
+    "addRule": "Add rule",
+    "moveUp": "Move rule up",
+    "moveDown": "Move rule down",
+    "remove": "Delete rule",
+    "trafficTitle": "Test traffic",
+    "should": {
+      "allow": "Should be: allowed",
+      "block": "Should be: blocked"
+    },
+    "result": {
+      "allow": "Allowed",
+      "block": "Blocked"
+    },
+    "matched": "Decided by rule {n}",
+    "matchedDefault": "Decided by the default rule",
+    "portsNote": "Ports: HTTPS {https}, HTTP {http}, SSH {ssh}, database {db}.",
+    "run": "Run test",
+    "pass": "Mission complete! Every test got the right result.",
+    "fail": "{n} test(s) got the wrong result. Change the rules and run the test again.",
+    "next": "Next mission",
+    "finish": "Finish lab",
+    "hintButton": "Need a hint?",
+    "missions": {
+      "website": {
+        "title": "Open the website",
+        "goal": "You manage the school's server. Right now the firewall blocks everything, so nobody can see the school website. Let anyone reach the website over HTTPS, and keep everything else blocked.",
+        "hint": "Add one rule: Allow + HTTPS + From anyone."
+      },
+      "admins": {
+        "title": "Admins only",
+        "goal": "The IT team needs SSH to manage the server, but only from inside the school. People on the internet must not get SSH access.",
+        "hint": "Allow SSH, but only from the school network, not from anyone."
+      },
+      "attacker": {
+        "title": "Stop the attacker",
+        "goal": "The address 203.0.113.66 keeps attacking the website. Block it completely, but keep the website open for everyone else.",
+        "hint": "Block any service from the attacker. Then remember: the first matching rule wins, so where must the block rule go?"
+      },
+      "database": {
+        "title": "Lock the database",
+        "goal": "The website needs to read its database. Only the web server itself may connect to the database, not student laptops and not the internet.",
+        "hint": "\"School network\" also includes the student laptops. Which source is more exact?"
+      }
+    }
   }
 }
