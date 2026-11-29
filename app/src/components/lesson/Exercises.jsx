@@ -11,6 +11,7 @@
 // - MatchExercise:   tap the pairs that belong together
 import { Paperclip, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
+import { usePartOn } from '../../admin/Part.jsx'
 import { themeOf } from '../../data/unitThemes.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import GlossaryText from '../GlossaryText.jsx'
@@ -51,9 +52,10 @@ function SimulationRibbon() {
 // and the "words to know" that appear in it.
 export function InfoCard({ item, glossary, unitId }) {
   const { t } = useI18n()
+  const partOn = usePartOn()
   const theme = themeOf(unitId)
   const Icon = theme.icon
-  const terms = glossary ? lessonTerms([item]) : []
+  const terms = glossary && partOn('lesson.wordChips') ? lessonTerms([item]) : []
   return (
     <article className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-card-dark">
       <div className={`relative flex h-32 items-center justify-center overflow-hidden bg-linear-to-br sm:h-40 ${theme.gradient}`} aria-hidden="true">

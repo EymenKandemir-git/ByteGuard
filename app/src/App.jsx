@@ -3,6 +3,7 @@
 // works on any simple web host without extra server settings.
 import { Suspense, lazy } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router'
+import { PageGate } from './admin/Part.jsx'
 import AppShell from './components/layout/AppShell.jsx'
 import LearnPage from './pages/LearnPage.jsx'
 
@@ -13,6 +14,10 @@ const PracticeSessionPage = lazy(() => import('./pages/LessonPage.jsx').then((m)
 const TestOutPage = lazy(() => import('./pages/LessonPage.jsx').then((m) => ({ default: m.TestOutPage })))
 const ExamPage = lazy(() => import('./pages/QuizPages.jsx').then((m) => ({ default: m.ExamPage })))
 const PlacementPage = lazy(() => import('./pages/QuizPages.jsx').then((m) => ({ default: m.PlacementPage })))
+const AdminPage = lazy(() => import('./admin/AdminPage.jsx'))
+const PuzzlesPage = lazy(() => import('./pages/PuzzlesPage.jsx'))
+const PuzzlePlayPage = lazy(() => import('./pages/PuzzlePlayPage.jsx').then((m) => ({ default: m.PuzzlePlayPage })))
+const RushPage = lazy(() => import('./pages/PuzzlePlayPage.jsx').then((m) => ({ default: m.RushPage })))
 const CareersPage = lazy(() => import('./pages/CareersPage.jsx'))
 const CertificatePage = lazy(() => import('./pages/CertificatePage.jsx'))
 const CheatSheetsPage = lazy(() => import('./pages/CheatSheetsPage.jsx'))
@@ -40,20 +45,21 @@ export default function App() {
         {/* Pages inside the frame (header, menu, right panel) */}
         <Route element={<AppShell />}>
           <Route path="/learn" element={<LearnPage />} />
-          <Route path="/practice" element={<PracticePage />} />
-          <Route path="/labs" element={<LabsPage />} />
-          <Route path="/threat" element={<ThreatPage />} />
-          <Route path="/leagues" element={<LeaguesPage />} />
-          <Route path="/shop" element={<ShopPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/practice" element={<PageGate page="practice"><PracticePage /></PageGate>} />
+          <Route path="/labs" element={<PageGate page="labs"><LabsPage /></PageGate>} />
+          <Route path="/threat" element={<PageGate page="threat"><ThreatPage /></PageGate>} />
+          <Route path="/leagues" element={<PageGate page="leagues"><LeaguesPage /></PageGate>} />
+          <Route path="/shop" element={<PageGate page="shop"><ShopPage /></PageGate>} />
+          <Route path="/profile" element={<PageGate page="profile"><ProfilePage /></PageGate>} />
           <Route path="/rules" element={<RulesPage />} />
           <Route path="/guidebook/:unitId" element={<GuidebookPage />} />
-          <Route path="/glossary" element={<GlossaryPage />} />
+          <Route path="/glossary" element={<PageGate page="glossary"><GlossaryPage /></PageGate>} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/certificate/:trackId" element={<CertificatePage />} />
-          <Route path="/ctf" element={<CtfPage />} />
-          <Route path="/careers" element={<CareersPage />} />
-          <Route path="/cheatsheets" element={<CheatSheetsPage />} />
+          <Route path="/puzzles" element={<PageGate page="puzzles"><PuzzlesPage /></PageGate>} />
+          <Route path="/ctf" element={<PageGate page="ctf"><CtfPage /></PageGate>} />
+          <Route path="/careers" element={<PageGate page="careers"><CareersPage /></PageGate>} />
+          <Route path="/cheatsheets" element={<PageGate page="cheatsheets"><CheatSheetsPage /></PageGate>} />
         </Route>
 
         {/* Lessons fill the whole screen, without the menu, so learners can focus */}
@@ -65,6 +71,12 @@ export default function App() {
         <Route path="/practice/exam" element={<ExamPage />} />
         <Route path="/placement/:trackId" element={<PlacementPage />} />
         <Route path="/labs/extra/:labId" element={<ExtraLabPage />} />
+        <Route path="/puzzles/play/:topic" element={<PageGate page="puzzles"><PuzzlePlayPage /></PageGate>} />
+        <Route path="/puzzles/rush" element={<PageGate page="puzzles"><RushPage /></PageGate>} />
+
+        {/* The admin panel (own layout, PIN protected) */}
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin/:section" element={<AdminPage />} />
 
         {/* Any unknown address goes to Learn */}
         <Route path="*" element={<Navigate to="/learn" replace />} />

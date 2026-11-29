@@ -1,12 +1,17 @@
 // Left menu for tablets and computers (hidden on phones; they get BottomNav).
 // Tablet: icons only. Wide screen (xl, 1280px+): icons with labels.
+import { Part } from '../../admin/Part.jsx'
 import { NavLink } from 'react-router'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useProgress } from '../../progress.jsx'
 import Mascot from '../Mascot.jsx'
-import { NAV_ITEMS } from './navItems.js'
+import { isPageOn, useAdmin } from '../../admin/store.js'
+import { NAV_ITEMS as ALL_NAV_ITEMS } from './navItems.js'
 
 export default function Sidebar() {
+  // Pages the admin switched off are left out of the menu.
+  const adminConfig = useAdmin()
+  const NAV_ITEMS = ALL_NAV_ITEMS.filter((item) => isPageOn(item.id, adminConfig))
   const { t } = useI18n()
   const { dueReviews } = useProgress()
 
@@ -43,6 +48,7 @@ export default function Sidebar() {
       </nav>
 
       {/* Byte's tip card at the bottom (wide screens only) */}
+      <Part id="layout.sidebarTip">
       <div className="mt-auto hidden rounded-2xl border border-slate-200 bg-slate-100 p-4 xl:block dark:border-slate-700 dark:bg-card-dark">
         <div className="flex items-start gap-3">
           <Mascot className="h-12 w-12 shrink-0" />
@@ -54,6 +60,7 @@ export default function Sidebar() {
           </div>
         </div>
       </div>
+      </Part>
     </aside>
   )
 }

@@ -1,5 +1,7 @@
 // /practice  the Practice Hub: redo wrong answers, or review finished lessons.
-import { BrainCircuit, ClipboardCheck, Dumbbell, Fish, RotateCcw, Shield, Target, TrendingDown } from 'lucide-react'
+import { BrainCircuit, ClipboardCheck, Dumbbell, Fish, Puzzle, RotateCcw, Shield, Target, TrendingDown } from 'lucide-react'
+import { Part } from '../admin/Part.jsx'
+import { rule } from '../admin/store.js'
 import { Link } from 'react-router'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
@@ -24,7 +26,7 @@ function ActionLink({ to, enabled, className, children }) {
 
 export default function PracticePage() {
   const { t } = useI18n()
-  const { mistakes, completed, dueCards, bestPhish, bestExam, skills } = useProgress()
+  const { mistakes, completed, dueCards, bestPhish, bestExam, skills, puzzles } = useProgress()
   const weak = weakestUnit(skills)
 
   return (
@@ -32,6 +34,7 @@ export default function PracticePage() {
       <PageHeader icon={Dumbbell} title={t('nav.practice')} intro={t('practice.intro')} />
 
       {/* Spaced repetition: questions come back just before you would forget them */}
+      <Part id="practice.due">
       <Card className="border-2 border-brand/40 p-5">
         <div className="flex items-center gap-3">
           <BrainCircuit className="h-6 w-6 text-brand" aria-hidden="true" />
@@ -45,7 +48,9 @@ export default function PracticePage() {
           {t('practice.startDue')}
         </ActionLink>
       </Card>
+      </Part>
 
+      <Part id="practice.mistakes">
       <Card className="p-5">
         <div className="flex items-center gap-3">
           <Target className="h-6 w-6 text-xp" aria-hidden="true" />
@@ -58,7 +63,9 @@ export default function PracticePage() {
           {t('practice.startMistakes')}
         </ActionLink>
       </Card>
+      </Part>
 
+      <Part id="practice.review">
       <Card className="p-5">
         <div className="flex items-center gap-3">
           <RotateCcw className="h-6 w-6 text-brand" aria-hidden="true" />
@@ -71,8 +78,10 @@ export default function PracticePage() {
           {t('practice.startReview')}
         </ActionLink>
       </Card>
+      </Part>
 
       {/* Weak spot: the unit with the lowest accuracy (next-best practice) */}
+      <Part id="practice.weak">
       {weak && (
         <Card className="p-5">
           <div className="flex items-center gap-3">
@@ -92,8 +101,26 @@ export default function PracticePage() {
           </div>
         </Card>
       )}
+      </Part>
+
+      {/* Puzzles: the question pool at your level, with a rating like chess puzzles */}
+      <Part id="practice.puzzles">
+      <Card className="flex flex-wrap items-center justify-between gap-4 bg-linear-to-br from-brand/10 to-sky-500/10 p-5">
+        <div className="flex items-center gap-3">
+          <Puzzle className="h-8 w-8 text-brand" aria-hidden="true" />
+          <div>
+            <h2 className="font-display text-lg font-black">{t('nav.puzzles')}</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{t('puzzles.short', { n: puzzles?.ratings?.all ?? rule('puzzleStart') })}</p>
+          </div>
+        </div>
+        <Link to="/puzzles" className={primaryButton}>
+          {t('puzzles.open')}
+        </Link>
+      </Card>
+      </Part>
 
       {/* Timed practice exam with a score per unit */}
+      <Part id="practice.exam">
       <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex items-center gap-3">
           <ClipboardCheck className="h-8 w-8 text-lab" aria-hidden="true" />
@@ -106,8 +133,10 @@ export default function PracticePage() {
           {t('exam.open')}
         </Link>
       </Card>
+      </Part>
 
       {/* Mini game from the curriculum: Phish or Legit? */}
+      <Part id="practice.phishGame">
       <Card className="flex flex-wrap items-center justify-between gap-4 bg-linear-to-br from-sky-500/10 to-brand/10 p-5">
         <div className="flex items-center gap-3">
           <Fish className="h-8 w-8 text-sky-600 dark:text-sky-400" aria-hidden="true" />
@@ -120,11 +149,14 @@ export default function PracticePage() {
           {t('phishGame.play')}
         </Link>
       </Card>
+      </Part>
 
+      <Part id="practice.shieldTip">
       <p className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
         <Shield className="h-4 w-4 shrink-0 text-alert" aria-hidden="true" />
         {t('practice.shieldTip', { xp: PRACTICE_XP })}
       </p>
+      </Part>
     </div>
   )
 }

@@ -1,5 +1,6 @@
 // /leagues  this week's league (only the learner for now) and today's quests.
 import { Check, Gem, Trophy } from 'lucide-react'
+import { Part } from '../admin/Part.jsx'
 import { Card, PageHeader, ProgressBar } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { getDailyQuests, useProgress } from '../progress.jsx'
@@ -13,6 +14,7 @@ export default function LeaguesPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader icon={Trophy} title={t('nav.leagues')} intro={t('leagues.intro')} />
 
+      <Part id="leagues.league">
       <Card className="p-5">
         <h2 className="flex items-center gap-2 font-display text-lg font-black">
           <Trophy className="h-5 w-5 text-xp" aria-hidden="true" /> {t('rail.league')}
@@ -26,7 +28,9 @@ export default function LeaguesPage() {
         </div>
         <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{t('leagues.serverNote')}</p>
       </Card>
+      </Part>
 
+      <Part id="leagues.quests">
       <Card className="p-5">
         <h2 className="font-display text-lg font-black">{t('leagues.questsTitle')}</h2>
         <ul className="mt-4 space-y-5">
@@ -58,6 +62,7 @@ export default function LeaguesPage() {
         </ul>
         <p className="mt-5 text-xs text-slate-500 dark:text-slate-400">{t('leagues.resetNote')}</p>
       </Card>
+      </Part>
     </div>
   )
 }

@@ -20,3 +20,15 @@ export function addReport(report) {
 export function clearReports() {
   localStorage.removeItem(STORAGE_KEY)
 }
+
+// Admin > Reports: tick a report off once the question is fixed, or delete it.
+export function setReportResolved(index, resolved) {
+  const reports = loadReports()
+  if (!reports[index]) return
+  reports[index] = { ...reports[index], resolved }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(reports))
+}
+
+export function deleteReport(index) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(loadReports().filter((_, i) => i !== index)))
+}

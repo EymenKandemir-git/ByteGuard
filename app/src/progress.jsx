@@ -11,18 +11,20 @@
 // There is no server: progress lives only on this device and browser.
 
 import { createContext, useContext, useEffect, useState } from 'react'
+import { rule } from './admin/store.js'
 import { BADGES } from './data/badges.js'
 import { STEP_XP, TRACKS, findStep, isUnitComplete, stepKey } from './data/units.js'
 
 export const DAILY_GOALS = [20, 50, 100, 150] // XP per day: casual, regular, serious, intense
-export const MAX_SHIELDS = 5
+// Rules an admin can change (Admin > Rules; the page reloads to apply them).
+export const MAX_SHIELDS = rule('maxShields')
 export const REPLAY_XP = 20 // XP for doing a finished lesson again
 export const PRACTICE_XP = 10 // XP for a practice session
 export const PERFECT_BONUS_XP = 10 // extra XP for a lesson without mistakes
 export const PRICES = { refill: 20, freeze: 50 } // gem prices in the shop
 export const MAX_FREEZES = 2
-export const UNIT_CHEST_GEMS = 50 // bonus chest for finishing every step of a unit
-export const CHECKPOINT_PASS = 80 // % of first answers right needed to pass a checkpoint (curriculum)
+export const UNIT_CHEST_GEMS = rule('unitChestGems') // bonus chest for finishing every step of a unit
+export const CHECKPOINT_PASS = rule('checkpointPass') // % of first answers right needed to pass a checkpoint (curriculum)
 const HISTORY_DAYS = 120 // how many days of XP history to keep
 
 // The rank ladder from the curriculum: a rank unlocks at this many XP.
@@ -86,6 +88,8 @@ const EMPTY = {
   bestPhish: 0, // best score in the Phish or Legit? game
   bestExam: 0, // best score (%) in the timed practice exam
   placementDone: false, // took the placement test
+  // Puzzles (question pool, like chess puzzles): a rating per topic and overall
+  puzzles: { ratings: {}, played: 0, solved: 0, run: 0, bestRun: 0, recent: [], rushBest: 0, log: [] },
   // Things outside the learning path: extra labs ("lab/packets") and CTF flags ("ctf/base64")
   extras: [],
   day: { date: null, xp: 0, labs: 0, perfect: 0, claimed: [] }, // today's counters
@@ -100,7 +104,8 @@ function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
     // Older saves didn't have the onboarding questions: treat them as onboarded only if they have progress.
-    return saved ? { ...EMPTY, ...saved } : EMPTY
+    // Shields are capped in case an admin lowered the daily maximum.
+    return saved ? { ...EMPTY, ...saved, shields: Math.min(saved.shields ?? MAX_SHIELDS, MAX_SHIELDS) } : EMPTY
   } catch {
     return EMPTY // broken data: start again rather than crash
   }
@@ -325,6 +330,36 @@ export function ProgressProvider({ children }) {
       setState((s) => ({ ...s, gems: s.gems - price, owned: [...s.owned, id] }))
       return true
     },
+    // One rated puzzle: Elo-style update, like chess puzzle ratings.
+    // The expected score depends on the gap between the learner and the question;
+    // a win against a harder question gains more. Returns { delta, rating }.
+    recordPuzzle: ({ topic, id, rating, correct }) => {
+      const puzzles = { ...EMPTY.puzzles, ...state.puzzles }
+      const start = rule('puzzleStart')
+      const k = rule('puzzleK')
+      const change = (current) => {
+        const expected = 1 / (1 + 10 ** ((rating - current) / 400))
+        return Math.round(k * ((correct ? 1 : 0) - expected))
+      }
+      const topicRating = puzzles.ratings[topic] ?? start
+      const delta = change(topicRating)
+      const ratings = { ...puzzles.ratings, [topic]: Math.max(100, topicRating + delta) }
+      if (topic !== 'all') ratings.all = Math.max(100, (puzzles.ratings.all ?? start) + change(puzzles.ratings.all ?? start))
+      const run = correct ? puzzles.run + 1 : 0
+      const next = {
+        ...puzzles,
+        ratings,
+        played: puzzles.played + 1,
+        solved: puzzles.solved + (correct ? 1 : 0),
+        run,
+        bestRun: Math.max(puzzles.bestRun, run),
+        recent: [id, ...puzzles.recent].slice(0, 40),
+        log: [{ topic, rating: ratings[topic], delta, date: dayKey() }, ...puzzles.log].slice(0, 30),
+      }
+      setState((s) => ({ ...s, puzzles: next }))
+      return { delta, rating: ratings[topic] }
+    },
+    recordRush: (score) => setState((s) => ({ ...s, puzzles: { ...EMPTY.puzzles, ...s.puzzles, rushBest: Math.max(s.puzzles?.rushBest ?? 0, score) } })),
     equip: (kind, id) => setState((s) => ({ ...s, equipped: { ...s.equipped, [kind]: id } })),
     setUnlockAll: (on) => setState((s) => ({ ...s, unlockAll: on })),
     // Keeps the onboarding answers, deletes everything learned.

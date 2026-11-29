@@ -1,6 +1,7 @@
 // The frame around every page: header on top, sidebar left, page in the middle,
 // right panel on big screens, bottom bar on phones.
 // <Outlet /> is where React Router puts the current page.
+import { Part } from '../../admin/Part.jsx'
 import { Navigate, Outlet } from 'react-router'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useProgress } from '../../progress.jsx'
@@ -40,7 +41,9 @@ export default function AppShell() {
           <Outlet />
         </main>
         <div className="contents print:hidden">
+          <Part id="layout.rail">
           <RightRail />
+          </Part>
         </div>
       </div>
 

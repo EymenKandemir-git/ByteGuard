@@ -7,6 +7,7 @@ import LessonPlayer from '../components/lesson/LessonPlayer.jsx'
 import { buildCheckpoint, buildFromIds, buildLesson, questionIds, shuffle } from '../content/index.js'
 import { findStep, findUnit, stepKey, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
+import { rule } from '../admin/store.js'
 import { weakestUnit } from '../insights.js'
 import { useProgress } from '../progress.jsx'
 
@@ -17,7 +18,7 @@ const LogLab = lazy(() => import('../components/lab/LogLab.jsx'))
 const SqlLab = lazy(() => import('../components/lab/SqlLab.jsx'))
 const TerminalLab = lazy(() => import('../components/lab/TerminalLab.jsx'))
 
-const PRACTICE_SIZE = 8
+const PRACTICE_SIZE = rule('practiceSize')
 const TEST_OUT_SIZE = 12
 
 // Builds the questions once, when the lesson opens, so they don't reshuffle

@@ -1,7 +1,8 @@
 // /settings  learning, sound and motion, reading, and "your data"
 // (export, import and delete: the blueprint asks to make data control easy).
-import { Download, Settings, Trash2, Upload } from 'lucide-react'
+import { Download, Settings, ShieldCheck, Trash2, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { Card, PageHeader, secondaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { DAILY_GOALS, useProgress } from '../progress.jsx'
@@ -191,6 +192,13 @@ export default function SettingsPage() {
           <Trash2 className="h-4 w-4" aria-hidden="true" /> {t('settings.delete')}
         </button>
       </Card>
+
+      {/* For the team: the admin panel (PIN protected) */}
+      <p className="pb-4 text-center text-sm">
+        <Link to="/admin" className="inline-flex items-center gap-1.5 font-bold text-slate-500 hover:underline dark:text-slate-400">
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" /> {t('settings.adminLink')}
+        </Link>
+      </p>
     </div>
   )
 }

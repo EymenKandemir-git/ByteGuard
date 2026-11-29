@@ -16,7 +16,8 @@
     "settings": "Settings",
     "ctf": "Mini-CTF",
     "careers": "Career Roadmaps",
-    "cheatsheets": "Cheat Sheets"
+    "cheatsheets": "Cheat Sheets",
+    "puzzles": "Puzzles"
   },
   "navShort": {
     "learn": "Learn",
@@ -722,7 +723,8 @@
     "deleted": "Everything was deleted.",
     "reports": "{n} problem report(s) saved on this device",
     "copyReports": "Copy them",
-    "reportsCopied": "Reports copied. Paste them in a message to the team."
+    "reportsCopied": "Reports copied. Paste them in a message to the team.",
+    "adminLink": "Admin panel (for the team)"
   },
   "onboarding": {
     "back": "Back",
@@ -1201,6 +1203,348 @@
       "inspect": "Tap everything that looks suspicious. There can be more than one!",
       "spot": "Read line by line and tap each one that looks dangerous.",
       "match": "Tap a word on the left, then its partner on the right."
+    }
+  },
+  "puzzles": {
+    "intro": "Questions from the question pool, served at your level like chess puzzles. Solve one and your rating goes up; miss one and it goes down a little.",
+    "short": "Questions at your level, with a rating. Yours: {n}",
+    "open": "Open",
+    "yourRating": "Your puzzle rating",
+    "stats": "{played} played • {solved} solved • best run {best}",
+    "playMixed": "Play mixed puzzles",
+    "recent": "Your last rating changes",
+    "rushTitle": "Puzzle Rush",
+    "rushText": "As many puzzles as you can in {minutes} minutes. They get harder every time. 3 mistakes and it is over.",
+    "rushRules": "You have {minutes} minutes and {strikes} lives. Every solved puzzle makes the next one harder. Ready?",
+    "rushBest": "Best score: {n}",
+    "rushStart": "Start the rush",
+    "rushScore": "You solved {n}!",
+    "seeScore": "See my score",
+    "livesLeft": "{n} lives left",
+    "topicRating": "Rating {n}",
+    "unrated": "Not played yet",
+    "mixed": "Mixed puzzles",
+    "puzzleRating": "Puzzle {n}",
+    "sessionLine": "This session: {solved} of {total} solved. Every puzzle is picked to match your level.",
+    "next": "Next puzzle",
+    "finish": "Finish",
+    "emptyTitle": "No puzzles here",
+    "emptyText": "This topic has no published questions yet. An admin can add some in the question pool.",
+    "howItWorks": "How ratings work: everyone starts at {start}. Each question has a difficulty rating too. Beating a harder question gains more points; missing an easy one loses more. This is the Elo system used for chess ratings."
+  },
+  "admin": {
+    "title": "Admin panel",
+    "backToSite": "Back to the website",
+    "lock": "Lock the admin panel",
+    "open": "Open",
+    "saved": "Saved!",
+    "sections": {
+      "overview": "Overview",
+      "pages": "Pages and parts",
+      "units": "Units",
+      "pool": "Question pool",
+      "texts": "Texts",
+      "rules": "Rules",
+      "announce": "Announcement",
+      "reports": "Reports",
+      "stats": "Statistics",
+      "backup": "Backup and PIN"
+    },
+    "pin": {
+      "title": "Admin panel",
+      "text": "Enter the admin PIN to continue.",
+      "createTitle": "Create an admin PIN",
+      "createText": "This is the first visit to the admin panel on this browser. Choose a PIN of at least 4 characters.",
+      "label": "PIN",
+      "repeat": "Repeat the PIN",
+      "create": "Create PIN",
+      "unlock": "Unlock",
+      "tooShort": "Use at least 4 characters.",
+      "noMatch": "The two PINs are different.",
+      "wrong": "Wrong PIN.",
+      "note": "Without a server, this PIN only keeps casual visitors out. It is stored as a SHA-256 hash in this browser."
+    },
+    "overview": {
+      "units": "Units",
+      "hidden": "hidden",
+      "lessons": "Steps on the path",
+      "custom": "Your own questions",
+      "edited": "Edited questions",
+      "hiddenPages": "Hidden pages",
+      "parts": "parts hidden",
+      "reports": "Open reports",
+      "total": "in total",
+      "howTitle": "How the admin panel works",
+      "how1": "Every change is saved in this browser at once and shows up on the website straight away, for anyone using this browser.",
+      "how2": "To make your changes the default for every visitor, go to \"Backup and PIN\", export the settings, and put the file in the project as app/src/admin/defaults.json. The next build of the website will use it."
+    },
+    "pages": {
+      "intro": "Switch a whole page off (it disappears from the menu and its address sends visitors to Learn), or switch single parts of a page on and off.",
+      "allOn": "Switch everything back on",
+      "pageSwitch": "Show the page {page}",
+      "locked": "This page is always on: the app needs it.",
+      "names": {
+        "learn": "Learn",
+        "practice": "Practice Hub",
+        "puzzles": "Puzzles",
+        "labs": "Hands-On Labs",
+        "threat": "Threat of the Week",
+        "ctf": "Mini-CTF",
+        "careers": "Career Roadmaps",
+        "cheatsheets": "Cheat Sheets",
+        "leagues": "Leagues and Quests",
+        "shop": "Gem Shop",
+        "profile": "Profile",
+        "glossary": "Glossary",
+        "settings": "Settings",
+        "layout": "Menus and side panels (every page)",
+        "lesson": "Lesson screen"
+      }
+    },
+    "parts": {
+      "learn": {
+        "announcement": "Announcement banner",
+        "todayPlan": "Today's plan",
+        "trackCard": "Track picker",
+        "pathMascot": "Byte next to the current lesson"
+      },
+      "practice": {
+        "due": "Due for review",
+        "mistakes": "Your mistakes",
+        "review": "Quick review",
+        "weak": "Weak spot",
+        "puzzles": "Puzzles card",
+        "exam": "Practice exam",
+        "phishGame": "Phish or Legit game",
+        "shieldTip": "Shield tip"
+      },
+      "puzzles": {
+        "rated": "Rated puzzles",
+        "rush": "Puzzle Rush",
+        "topics": "Topic list"
+      },
+      "labs": {
+        "pathLabs": "Labs from the learning path",
+        "extra_packets": "Extra lab: Packet Detective",
+        "extra_cloud": "Extra lab: Cloud misconfiguration",
+        "extra_code": "Extra lab: Code review"
+      },
+      "ctf": {
+        "toolbox": "Toolbox",
+        "c_base64": "Challenge: the \"encrypted\" note",
+        "c_caesar": "Challenge: Julius's postcard",
+        "c_source": "Challenge: Coming soon",
+        "c_metadata": "Challenge: Holiday photo",
+        "c_osint": "Challenge: The security question",
+        "c_hash": "Challenge: Leaked password hash"
+      },
+      "careers": {
+        "soc": "SOC Analyst",
+        "pentester": "Penetration Tester",
+        "cloud": "Cloud Security Engineer",
+        "appsec": "Application Security Engineer",
+        "grc": "GRC and Privacy Analyst",
+        "forensics": "Digital Forensics Analyst"
+      },
+      "cheatsheets": {
+        "everyday": "Everyday safety checklist",
+        "linux": "Linux commands",
+        "ports": "Common ports",
+        "owasp": "OWASP Top 10",
+        "incident": "Incident response"
+      },
+      "leagues": {
+        "league": "This week's league",
+        "quests": "Daily quests"
+      },
+      "shop": {
+        "refill": "Shield refill",
+        "freeze": "Streak freeze",
+        "wardrobe": "Byte's wardrobe"
+      },
+      "profile": {
+        "stats": "Stats",
+        "calendar": "Streak calendar",
+        "week": "XP this week",
+        "score": "Security Score",
+        "skills": "Skill chart",
+        "badges": "Badges",
+        "certificates": "Certificates",
+        "demo": "Developer options (demo mode)",
+        "reset": "Reset button"
+      },
+      "layout": {
+        "headerStats": "Stats in the top bar (phones)",
+        "language": "Language picker",
+        "theme": "Light / dark button",
+        "install": "Install button",
+        "rail": "Right panel (big screens)",
+        "railQuests": "Right panel: quests",
+        "railLeague": "Right panel: league",
+        "sidebarTip": "Left menu: Byte's tip"
+      },
+      "lesson": {
+        "coach": "Byte coaching tips",
+        "stepDots": "Step dots",
+        "sidebar": "Side panel (big screens)",
+        "wordChips": "Words to know",
+        "hints": "Hint button",
+        "report": "Report a problem"
+      }
+    },
+    "units": {
+      "intro": "A hidden unit disappears from the learning path, the labs and the puzzles, and no longer blocks the units after it.",
+      "steps": "{n} steps • {stage}",
+      "questions": "Questions"
+    },
+    "texts": {
+      "intro": "Change any text on the website. Search for a word or a key, type the new text and click outside the box to save. Leave the box empty to go back to the original.",
+      "search": "Search texts, e.g. \"Start lab\" or nav.learn",
+      "language": "Language",
+      "allLanguages": "All languages",
+      "onlyChanged": "Only changed ({n})",
+      "placeholder": "New text (empty = original)",
+      "newText": "New text for {key}",
+      "undo": "Undo",
+      "more": "Only the first 60 results are shown. Search for something more specific."
+    },
+    "rules": {
+      "intro": "The learning rules. Saving reloads the page so every part of the app uses the new values.",
+      "default": "Default: {n}",
+      "save": "Save and reload",
+      "defaults": "Back to defaults",
+      "names": {
+        "maxShields": "Shields per day",
+        "checkpointPass": "Checkpoint pass mark (%)",
+        "unitChestGems": "Gems in the unit chest",
+        "practiceSize": "Questions per practice session",
+        "examSize": "Questions in the practice exam",
+        "examMinutes": "Exam time (minutes)",
+        "puzzleStart": "Starting puzzle rating",
+        "puzzleK": "Puzzle rating speed (K)",
+        "rushSeconds": "Puzzle Rush time (seconds)"
+      }
+    },
+    "announce": {
+      "intro": "A short message at the top of the Learn page, for example a competition date or new content. Leave it empty to remove it.",
+      "text": "Announcement text",
+      "placeholder": "e.g. New this week: the Cloud lab!",
+      "tone": "Colour",
+      "tones": {
+        "info": "Info (blue)",
+        "success": "Good news (green)",
+        "warning": "Important (amber)"
+      },
+      "save": "Save announcement"
+    },
+    "reports": {
+      "none": "No reports yet. Learners can report a question with \"Report a problem\" after answering.",
+      "open": "Open in the question pool",
+      "resolve": "Mark as fixed",
+      "reopen": "Open again",
+      "delete": "Delete"
+    },
+    "stats": {
+      "intro": "Without a server, statistics come only from the learner on this device. They still show which topics and questions are hardest.",
+      "perUnit": "First-answer accuracy per unit",
+      "hardest": "Hardest questions (spaced repetition)",
+      "ease": "ease {n}",
+      "noData": "No answers yet."
+    },
+    "backup": {
+      "exportTitle": "Export the settings",
+      "exportText": "Downloads everything you changed here (pages, texts, rules, questions) as defaults.json. Put that file in app/src/admin/ to make it the website's default for every visitor. The PIN is never exported.",
+      "export": "Download defaults.json",
+      "importTitle": "Import settings",
+      "imported": "Settings imported.",
+      "badFile": "That file could not be read.",
+      "dangerTitle": "PIN and reset",
+      "changePin": "Change the PIN",
+      "reset": "Reset all admin settings",
+      "resetConfirm": "Delete every admin change in this browser (pages, texts, rules, your questions)? This cannot be undone."
+    },
+    "pool": {
+      "intro": "Every question of every topic. Each has a difficulty rating used by Puzzles. Only published questions reach learners: drafts and disabled ones are left out of lessons, reviews, checkpoints and puzzles.",
+      "topics": "Topics",
+      "search": "Search questions or ids",
+      "type": "Type",
+      "allTypes": "All types",
+      "status": "Status",
+      "statusOf": "Status of {id}",
+      "allStatuses": "All statuses",
+      "sort": "Sort",
+      "sortOrder": "Lesson order",
+      "sortEasy": "Easiest first",
+      "sortHard": "Hardest first",
+      "add": "New question",
+      "export": "Export topic",
+      "import": "Import",
+      "imported": "{n} questions imported as drafts.",
+      "showing": "Showing {n} of {total}",
+      "rating": "Rating",
+      "custom": "your question",
+      "edited": "edited",
+      "edit": "Edit {id}",
+      "delete": "Delete {id}",
+      "deleteConfirm": "Delete this question?",
+      "newTitle": "New question",
+      "editTitle": "Edit {id}",
+      "close": "Close",
+      "save": "Save question",
+      "restore": "Restore the original text",
+      "preview": "Live preview",
+      "previewWaiting": "Fill in the question to see the preview.",
+      "noPreview": "Match questions are previewed in the lesson itself.",
+      "json": "Question (JSON)",
+      "badJson": "This is not valid JSON yet.",
+      "markRight": "Option {n} is the right answer",
+      "option": "Option {n}",
+      "addOption": "Add an option",
+      "removeOption": "Remove this option",
+      "types": {
+        "mc": "Choice",
+        "tf": "True/false",
+        "fill": "Fill gap",
+        "scenario": "Scenario",
+        "match": "Match",
+        "build": "Build",
+        "order": "Order",
+        "inspect": "Inspect",
+        "spot": "Spot line"
+      },
+      "statuses": {
+        "published": "Published",
+        "draft": "Draft",
+        "disabled": "Disabled"
+      },
+      "fields": {
+        "question": "Question",
+        "statement": "Statement",
+        "sentence": "Sentence (write ___ for the gap)",
+        "story": "Story",
+        "options": "Options (choose the right one)",
+        "answer": "Right answer",
+        "choices": "Choices (choose the right one)",
+        "choiceText": "What the learner does",
+        "outcome": "What happens next (shown after answering)",
+        "explain": "Explanation (shown after answering)",
+        "hint": "Hint (optional)"
+      },
+      "errors": {
+        "needQuestion": "Write the question.",
+        "needOptions": "Add at least 2 options.",
+        "needAnswer": "Choose the right answer.",
+        "needGap": "The sentence needs a gap: ___",
+        "needStatement": "Write the statement.",
+        "needStory": "Write the story and the question.",
+        "needOneCorrect": "Exactly one choice must be right.",
+        "needPairs": "Add at least 2 pairs.",
+        "needTokens": "Add at least 2 tokens.",
+        "needItems": "Add at least 2 steps.",
+        "needParts": "At least one part must be suspicious (bad: true).",
+        "needLines": "Add lines and mark the bad ones.",
+        "badType": "Unknown question type."
+      }
     }
   }
 }

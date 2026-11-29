@@ -2,6 +2,8 @@
 import { Check, FlaskConical, Lock, Terminal } from 'lucide-react'
 import { Link } from 'react-router'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
+import { usePartOn } from '../admin/Part.jsx'
+import { isUnitOn } from '../admin/store.js'
 import { EXTRA_LABS } from '../data/extras.js'
 import { STEP_XP, allSteps, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
@@ -10,12 +12,13 @@ import { useProgress } from '../progress.jsx'
 export default function LabsPage() {
   const { t } = useI18n()
   const { completed, unlockAll, extras = [] } = useProgress()
+  const partOn = usePartOn()
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader icon={Terminal} title={t('nav.labs')} intro={t('labs.intro')} />
 
-      {allSteps('lab').map(({ track, unit, step }) => {
+      {partOn('labs.pathLabs') && allSteps('lab').filter(({ unit }) => isUnitOn(unit.id)).map(({ track, unit, step }) => {
         const status = withStatus(unit, completed, unlockAll).find((item) => item.id === step.id).status
         return (
           <Card key={`${unit.id}/${step.id}`} className="p-5">
@@ -54,7 +57,7 @@ export default function LabsPage() {
       {/* Extra labs: open to everyone, outside the learning path */}
       <h2 className="pt-2 font-display text-xl font-black">{t('labs.extraTitle')}</h2>
       <p className="-mt-4 text-sm text-slate-600 dark:text-slate-400">{t('labs.extraText')}</p>
-      {EXTRA_LABS.map(({ id }) => {
+      {EXTRA_LABS.filter(({ id }) => partOn(`labs.extra_${id}`)).map(({ id }) => {
         const done = extras.includes(`lab/${id}`)
         return (
           <Card key={id} className="p-5">

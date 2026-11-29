@@ -1,4 +1,5 @@
 // /shop  spend gems: shield refill, streak freeze, and outfits for Byte.
+import { Part, usePartOn } from '../admin/Part.jsx'
 import { Check, Gem, Shield, Snowflake } from 'lucide-react'
 import { useState } from 'react'
 import Mascot, { MASCOT_COLORS } from '../components/Mascot.jsx'
@@ -62,6 +63,7 @@ function OutfitTile({ kind, item, progress, onBuy }) {
 }
 
 export default function ShopPage() {
+  const partOn = usePartOn()
   const { t, formatNumber } = useI18n()
   const progress = useProgress()
   const { sound } = useSettings()
@@ -120,7 +122,7 @@ export default function ShopPage() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {items.map(({ id, icon: Icon, tone, text, status, blocked }) => (
+        {items.filter((item) => partOn(`shop.${item.id}`)).map(({ id, icon: Icon, tone, text, status, blocked }) => (
           <Card key={id} className="flex flex-col p-5">
             <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone}`}>
               <Icon className="h-6 w-6" aria-hidden="true" />
@@ -144,6 +146,7 @@ export default function ShopPage() {
       </div>
 
       {/* Byte's wardrobe */}
+      <Part id="shop.wardrobe">
       <Card className="p-5">
         <div className="flex items-center gap-4">
           <Mascot className="h-20 w-20 animate-float" mood="cheer" />
@@ -165,6 +168,7 @@ export default function ShopPage() {
           ))}
         </ul>
       </Card>
+      </Part>
 
       <p className="text-sm text-slate-600 dark:text-slate-400">{t('shop.earnTip')}</p>
     </div>

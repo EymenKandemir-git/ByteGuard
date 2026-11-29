@@ -4,7 +4,8 @@ import { Ellipsis } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
-import { NAV_ITEMS } from './navItems.js'
+import { isPageOn, useAdmin } from '../../admin/store.js'
+import { NAV_ITEMS as ALL_NAV_ITEMS } from './navItems.js'
 
 const tabClass = (active) =>
   `flex min-w-16 flex-col items-center justify-center rounded-xl border px-2 py-1.5 text-[11px] font-bold ${
@@ -14,6 +15,9 @@ const tabClass = (active) =>
   }`
 
 export default function BottomNav() {
+  // Pages the admin switched off are left out of the menu.
+  const adminConfig = useAdmin()
+  const NAV_ITEMS = ALL_NAV_ITEMS.filter((item) => isPageOn(item.id, adminConfig))
   const { t } = useI18n()
   const location = useLocation()
   const [moreOpen, setMoreOpen] = useState(false)

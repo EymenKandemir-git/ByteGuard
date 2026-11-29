@@ -1,4 +1,5 @@
 // /profile  stats, skill chart, badges, track certificates, demo mode and reset.
+import { Part } from '../admin/Part.jsx'
 import {
   Award,
   BadgeCheck,
@@ -207,6 +208,7 @@ export default function ProfilePage() {
         </div>
       </header>
 
+      <Part id="profile.stats">
       <Card className="p-5">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat icon={Zap} value={formatNumber(progress.xp)} label={t('stats.xp')} tone="border-brand/30 bg-brand/10 text-brand-dark dark:text-brand" />
@@ -215,26 +217,36 @@ export default function ProfilePage() {
           <Stat icon={Sparkles} value={progress.perfectCount} label={t('profile.perfectLessons')} tone="border-lab/30 bg-lab/10 text-lab dark:text-violet-300" />
         </div>
       </Card>
+      </Part>
 
       <div className="grid gap-6 sm:grid-cols-2">
+        <Part id="profile.calendar">
         <Card className="p-5">
           <h2 className="font-display text-lg font-black">{t('profile.calendarTitle')}</h2>
           <ActivityCalendar history={progress.history} />
         </Card>
+        </Part>
+        <Part id="profile.week">
         <Card className="p-5">
           <h2 className="font-display text-lg font-black">{t('profile.weekTitle')}</h2>
           <WeekChart history={progress.history} />
         </Card>
+        </Part>
       </div>
 
+      <Part id="profile.score">
       <ScoreCard progress={progress} />
+      </Part>
 
+      <Part id="profile.skills">
       <Card className="p-5">
         <h2 className="font-display text-lg font-black">{t('profile.skillsTitle')}</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">{t('profile.skillsText')}</p>
         <SkillChart skills={progress.skills} />
       </Card>
+      </Part>
 
+      <Part id="profile.badges">
       <Card className="p-5">
         <h2 className="font-display text-lg font-black">
           {t('profile.badgesTitle')}{' '}
@@ -262,7 +274,9 @@ export default function ProfilePage() {
           })}
         </ul>
       </Card>
+      </Part>
 
+      <Part id="profile.certificates">
       <Card className="p-5">
         <h2 className="font-display text-lg font-black">{t('profile.certificatesTitle')}</h2>
         <ul className="mt-4 space-y-4">
@@ -291,8 +305,10 @@ export default function ProfilePage() {
           })}
         </ul>
       </Card>
+      </Part>
 
       {/* Hidden switch for testing and presentations */}
+      <Part id="profile.demo">
       <details className="rounded-2xl border border-dashed border-slate-300 p-4 dark:border-slate-700">
         <summary className="cursor-pointer text-sm font-bold text-slate-500 dark:text-slate-400">{t('profile.demo.section')}</summary>
         <label className="mt-3 flex cursor-pointer items-start gap-3">
@@ -308,7 +324,9 @@ export default function ProfilePage() {
           </span>
         </label>
       </details>
+      </Part>
 
+      <Part id="profile.reset">
       <div className="space-y-3 pb-4">
         <p className="text-sm text-slate-500 dark:text-slate-400">{t('profile.localNote')}</p>
         <button
@@ -319,6 +337,7 @@ export default function ProfilePage() {
           {t('profile.reset')}
         </button>
       </div>
+      </Part>
     </div>
   )
 }

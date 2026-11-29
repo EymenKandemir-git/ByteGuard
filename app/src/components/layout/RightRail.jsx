@@ -1,4 +1,5 @@
 // Right-hand panel on big screens (1024px+): stats, rank, daily quests, league.
+import { Part } from '../../admin/Part.jsx'
 import { Flame, Gem, Shield, Trophy, Zap } from 'lucide-react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { Card, ProgressBar } from '../ui.jsx'
@@ -60,6 +61,7 @@ export default function RightRail() {
       </Card>
 
       {/* Daily quests */}
+      <Part id="layout.railQuests">
       <Card>
         <h2 className="mb-3 font-display font-extrabold">{t('rail.quests')}</h2>
         <ul className="space-y-4">
@@ -83,8 +85,10 @@ export default function RightRail() {
           ))}
         </ul>
       </Card>
+      </Part>
 
       {/* League: only the learner for now (no server yet, so no other players) */}
+      <Part id="layout.railLeague">
       <Card>
         <h2 className="mb-3 flex items-center gap-2 font-display font-extrabold">
           <Trophy className="h-5 w-5 text-xp" aria-hidden="true" />
@@ -96,6 +100,7 @@ export default function RightRail() {
         </div>
         <p className="mt-3 text-xs leading-snug text-slate-500 dark:text-slate-400">{t('rail.leagueSoon')}</p>
       </Card>
+      </Part>
     </aside>
   )
 }

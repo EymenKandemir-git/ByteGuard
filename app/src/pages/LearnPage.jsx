@@ -1,10 +1,11 @@
 // The home page: a track picker, then for each unit a banner and the winding
 // path of lesson "nodes". Tapping a node opens a small card with a Start button.
+import { AnnouncementBanner, Part } from '../admin/Part.jsx'
 import { BookOpen, CalendarCheck, Check, FastForward, FlaskConical, Lock, ShieldCheck, Sparkles, Star, TrendingDown, Trophy, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
-import { STEP_XP, TRACKS, trackStats, withStatus } from '../data/units.js'
+import { STEP_XP, TRACKS, trackStats, visibleUnits, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { nextStep, weakestUnit } from '../insights.js'
 import { REPLAY_XP, useProgress } from '../progress.jsx'
@@ -135,7 +136,9 @@ function PathNode({ step, unitId, index, open, onToggle }) {
               {t('learn.start')}
             </span>
             {/* Byte stands beside the current node, on the side with more room */}
+            <Part id="learn.pathMascot">
             <Mascot className={`absolute top-1/2 h-16 w-16 -translate-y-1/2 animate-float ${offset > 0 ? '-left-24' : '-right-24'}`} mood="happy" />
+            </Part>
           </>
         )}
         <button
@@ -335,9 +338,14 @@ export default function LearnPage() {
           </Link>
         </p>
       )}
+      <AnnouncementBanner />
+      <Part id="learn.todayPlan">
       <TodayPlan trackId={trackId} />
+      </Part>
+      <Part id="learn.trackCard">
       <TrackCard track={track} selectedId={trackId} onSelect={selectTrack} />
-      {track.units.map((unit) => (
+      </Part>
+      {visibleUnits(track).map((unit) => (
         <UnitSection key={unit.id} unit={unit} />
       ))}
     </div>

@@ -4,6 +4,7 @@
 import { Check, ChevronDown, Cloud, Code2, Fingerprint, FlaskConical, GraduationCap, Map as MapIcon, MonitorSmartphone, Scale, Swords } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { usePartOn } from '../admin/Part.jsx'
 import { Card, PageHeader, ProgressBar, primaryButton } from '../components/ui.jsx'
 import { CAREERS } from '../data/careers.js'
 import { findUnit, stepKey } from '../data/units.js'
@@ -117,13 +118,14 @@ function Role({ career, open, onToggle }) {
 
 export default function CareersPage() {
   const { t } = useI18n()
+  const partOn = usePartOn()
   const [openId, setOpenId] = useState(CAREERS[0].id)
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader icon={MapIcon} title={t('nav.careers')} intro={t('careers.intro')} />
       <div className="space-y-3">
-        {CAREERS.map((career) => (
+        {CAREERS.filter((career) => partOn(`careers.${career.id}`)).map((career) => (
           <Role key={career.id} career={career} open={openId === career.id} onToggle={() => setOpenId(openId === career.id ? null : career.id)} />
         ))}
       </div>

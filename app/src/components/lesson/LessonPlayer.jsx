@@ -8,6 +8,7 @@
 // - At the end, progress.finishStep() gives XP, streak, quest gems and badges.
 //
 // Keyboard: 1-9 picks an answer, Enter checks / continues.
+import { Part } from '../../admin/Part.jsx'
 import { Award, Check, Clock, Flag, Flame, Gem, Gift, Infinity as InfinityIcon, Lightbulb, Share2, Shield, X, Zap } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
@@ -542,13 +543,18 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
 
         {/* Byte coaching at the bottom, and the dots that show the way through */}
         <div className="mt-auto space-y-5 pt-2">
+          <Part id="lesson.coach">
           <div className={feedback ? 'hidden sm:block' : ''}>
             <CoachBubble mood={coachMood}>{coachText}</CoachBubble>
           </div>
+          </Part>
+          <Part id="lesson.stepDots">
           <StepDots states={dotStates} />
+          </Part>
         </div>
        </div>
 
+        <Part id="lesson.sidebar">
         <LessonSidebar
           unitId={unitId}
           title={lessonTitle}
@@ -559,6 +565,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
           combo={combo}
           bestCombo={bestCombo}
         />
+        </Part>
       </main>
 
       {/* Bottom bar: "Check", or the feedback with "Continue" */}
@@ -591,6 +598,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
                     <GlossaryText text={item.explain} enabled={glossary} />
                   </p>
                 )}
+                <Part id="lesson.report">
                 <button
                   type="button"
                   onClick={() => setReporting(true)}
@@ -598,10 +606,12 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
                 >
                   <Flag className="h-3 w-3" aria-hidden="true" /> {t('report.link')}
                 </button>
+                </Part>
               </div>
             </div>
           )}
 
+          <Part id="lesson.hints">
           {!feedback && hintable && (
             <div className="flex min-w-0 items-start gap-2">
               <button
@@ -616,6 +626,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
               {hintLevel >= 2 && <p className="animate-pop text-sm text-slate-700 dark:text-slate-300" role="status">{t('lesson.hintRemoved')}</p>}
             </div>
           )}
+          </Part>
 
           <div className="sm:ml-auto sm:w-48 sm:shrink-0">
             {item.type === 'info' || feedback ? (

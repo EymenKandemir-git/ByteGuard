@@ -9,6 +9,11 @@
 //   checkpoint = a test made from the questions of the unit's other steps
 // stage: 'explorer' | 'practitioner' | 'specialist' (from the curriculum)
 
+import { isUnitOn } from '../admin/store.js'
+
+// The units of a track that the admin has not hidden (Admin > Units).
+export const visibleUnits = (track) => track.units.filter((unit) => isUnitOn(unit.id))
+
 // XP a learner earns the first time they finish each kind of step.
 export const STEP_XP = { lesson: 100, lab: 200, checkpoint: 150, threat: 50, ctf: 50 }
 
@@ -225,11 +230,11 @@ export function allSteps(type) {
 
 // Counts the units and the lessons (not labs/checkpoints) in a track.
 export function trackStats(track) {
-  const lessons = track.units.reduce(
+  const lessons = visibleUnits(track).reduce(
     (total, unit) => total + unit.steps.filter((step) => step.type === 'lesson').length,
     0,
   )
-  return { units: track.units.length, lessons }
+  return { units: visibleUnits(track).length, lessons }
 }
 
 // True when every step of the unit is finished.
@@ -243,7 +248,8 @@ export function isUnitComplete(unit, completed = []) {
 // unlockAll (demo mode): steps that would be locked are 'open' instead.
 export function withStatus(unit, completed = [], unlockAll = false) {
   const track = TRACKS.find((item) => item.units.some((other) => other.id === unit.id))
-  const earlierUnits = track.units.slice(0, track.units.findIndex((other) => other.id === unit.id))
+  // Hidden units don't block the ones after them.
+  const earlierUnits = visibleUnits(track).filter((other) => track.units.indexOf(other) < track.units.indexOf(unit))
   const unlocked = earlierUnits.every((other) => isUnitComplete(other, completed))
   let currentFound = !unlocked // when locked, no step can be "current"
   return unit.steps.map((step) => {

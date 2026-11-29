@@ -6,6 +6,7 @@
 // - lessonTerms:   the glossary words that appear in some items
 import { BookOpen, Flame, Target, Trophy } from 'lucide-react'
 import { useState } from 'react'
+import { usePartOn } from '../../admin/Part.jsx'
 import { GLOSSARY_PATTERN, findTerm } from '../../data/glossary.js'
 import { themeOf } from '../../data/unitThemes.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
@@ -117,6 +118,7 @@ export function TermChips({ terms }) {
 
 export function LessonSidebar({ unitId, title, goal, terms, correct, answered, combo, bestCombo }) {
   const { t } = useI18n()
+  const partOn = usePartOn()
   const theme = themeOf(unitId)
   const Icon = theme.icon
   const stat = (StatIcon, value, label, tone) => (
@@ -146,7 +148,7 @@ export function LessonSidebar({ unitId, title, goal, terms, correct, answered, c
         {stat(Flame, combo, t('lessonScene.combo'), 'bg-xp/15 text-xp-dark dark:text-xp')}
         {stat(Flame, bestCombo, t('lessonScene.best'), 'bg-brand/10 text-brand-dark dark:text-brand')}
       </div>
-      {terms.length > 0 && (
+      {terms.length > 0 && partOn('lesson.wordChips') && (
         <div className="rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
           <TermChips terms={terms} />
         </div>

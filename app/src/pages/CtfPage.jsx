@@ -3,6 +3,7 @@
 // form pauses for a few seconds (blueprint #97: rate-limited submissions).
 import { CheckCircle2, ChevronDown, Code2, Flag, Lightbulb, Wrench } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { usePartOn } from '../admin/Part.jsx'
 import { Card, PageHeader, ProgressBar, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { CTF, caesar, fromBase64, fromHex, sha256 } from '../data/ctf.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
@@ -233,6 +234,7 @@ function Challenge({ challenge, solved, open, onToggle }) {
 export default function CtfPage() {
   const { t } = useI18n()
   const progress = useProgress()
+  const partOn = usePartOn()
   const solvedIds = (progress.extras ?? []).filter((id) => id.startsWith('ctf/')).map((id) => id.slice(4))
   const [openId, setOpenId] = useState(() => CTF.find((c) => !solvedIds.includes(c.id))?.id ?? null)
   const total = CTF.reduce((sum, c) => sum + c.points, 0)
@@ -251,10 +253,10 @@ export default function CtfPage() {
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t('ctf.rules')}</p>
       </Card>
 
-      <Toolbox />
+      {partOn('ctf.toolbox') && <Toolbox />}
 
       <div className="space-y-3">
-        {CTF.map((challenge) => (
+        {CTF.filter((challenge) => partOn(`ctf.c_${challenge.id}`)).map((challenge) => (
           <Challenge
             key={challenge.id}
             challenge={challenge}

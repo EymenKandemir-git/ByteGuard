@@ -9,6 +9,7 @@
 //    remembered the next time the app opens.
 
 import { createContext, useContext, useEffect, useState } from 'react'
+import { textOverride, useAdmin } from '../admin/store.js'
 import { DEFAULT_LANGUAGE, LANGUAGES } from '../config.js'
 import en from './locales/en.json'
 import tr from './locales/tr.json'
@@ -50,8 +51,11 @@ export function I18nProvider({ children }) {
   }, [language])
 
   // t('rail.nextRank', { xp: 500, rank: 'Scout' }) fills in {xp} and {rank}.
+  // Admin text changes (Admin > Texts) win over the translation files.
+  const adminConfig = useAdmin()
   function t(key, values = {}) {
-    const text = lookup(DICTIONARIES[language], key) ?? lookup(en, key) ?? key
+    const found = textOverride(language, key, adminConfig) ?? lookup(DICTIONARIES[language], key) ?? lookup(en, key) ?? key
+    const text = typeof found === 'string' ? found : key
     return text.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match)
   }
 

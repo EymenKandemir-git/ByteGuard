@@ -19,7 +19,8 @@
 //   spot   { prompt, kind: code|log, lines[], bad: [line indexes], explain }
 //   scenario { story, question, choices: [{ text, correct, outcome }] }
 
-import { findUnit, stepKey } from '../data/units.js'
+import { getConfig } from '../admin/store.js'
+import { TRACKS, findUnit, stepKey } from '../data/units.js'
 import en from './en.json'
 import tr from './tr.json'
 
@@ -37,15 +38,69 @@ export function shuffle(list) {
   return copy
 }
 
+// ---------- The question pool (Admin > Question pool) ----------
+// Every question has a difficulty rating, like puzzles in chess: a new learner
+// starts at 800, an easy true/false is about 600, a hard "spot the bad line" in
+// a specialist unit about 1550. Admins can change a rating, put a question in
+// "draft" or "disabled" (it is then left out everywhere), rewrite it, or add
+// new questions to any topic. Admin-made questions have ids "<unit>/custom/<id>".
+const TYPE_RATING = { tf: 600, mc: 800, fill: 850, match: 900, scenario: 1000, build: 1000, order: 1050, inspect: 1100, spot: 1150 }
+const STAGE_BONUS = { explorer: 0, practitioner: 200, specialist: 400 }
+
+export function defaultRating(unitId, item) {
+  const stage = findUnit(unitId)?.unit.stage ?? 'explorer'
+  return (TYPE_RATING[item.type] ?? 800) + STAGE_BONUS[stage] + ((item.options?.length ?? 0) > 3 ? 50 : 0)
+}
+
+const overrideOf = (id) => getConfig().questions.overrides[id]
+const customOf = (unitId) => getConfig().questions.custom.filter((question) => question.unitId === unitId)
+const customId = (question) => `${question.unitId}/custom/${question.id}`
+
+// 'published' | 'draft' | 'disabled'. Only published questions reach learners.
+function statusOf(id) {
+  const [unitId, stepId, index] = id.split('/')
+  if (stepId === 'custom') return customOf(unitId).find((question) => question.id === index)?.status ?? 'disabled'
+  return overrideOf(id)?.status ?? 'published'
+}
+export const isLive = (id) => statusOf(id) === 'published'
+
+// Every question of a topic (unit), with its rating and status, for the admin
+// panel and the puzzles. The item is the English one (with admin edits).
+export function poolFor(unitId) {
+  const steps = findUnit(unitId)?.unit.steps ?? []
+  const builtIn = steps.flatMap((step) =>
+    (en[unitId]?.[step.id] ?? []).map((raw, index) => {
+      const id = `${unitId}/${step.id}/${index}`
+      const item = overrideOf(id)?.item ?? raw
+      return { id, unitId, stepId: step.id, source: 'built-in', item, edited: Boolean(overrideOf(id)?.item), rating: overrideOf(id)?.rating ?? defaultRating(unitId, item), status: statusOf(id) }
+    }),
+  )
+  const custom = customOf(unitId).map((question) => ({
+    id: customId(question),
+    unitId,
+    stepId: 'custom',
+    source: 'custom',
+    item: question.item,
+    rating: question.rating ?? defaultRating(unitId, question.item),
+    status: question.status,
+  }))
+  return [...builtIn, ...custom].filter((entry) => entry.item.type !== 'info')
+}
+
+export const allTopics = () => TRACKS.flatMap((track) => track.units.map((unit) => unit.id))
+
 // The raw items of one step, plus whether they are in the asked language.
+// Admin rewrites replace the item in every language.
 function rawItems(language, unitId, stepId) {
+  if (stepId === 'custom') return { items: [], translated: true }
   const own = CONTENT[language]?.[unitId]?.[stepId]
-  if (own) return { items: own, translated: true }
-  return { items: en[unitId]?.[stepId] ?? [], translated: language === 'en' }
+  const base = own ?? en[unitId]?.[stepId] ?? []
+  const items = base.map((item, index) => overrideOf(`${unitId}/${stepId}/${index}`)?.item ?? item)
+  return { items, translated: Boolean(own) || language === 'en' }
 }
 
 // Gets an item ready to show: gives it an id and shuffles the answer choices.
-function prepare(item, id) {
+export function prepare(item, id) {
   const ready = { ...item, id }
   if (item.type === 'mc' || item.type === 'fill') {
     ready.choices = shuffle(item.options.map((text, index) => ({ text, correct: index === item.answer })))
@@ -71,7 +126,15 @@ const isQuestion = (item) => item.type !== 'info'
 // One lesson (or lab, or threat check), in order.
 export function buildLesson(language, unitId, stepId) {
   const { items, translated } = rawItems(language, unitId, stepId)
-  return { items: items.map((item, index) => prepare(item, `${stepKey(unitId, stepId)}/${index}`)), translated }
+  const prepared = items.map((item, index) => prepare(item, `${stepKey(unitId, stepId)}/${index}`))
+  return { items: prepared.filter((item) => item.type === 'info' || isLive(item.id)), translated }
+}
+
+// The admin-made questions of a unit that are published, ready to show.
+function customQuestions(unitId) {
+  return customOf(unitId)
+    .filter((question) => question.status === 'published')
+    .map((question) => prepare(question.item, customId(question)))
 }
 
 // A unit checkpoint: random questions from the unit's lessons and labs.
@@ -86,7 +149,7 @@ export function buildCheckpoint(language, unitId, size = CHECKPOINT_SIZE) {
       translated = translated && lesson.translated
       return lesson.items.filter(isQuestion)
     })
-  return { items: shuffle(questions).slice(0, size), translated }
+  return { items: shuffle([...questions, ...customQuestions(unitId)]).slice(0, size), translated }
 }
 
 // Finds questions by their ids (used by the Practice Hub).
@@ -95,6 +158,11 @@ export function buildFromIds(language, ids) {
   const items = ids
     .map((id) => {
       const [unitId, stepId, index] = id.split('/')
+      if (!isLive(id)) return null
+      if (stepId === 'custom') {
+        const question = customOf(unitId).find((entry) => entry.id === index)
+        return question ? prepare(question.item, id) : null
+      }
       const { items: raw, translated: ok } = rawItems(language, unitId, stepId)
       translated = translated && ok
       const item = raw[Number(index)]
@@ -106,13 +174,18 @@ export function buildFromIds(language, ids) {
 
 // The ids of every question in the given steps (for "review" practice).
 // types: only keep these item types (e.g. ['spot', 'inspect']).
+// Published admin-made questions are added once for every unit that appears.
 export function questionIds(completedKeys, types = null) {
-  return completedKeys.flatMap((key) => {
+  const wanted = (item) => isQuestion(item) && (!types || types.includes(item.type))
+  const builtIn = completedKeys.flatMap((key) => {
     const [unitId, stepId] = key.split('/')
     return (en[unitId]?.[stepId] ?? [])
-      .map((item, index) => (isQuestion(item) && (!types || types.includes(item.type)) ? `${key}/${index}` : null))
+      .map((item, index) => (wanted(overrideOf(`${key}/${index}`)?.item ?? item) && isLive(`${key}/${index}`) ? `${key}/${index}` : null))
       .filter(Boolean)
   })
+  const units = [...new Set(completedKeys.map((key) => key.split('/')[0]))]
+  const custom = units.flatMap((unitId) => customOf(unitId).filter((q) => q.status === 'published' && wanted(q.item)).map(customId))
+  return [...builtIn, ...custom]
 }
 
 // Questions for a quiz (exam / placement) from some units, without match pairs
@@ -121,7 +194,8 @@ export function quizQuestions(language, unitIds, size) {
   const keys = unitIds.flatMap((unitId) => findUnit(unitId)?.unit.steps.map((step) => stepKey(unitId, step.id)) ?? [])
   const ids = shuffle(questionIds(keys).filter((id) => {
     const [unitId, stepId, index] = id.split('/')
-    return en[unitId][stepId][Number(index)].type !== 'match'
+    const item = stepId === 'custom' ? customOf(unitId).find((q) => q.id === index)?.item : overrideOf(id)?.item ?? en[unitId][stepId][Number(index)]
+    return item && item.type !== 'match'
   }))
   return buildFromIds(language, ids.slice(0, size))
 }
@@ -129,4 +203,18 @@ export function quizQuestions(language, unitIds, size) {
 // The teaching cards of one step (used by the Guidebook and Threat page).
 export function infoCards(language, unitId, stepId) {
   return rawItems(language, unitId, stepId).items.filter((item) => item.type === 'info')
+}
+
+// Picks the next puzzle: a published question from these topics whose rating is
+// close to the learner's (with a little randomness), not seen recently.
+export function pickPuzzle(language, topics, target, recent = []) {
+  const pool = topics.flatMap(poolFor).filter((entry) => entry.status === 'published' && entry.item.type !== 'match')
+  const fresh = pool.filter((entry) => !recent.includes(entry.id))
+  const candidates = fresh.length ? fresh : pool
+  if (!candidates.length) return null
+  const scored = candidates.map((entry) => ({ entry, score: Math.abs(entry.rating - target) + Math.random() * 200 }))
+  scored.sort((a, b) => a.score - b.score)
+  const { entry } = scored[0]
+  const item = buildFromIds(language, [entry.id]).items[0]
+  return item ? { entry, item } : null
 }

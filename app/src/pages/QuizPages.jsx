@@ -3,17 +3,18 @@
 import { Check, ClipboardCheck, Clock, Compass, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { rule } from '../admin/store.js'
 import Mascot from '../components/Mascot.jsx'
 import QuizRunner, { QuestionView, QuizTopBar, choicesOf } from '../components/lesson/QuizRunner.jsx'
 import { correctAnswerText } from '../components/lesson/Exercises.jsx'
 import { primaryButton, secondaryButton } from '../components/ui.jsx'
 import { quizQuestions } from '../content/index.js'
-import { TRACKS, findUnit, stepKey } from '../data/units.js'
+import { TRACKS, findUnit, stepKey, visibleUnits } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { CHECKPOINT_PASS, useProgress } from '../progress.jsx'
 
-export const EXAM_SIZE = 20
-export const EXAM_MINUTES = 15
+const EXAM_SIZE = rule('examSize')
+const EXAM_MINUTES = rule('examMinutes')
 
 // The first line of a question, for the "review your answers" list.
 const questionText = (item) => item.question ?? item.statement ?? item.sentence ?? item.prompt ?? item.story ?? ''
@@ -197,7 +198,7 @@ function PlacementTest({ track }) {
   const { t, language } = useI18n()
   const navigate = useNavigate()
   const progress = useProgress()
-  const units = track.units
+  const units = visibleUnits(track)
 
   const [phase, setPhase] = useState('intro') // intro | running | done
   const [unitIndex, setUnitIndex] = useState(0)

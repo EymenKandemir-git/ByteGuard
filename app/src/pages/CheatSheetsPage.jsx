@@ -1,14 +1,17 @@
 // /cheatsheets  printable quick references (blueprint #76).
 import { FileText, Printer } from 'lucide-react'
 import { useState } from 'react'
+import { usePartOn } from '../admin/Part.jsx'
 import { Card, PageHeader, secondaryButton } from '../components/ui.jsx'
 import { CHEAT_SHEETS } from '../data/cheatSheets.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 
 export default function CheatSheetsPage() {
   const { t } = useI18n()
+  const partOn = usePartOn()
+  const sheets = CHEAT_SHEETS.filter((item) => partOn(`cheatsheets.${item.id}`))
   const [sheetId, setSheetId] = useState(CHEAT_SHEETS[0].id)
-  const sheet = CHEAT_SHEETS.find((item) => item.id === sheetId)
+  const sheet = sheets.find((item) => item.id === sheetId) ?? sheets[0]
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -17,20 +20,21 @@ export default function CheatSheetsPage() {
       </div>
 
       <div className="flex flex-wrap gap-2 print:hidden" role="tablist" aria-label={t('nav.cheatsheets')}>
-        {CHEAT_SHEETS.map((item) => (
+        {sheets.map((item) => (
           <button
             key={item.id}
             type="button"
             role="tab"
-            aria-selected={item.id === sheetId}
+            aria-selected={item.id === sheet?.id}
             onClick={() => setSheetId(item.id)}
-            className={`rounded-full border-2 px-3 py-1.5 text-sm font-bold ${item.id === sheetId ? 'border-brand bg-brand text-white' : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'}`}
+            className={`rounded-full border-2 px-3 py-1.5 text-sm font-bold ${item.id === sheet?.id ? 'border-brand bg-brand text-white' : 'border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'}`}
           >
             {item.title}
           </button>
         ))}
       </div>
 
+      {sheet && (
       <Card className="p-5 print:border-0 print:p-0" as="article">
         <div className="flex items-start justify-between gap-3">
           <h2 className="font-display text-2xl font-black">{sheet.title}</h2>
@@ -53,6 +57,7 @@ export default function CheatSheetsPage() {
         ))}
         <p className="mt-6 text-xs text-slate-500">{t('cheatsheets.footer')}</p>
       </Card>
+      )}
     </div>
   )
 }

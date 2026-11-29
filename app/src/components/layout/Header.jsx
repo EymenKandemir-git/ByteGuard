@@ -1,4 +1,5 @@
 // The bar at the very top: logo, quick stats (phones only), language and theme.
+import { Part } from '../../admin/Part.jsx'
 import { Download, Flame, Globe, Moon, Shield, Sun, Zap } from 'lucide-react'
 import { Link } from 'react-router'
 import { APP_NAME } from '../../config.js'
@@ -38,14 +39,17 @@ export default function Header({ theme, onToggleTheme }) {
         </Link>
 
         {/* Quick stats: only on small screens (the right panel shows them on big screens) */}
+        <Part id="layout.headerStats">
         <div className="flex items-center gap-1.5 text-xs font-bold lg:hidden">
           <StatPill icon={Flame} value={streak} label={t('stats.streak')} colorClass="bg-xp/15 text-xp-dark dark:text-xp" />
           <StatPill icon={Zap} value={formatNumber(xp)} label={t('stats.xp')} colorClass="bg-brand/15 text-brand-dark dark:text-brand" />
           <StatPill icon={Shield} value={shields} label={t('stats.shields')} colorClass="bg-alert/15 text-alert" />
         </div>
+        </Part>
 
         <div className="flex items-center gap-2">
           {/* Language picker */}
+          <Part id="layout.language">
           <label className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-2 text-sm font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
             <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t('header.language')}</span>
@@ -61,8 +65,10 @@ export default function Header({ theme, onToggleTheme }) {
               ))}
             </select>
           </label>
+          </Part>
 
           {/* Install button: only shown when the browser says the app can be installed */}
+          <Part id="layout.install">
           {canInstall && (
             <button
               type="button"
@@ -74,8 +80,10 @@ export default function Header({ theme, onToggleTheme }) {
               <span className="sr-only sm:not-sr-only">{t('header.install')}</span>
             </button>
           )}
+          </Part>
 
           {/* Light / dark toggle */}
+          <Part id="layout.theme">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -85,6 +93,7 @@ export default function Header({ theme, onToggleTheme }) {
           >
             {theme === 'dark' ? <Sun className="h-4 w-4 text-xp" /> : <Moon className="h-4 w-4" />}
           </button>
+          </Part>
         </div>
       </div>
     </header>

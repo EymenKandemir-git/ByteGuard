@@ -3,7 +3,7 @@
 // - weakestUnit: the unit with the lowest accuracy (a "weak spot" to practise)
 // - securityScore: one score from 0 to 1000 (blueprint #64, Security Score)
 import { CTF_IDS, EXTRA_LABS } from './data/extras.js'
-import { TRACKS, allSteps, stepKey, withStatus } from './data/units.js'
+import { TRACKS, allSteps, stepKey, visibleUnits, withStatus } from './data/units.js'
 import { dayKey } from './progress.jsx'
 
 const ALL_UNITS = TRACKS.flatMap((track) => track.units)
@@ -11,7 +11,7 @@ const ALL_UNITS = TRACKS.flatMap((track) => track.units)
 // The next step to do in a track: { unit, step } or null when the track is finished.
 export function nextStep(completed, trackId) {
   const track = TRACKS.find((item) => item.id === trackId) ?? TRACKS[0]
-  for (const unit of track.units) {
+  for (const unit of visibleUnits(track)) {
     const step = withStatus(unit, completed).find((item) => item.status === 'current')
     if (step) return { unit, step }
   }
