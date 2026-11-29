@@ -68,4 +68,8 @@ export const RESUME_BULLETS = {
   crypto: 'Verified file integrity with SHA-256 and evaluated certificates and encryption choices.',
   webapps: 'Found and fixed SQL injection and other OWASP Top 10 risks in practice labs.',
   incident: 'Investigated a simulated brute-force attack from logs and chose containment steps.',
+  internet: 'Explained DNS, HTTP and TLS, read URLs safely and analysed a packet capture for spoofing and tunnelling.',
+  malware: 'Performed static triage of a defanged malware sample and extracted indicators of compromise.',
+  iam: 'Designed role-based access with least privilege for a ten-person company.',
+  capstone: 'Completed an incident-response capstone: investigated a business email compromise and wrote the incident report.',
 }

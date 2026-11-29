@@ -113,7 +113,8 @@
           "managers": "Password managers",
           "mfa": "MFA and passkeys",
           "lab": "Lab: Audit an account",
-          "checkpoint": "Unit checkpoint"
+          "checkpoint": "Unit checkpoint",
+          "recovery": "Recovery options"
         }
       },
       "mindset": {
@@ -152,7 +153,8 @@
           "wifi": "Public Wi-Fi",
           "backups": "Backups",
           "apps": "Apps and permissions",
-          "checkpoint": "Unit checkpoint"
+          "checkpoint": "Unit checkpoint",
+          "lost": "If you lose your phone"
         }
       },
       "network": {
@@ -163,7 +165,11 @@
           "ports": "Ports and services",
           "firewalls": "What a firewall does",
           "lab": "Lab: Firewall rules",
-          "checkpoint": "Unit checkpoint"
+          "checkpoint": "Unit checkpoint",
+          "segmentation": "Segmentation and the DMZ",
+          "ids": "IDS and IPS",
+          "wifisec": "Wi-Fi security",
+          "attacks": "Network attacks and defences"
         }
       },
       "webapps": {
@@ -176,7 +182,11 @@
           "injection": "SQL injection",
           "defences": "Stopping SQL injection",
           "checkpoint": "Unit checkpoint",
-          "lab": "Lab: Break and fix a login"
+          "lab": "Lab: Break and fix a login",
+          "xss": "Cross-site scripting (XSS)",
+          "auth": "Logins and sessions",
+          "access": "Broken access control and IDOR",
+          "headers": "Security headers and safe settings"
         }
       },
       "homenet": {
@@ -198,7 +208,8 @@
           "cards": "Card safety",
           "breach": "After a data breach",
           "identity": "Identity theft",
-          "checkpoint": "Unit checkpoint"
+          "checkpoint": "Unit checkpoint",
+          "freeze": "Credit freezes and alerts"
         }
       },
       "family": {
@@ -222,7 +233,9 @@
           "processes": "Processes and services",
           "logs": "Where logs live",
           "lab": "Lab: Fix the permissions",
-          "checkpoint": "Unit checkpoint"
+          "checkpoint": "Unit checkpoint",
+          "hardening": "Updating and hardening",
+          "windows": "Windows basics for defenders"
         }
       },
       "crypto": {
@@ -235,7 +248,9 @@
           "publickey": "Public-key encryption",
           "certificates": "Signatures and certificates",
           "lab": "Lab: Hash and certificate checker",
-          "checkpoint": "Unit checkpoint"
+          "checkpoint": "Unit checkpoint",
+          "whycrypto": "Why cryptography?",
+          "mistakes": "Common crypto mistakes"
         }
       },
       "incident": {
@@ -248,7 +263,59 @@
           "readlogs": "Reading logs to find the story",
           "contain": "Containment decisions",
           "lab": "Lab: Log Detective",
+          "checkpoint": "Unit checkpoint",
+          "communication": "Communication and reporting",
+          "review": "Post-incident review"
+        }
+      },
+      "internet": {
+        "title": "How the Internet Works",
+        "description": "DNS, HTTP, HTTPS and TLS, reading web addresses, and a packet capture to investigate.",
+        "lessons": {
+          "dns": "DNS: the internet's phonebook",
+          "http": "HTTP requests and responses",
+          "tls": "HTTPS and the padlock",
+          "urls": "Anatomy of a URL",
+          "lab": "Lab: Packet Detective",
           "checkpoint": "Unit checkpoint"
+        }
+      },
+      "malware": {
+        "title": "Malware and Threats",
+        "description": "Malware families, how infections happen, ransomware, botnets, threat intelligence and security advisories.",
+        "lessons": {
+          "families": "Malware families",
+          "infection": "How infections happen",
+          "ransomware": "Ransomware",
+          "botnets": "Botnets and DDoS",
+          "intel": "Indicators, CVEs and CVSS",
+          "advisory": "Reading a security advisory",
+          "lab": "Lab: Malware triage",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "iam": {
+        "title": "Identity and Access",
+        "description": "Authentication and authorization, least privilege, single sign-on, admin accounts and secrets, and zero trust.",
+        "lessons": {
+          "aaa": "Authentication, authorization, accounting",
+          "leastpriv": "Least privilege and roles",
+          "sso": "Single sign-on, OAuth and OIDC",
+          "privileged": "Admin accounts and secrets",
+          "jml": "Joiner, mover, leaver",
+          "zerotrust": "Zero trust",
+          "lab": "Project: Design the roles",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "capstone": {
+        "title": "Capstone: The Brightleaf Incident",
+        "description": "Put it all together: investigate a real-style business email compromise, contain it and write the report.",
+        "lessons": {
+          "briefing": "The briefing",
+          "investigation": "The investigation",
+          "containment": "Containment and fixes",
+          "lab": "The incident report"
         }
       }
     },
@@ -1708,5 +1775,225 @@
     "doneText": "Practise again in a few days. Saying answers out loud makes real interviews much easier.",
     "back": "Back to Career Roadmaps",
     "privacy": "Your answers stay on this page and are not saved or sent anywhere."
+  },
+  "malwareLab": {
+    "title": "Malware triage",
+    "mission": "What is this attachment?",
+    "goal": "Finance received Invoice_2026-11.pdf.exe by email. Look at the file details, its imports and its strings, and answer the analyst questions. Nothing is ever run.",
+    "rules": "Defanged and invented: the file does not exist and links are written as hxxp and [.]. Real samples are only handled in isolated, approved labs.",
+    "viewer": "Sample viewer",
+    "defanged": "Defanged",
+    "tabs": {
+      "file": "File details",
+      "imports": "Imports",
+      "strings": "Strings"
+    },
+    "fields": {
+      "name": "Name",
+      "size": "Size",
+      "type": "Real type",
+      "sha256": "SHA-256",
+      "compiled": "Compiled",
+      "signed": "Signature",
+      "packer": "Packing"
+    },
+    "importsHelp": "The Windows functions this program asks for. Hover or tap a row for a hint.",
+    "function": "Function",
+    "library": "Library",
+    "importNotes": {
+      "keyboard": "Reads or watches the keyboard",
+      "registry": "Writes to the Windows registry",
+      "network": "Talks to the internet",
+      "files": "Creates or opens files",
+      "normal": "Common in many programs"
+    },
+    "search": "Search the strings, e.g. http or Run",
+    "answers": {
+      "pdf": "A PDF invoice",
+      "exe": "A Windows program pretending to be a PDF",
+      "image": "An image",
+      "keylogger": "It records keystrokes and sends them away (a keylogger)",
+      "viewer": "It only shows an invoice",
+      "cleaner": "It speeds up the computer",
+      "run": "It adds itself to the Run key in the registry, so it starts with Windows",
+      "none": "It does not try to stay",
+      "wallpaper": "It changes the wallpaper",
+      "iocs": "The SHA-256 hash and the C2 domain (the indicators of compromise)",
+      "file": "The file itself, by email to everyone",
+      "nothing": "Nothing: keep it secret"
+    },
+    "questions": {
+      "type": {
+        "q": "What kind of file is this really?",
+        "tip": "Look at the full name and the Real type field.",
+        "why": "The double extension .pdf.exe hides a program behind a document name."
+      },
+      "purpose": {
+        "q": "What does it most likely do?",
+        "tip": "Check the imports and search the strings for log or keyboard words.",
+        "why": "GetAsyncKeyState, a key log file and [ENTER]/[BACKSPACE] markers point to a keylogger."
+      },
+      "persist": {
+        "q": "How does it survive a restart?",
+        "tip": "Search the strings for Run.",
+        "why": "Writing to ...\\CurrentVersion\\Run makes Windows start it at every login."
+      },
+      "ioc": {
+        "q": "Which indicator should you block at the firewall?",
+        "tip": "Search the strings for http.",
+        "why": "update-check.cdn-sync.test is where it uploads the stolen keystrokes (its C2 server)."
+      },
+      "share": {
+        "q": "What do you share with other defenders?",
+        "tip": "Share what helps others detect it, without spreading the malware.",
+        "why": "Hashes and domains let others block it; the file itself stays in the lab."
+      }
+    },
+    "doneTitle": "Triage complete!",
+    "doneText": "You identified a disguised keylogger, how it hides and where it sends data, using static analysis only."
+  },
+  "rolesLab": {
+    "title": "Project: Design the roles",
+    "mission": "Everyone is an administrator",
+    "goal": "Brightleaf gave all ten staff full admin rights. Give each person the smallest role that still covers their job (least privilege).",
+    "rules": "An invented company. In real life, check access with each person's manager before changing it.",
+    "rolesTitle": "Roles and what they open",
+    "roles": {
+      "admin": "Administrator",
+      "finance": "Finance",
+      "hr": "HR",
+      "sales": "Sales",
+      "web": "Web",
+      "staff": "Staff"
+    },
+    "resources": {
+      "email": "email",
+      "customers": "customer list",
+      "accounting": "accounting",
+      "payroll": "payroll",
+      "website": "website",
+      "servers": "servers"
+    },
+    "adminCount": "Administrators right now: {n} (aim for 1)",
+    "people": "People",
+    "roleFor": "Role for {name}",
+    "result": {
+      "missing": "Missing access: this person cannot do their job.",
+      "tooMuch": "Too much access: more than the job needs."
+    },
+    "people_": {
+      "sam": {
+        "name": "Sam",
+        "job": "IT administrator: looks after the servers and all systems"
+      },
+      "lea": {
+        "name": "Lea",
+        "job": "Accountant: works in the accounting system"
+      },
+      "omar": {
+        "name": "Omar",
+        "job": "HR officer: prepares the payroll"
+      },
+      "ines": {
+        "name": "Ines",
+        "job": "Sales: calls customers"
+      },
+      "tom": {
+        "name": "Tom",
+        "job": "Sales: visits customers"
+      },
+      "yara": {
+        "name": "Yara",
+        "job": "Web designer: updates the website"
+      },
+      "ben": {
+        "name": "Ben",
+        "job": "Baker in the shop: only needs email"
+      },
+      "mia": {
+        "name": "Mia",
+        "job": "Sales intern: reads the customer list"
+      },
+      "leo": {
+        "name": "Leo",
+        "job": "Delivery driver: only needs email"
+      },
+      "nora": {
+        "name": "Nora",
+        "job": "Director: approves payments in accounting (and asks for admin rights \"because I'm the boss\")"
+      }
+    },
+    "doneTitle": "Least privilege achieved!",
+    "doneText": "One administrator, and everyone else has exactly what their job needs. A stolen account now does much less damage."
+  },
+  "reportLab": {
+    "title": "Capstone report",
+    "mission": "Write the Brightleaf incident report",
+    "goal": "Fill in the report like a responder would. A rubric gives up to 10 points; you need {pass} to pass. You can improve and grade it again.",
+    "pickOne": "(choose one)",
+    "pickAll": "(choose all that apply)",
+    "words": "{n} words (at least {min})",
+    "grade": "Grade my report",
+    "print": "Print",
+    "passed": "Passed with {n}/10!",
+    "notYet": "{n}/10: you need {pass}. Read the feedback and try again.",
+    "summaryTitle": "6. Summary",
+    "summaryHelp": "In your own words: what happened, when, who was affected and what was done. At least {n} words.",
+    "summaryFeedback": "Write at least {n} words covering what, when, who and the response.",
+    "reflectionTitle": "7. Reflection",
+    "reflectionHelp": "What would you do differently next time, or what did you learn? At least {n} words.",
+    "reflectionFeedback": "Write at least {n} words about what you learned.",
+    "sections": {
+      "what": {
+        "title": "What happened?",
+        "feedback": "Look again at the phishing email, the sign-in logs and the fake bank details.",
+        "options": {
+          "bec": "Business email compromise: a phished password let an attacker use Lena's mailbox to send fake bank details",
+          "ransomware": "Ransomware encrypted the bakery's files",
+          "laptop": "Lena lost her laptop"
+        }
+      },
+      "affected": {
+        "title": "Who or what was affected?",
+        "feedback": "Two parties were affected; the website and other passwords were not.",
+        "options": {
+          "lena": "Lena's mailbox",
+          "supplier": "The supplier who paid 4,800 euros",
+          "website": "The bakery's website",
+          "allStaff": "Every staff password"
+        }
+      },
+      "cause": {
+        "title": "What was the root cause?",
+        "feedback": "Why could the attacker sign in with only a password?",
+        "options": {
+          "phishNoMfa": "Lena entered her password on a phishing page, and her account had no MFA",
+          "wifi": "A weak Wi-Fi password",
+          "printer": "An unpatched printer"
+        }
+      },
+      "actions": {
+        "title": "Which actions were taken?",
+        "feedback": "Choose the containment steps from the investigation, and not the harmful ones.",
+        "options": {
+          "reset": "Reset Lena's password and ended all her sessions",
+          "rule": "Removed the hidden inbox rule",
+          "block": "Blocked the phishing domain",
+          "bank": "Contacted the bank and the police about the payment",
+          "wipe": "Wiped every computer in the company",
+          "logs": "Deleted the logs"
+        }
+      },
+      "improve": {
+        "title": "What should change?",
+        "feedback": "Pick the improvements that stop this attack from working again.",
+        "options": {
+          "mfa": "MFA on every account",
+          "training": "Phishing awareness training and an easy report button",
+          "callback": "A rule: bank detail changes are always confirmed by phone",
+          "newEmail": "Give Lena a new email address"
+        }
+      }
+    }
   }
 }

@@ -30,6 +30,7 @@ export const TRACKS = [
           { id: 'passphrases', type: 'lesson' },
           { id: 'managers', type: 'lesson' },
           { id: 'mfa', type: 'lesson' },
+          { id: 'recovery', type: 'lesson' },
           { id: 'lab', type: 'lab' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
@@ -58,6 +59,7 @@ export const TRACKS = [
           { id: 'wifi', type: 'lesson' },
           { id: 'backups', type: 'lesson' },
           { id: 'apps', type: 'lesson' },
+          { id: 'lost', type: 'lesson' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },
@@ -80,6 +82,7 @@ export const TRACKS = [
         steps: [
           { id: 'shopping', type: 'lesson' },
           { id: 'cards', type: 'lesson' },
+          { id: 'freeze', type: 'lesson' },
           { id: 'breach', type: 'lesson' },
           { id: 'identity', type: 'lesson' },
           { id: 'checkpoint', type: 'checkpoint' },
@@ -101,6 +104,8 @@ export const TRACKS = [
   },
   {
     id: 'track1',
+    // Curriculum Track 1 (Cyber Foundations). Digital hygiene and phishing are
+    // taught in Track 0, so this track starts with the mindset and goes deeper.
     units: [
       {
         id: 'mindset',
@@ -118,21 +123,39 @@ export const TRACKS = [
         ],
       },
       {
-        id: 'network',
+        id: 'internet',
         number: 2,
+        stage: 'explorer',
+        steps: [
+          { id: 'dns', type: 'lesson' },
+          { id: 'http', type: 'lesson' },
+          { id: 'tls', type: 'lesson' },
+          { id: 'urls', type: 'lesson' },
+          // kind: 'packets' = the Packet Detective lab
+          { id: 'lab', type: 'lab', kind: 'packets' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'network',
+        number: 3,
         stage: 'explorer',
         steps: [
           { id: 'internet', type: 'lesson' },
           { id: 'ports', type: 'lesson' },
           { id: 'firewalls', type: 'lesson' },
-          // kind: 'firewall' = the interactive firewall rules lab, not a quiz
+          { id: 'segmentation', type: 'lesson' },
+          { id: 'ids', type: 'lesson' },
+          { id: 'wifisec', type: 'lesson' },
+          { id: 'attacks', type: 'lesson' },
+          // kind: 'firewall' = the interactive firewall rules lab
           { id: 'lab', type: 'lab', kind: 'firewall' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },
       {
         id: 'linux',
-        number: 3,
+        number: 4,
         stage: 'practitioner',
         steps: [
           { id: 'whylinux', type: 'lesson' },
@@ -140,6 +163,8 @@ export const TRACKS = [
           { id: 'permissions', type: 'lesson' },
           { id: 'processes', type: 'lesson' },
           { id: 'logs', type: 'lesson' },
+          { id: 'hardening', type: 'lesson' },
+          { id: 'windows', type: 'lesson' },
           // kind: 'terminal' = the simulated Linux terminal lab
           { id: 'lab', type: 'lab', kind: 'terminal' },
           { id: 'checkpoint', type: 'checkpoint' },
@@ -147,14 +172,16 @@ export const TRACKS = [
       },
       {
         id: 'crypto',
-        number: 4,
+        number: 5,
         stage: 'practitioner',
         steps: [
+          { id: 'whycrypto', type: 'lesson' },
           { id: 'hashing', type: 'lesson' },
           { id: 'storing', type: 'lesson' },
           { id: 'symmetric', type: 'lesson' },
           { id: 'publickey', type: 'lesson' },
           { id: 'certificates', type: 'lesson' },
+          { id: 'mistakes', type: 'lesson' },
           // kind: 'hash' = the hash and certificate checker lab
           { id: 'lab', type: 'lab', kind: 'hash' },
           { id: 'checkpoint', type: 'checkpoint' },
@@ -162,7 +189,7 @@ export const TRACKS = [
       },
       {
         id: 'webapps',
-        number: 5,
+        number: 6,
         stage: 'practitioner',
         steps: [
           { id: 'web', type: 'lesson' },
@@ -170,14 +197,50 @@ export const TRACKS = [
           { id: 'sql', type: 'lesson' },
           { id: 'injection', type: 'lesson' },
           { id: 'defences', type: 'lesson' },
+          { id: 'xss', type: 'lesson' },
+          { id: 'auth', type: 'lesson' },
+          { id: 'access', type: 'lesson' },
+          { id: 'headers', type: 'lesson' },
           // kind: 'sql' = the interactive SQL injection lab
           { id: 'lab', type: 'lab', kind: 'sql' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },
       {
+        id: 'malware',
+        number: 7,
+        stage: 'practitioner',
+        steps: [
+          { id: 'families', type: 'lesson' },
+          { id: 'infection', type: 'lesson' },
+          { id: 'ransomware', type: 'lesson' },
+          { id: 'botnets', type: 'lesson' },
+          { id: 'intel', type: 'lesson' },
+          { id: 'advisory', type: 'lesson' },
+          // kind: 'malware' = static triage of a defanged sample
+          { id: 'lab', type: 'lab', kind: 'malware' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'iam',
+        number: 8,
+        stage: 'practitioner',
+        steps: [
+          { id: 'aaa', type: 'lesson' },
+          { id: 'leastpriv', type: 'lesson' },
+          { id: 'sso', type: 'lesson' },
+          { id: 'privileged', type: 'lesson' },
+          { id: 'jml', type: 'lesson' },
+          { id: 'zerotrust', type: 'lesson' },
+          // kind: 'roles' = the mini-project: design roles for a small company
+          { id: 'lab', type: 'lab', kind: 'roles' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
         id: 'incident',
-        number: 6,
+        number: 9,
         stage: 'specialist',
         steps: [
           { id: 'what', type: 'lesson' },
@@ -185,9 +248,23 @@ export const TRACKS = [
           { id: 'triage', type: 'lesson' },
           { id: 'readlogs', type: 'lesson' },
           { id: 'contain', type: 'lesson' },
+          { id: 'communication', type: 'lesson' },
+          { id: 'review', type: 'lesson' },
           // kind: 'logs' = the Log Detective lab
           { id: 'lab', type: 'lab', kind: 'logs' },
           { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'capstone',
+        number: 10,
+        stage: 'specialist',
+        steps: [
+          { id: 'briefing', type: 'lesson' },
+          { id: 'investigation', type: 'lesson' },
+          { id: 'containment', type: 'lesson' },
+          // kind: 'report' = the capstone report, graded with a rubric
+          { id: 'lab', type: 'lab', kind: 'report' },
         ],
       },
     ],
@@ -250,7 +327,8 @@ export function withStatus(unit, completed = [], unlockAll = false) {
   const track = TRACKS.find((item) => item.units.some((other) => other.id === unit.id))
   // Hidden units don't block the ones after them.
   const earlierUnits = visibleUnits(track).filter((other) => track.units.indexOf(other) < track.units.indexOf(unit))
-  const unlocked = earlierUnits.every((other) => isUnitComplete(other, completed))
+  const started = unit.steps.some((step) => completed.includes(stepKey(unit.id, step.id)))
+  const unlocked = started || earlierUnits.every((other) => isUnitComplete(other, completed))
   let currentFound = !unlocked // when locked, no step can be "current"
   return unit.steps.map((step) => {
     if (completed.includes(stepKey(unit.id, step.id))) return { ...step, status: 'done' }

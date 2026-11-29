@@ -5,7 +5,6 @@
 
 // Extra labs on the Labs page. Text: extraLabs.<id>.title / .text
 export const EXTRA_LABS = [
-  { id: 'packets', unitId: 'network' }, // Packet Detective
   { id: 'cloud', unitId: 'webapps' }, // Cloud misconfiguration
   { id: 'code', unitId: 'webapps' }, // Code review
 ]

@@ -310,6 +310,68 @@
         ],
         "explain": "Many failed logins in a row, in the middle of the night, from an unknown address: that is a brute force attack."
       }
+    ],
+    "recovery": [
+      {
+        "type": "info",
+        "title": "Recovery options",
+        "text": "If you forget your password or lose your phone, recovery options get you back in: a backup email address, a phone number or one-time recovery codes."
+      },
+      {
+        "type": "info",
+        "title": "Keep them up to date",
+        "text": "An old email address or phone number can let someone else take over your account. Save your MFA recovery codes somewhere safe, like your password manager or a printed copy at home."
+      },
+      {
+        "type": "mc",
+        "question": "Where should you keep MFA recovery codes?",
+        "options": [
+          "In your password manager or printed at home",
+          "In a public note",
+          "In an email to your friends"
+        ],
+        "answer": 0,
+        "explain": "Somewhere safe that you can still reach if you lose your phone."
+      },
+      {
+        "type": "tf",
+        "statement": "An old phone number you no longer use is a safe recovery option.",
+        "answer": false,
+        "explain": "Phone numbers are given to new people, who could then reset your password."
+      },
+      {
+        "type": "fill",
+        "sentence": "One-time ___ codes let you log in if you lose your MFA device.",
+        "options": [
+          "recovery",
+          "discount",
+          "post"
+        ],
+        "answer": 0,
+        "explain": "Recovery codes are your spare key."
+      },
+      {
+        "type": "scenario",
+        "story": "Next week you switch to a new phone. Your authenticator app is on the old one.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Move the authenticator to the new phone (or note your recovery codes) before wiping the old one",
+            "correct": true,
+            "outcome": "Right. Otherwise you could lock yourself out."
+          },
+          {
+            "text": "Wipe the old phone first",
+            "correct": false,
+            "outcome": "Your codes would be gone with it."
+          },
+          {
+            "text": "Turn MFA off for good",
+            "correct": false,
+            "outcome": "That removes your best protection."
+          }
+        ]
+      }
     ]
   },
   "mindset": {
@@ -1451,6 +1513,79 @@
         "answer": 0,
         "explain": "Malware = malicious software."
       }
+    ],
+    "lost": [
+      {
+        "type": "info",
+        "title": "Lost your phone?",
+        "text": "Act fast: use Find My (iPhone) or Find My Device (Android) to locate, lock or erase it, and change the passwords of your most important accounts."
+      },
+      {
+        "type": "info",
+        "title": "Before it happens",
+        "text": "Turn on a screen lock, find-my-device and backups. Then a lost phone is an annoyance, not a disaster."
+      },
+      {
+        "type": "mc",
+        "question": "You left your phone on the train. What do you do first?",
+        "options": [
+          "Lock it remotely with Find My or Find My Device",
+          "Wait a week",
+          "Post about it with your PIN"
+        ],
+        "answer": 0,
+        "explain": "Locking it quickly protects your accounts and data."
+      },
+      {
+        "type": "tf",
+        "statement": "With a strong screen lock and encryption, a finder can't easily read your data.",
+        "answer": true,
+        "explain": "Modern phones encrypt data when a screen lock is set."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each protection with what it does",
+        "pairs": [
+          [
+            "Screen lock",
+            "Stops a finder opening it"
+          ],
+          [
+            "Find my device",
+            "Locate, lock or erase it"
+          ],
+          [
+            "Backup",
+            "Your photos survive"
+          ],
+          [
+            "SIM block",
+            "Stops calls and text codes"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "Your banking app was on the lost phone.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Contact the bank to block access and change your banking password",
+            "correct": true,
+            "outcome": "Right. Banks can block a lost device quickly."
+          },
+          {
+            "text": "Nothing: the app has a PIN",
+            "correct": false,
+            "outcome": "Better to be safe: a quick call removes the risk."
+          },
+          {
+            "text": "Buy a new phone first, then decide",
+            "correct": false,
+            "outcome": "Protect your money first, shopping later."
+          }
+        ]
+      }
     ]
   },
   "network": {
@@ -1674,6 +1809,271 @@
           "22"
         ],
         "explain": "ALLOW tcp port 443 from any: HTTPS from anyone. Everything else is still blocked by the default rule."
+      }
+    ],
+    "segmentation": [
+      {
+        "type": "info",
+        "title": "Not everything in one room",
+        "text": "Segmentation splits a network into zones, so an attacker who gets into one part can't reach everything. Example: guest Wi-Fi kept apart from the office computers."
+      },
+      {
+        "type": "info",
+        "title": "The DMZ",
+        "text": "Public servers such as the website sit in a DMZ: a zone between the internet and the internal network. If the web server is hacked, the internal network is still behind another firewall."
+      },
+      {
+        "type": "mc",
+        "question": "Where should a company's public web server go?",
+        "options": [
+          "In the DMZ",
+          "In the internal network next to the HR database",
+          "On the director's laptop"
+        ],
+        "answer": 0,
+        "explain": "The DMZ keeps internet-facing servers away from internal systems."
+      },
+      {
+        "type": "tf",
+        "statement": "Putting smart TVs and cameras on a separate network limits the damage if one of them is hacked.",
+        "answer": true,
+        "explain": "A hacked camera on its own segment can't reach your laptops."
+      },
+      {
+        "type": "fill",
+        "sentence": "A ___ is a zone for public servers, between the internet and the internal network.",
+        "options": [
+          "DMZ",
+          "VPN",
+          "DNS"
+        ],
+        "answer": 0,
+        "explain": "DMZ stands for demilitarised zone."
+      },
+      {
+        "type": "scenario",
+        "story": "A school has student laptops, teacher computers and the grades database on one flat network. A student laptop gets malware.",
+        "question": "What would have helped most?",
+        "choices": [
+          {
+            "text": "Separate zones with firewall rules between them",
+            "correct": true,
+            "outcome": "Right. The malware would have stayed in the student zone."
+          },
+          {
+            "text": "A longer Wi-Fi password",
+            "correct": false,
+            "outcome": "The laptop was already inside the network."
+          },
+          {
+            "text": "A faster internet connection",
+            "correct": false,
+            "outcome": "Speed doesn't stop malware spreading."
+          }
+        ]
+      }
+    ],
+    "ids": [
+      {
+        "type": "info",
+        "title": "A burglar alarm for networks",
+        "text": "An IDS (intrusion detection system) watches traffic and raises an alert when something looks like an attack. An IPS (intrusion prevention system) can also block it automatically."
+      },
+      {
+        "type": "info",
+        "title": "Signatures and anomalies",
+        "text": "Signature-based detection matches known attack patterns. Anomaly-based detection learns what normal looks like and flags anything unusual: it can catch new attacks, but it also raises more false alarms."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with what it does",
+        "pairs": [
+          [
+            "IDS",
+            "Detects and alerts"
+          ],
+          [
+            "IPS",
+            "Detects and blocks"
+          ],
+          [
+            "Signature",
+            "Matches known attack patterns"
+          ],
+          [
+            "Anomaly",
+            "Flags unusual behaviour"
+          ]
+        ]
+      },
+      {
+        "type": "tf",
+        "statement": "A false positive is an alert about something that was actually harmless.",
+        "answer": true,
+        "explain": "Too many false positives make people ignore alerts, so rules need tuning."
+      },
+      {
+        "type": "mc",
+        "question": "Every night the IPS blocks the company's own backup server. What is this?",
+        "options": [
+          "A false positive that needs tuning",
+          "A successful attack",
+          "Normal, nothing to do"
+        ],
+        "answer": 0,
+        "explain": "The rule fires on harmless traffic, so it should be adjusted."
+      },
+      {
+        "type": "scenario",
+        "story": "A new IDS creates 3,000 alerts a day and the team has started ignoring all of them.",
+        "question": "What is the best next step?",
+        "choices": [
+          {
+            "text": "Tune it: remove noisy rules and focus on high-severity alerts",
+            "correct": true,
+            "outcome": "Right. Fewer, better alerts get real attention."
+          },
+          {
+            "text": "Switch the IDS off",
+            "correct": false,
+            "outcome": "Then real attacks go unseen too."
+          },
+          {
+            "text": "Add even more rules",
+            "correct": false,
+            "outcome": "More noise makes the problem worse."
+          }
+        ]
+      }
+    ],
+    "wifisec": [
+      {
+        "type": "info",
+        "title": "Wi-Fi encryption",
+        "text": "WPA3 is the newest Wi-Fi security standard. WPA2 with a long password is still acceptable. WEP and open networks are not safe."
+      },
+      {
+        "type": "info",
+        "title": "Evil twins",
+        "text": "An attacker can set up a fake hotspot with a trusted-looking name, like Airport_Free_WiFi, to watch or redirect your traffic. This is called an evil twin or rogue access point."
+      },
+      {
+        "type": "mc",
+        "question": "Which home Wi-Fi setting is safest?",
+        "options": [
+          "WPA3 (or WPA2) with a long passphrase",
+          "WEP",
+          "An open network with a hidden name"
+        ],
+        "answer": 0,
+        "explain": "Strong encryption with a strong passphrase is what keeps people out."
+      },
+      {
+        "type": "tf",
+        "statement": "Hiding the Wi-Fi network name is enough to keep attackers out.",
+        "answer": false,
+        "explain": "Hidden names are easy to find with free tools. Encryption is what matters."
+      },
+      {
+        "type": "fill",
+        "sentence": "A fake hotspot pretending to be a real one is called an evil ___.",
+        "options": [
+          "twin",
+          "router",
+          "cookie"
+        ],
+        "answer": 0,
+        "explain": "Evil twin: it looks exactly like the real network."
+      },
+      {
+        "type": "scenario",
+        "story": "At the airport you see two networks: Airport-Free-WiFi and Airport_Free_WiFi.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Ask staff which one is official, or use mobile data",
+            "correct": true,
+            "outcome": "Right. One of them could be an evil twin."
+          },
+          {
+            "text": "Pick the one with the stronger signal",
+            "correct": false,
+            "outcome": "An attacker sitting nearby will often have the strongest signal."
+          },
+          {
+            "text": "Connect to both, to be sure",
+            "correct": false,
+            "outcome": "That doubles your risk."
+          }
+        ]
+      }
+    ],
+    "attacks": [
+      {
+        "type": "info",
+        "title": "Man in the middle",
+        "text": "In a man-in-the-middle attack, someone secretly sits between two devices and reads or changes their traffic, for example with ARP spoofing on a local network. Defence: encryption (HTTPS, VPN) and switch protections."
+      },
+      {
+        "type": "info",
+        "title": "Denial of service",
+        "text": "A DoS attack floods a service so real users can't reach it. A DDoS uses thousands of devices at once (a botnet). Defences: filtering services, rate limits and spare capacity."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each attack or defence with its description",
+        "pairs": [
+          [
+            "Man in the middle",
+            "Reads traffic between two devices"
+          ],
+          [
+            "ARP spoofing",
+            "Claims another device's address on the LAN"
+          ],
+          [
+            "DDoS",
+            "Floods a service from many devices"
+          ],
+          [
+            "HTTPS",
+            "Makes intercepted traffic unreadable"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Why does HTTPS help against man-in-the-middle attacks?",
+        "options": [
+          "The attacker can't read or change the encrypted traffic without a warning",
+          "It makes the network faster",
+          "It hides your IP address"
+        ],
+        "answer": 0,
+        "explain": "Encryption plus certificate checks protect the content, even if someone is in the middle."
+      },
+      {
+        "type": "tf",
+        "statement": "A DDoS attack is mainly used to steal passwords.",
+        "answer": false,
+        "explain": "A DDoS makes a service unavailable. It doesn't steal data by itself."
+      },
+      {
+        "type": "spot",
+        "prompt": "Tap the lines that show ARP spoofing",
+        "kind": "log",
+        "lines": [
+          "ARP Who has 192.168.1.1? Tell 192.168.1.20",
+          "ARP 192.168.1.1 is at 3c:84:6a:11:22:01",
+          "ARP 192.168.1.1 is at de:ad:be:ef:66:66",
+          "DNS query news.example.test",
+          "ARP 192.168.1.1 is at de:ad:be:ef:66:66"
+        ],
+        "bad": [
+          2,
+          4
+        ],
+        "explain": "A second MAC address keeps claiming to be the router (192.168.1.1) without being asked."
       }
     ]
   },
@@ -2046,6 +2446,268 @@
           "'\" + username + \"'"
         ],
         "explain": "The ? is a placeholder. The username is sent separately as a parameter, so it can never become code."
+      }
+    ],
+    "xss": [
+      {
+        "type": "info",
+        "title": "Cross-site scripting",
+        "text": "XSS happens when a website shows text from a user as code. The attacker's script then runs in other visitors' browsers, where it can steal their session or change the page."
+      },
+      {
+        "type": "info",
+        "title": "The fix",
+        "text": "Treat user input as text, never as HTML: encode output (for example textContent instead of innerHTML), validate input, and add a Content-Security-Policy header."
+      },
+      {
+        "type": "mc",
+        "question": "A comment box shows <script>alert(1)</script> as a pop-up instead of as text. What is wrong?",
+        "options": [
+          "XSS: the site runs user input as code",
+          "SQL injection",
+          "The server is too slow"
+        ],
+        "answer": 0,
+        "explain": "The browser ran the comment as a script, so the site doesn't treat input as text."
+      },
+      {
+        "type": "tf",
+        "statement": "XSS attacks the website's visitors through their own browsers.",
+        "answer": true,
+        "explain": "The server delivers the attacker's script, but it runs in the victims' browsers."
+      },
+      {
+        "type": "spot",
+        "prompt": "Tap the line that makes this page open to XSS",
+        "kind": "code",
+        "lines": [
+          "const comment = form.comment.value",
+          "const box = document.getElementById('comments')",
+          "box.innerHTML += '<p>' + comment + '</p>'"
+        ],
+        "bad": [
+          2
+        ],
+        "explain": "innerHTML runs any HTML in the comment. Create a paragraph and set its textContent instead."
+      },
+      {
+        "type": "fill",
+        "sentence": "Showing user input with ___ instead of innerHTML prevents most XSS.",
+        "options": [
+          "textContent",
+          "eval",
+          "alert"
+        ],
+        "answer": 0,
+        "explain": "textContent always shows plain text."
+      }
+    ],
+    "auth": [
+      {
+        "type": "info",
+        "title": "Sessions",
+        "text": "After you log in, the site gives your browser a session cookie: a temporary key that says this is Mara. Whoever has that cookie is logged in as Mara."
+      },
+      {
+        "type": "info",
+        "title": "Protecting sessions",
+        "text": "Session cookies should be marked Secure and HttpOnly, sessions should expire, and the session ID should change after login. Logins need rate limits and MFA."
+      },
+      {
+        "type": "mc",
+        "question": "Why is the HttpOnly cookie flag useful?",
+        "options": [
+          "Scripts on the page can't read the cookie, so XSS can't easily steal it",
+          "Cookies load faster",
+          "It stores the password safely"
+        ],
+        "answer": 0,
+        "explain": "HttpOnly hides the cookie from JavaScript."
+      },
+      {
+        "type": "tf",
+        "statement": "A login page should allow unlimited password attempts.",
+        "answer": false,
+        "explain": "Rate limits and lockouts slow down password guessing."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each protection with what it does",
+        "pairs": [
+          [
+            "Secure flag",
+            "Cookie only sent over HTTPS"
+          ],
+          [
+            "HttpOnly flag",
+            "Scripts can't read the cookie"
+          ],
+          [
+            "Session timeout",
+            "Old sessions stop working"
+          ],
+          [
+            "Rate limiting",
+            "Slows down password guessing"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "You used a library computer to log in to your school portal and forgot to log out. You are already home.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Use Sign out of all devices (or change the password) from home",
+            "correct": true,
+            "outcome": "Right. That ends the session left open on the library computer."
+          },
+          {
+            "text": "Nothing, sessions never last long",
+            "correct": false,
+            "outcome": "Some sessions last days. The next person could be you."
+          },
+          {
+            "text": "Clear your own browser at home",
+            "correct": false,
+            "outcome": "That doesn't touch the session on the library computer."
+          }
+        ]
+      }
+    ],
+    "access": [
+      {
+        "type": "info",
+        "title": "Who may see what",
+        "text": "Access control decides what each logged-in user may do. It is broken when a normal user can see or change someone else's data, or reach admin functions."
+      },
+      {
+        "type": "info",
+        "title": "IDOR",
+        "text": "An insecure direct object reference: the address says /invoice?id=1001, and changing it to 1002 shows another customer's invoice, because the server never checks who is asking."
+      },
+      {
+        "type": "mc",
+        "question": "You change /orders/5521 to /orders/5522 and see a stranger's order. What should the server have done?",
+        "options": [
+          "Checked that order 5522 belongs to the logged-in user",
+          "Hidden the order number",
+          "Used a longer address"
+        ],
+        "answer": 0,
+        "explain": "Every request must be checked on the server, not hidden."
+      },
+      {
+        "type": "tf",
+        "statement": "Hiding the admin button in the menu is enough to protect the admin page.",
+        "answer": false,
+        "explain": "Anyone can type the address. The server must check permissions for every request."
+      },
+      {
+        "type": "fill",
+        "sentence": "Broken access ___ is number one in the OWASP Top 10 (2021).",
+        "options": [
+          "control",
+          "speed",
+          "design"
+        ],
+        "answer": 0,
+        "explain": "A01:2021 is Broken Access Control."
+      },
+      {
+        "type": "scenario",
+        "story": "You notice the order-number problem on a shop that runs a public bug bounty programme.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Stop, don't open more orders, and report it through the bug bounty programme",
+            "correct": true,
+            "outcome": "Right. Report it responsibly with just enough detail to fix it."
+          },
+          {
+            "text": "Download all the orders as proof",
+            "correct": false,
+            "outcome": "That is collecting other people's personal data: harmful and possibly illegal."
+          },
+          {
+            "text": "Post it online so others can see",
+            "correct": false,
+            "outcome": "That puts every customer at risk before the shop can fix it."
+          }
+        ]
+      }
+    ],
+    "headers": [
+      {
+        "type": "info",
+        "title": "Safe settings",
+        "text": "Many breaches come from misconfiguration: default passwords, debug mode left on, error pages that show code, or cloud storage left open."
+      },
+      {
+        "type": "info",
+        "title": "Security headers",
+        "text": "A server can give the browser extra rules: Content-Security-Policy (which scripts may run), Strict-Transport-Security (always use HTTPS) and X-Frame-Options (other sites may not frame this page)."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each header with what it does",
+        "pairs": [
+          [
+            "Content-Security-Policy",
+            "Limits which scripts can run"
+          ],
+          [
+            "Strict-Transport-Security",
+            "Always use HTTPS"
+          ],
+          [
+            "X-Frame-Options",
+            "Stops clickjacking in frames"
+          ],
+          [
+            "X-Content-Type-Options",
+            "Stops the browser guessing file types"
+          ]
+        ]
+      },
+      {
+        "type": "tf",
+        "statement": "Showing full error messages with code and database names to visitors helps attackers.",
+        "answer": true,
+        "explain": "They reveal how the system is built. Show a simple message and log the details privately."
+      },
+      {
+        "type": "mc",
+        "question": "A new app goes live with the admin password admin. Which OWASP risk is this?",
+        "options": [
+          "Security misconfiguration",
+          "Cryptographic failure",
+          "Server-side request forgery"
+        ],
+        "answer": 0,
+        "explain": "Default credentials are a classic misconfiguration."
+      },
+      {
+        "type": "scenario",
+        "story": "When something breaks, your team's website shows a detailed error page listing database tables.",
+        "question": "What is the right fix?",
+        "choices": [
+          {
+            "text": "Show a friendly general error to visitors and keep the details in private logs",
+            "correct": true,
+            "outcome": "Right. Developers still get the details; attackers don't."
+          },
+          {
+            "text": "Leave it: it helps users understand",
+            "correct": false,
+            "outcome": "It mostly helps attackers map the system."
+          },
+          {
+            "text": "Delete the logs too",
+            "correct": false,
+            "outcome": "Then nobody can find out what broke."
+          }
+        ]
       }
     ]
   },
@@ -2545,6 +3207,68 @@
             "text": "Send it but blur your face",
             "correct": false,
             "outcome": "Your name, number and birth date are still enough for fraud."
+          }
+        ]
+      }
+    ],
+    "freeze": [
+      {
+        "type": "info",
+        "title": "Freeze before thieves borrow",
+        "text": "In some countries, such as the United States, you can put a free credit freeze on your credit file. Then nobody can open new credit in your name until you lift it."
+      },
+      {
+        "type": "info",
+        "title": "Where freezes don't exist",
+        "text": "Ask your bank about payment alerts and card blocks, check your statements, and report a lost ID card quickly so it is blocked."
+      },
+      {
+        "type": "mc",
+        "question": "What does a credit freeze stop?",
+        "options": [
+          "New loans or credit opened in your name",
+          "Using your own card",
+          "Receiving emails"
+        ],
+        "answer": 0,
+        "explain": "You can still use your existing cards."
+      },
+      {
+        "type": "tf",
+        "statement": "Checking your bank statements every month helps you spot identity theft early.",
+        "answer": true,
+        "explain": "Small unknown payments are often the first sign."
+      },
+      {
+        "type": "fill",
+        "sentence": "Turn on ___ in your banking app to see every payment as it happens.",
+        "options": [
+          "notifications",
+          "games",
+          "flight mode"
+        ],
+        "answer": 0,
+        "explain": "Instant alerts let you react within minutes."
+      },
+      {
+        "type": "scenario",
+        "story": "Your wallet with your ID card was stolen.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Report it to the police and the ID office so the card is blocked, and tell your bank",
+            "correct": true,
+            "outcome": "Right. A blocked ID card is much harder to misuse."
+          },
+          {
+            "text": "Wait to see if it turns up",
+            "correct": false,
+            "outcome": "A thief can use it in the meantime."
+          },
+          {
+            "text": "Only cancel the gym card",
+            "correct": false,
+            "outcome": "The ID card is the most valuable thing for identity thieves."
           }
         ]
       }
@@ -3127,6 +3851,141 @@
         "answer": false,
         "explain": "Without logs, you cannot find out what happened."
       }
+    ],
+    "hardening": [
+      {
+        "type": "info",
+        "title": "Hardening",
+        "text": "Hardening makes a system harder to attack: install updates, remove software you don't use, close unused ports and switch off services nobody needs."
+      },
+      {
+        "type": "info",
+        "title": "Least privilege on Linux",
+        "text": "Log in as a normal user and use sudo only when needed. Turn off direct root login over SSH, and prefer SSH keys to passwords."
+      },
+      {
+        "type": "mc",
+        "question": "Which command installs updates on Debian or Ubuntu?",
+        "options": [
+          "sudo apt update && sudo apt upgrade",
+          "chmod 777 /",
+          "rm -rf /"
+        ],
+        "answer": 0,
+        "explain": "apt update refreshes the list; apt upgrade installs the new versions. The other two are dangerous."
+      },
+      {
+        "type": "tf",
+        "statement": "Every extra running service is one more thing an attacker can try to break into.",
+        "answer": true,
+        "explain": "Fewer services means a smaller attack surface."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each command or setting with what it does",
+        "pairs": [
+          [
+            "apt upgrade",
+            "Installs updates"
+          ],
+          [
+            "ufw enable",
+            "Turns on the firewall"
+          ],
+          [
+            "PermitRootLogin no",
+            "Stops root logging in over SSH"
+          ],
+          [
+            "systemctl disable",
+            "Stops a service starting at boot"
+          ]
+        ]
+      },
+      {
+        "type": "fill",
+        "sentence": "Use ___ to run one command as administrator instead of logging in as root.",
+        "options": [
+          "sudo",
+          "ssh",
+          "cat"
+        ],
+        "answer": 0,
+        "explain": "sudo gives admin rights for one command, and the action is logged."
+      }
+    ],
+    "windows": [
+      {
+        "type": "info",
+        "title": "Windows for defenders",
+        "text": "Most offices use Windows. Defenders keep an eye on user accounts, on who is in the Administrators group, and on Microsoft Defender alerts."
+      },
+      {
+        "type": "info",
+        "title": "Event logs",
+        "text": "Windows records events in the Event Viewer. In the Security log, event ID 4624 is a successful logon and 4625 a failed logon. Many 4625 events in a row can mean password guessing."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each Windows term with its meaning",
+        "pairs": [
+          [
+            "4624",
+            "Successful logon"
+          ],
+          [
+            "4625",
+            "Failed logon"
+          ],
+          [
+            "Event Viewer",
+            "App for reading Windows logs"
+          ],
+          [
+            "Administrators group",
+            "Accounts with full control"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "You see 300 events with ID 4625 for one account in 5 minutes. What is most likely?",
+        "options": [
+          "Someone is guessing the password",
+          "The user logged in successfully 300 times",
+          "Windows is installing updates"
+        ],
+        "answer": 0,
+        "explain": "4625 is a failed logon. Hundreds in minutes suggests a password-guessing attack."
+      },
+      {
+        "type": "tf",
+        "statement": "Everyday users should not be members of the local Administrators group.",
+        "answer": true,
+        "explain": "Least privilege: malware running as a normal user can do far less damage."
+      },
+      {
+        "type": "scenario",
+        "story": "A colleague asks to be made local administrator so they can install a game on their work laptop.",
+        "question": "What do you answer?",
+        "choices": [
+          {
+            "text": "No: explain least privilege, and that IT can install approved software",
+            "correct": true,
+            "outcome": "Right. Admin rights for everyone is how malware spreads."
+          },
+          {
+            "text": "Yes, but only for a day",
+            "correct": false,
+            "outcome": "A day is plenty of time for a malicious installer."
+          },
+          {
+            "text": "Share the admin password with them",
+            "correct": false,
+            "outcome": "Never share admin passwords."
+          }
+        ]
+      }
     ]
   },
   "crypto": {
@@ -3416,6 +4275,131 @@
         ],
         "answer": 0,
         "explain": "A certificate is only valid for the exact name it was issued to."
+      }
+    ],
+    "whycrypto": [
+      {
+        "type": "info",
+        "title": "Three jobs",
+        "text": "Cryptography gives confidentiality (only the right people can read), integrity (changes are detected) and authenticity (you know who it came from)."
+      },
+      {
+        "type": "info",
+        "title": "All around you",
+        "text": "HTTPS, end-to-end encrypted chat apps, Wi-Fi passwords, card payments and software updates all depend on cryptography every day."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each job with its meaning",
+        "pairs": [
+          [
+            "Confidentiality",
+            "Only the right people can read it"
+          ],
+          [
+            "Integrity",
+            "Changes are detected"
+          ],
+          [
+            "Authenticity",
+            "You know who sent it"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "A software update is signed by its maker. What does the signature give you?",
+        "options": [
+          "Authenticity and integrity",
+          "Confidentiality only",
+          "A faster download"
+        ],
+        "answer": 0,
+        "explain": "The signature proves who made it and that nobody changed it."
+      },
+      {
+        "type": "tf",
+        "statement": "With end-to-end encryption, even the messaging company can't read your messages.",
+        "answer": true,
+        "explain": "Only the devices at both ends hold the keys."
+      },
+      {
+        "type": "fill",
+        "sentence": "A hash helps check the ___ of a file: if one bit changes, the hash changes.",
+        "options": [
+          "integrity",
+          "speed",
+          "colour"
+        ],
+        "answer": 0,
+        "explain": "Hashes detect any change, so they check integrity."
+      }
+    ],
+    "mistakes": [
+      {
+        "type": "info",
+        "title": "Don't invent your own",
+        "text": "Homemade encryption is almost always broken quickly. Use well-tested standards such as AES and TLS, through trusted libraries."
+      },
+      {
+        "type": "info",
+        "title": "Keys and old algorithms",
+        "text": "Never hard-code keys in source code, and retire outdated algorithms: MD5 and SHA-1 for security uses, DES and RC4 for encryption."
+      },
+      {
+        "type": "mc",
+        "question": "Which choice is best for encrypting files today?",
+        "options": [
+          "AES, with the key kept in a secrets manager",
+          "A secret method you invented yourself",
+          "DES, with the key written in the code"
+        ],
+        "answer": 0,
+        "explain": "A modern standard plus proper key storage."
+      },
+      {
+        "type": "tf",
+        "statement": "MD5 is still a good choice for storing passwords.",
+        "answer": false,
+        "explain": "MD5 is fast and broken. Passwords need slow, salted hashes like bcrypt or Argon2."
+      },
+      {
+        "type": "spot",
+        "prompt": "Tap the line with the cryptography mistake",
+        "kind": "code",
+        "lines": [
+          "import os",
+          "from cryptography.fernet import Fernet",
+          "KEY = 'my-super-secret-key-123'",
+          "def encrypt(data):",
+          "    return Fernet(KEY).encrypt(data)"
+        ],
+        "bad": [
+          2
+        ],
+        "explain": "The key is written in the code: anyone who sees the code has the key. Load it from a secrets manager or an environment variable."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each algorithm with its status",
+        "pairs": [
+          [
+            "MD5",
+            "Broken for security"
+          ],
+          [
+            "SHA-256",
+            "Fine for integrity checks"
+          ],
+          [
+            "bcrypt",
+            "Made for storing passwords"
+          ],
+          [
+            "DES",
+            "Too old: replaced by AES"
+          ]
+        ]
       }
     ]
   },
@@ -3735,6 +4719,131 @@
           ]
         ]
       }
+    ],
+    "communication": [
+      {
+        "type": "info",
+        "title": "Tell the right people",
+        "text": "During an incident, tell your manager and the security team quickly, with facts: what you saw, when, and what you did. Don't spread guesses or rumours."
+      },
+      {
+        "type": "info",
+        "title": "Outside the company",
+        "text": "Some incidents must be reported by law. Under the GDPR, a personal-data breach usually has to be reported to the data protection authority within 72 hours of finding out. Management and legal decide what customers are told."
+      },
+      {
+        "type": "mc",
+        "question": "Under the GDPR, how soon must a reportable personal-data breach usually be reported to the authority?",
+        "options": [
+          "Within 72 hours of becoming aware of it",
+          "Within one year",
+          "Never"
+        ],
+        "answer": 0,
+        "explain": "Article 33 of the GDPR sets the 72-hour rule."
+      },
+      {
+        "type": "tf",
+        "statement": "During an incident, post updates on social media so everyone knows.",
+        "answer": false,
+        "explain": "Communication goes through the agreed people and channels."
+      },
+      {
+        "type": "order",
+        "prompt": "Put the parts of a short incident update in order",
+        "items": [
+          "What happened",
+          "When it was noticed",
+          "What is affected",
+          "What we have done so far",
+          "What happens next"
+        ],
+        "explain": "Clear, factual and in a fixed order, so readers find what they need."
+      },
+      {
+        "type": "scenario",
+        "story": "A journalist calls you and asks about the hack at your company.",
+        "question": "What do you say?",
+        "choices": [
+          {
+            "text": "Politely pass them to the official spokesperson",
+            "correct": true,
+            "outcome": "Right. One trained voice avoids mistakes and rumours."
+          },
+          {
+            "text": "Explain everything you know",
+            "correct": false,
+            "outcome": "Details can hurt the investigation and the people affected."
+          },
+          {
+            "text": "Say nothing happened",
+            "correct": false,
+            "outcome": "Lying makes things much worse later."
+          }
+        ]
+      }
+    ],
+    "review": [
+      {
+        "type": "info",
+        "title": "Learn, don't blame",
+        "text": "After an incident, the team meets to ask: what happened, what went well, what went badly, and what will we change? A blame-free review gets honest answers."
+      },
+      {
+        "type": "info",
+        "title": "Turn lessons into actions",
+        "text": "Each lesson becomes an action with an owner and a date, for example: turn on MFA for all VPN users by 1 March. Then someone checks it was done."
+      },
+      {
+        "type": "mc",
+        "question": "What is the main goal of a post-incident review?",
+        "options": [
+          "To improve, so it doesn't happen again",
+          "To find someone to fire",
+          "To close the ticket quickly"
+        ],
+        "answer": 0,
+        "explain": "Reviews are about learning and fixing."
+      },
+      {
+        "type": "tf",
+        "statement": "A blame-free review means nobody is responsible for fixing anything.",
+        "answer": false,
+        "explain": "No blame for the past, but every action still has an owner."
+      },
+      {
+        "type": "fill",
+        "sentence": "Each improvement from the review should have an ___ and a due date.",
+        "options": [
+          "owner",
+          "emoji",
+          "password"
+        ],
+        "answer": 0,
+        "explain": "Without an owner, actions are forgotten."
+      },
+      {
+        "type": "scenario",
+        "story": "The review finds the attacker got in through an old VPN account with no MFA.",
+        "question": "Which action is best?",
+        "choices": [
+          {
+            "text": "Require MFA on the VPN and remove unused accounts, with an owner and a date",
+            "correct": true,
+            "outcome": "Right. Specific, owned and checkable."
+          },
+          {
+            "text": "Write: everyone should be more careful",
+            "correct": false,
+            "outcome": "Too vague to change anything."
+          },
+          {
+            "text": "Nothing: it is fixed now",
+            "correct": false,
+            "outcome": "The same hole could exist elsewhere."
+          }
+        ]
+      }
     ]
   },
   "threat": {
@@ -3805,6 +4914,1276 @@
             "why": "A threat with a deadline to rush you."
           }
         ]
+      }
+    ]
+  },
+  "internet": {
+    "dns": [
+      {
+        "type": "info",
+        "title": "The internet's phonebook",
+        "text": "Computers find each other with IP addresses like 93.184.216.34. DNS (the Domain Name System) turns names like example.com into those numbers, so people never have to remember them."
+      },
+      {
+        "type": "info",
+        "title": "How a lookup works",
+        "text": "Your device asks a DNS resolver, usually run by your internet provider or your router. If the resolver doesn't know the answer, it asks other DNS servers until it reaches the one responsible for that domain."
+      },
+      {
+        "type": "mc",
+        "question": "What does DNS do?",
+        "options": [
+          "Turns domain names into IP addresses",
+          "Encrypts web pages",
+          "Blocks viruses"
+        ],
+        "answer": 0,
+        "explain": "DNS is a lookup service: name in, IP address out."
+      },
+      {
+        "type": "tf",
+        "statement": "If an attacker changes a DNS answer, your browser can be sent to a fake site even though you typed the right name.",
+        "answer": true,
+        "explain": "This is called DNS spoofing. HTTPS certificates help you notice it, because the fake site can't prove it is the real one."
+      },
+      {
+        "type": "fill",
+        "sentence": "A ___ server answers the question: which IP address belongs to this name?",
+        "options": [
+          "DNS",
+          "mail",
+          "print"
+        ],
+        "answer": 0,
+        "explain": "DNS servers answer name lookups."
+      },
+      {
+        "type": "scenario",
+        "story": "Your home router's DNS setting was changed to a server you don't know, and your bank's website suddenly looks slightly different.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Reset the router's DNS to a trusted one, change the router admin password and check the bank site's address and padlock",
+            "correct": true,
+            "outcome": "Right. A changed DNS setting can quietly send you to fake sites."
+          },
+          {
+            "text": "Clear the browser history and carry on",
+            "correct": false,
+            "outcome": "The router would keep sending you to the wrong place."
+          },
+          {
+            "text": "Log in quickly before it gets worse",
+            "correct": false,
+            "outcome": "That could hand your password to a fake site."
+          }
+        ]
+      }
+    ],
+    "http": [
+      {
+        "type": "info",
+        "title": "Requests and responses",
+        "text": "Your browser sends a request, for example GET /index.html, and the web server sends back a response: a status code plus the content of the page."
+      },
+      {
+        "type": "info",
+        "title": "Status codes",
+        "text": "200 means OK, 301 means moved, 403 forbidden, 404 not found and 500 server error. Defenders watch for many 401 or 403 codes (someone guessing) and bursts of 500 codes (something breaking)."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each status code with its meaning",
+        "pairs": [
+          [
+            "200",
+            "OK"
+          ],
+          [
+            "403",
+            "Forbidden"
+          ],
+          [
+            "404",
+            "Not found"
+          ],
+          [
+            "500",
+            "Server error"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which request method is normally used to send a login form?",
+        "options": [
+          "POST",
+          "GET",
+          "DELETE"
+        ],
+        "answer": 0,
+        "explain": "POST sends the data in the body of the request. GET would put it in the address, where it can end up in logs and history."
+      },
+      {
+        "type": "tf",
+        "statement": "Data sent over plain HTTP (without the S) can be read by anyone on the network path.",
+        "answer": true,
+        "explain": "Plain HTTP is not encrypted. That is why logins must use HTTPS."
+      },
+      {
+        "type": "spot",
+        "prompt": "Tap the lines that show someone guessing passwords",
+        "kind": "log",
+        "lines": [
+          "10.0.0.5 GET /index.html 200",
+          "203.0.113.9 POST /login 401",
+          "203.0.113.9 POST /login 401",
+          "10.0.0.7 GET /images/logo.png 200",
+          "203.0.113.9 POST /login 401"
+        ],
+        "bad": [
+          1,
+          2,
+          4
+        ],
+        "explain": "Repeated failed logins (401) from one address in a row look like password guessing."
+      }
+    ],
+    "tls": [
+      {
+        "type": "info",
+        "title": "HTTPS = HTTP + TLS",
+        "text": "TLS encrypts the connection, checks the server's certificate, and stops anyone in the middle from reading or changing the data."
+      },
+      {
+        "type": "info",
+        "title": "What the padlock means",
+        "text": "The padlock means your connection is encrypted to that exact domain. It does NOT mean the site is honest: scammers can get certificates for their own fake domains too."
+      },
+      {
+        "type": "tf",
+        "statement": "A padlock in the address bar proves the website is honest.",
+        "answer": false,
+        "explain": "It only proves the connection is encrypted to that domain. Always check the domain itself."
+      },
+      {
+        "type": "mc",
+        "question": "What does TLS protect?",
+        "options": [
+          "The data travelling between you and the website",
+          "The website's server from all hackers",
+          "Your computer from viruses"
+        ],
+        "answer": 0,
+        "explain": "TLS protects data in transit. It does not clean servers or computers."
+      },
+      {
+        "type": "order",
+        "prompt": "Put the start of an HTTPS connection (the handshake) in order",
+        "items": [
+          "The browser says hello and lists the encryption it supports",
+          "The server sends its certificate",
+          "The browser checks the certificate is valid and trusted",
+          "Both sides agree on a shared session key",
+          "Encrypted data starts to flow"
+        ],
+        "explain": "Hello, certificate, check, key agreement, then encrypted traffic."
+      },
+      {
+        "type": "scenario",
+        "story": "On café Wi-Fi, your browser shows a full-page warning: Your connection is not private, when you open your bank.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Stop, don't continue, and use mobile data or try later",
+            "correct": true,
+            "outcome": "Right. Someone may be trying to sit between you and the bank."
+          },
+          {
+            "text": "Click Advanced, then Continue anyway",
+            "correct": false,
+            "outcome": "That skips the one check that protects you here."
+          },
+          {
+            "text": "Type the password quickly",
+            "correct": false,
+            "outcome": "Speed doesn't help: the warning means the connection can't be trusted."
+          }
+        ]
+      }
+    ],
+    "urls": [
+      {
+        "type": "info",
+        "title": "Parts of a web address",
+        "text": "In https://shop.example.com/cart?item=42 the scheme is https, the host is shop.example.com, the path is /cart and the query is ?item=42."
+      },
+      {
+        "type": "info",
+        "title": "Who really owns it",
+        "text": "The owner is the registered domain: usually the last two parts of the host, just before the first single slash (example.com). Anything to its left is a subdomain the owner chose. Careful: in example.co.uk it is three parts."
+      },
+      {
+        "type": "mc",
+        "question": "Who controls https://paypal.com.secure-login.net/account?",
+        "options": [
+          "Whoever owns secure-login.net",
+          "PayPal",
+          "Both of them together"
+        ],
+        "answer": 0,
+        "explain": "The registered domain is secure-login.net. paypal.com is only a subdomain name they chose."
+      },
+      {
+        "type": "match",
+        "prompt": "Match the part with the piece of https://www.example.com/account?lang=en",
+        "pairs": [
+          [
+            "Scheme",
+            "https"
+          ],
+          [
+            "Host",
+            "www.example.com"
+          ],
+          [
+            "Path",
+            "/account"
+          ],
+          [
+            "Query",
+            "?lang=en"
+          ]
+        ]
+      },
+      {
+        "type": "tf",
+        "statement": "In https://example.com@evil.test/login the browser goes to evil.test.",
+        "answer": true,
+        "explain": "Everything before the @ is treated as a user name. The real host is evil.test."
+      },
+      {
+        "type": "build",
+        "prompt": "Build a secure address for the help page on example.com",
+        "tokens": [
+          "https://",
+          "example.com",
+          "/help"
+        ],
+        "distractors": [
+          "http://",
+          "example.net"
+        ],
+        "explain": "https for encryption, the real domain, then the path."
+      }
+    ]
+  },
+  "malware": {
+    "families": [
+      {
+        "type": "info",
+        "title": "Malware",
+        "text": "Malware is malicious software. Viruses attach themselves to other files, worms spread by themselves across networks, and trojans pretend to be useful programs."
+      },
+      {
+        "type": "info",
+        "title": "More families",
+        "text": "Ransomware locks your files and demands payment; spyware secretly watches you; adware floods you with ads; a keylogger records everything you type."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each malware family with its trick",
+        "pairs": [
+          [
+            "Virus",
+            "Attaches to other files"
+          ],
+          [
+            "Worm",
+            "Spreads by itself over networks"
+          ],
+          [
+            "Trojan",
+            "Pretends to be a useful program"
+          ],
+          [
+            "Ransomware",
+            "Locks files and demands money"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "A free game crack secretly installs a program that records your keystrokes. What is it?",
+        "options": [
+          "A trojan carrying a keylogger",
+          "A worm",
+          "Just adware"
+        ],
+        "answer": 0,
+        "explain": "It pretended to be useful (trojan) and records typing (keylogger)."
+      },
+      {
+        "type": "tf",
+        "statement": "A worm needs a person to open it before it can spread.",
+        "answer": false,
+        "explain": "Worms spread on their own, often through unpatched systems."
+      },
+      {
+        "type": "fill",
+        "sentence": "Software that secretly records everything you type is a ___.",
+        "options": [
+          "keylogger",
+          "firewall",
+          "browser"
+        ],
+        "answer": 0,
+        "explain": "Keyloggers are used to steal passwords and messages."
+      }
+    ],
+    "infection": [
+      {
+        "type": "info",
+        "title": "Ways in",
+        "text": "Most infections start with a person: an email attachment, a fake download, a malicious ad or a found USB stick. Others use unpatched software that anyone on the internet can reach."
+      },
+      {
+        "type": "info",
+        "title": "Lower the risk",
+        "text": "Update quickly, install apps only from official stores, never enable macros in documents from strangers, and keep your antivirus switched on."
+      },
+      {
+        "type": "mc",
+        "question": "An emailed invoice opens in Word and asks you to Enable content. What do you do?",
+        "options": [
+          "Don't enable it; check with the sender in another way",
+          "Enable it: invoices are normal",
+          "Forward it to the whole team"
+        ],
+        "answer": 0,
+        "explain": "Enabling macros is a classic way malware gets started."
+      },
+      {
+        "type": "tf",
+        "statement": "Unpatched software that can be reached from the internet can be infected without anyone clicking anything.",
+        "answer": true,
+        "explain": "That is why updating internet-facing systems quickly matters so much."
+      },
+      {
+        "type": "order",
+        "prompt": "Put a typical email infection in order",
+        "items": [
+          "A phishing email arrives with an attachment",
+          "The user opens it and enables macros",
+          "A small program downloads the real malware",
+          "The malware connects to the attacker's server",
+          "The attacker spreads to other computers"
+        ],
+        "explain": "Defenders can break this chain at every step."
+      },
+      {
+        "type": "scenario",
+        "story": "You find a USB stick labelled Salaries 2026 in the office car park.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Hand it to IT or security without plugging it in",
+            "correct": true,
+            "outcome": "Right. Dropped USB sticks are a well-known attack."
+          },
+          {
+            "text": "Plug it in to find the owner",
+            "correct": false,
+            "outcome": "That is exactly what an attacker hopes for."
+          },
+          {
+            "text": "Take it home to check it there",
+            "correct": false,
+            "outcome": "Now your home computer is at risk too."
+          }
+        ]
+      }
+    ],
+    "ransomware": [
+      {
+        "type": "info",
+        "title": "Ransomware",
+        "text": "Ransomware encrypts files and asks for payment, often in cryptocurrency. Many gangs also steal the data first and threaten to publish it: this is called double extortion."
+      },
+      {
+        "type": "info",
+        "title": "Prevention",
+        "text": "Keep tested backups that are offline or can't be changed, update quickly, use MFA for remote access, and limit who can change many files. Paying does not guarantee you get your files back."
+      },
+      {
+        "type": "mc",
+        "question": "What best protects you against losing files to ransomware?",
+        "options": [
+          "Tested backups kept offline or unchangeable",
+          "A bigger hard drive",
+          "Paying quickly"
+        ],
+        "answer": 0,
+        "explain": "With good backups you can restore without the attackers."
+      },
+      {
+        "type": "tf",
+        "statement": "Paying the ransom always gets your files back.",
+        "answer": false,
+        "explain": "Criminals don't always deliver working keys, and paying funds more attacks."
+      },
+      {
+        "type": "fill",
+        "sentence": "Stealing data and also encrypting it is called double ___.",
+        "options": [
+          "extortion",
+          "backup",
+          "encryption"
+        ],
+        "answer": 0,
+        "explain": "Two threats: no files, and published data."
+      },
+      {
+        "type": "scenario",
+        "story": "A computer at work suddenly shows: Your files are encrypted. Pay within 48 hours.",
+        "question": "What do you do first?",
+        "choices": [
+          {
+            "text": "Disconnect it from the network and tell IT or security at once",
+            "correct": true,
+            "outcome": "Right. Containing it stops the spread to shared drives."
+          },
+          {
+            "text": "Restart it again and again",
+            "correct": false,
+            "outcome": "That can destroy evidence and doesn't stop the spread."
+          },
+          {
+            "text": "Pay from your own account to save time",
+            "correct": false,
+            "outcome": "Never pay on your own: the company and the police need to decide."
+          }
+        ]
+      }
+    ],
+    "botnets": [
+      {
+        "type": "info",
+        "title": "Botnets",
+        "text": "A botnet is a network of infected devices (computers, cameras, routers) controlled by an attacker through a command-and-control (C2) server."
+      },
+      {
+        "type": "info",
+        "title": "What they're used for",
+        "text": "Botnets run DDoS attacks, send spam, guess passwords on other sites and mine cryptocurrency. Weak default passwords on smart devices are a favourite way in."
+      },
+      {
+        "type": "mc",
+        "question": "Why do botnets love smart cameras and routers?",
+        "options": [
+          "They often keep default passwords and old software",
+          "They are very fast computers",
+          "They are always switched off"
+        ],
+        "answer": 0,
+        "explain": "Easy to take over and rarely checked by their owners."
+      },
+      {
+        "type": "tf",
+        "statement": "Your device can be part of a botnet without you noticing.",
+        "answer": true,
+        "explain": "Bots try to stay quiet so the owner doesn't clean them up."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each botnet term with its meaning",
+        "pairs": [
+          [
+            "Bot",
+            "An infected device"
+          ],
+          [
+            "C2 server",
+            "Sends orders to the bots"
+          ],
+          [
+            "DDoS",
+            "Flooding a service from many bots"
+          ],
+          [
+            "Default password",
+            "Common way to take over devices"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "Your internet provider warns that your home router sends huge amounts of traffic at night.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Reset it, update its firmware and set a strong admin password",
+            "correct": true,
+            "outcome": "Right. That usually removes the bot and closes the way in."
+          },
+          {
+            "text": "Ignore it: the internet still works",
+            "correct": false,
+            "outcome": "Your router may be attacking others in your name."
+          },
+          {
+            "text": "Buy a faster internet plan",
+            "correct": false,
+            "outcome": "More speed just gives the botnet more power."
+          }
+        ]
+      }
+    ],
+    "intel": [
+      {
+        "type": "info",
+        "title": "Indicators of compromise",
+        "text": "IOCs are clues an attack leaves behind: file hashes, attacker IP addresses, domains or unusual file names. Teams share them so others can block the same attack."
+      },
+      {
+        "type": "info",
+        "title": "CVE and CVSS",
+        "text": "A CVE is an ID for a publicly known vulnerability, for example CVE-2021-44228 (Log4Shell). CVSS scores how severe it is from 0.0 to 10.0; 9.0 or higher is critical."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "IOC",
+            "A clue left by an attack"
+          ],
+          [
+            "CVE",
+            "ID for a known vulnerability"
+          ],
+          [
+            "CVSS",
+            "Severity score from 0 to 10"
+          ],
+          [
+            "Patch",
+            "A fix for a vulnerability"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which of these is an indicator of compromise?",
+        "options": [
+          "The IP address an attacker used",
+          "The company logo",
+          "The office opening hours"
+        ],
+        "answer": 0,
+        "explain": "Attacker IPs, domains and file hashes are typical IOCs."
+      },
+      {
+        "type": "tf",
+        "statement": "A CVSS score of 9.8 means the vulnerability is critical.",
+        "answer": true,
+        "explain": "Scores from 9.0 to 10.0 are rated critical."
+      },
+      {
+        "type": "fill",
+        "sentence": "Every publicly known vulnerability gets an ID called a ___.",
+        "options": [
+          "CVE",
+          "VPN",
+          "URL"
+        ],
+        "answer": 0,
+        "explain": "CVE stands for Common Vulnerabilities and Exposures."
+      }
+    ],
+    "advisory": [
+      {
+        "type": "info",
+        "title": "Security advisories",
+        "text": "When a vendor fixes a vulnerability, it publishes an advisory: which products and versions are affected, how severe it is, whether attackers are already using it, and what to do."
+      },
+      {
+        "type": "info",
+        "title": "Read it in this order",
+        "text": "1. Do we use this product and version? 2. How severe is it, and is it exploited in the wild? 3. Is there a patch or a workaround? 4. Patch, or use the workaround until you can."
+      },
+      {
+        "type": "mc",
+        "question": "An advisory (invented for this lesson) says: CVSS 9.8, affects VPN Gateway 5.0 to 5.3, actively exploited, fixed in 5.4. You run 5.2. What do you do?",
+        "options": [
+          "Update to 5.4 as soon as possible",
+          "Nothing, it is only a number",
+          "Wait for the yearly update"
+        ],
+        "answer": 0,
+        "explain": "You are affected, it is critical, and attackers are using it: patch urgently."
+      },
+      {
+        "type": "tf",
+        "statement": "Exploited in the wild means attackers are already using the vulnerability.",
+        "answer": true,
+        "explain": "That moves it to the top of the patch list."
+      },
+      {
+        "type": "order",
+        "prompt": "Put the steps for handling an advisory in order",
+        "items": [
+          "Check whether you use the affected product and version",
+          "Check the severity and whether it is being exploited",
+          "Find the patch or the workaround",
+          "Apply it, most exposed systems first",
+          "Confirm it worked and write it down"
+        ],
+        "explain": "Relevance, urgency, fix, apply, verify."
+      },
+      {
+        "type": "scenario",
+        "story": "A critical patch is out, but installing it restarts the online shop during the busiest hour.",
+        "question": "What is the best plan?",
+        "choices": [
+          {
+            "text": "Apply the vendor's workaround now and patch in a short planned window tonight",
+            "correct": true,
+            "outcome": "Right. Reduce the risk now, fix it properly soon."
+          },
+          {
+            "text": "Wait a month for a quiet period",
+            "correct": false,
+            "outcome": "A month is a long time for an exploited, critical hole."
+          },
+          {
+            "text": "Ignore it: the shop has a firewall",
+            "correct": false,
+            "outcome": "Firewalls don't fix vulnerable software."
+          }
+        ]
+      }
+    ]
+  },
+  "iam": {
+    "aaa": [
+      {
+        "type": "info",
+        "title": "The three A's",
+        "text": "Authentication is proving who you are. Authorization is what you are allowed to do. Accounting is recording what you did, in logs."
+      },
+      {
+        "type": "info",
+        "title": "Kinds of proof",
+        "text": "Something you know (a password), something you have (a phone or security key), something you are (a fingerprint). MFA combines two different kinds."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "Authentication",
+            "Proving who you are"
+          ],
+          [
+            "Authorization",
+            "What you may do"
+          ],
+          [
+            "Accounting",
+            "Recording what you did"
+          ],
+          [
+            "MFA",
+            "Two different kinds of proof"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "A password plus a code from an authenticator app is…",
+        "options": [
+          "MFA: something you know plus something you have",
+          "Two passwords",
+          "Authorization"
+        ],
+        "answer": 0,
+        "explain": "Two different kinds of proof make it multi-factor."
+      },
+      {
+        "type": "tf",
+        "statement": "A password and a security question are two different kinds of proof.",
+        "answer": false,
+        "explain": "Both are something you know, so it is not real MFA."
+      },
+      {
+        "type": "scenario",
+        "story": "The logs show that a shared folder was deleted by the account office1, which Ana, Ben and Chris all use.",
+        "question": "What is the real problem?",
+        "choices": [
+          {
+            "text": "A shared account breaks accounting: give everyone their own account",
+            "correct": true,
+            "outcome": "Right. With personal accounts, the logs show who did what."
+          },
+          {
+            "text": "Nothing: someone in the office did it",
+            "correct": false,
+            "outcome": "Without knowing who, you can't fix it or learn from it."
+          },
+          {
+            "text": "Just change the shared password",
+            "correct": false,
+            "outcome": "Everyone would still share one identity."
+          }
+        ]
+      }
+    ],
+    "leastpriv": [
+      {
+        "type": "info",
+        "title": "Least privilege",
+        "text": "Give each person only the access their job needs, for only as long as they need it. If an account is hacked, the damage stays small."
+      },
+      {
+        "type": "info",
+        "title": "Roles (RBAC)",
+        "text": "Instead of handing out rights person by person, create roles such as Finance or Support with the right permissions, then put people into roles. This is role-based access control."
+      },
+      {
+        "type": "mc",
+        "question": "A new support worker needs to read and answer customer tickets. What access do they get?",
+        "options": [
+          "The Support role: read and answer tickets",
+          "Administrator, just in case",
+          "Support plus Finance and HR"
+        ],
+        "answer": 0,
+        "explain": "Exactly what the job needs, nothing more."
+      },
+      {
+        "type": "tf",
+        "statement": "Role-based access control makes it easier to see who can do what.",
+        "answer": true,
+        "explain": "You check a handful of roles instead of hundreds of individual rights."
+      },
+      {
+        "type": "fill",
+        "sentence": "Giving only the access a job needs is called least ___.",
+        "options": [
+          "privilege",
+          "power",
+          "password"
+        ],
+        "answer": 0,
+        "explain": "The principle of least privilege."
+      },
+      {
+        "type": "scenario",
+        "story": "An intern still has admin rights from a project that ended six months ago.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Remove the admin rights and review access regularly",
+            "correct": true,
+            "outcome": "Right. Access that is no longer needed is just risk."
+          },
+          {
+            "text": "Keep them: they might be useful later",
+            "correct": false,
+            "outcome": "Unused admin rights are a gift to attackers."
+          },
+          {
+            "text": "Give the same rights to the other interns",
+            "correct": false,
+            "outcome": "That spreads the problem."
+          }
+        ]
+      }
+    ],
+    "sso": [
+      {
+        "type": "info",
+        "title": "Single sign-on",
+        "text": "With SSO you log in once with an identity provider, such as your school or company account, and get into many apps without new passwords."
+      },
+      {
+        "type": "info",
+        "title": "OAuth and OpenID Connect",
+        "text": "Sign in with… buttons use OpenID Connect, which is built on OAuth 2.0. The app receives a token that says who you are; it never sees your password. OAuth on its own is about giving an app limited access, like read my calendar."
+      },
+      {
+        "type": "mc",
+        "question": "What does an app receive when you use Sign in with…?",
+        "options": [
+          "A token about you, not your password",
+          "Your password",
+          "Access to your whole mailbox"
+        ],
+        "answer": 0,
+        "explain": "The identity provider checks your password and gives the app a token."
+      },
+      {
+        "type": "tf",
+        "statement": "With SSO, protecting the one main account with MFA protects many apps at once.",
+        "answer": true,
+        "explain": "One strong login guards everything behind it, so it must be strong."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "SSO",
+            "One login for many apps"
+          ],
+          [
+            "Identity provider",
+            "Service that checks who you are"
+          ],
+          [
+            "OpenID Connect",
+            "Standard behind Sign in with…"
+          ],
+          [
+            "Token",
+            "Proof the app gets instead of a password"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "A quiz app's Sign in with… screen asks for permission to read, send and delete your email.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Cancel: a quiz doesn't need access to your email",
+            "correct": true,
+            "outcome": "Right. Only grant the permissions an app really needs."
+          },
+          {
+            "text": "Accept: it's a normal sign-in",
+            "correct": false,
+            "outcome": "This is much more than a sign-in. It could read and send mail as you."
+          },
+          {
+            "text": "Accept and plan to remove it later",
+            "correct": false,
+            "outcome": "The app could copy your email before you remember."
+          }
+        ]
+      }
+    ],
+    "privileged": [
+      {
+        "type": "info",
+        "title": "Keys to the kingdom",
+        "text": "Admin and root accounts can change anything, so attackers hunt for them. Use a separate admin account only for admin work, always with MFA."
+      },
+      {
+        "type": "info",
+        "title": "Secrets",
+        "text": "Passwords, API keys and certificates used by programs are secrets. Keep them in a secrets manager or vault, change them regularly, and never put them in code or chat."
+      },
+      {
+        "type": "mc",
+        "question": "Where should an app's database password be stored?",
+        "options": [
+          "In a secrets manager the app reads when it starts",
+          "In the source code",
+          "In the team chat"
+        ],
+        "answer": 0,
+        "explain": "Code and chat get copied and shared; a secrets manager controls who can read it."
+      },
+      {
+        "type": "tf",
+        "statement": "Admins should read email and browse the web with their admin account.",
+        "answer": false,
+        "explain": "One phishing click would then hand over full control. Use a normal account for daily work."
+      },
+      {
+        "type": "spot",
+        "prompt": "Tap the line that leaks a secret",
+        "kind": "code",
+        "lines": [
+          "server:",
+          "  port: 8080",
+          "database:",
+          "  user: shop_app",
+          "  password: Winter2026!"
+        ],
+        "bad": [
+          4
+        ],
+        "explain": "The database password sits in a config file that will end up in the code repository."
+      },
+      {
+        "type": "scenario",
+        "story": "An API key was accidentally pushed to a public code repository an hour ago.",
+        "question": "What do you do first?",
+        "choices": [
+          {
+            "text": "Revoke or rotate the key now, then remove it from the code and its history",
+            "correct": true,
+            "outcome": "Right. Bots scan public repositories for keys within minutes."
+          },
+          {
+            "text": "Just delete the file",
+            "correct": false,
+            "outcome": "The key is still in the history and may already be copied."
+          },
+          {
+            "text": "Hope nobody noticed",
+            "correct": false,
+            "outcome": "Automated scanners notice very quickly."
+          }
+        ]
+      }
+    ],
+    "jml": [
+      {
+        "type": "info",
+        "title": "Joiner, mover, leaver",
+        "text": "Access must follow people. Joiners get what their role needs, movers lose their old access when they change jobs, and leavers lose everything on their last day."
+      },
+      {
+        "type": "info",
+        "title": "Why it goes wrong",
+        "text": "Over time people collect access as they move between jobs: this is called permission creep. Accounts of former employees that still work are a classic way in for attackers."
+      },
+      {
+        "type": "mc",
+        "question": "Ali moved from Finance to Marketing. What should happen to his access?",
+        "options": [
+          "Give him Marketing access and remove his Finance access",
+          "Keep both",
+          "Remove everything"
+        ],
+        "answer": 0,
+        "explain": "Movers get the new role's access and lose the old one."
+      },
+      {
+        "type": "tf",
+        "statement": "A leaver's account should stay active for a few months, just in case.",
+        "answer": false,
+        "explain": "Disable it on the last day. Shared files can be moved to the team first."
+      },
+      {
+        "type": "order",
+        "prompt": "Put the leaver steps in order",
+        "items": [
+          "HR tells IT the last working day",
+          "IT disables the account at the end of that day",
+          "The laptop, badge and keys are collected",
+          "Shared files are moved to the team",
+          "The account is deleted after the agreed waiting period"
+        ],
+        "explain": "Plan, disable, collect, hand over, then delete."
+      },
+      {
+        "type": "fill",
+        "sentence": "Collecting more and more access over time is called permission ___.",
+        "options": [
+          "creep",
+          "storm",
+          "leak"
+        ],
+        "answer": 0,
+        "explain": "Regular access reviews stop permission creep."
+      }
+    ],
+    "zerotrust": [
+      {
+        "type": "info",
+        "title": "Never trust, always verify",
+        "text": "Zero trust means no user or device is trusted just because it is inside the office network. Every request is checked: who is asking, from which device, from where and for what."
+      },
+      {
+        "type": "info",
+        "title": "In practice",
+        "text": "Strong identity with MFA, healthy and updated devices, least privilege, small network segments, and logging everything."
+      },
+      {
+        "type": "mc",
+        "question": "Which of these fits zero trust?",
+        "options": [
+          "Checking user, device and context for every access, even inside the office",
+          "Trusting everyone on the office Wi-Fi",
+          "One shared password for the whole company"
+        ],
+        "answer": 0,
+        "explain": "Location alone never grants trust."
+      },
+      {
+        "type": "tf",
+        "statement": "With zero trust, being connected to the office network is enough to reach every server.",
+        "answer": false,
+        "explain": "Each server checks every request on its own."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each zero-trust idea with its meaning",
+        "pairs": [
+          [
+            "Verify explicitly",
+            "Check identity and device every time"
+          ],
+          [
+            "Least privilege",
+            "Only the access that is needed"
+          ],
+          [
+            "Assume breach",
+            "Plan as if an attacker is already inside"
+          ],
+          [
+            "Micro-segmentation",
+            "Small zones with their own rules"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "A company laptop that has missed months of updates tries to open the payroll app.",
+        "question": "What should a zero-trust system do?",
+        "choices": [
+          {
+            "text": "Block or limit access until the laptop is updated",
+            "correct": true,
+            "outcome": "Right. Device health is part of every access decision."
+          },
+          {
+            "text": "Allow it: it is a company laptop",
+            "correct": false,
+            "outcome": "Being company-owned doesn't make an unpatched device safe."
+          },
+          {
+            "text": "Allow it if the user promises to update soon",
+            "correct": false,
+            "outcome": "Promises aren't checks."
+          }
+        ]
+      }
+    ]
+  },
+  "capstone": {
+    "briefing": [
+      {
+        "type": "info",
+        "title": "The briefing",
+        "text": "Brightleaf, a small bakery chain (invented for this capstone), calls you. Their accounting manager Lena says her mailbox sent strange emails to suppliers last night, and a supplier asks why Brightleaf's bank account has changed."
+      },
+      {
+        "type": "info",
+        "title": "Your job",
+        "text": "Find out what happened, stop it, fix the cause and write a one-page report. Work step by step like a real responder, and keep notes as you go."
+      },
+      {
+        "type": "mc",
+        "question": "What is the very first thing to do?",
+        "options": [
+          "Write down what is known and keep the evidence, then decide on containment",
+          "Wipe Lena's laptop at once",
+          "Email all customers"
+        ],
+        "answer": 0,
+        "explain": "Facts and evidence first. Wiping now could destroy the clues."
+      },
+      {
+        "type": "scenario",
+        "story": "Lena remembers: Two days ago I signed in on a Microsoft page from an email about a shared invoice.",
+        "question": "What does this suggest?",
+        "choices": [
+          {
+            "text": "Credential phishing: her password was probably stolen",
+            "correct": true,
+            "outcome": "Right. A fake sign-in page is the classic way to steal a password."
+          },
+          {
+            "text": "A broken printer",
+            "correct": false,
+            "outcome": "Printers don't send emails to suppliers."
+          },
+          {
+            "text": "Nothing to worry about",
+            "correct": false,
+            "outcome": "Suppliers are already receiving fake bank details."
+          }
+        ]
+      },
+      {
+        "type": "tf",
+        "statement": "Telling suppliers by email to use a new bank account is a typical business email compromise trick.",
+        "answer": true,
+        "explain": "Attackers use a real mailbox so the message looks trustworthy."
+      },
+      {
+        "type": "order",
+        "prompt": "Put your plan in order",
+        "items": [
+          "Collect facts and evidence",
+          "Find the scope: which accounts and systems",
+          "Contain: stop the attacker",
+          "Fix the cause",
+          "Report and learn"
+        ],
+        "explain": "This follows the incident-response lifecycle."
+      }
+    ],
+    "investigation": [
+      {
+        "type": "info",
+        "title": "The email",
+        "text": "The phishing email came from docs@brightleaf-invoices.test with a sign-in link to login-micros0ft.test. Both are lookalike domains."
+      },
+      {
+        "type": "info",
+        "title": "The logs",
+        "text": "The mail logs show Lena signing in from Ghent every working day, and on Tuesday night from an IP address she has never used before."
+      },
+      {
+        "type": "inspect",
+        "prompt": "Tap the suspicious parts of the email Lena received",
+        "parts": [
+          {
+            "field": "from",
+            "text": "Microsoft Docs <docs@brightleaf-invoices.test>",
+            "bad": true,
+            "why": "Microsoft doesn't send from a lookalike Brightleaf domain."
+          },
+          {
+            "field": "subject",
+            "text": "Invoice shared with you",
+            "bad": false,
+            "why": ""
+          },
+          {
+            "field": "body",
+            "text": "Hello Lena, a document from Brightleaf Bakery was shared with you.",
+            "bad": false,
+            "why": ""
+          },
+          {
+            "field": "body",
+            "text": "Your access expires in 1 hour. Sign in now to view it.",
+            "bad": true,
+            "why": "Artificial urgency to stop you thinking."
+          },
+          {
+            "field": "link",
+            "text": "https://login-micros0ft.test/brightleaf",
+            "bad": true,
+            "why": "micros0ft with a zero: a lookalike domain."
+          }
+        ]
+      },
+      {
+        "type": "spot",
+        "prompt": "Tap the log lines that show the attacker",
+        "kind": "log",
+        "lines": [
+          "Mon 08:58 lena@brightleaf.test sign-in OK from 192.0.2.10 (Ghent)",
+          "Tue 09:02 lena@brightleaf.test sign-in OK from 192.0.2.10 (Ghent)",
+          "Tue 23:41 lena@brightleaf.test sign-in OK from 203.0.113.77 (unknown country)",
+          "Tue 23:44 lena@brightleaf.test new inbox rule: move mails containing invoice to the RSS folder",
+          "Wed 08:55 lena@brightleaf.test sign-in OK from 192.0.2.10 (Ghent)"
+        ],
+        "bad": [
+          2,
+          3
+        ],
+        "explain": "A night-time sign-in from a new country, then an inbox rule that hides suppliers' replies."
+      },
+      {
+        "type": "mc",
+        "question": "Why did the attacker create the inbox rule?",
+        "options": [
+          "To hide suppliers' replies from Lena",
+          "To make email faster",
+          "To delete spam"
+        ],
+        "answer": 0,
+        "explain": "If Lena never sees the replies, she won't notice the fake bank details."
+      },
+      {
+        "type": "tf",
+        "statement": "Other staff who received the same email may also be affected.",
+        "answer": true,
+        "explain": "Check who else got it and who clicked."
+      }
+    ],
+    "containment": [
+      {
+        "type": "info",
+        "title": "Stop the attacker",
+        "text": "Reset Lena's password, sign her out of every session, remove the hidden inbox rule and block the phishing domain for everyone."
+      },
+      {
+        "type": "info",
+        "title": "Fix the cause",
+        "text": "Lena's account had no MFA. Turn on MFA for every account, warn suppliers to ignore the fake bank details, and ask the bank to check recent payments."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each action with why it matters",
+        "pairs": [
+          [
+            "Reset password and end sessions",
+            "Kicks the attacker out"
+          ],
+          [
+            "Remove the inbox rule",
+            "Stops replies being hidden"
+          ],
+          [
+            "Block the phishing domain",
+            "Protects the other staff"
+          ],
+          [
+            "MFA for everyone",
+            "Stops the same trick working again"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which fix stops this exact attack from working again?",
+        "options": [
+          "MFA on every account",
+          "A new email address for Lena",
+          "A faster laptop"
+        ],
+        "answer": 0,
+        "explain": "A stolen password alone is no longer enough to sign in."
+      },
+      {
+        "type": "scenario",
+        "story": "One supplier already paid 4,800 euros to the fake bank account this morning.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Call the bank straight away to try to stop the payment, and report it to the police",
+            "correct": true,
+            "outcome": "Right. Speed matters: banks can sometimes freeze the money."
+          },
+          {
+            "text": "Wait and see",
+            "correct": false,
+            "outcome": "Every hour makes recovery less likely."
+          },
+          {
+            "text": "Email the attacker and ask for it back",
+            "correct": false,
+            "outcome": "That only warns them."
+          }
+        ]
+      },
+      {
+        "type": "tf",
+        "statement": "Deleting the logs once everything is fixed is good practice.",
+        "answer": false,
+        "explain": "Keep them: they are evidence for the report, the bank and the police."
       }
     ]
   }

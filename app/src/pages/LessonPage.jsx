@@ -16,6 +16,10 @@ import { useProgress } from '../progress.jsx'
 const FirewallLab = lazy(() => import('../components/lab/FirewallLab.jsx'))
 const HashLab = lazy(() => import('../components/lab/HashLab.jsx'))
 const LogLab = lazy(() => import('../components/lab/LogLab.jsx'))
+const MalwareLab = lazy(() => import('../components/lab/MalwareLab.jsx'))
+const PacketLab = lazy(() => import('../components/lab/PacketLab.jsx'))
+const ReportLab = lazy(() => import('../components/lab/ReportLab.jsx'))
+const RolesLab = lazy(() => import('../components/lab/RolesLab.jsx'))
 const SqlLab = lazy(() => import('../components/lab/SqlLab.jsx'))
 const TerminalLab = lazy(() => import('../components/lab/TerminalLab.jsx'))
 
@@ -53,7 +57,7 @@ export function LessonPage() {
   }
   const key = `${unitId}/${lessonId}/${challenge ? 'challenge' : 'guided'}`
   const finish = withMode({ key: stepKey(unitId, lessonId), type: 'lab' }, challenge)
-  const LABS = { firewall: FirewallLab, sql: SqlLab, terminal: TerminalLab, hash: HashLab, logs: LogLab }
+  const LABS = { firewall: FirewallLab, sql: SqlLab, terminal: TerminalLab, hash: HashLab, logs: LogLab, packets: PacketLab, malware: MalwareLab, roles: RolesLab, report: ReportLab }
   const Lab = LABS[found.step.kind]
   if (Lab) {
     return (

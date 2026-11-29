@@ -69,7 +69,7 @@ export function securityScore(progress) {
   const labsDone = labs.filter((key) => progress.completed.includes(key)).length
   const extras = progress.extras ?? []
   const handsOnTotal = labs.length + EXTRA_LABS.length + CTF_IDS.length
-  const handsOn = (labsDone + extras.length) / handsOnTotal
+  const handsOn = Math.min(1, (labsDone + extras.length) / handsOnTotal)
 
   const parts = { knowledge, accuracy, consistency, handsOn }
   const score = Math.round(1000 * Object.entries(SCORE_WEIGHTS).reduce((sum, [id, weight]) => sum + weight * parts[id], 0))
