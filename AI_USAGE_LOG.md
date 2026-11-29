@@ -504,3 +504,124 @@ One entry per AI interaction. Each entry records:
 - **Tokens:** _fill in from `/cost`_
 - **Duration:** _fill in_
 - **Human review:** _fill in after trying the new features_
+
+---
+
+## Entry 020 — Fuller lesson screen (the team's feedback: "the lesson page is mostly empty")
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Analyze the PDFs … add all of the features you can … fix and optimise every part … make it look like Duolingo's mobile app … an admin panel with every page and part … a question pool for each topic like the puzzle pool in chess … commit as you like … add the changes to the report … make me a list of all today's changes. During lessons the page is mostly empty: can you make it feel more full, not exam-like?"
+- **How:** the AI first took phone-size screenshots in a hidden Chrome window to see the problem, then redesigned the lesson screen and checked it again with new screenshots (light, dark, phone and computer).
+- **Built:**
+  - every unit has its own colour and icon (`data/unitThemes.js`);
+  - teaching cards with a coloured picture band, a "New idea" label and "Words to know" chips (tap a word to read its meaning);
+  - Byte, the mascot, gives a tip in a speech bubble for every exercise type, and cheers on a run of right answers or comforts after a mistake;
+  - step dots that show the way through the lesson (right, missed, now, to come);
+  - on big screens, a side panel with the lesson goal, live stats (right answers, run, best run) and key words;
+  - a soft dotted background.
+- **Design note:** this copies the *feel* of a language-learning app (a coach and a visible path), not any other app's characters or artwork.
+- **Files:** new `components/lesson/LessonScene.jsx`, `data/unitThemes.js`; changed `LessonPlayer.jsx`, `Exercises.jsx`, `index.css`, `locales/en.json`.
+- **Commit:** `a52932a`
+- **Tokens / Duration / Human review:** _fill in_
+
+---
+
+## Entry 021 — Admin panel, question pool and chess-style puzzles
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** same request as Entry 020 (admin panel and question pool parts).
+- **Built:**
+  - **Admin panel** at `/#/admin` (link at the bottom of Settings), protected by a PIN that is stored only as a SHA-256 hash. Its sections:
+    - Overview;
+    - Pages and parts: switch any of 13 pages, or about 70 single parts (header, side panels, lesson screen…), on or off;
+    - Units: hide a unit;
+    - Question pool;
+    - Texts: change any text on the site, per language or for all;
+    - Rules: shields, pass mark, chest gems, practice, exam, puzzle and rush settings;
+    - Announcement banner;
+    - Reports inbox: mark fixed, reopen, delete, or open the question in the pool;
+    - Statistics for this device: hardest units and questions;
+    - Backup: export the settings as `defaults.json` (put it in `app/src/admin/` to make it the default for every visitor), import, change the PIN, reset.
+  - **Question pool per topic:**
+    - every question has a difficulty rating: 600 for an easy true/false, up to about 1550 for a hard specialist question;
+    - every question has a status: published, draft or disabled;
+    - admins can edit any question, with forms for the common types, JSON for the rest, and a live preview;
+    - admins can add or delete their own questions, and import or export a topic as JSON;
+    - drafts and disabled questions are left out of lessons, reviews, checkpoints, exams and puzzles.
+  - **Puzzles** at `/#/puzzles`:
+    - questions are served close to the learner's own rating;
+    - the rating moves with the Elo formula used for chess ratings (+16 after a right answer at equal level);
+    - there is a rating per topic and an overall rating;
+    - **Puzzle Rush**: 3 minutes and 3 lives, and puzzles get harder after every solve.
+- **Honest limits:** without a server, the PIN only keeps casual visitors out, and admin changes apply to the browser where they were made until they are exported into the project.
+- **Bugs found by testing and fixed:**
+  1. After an admin lowered the daily shield limit to 3, the shop showed "5/3". Shields are now capped at the new limit.
+  2. **Tool problems, not app bugs:** the part-wrapping helper put an import inside a multi-line import, and missed elements that close with `/>` on their own line. Both were fixed before they reached the app.
+- **Checks:**
+  - 0 lint errors; the build succeeded.
+  - A hidden-Chrome click test covered creating the PIN, switching a page and a part off, a text change, the announcement, hiding a unit, adding a question with preview, disabling a question, a rule change, rated puzzles and Puzzle Rush. **0 page errors.**
+- **Commit:** `d854247`
+- **Tokens / Duration / Human review:** _fill in_
+
+---
+
+## Entry 022 — A look closer to a phone learning app
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Built:**
+  - The **path:** nodes take their unit's colour and are bigger; finished nodes no longer show text labels; only the next lesson shows its name; big faded unit icons fill the sides.
+  - **Unit banners** use their unit's colour, show "x of y done", and are shorter on phones.
+  - The **phone header** hides the long name on small screens, shows streak, gems and shields, and the language picker shrinks to "EN" (before, it was cut off).
+  - The **bottom tab bar** has bigger icons; Puzzles is now in the bar; "More" opens a 2-column grid.
+  - The **track card** is more compact on phones, so the path starts sooner.
+- **Commit:** `a7ead96`
+- **Tokens / Duration / Human review:** _fill in_
+
+---
+
+## Entry 023 — More PDF features, optimisation and fixes
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Built (blueprint feature number or curriculum section in brackets):**
+  - weekly quests [#38];
+  - streak repair in the shop within 2 days [#33];
+  - a "your streak ends at midnight" banner;
+  - monthly themed events with limited-time badges (Holiday Scam Season 2026, Password Month and Phishing February 2027) [curriculum §11];
+  - an in-app "What's new" window with release notes [curriculum §11];
+  - a remediation lesson offered after two failed checkpoints [curriculum §10];
+  - Guided and Challenge mode for all 8 labs: Challenge hides hints and tips and gives +100 XP [#29, curriculum lab template];
+  - skill mastery (0.85 = mastered) on the Profile [curriculum mastery rules];
+  - a shareable progress picture drawn in the browser [#48, #49];
+  - mock interview practice with 8 questions [#67];
+  - a résumé helper [#65];
+  - a line-spacing setting [#87];
+  - a data-saver mode [#88];
+  - puzzle badges.
+- **Optimisation:**
+  - Turkish, Russian, French, German and Spanish now download only when someone picks them, so the main bundle got smaller (399 → 395 KB) even with all the new features.
+  - Two lint warnings in older code were fixed: the date was read while drawing, and a function was passed to `useMemo`.
+  - The admin page switches now also cover full-screen addresses (exam, Phish or Legit, practice sessions, extra labs).
+- **Bugs found by testing and fixed:**
+  1. **A display bug:** when missed questions came back, the counter could say "Question 61 of 12". A retry now says "Second try".
+  2. **Test-script problems, not app bugs:** the test ran out of shields, could not answer a match question, and started on the welcome page. These were fixed in the test.
+- **Checks:**
+  - 0 lint errors; the build succeeded.
+  - Click tests with **0 page errors** covered:
+    - streak lost then repaired: 5 days back, 100 gems spent;
+    - the streak banner;
+    - weekly quests;
+    - "What's new" showing once only;
+    - the event card;
+    - challenge mode: no hint button, badge shown, lab finished;
+    - two failed checkpoints → remediation lesson;
+    - the "Mastered" label;
+    - the share button;
+    - the résumé helper;
+    - all 8 interview questions;
+    - line spacing;
+    - the Turkish menu loading on demand.
+  - Both full regression tests from earlier batches still pass.
+- **Known and left:** two lint warnings in older code (`HashLab`, `PhishOrLegitPage`) are deliberate one-time state changes inside effects.
+- **New text is English only:** translation into the other 5 languages is planned as the final step, as the team decided.
+- **Commit:** `4d6ccd8` and the documentation commit after it.
+- **Tokens / Duration / Human review:** _fill in_

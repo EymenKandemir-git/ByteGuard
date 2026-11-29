@@ -66,13 +66,13 @@ export default function App() {
 
         {/* Lessons fill the whole screen, without the menu, so learners can focus */}
         <Route path="/lesson/:unitId/:lessonId" element={<LessonPage />} />
-        <Route path="/practice/session/:mode" element={<PracticeSessionPage />} />
+        <Route path="/practice/session/:mode" element={<PageGate page="practice"><PracticeSessionPage /></PageGate>} />
         <Route path="/testout/:unitId" element={<TestOutPage />} />
         <Route path="/welcome" element={<OnboardingPage />} />
-        <Route path="/practice/phish-or-legit" element={<PhishOrLegitPage />} />
-        <Route path="/practice/exam" element={<ExamPage />} />
+        <Route path="/practice/phish-or-legit" element={<PageGate page="practice"><PhishOrLegitPage /></PageGate>} />
+        <Route path="/practice/exam" element={<PageGate page="practice"><ExamPage /></PageGate>} />
         <Route path="/placement/:trackId" element={<PlacementPage />} />
-        <Route path="/labs/extra/:labId" element={<ExtraLabPage />} />
+        <Route path="/labs/extra/:labId" element={<PageGate page="labs"><ExtraLabPage /></PageGate>} />
         <Route path="/puzzles/play/:topic" element={<PageGate page="puzzles"><PuzzlePlayPage /></PageGate>} />
         <Route path="/puzzles/rush" element={<PageGate page="puzzles"><RushPage /></PageGate>} />
 
