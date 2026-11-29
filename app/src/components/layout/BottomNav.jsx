@@ -32,7 +32,7 @@ export default function BottomNav() {
       {moreOpen && (
         <div
           id="more-menu"
-          className="fixed inset-x-3 bottom-20 z-40 flex flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl dark:border-slate-700 dark:bg-card-dark"
+          className="fixed inset-x-3 bottom-20 z-40 grid max-h-[70vh] grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl dark:border-slate-700 dark:bg-card-dark"
         >
           {moreItems.map(({ id, path, icon: Icon }) => (
             <NavLink
@@ -52,10 +52,10 @@ export default function BottomNav() {
         </div>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-40 flex h-16 items-center justify-around border-t border-slate-200 bg-white px-1 dark:border-slate-800 dark:bg-card-dark">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex h-[4.25rem] items-center justify-around border-t-2 border-slate-200 bg-white px-1 pb-[env(safe-area-inset-bottom)] dark:border-slate-800 dark:bg-card-dark">
         {mainItems.map(({ id, path, icon: Icon }) => (
           <NavLink key={id} to={path} onClick={() => setMoreOpen(false)} className={({ isActive }) => tabClass(isActive)}>
-            <Icon className="mb-0.5 h-5 w-5" aria-hidden="true" />
+            <Icon className="mb-0.5 h-6 w-6" aria-hidden="true" />
             <span>{t(`navShort.${id}`)}</span>
           </NavLink>
         ))}
@@ -66,7 +66,7 @@ export default function BottomNav() {
           aria-expanded={moreOpen}
           aria-controls="more-menu"
         >
-          <Ellipsis className="mb-0.5 h-5 w-5" aria-hidden="true" />
+          <Ellipsis className="mb-0.5 h-6 w-6" aria-hidden="true" />
           <span>{t('navShort.more')}</span>
         </button>
       </div>

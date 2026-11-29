@@ -7,6 +7,7 @@ import { Link, useNavigate } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
 import { STEP_XP, TRACKS, trackStats, visibleUnits, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
+import { themeOf } from '../data/unitThemes.js'
 import { nextStep, weakestUnit } from '../insights.js'
 import { REPLAY_XP, useProgress } from '../progress.jsx'
 
@@ -18,12 +19,13 @@ const OFFSETS = [0, -45, -70, -45, 0, 45, 70, 45]
 const TYPE_ICONS = { lesson: Star, lab: FlaskConical, checkpoint: Trophy }
 
 // Colours for each state. The chunky bottom border gives the "3D" look.
-function nodeColors(step) {
+// Open lessons take the colour of their unit, so every unit looks different.
+function nodeColors(step, theme) {
   if (step.status === 'locked')
     return 'bg-slate-300 border-slate-400 text-slate-500 dark:bg-slate-700 dark:border-slate-800 dark:text-slate-400'
   if (step.status === 'done') return 'bg-xp border-xp-dark text-white'
   if (step.type === 'lab') return 'bg-lab border-lab-dark text-white'
-  return 'bg-brand border-brand-dark text-white'
+  return `${theme.solid} ${theme.dark} text-white`
 }
 
 // ---------- Track picker card ----------
@@ -32,7 +34,7 @@ function TrackCard({ track, selectedId, onSelect }) {
   const stats = trackStats(track)
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-card-dark">
+    <section className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-700 dark:bg-card-dark">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Tabs to switch track */}
         <div role="tablist" aria-label={t('learn.tracksLabel')} className="flex flex-wrap gap-1 rounded-full bg-slate-100 p-1 dark:bg-midnight">
@@ -59,11 +61,11 @@ function TrackCard({ track, selectedId, onSelect }) {
         </Link>
       </div>
 
-      <h1 className="mt-4 font-display text-2xl font-black">{t(`learn.tracks.${track.id}.title`)}</h1>
+      <h1 className="mt-3 font-display text-xl font-black sm:mt-4 sm:text-2xl">{t(`learn.tracks.${track.id}.title`)}</h1>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
         {t('learn.trackMeta', { units: stats.units, lessons: stats.lessons })}
       </p>
-      <p className="mt-2 text-sm font-semibold text-brand-dark dark:text-brand">
+      <p className="mt-2 hidden text-sm font-semibold text-brand-dark sm:block dark:text-brand">
         {t('learn.outcome')} {t(`learn.tracks.${track.id}.outcome`)}
       </p>
     </section>
@@ -121,7 +123,8 @@ function PathNode({ step, unitId, index, open, onToggle }) {
   const statusText = t(`learn.status.${step.status}`)
   const xpText = t('learn.xpReward', { n: step.status === 'done' ? REPLAY_XP : STEP_XP[step.type] })
   const Icon = step.status === 'locked' ? Lock : step.status === 'done' ? Check : TYPE_ICONS[step.type]
-  const size = step.type === 'checkpoint' ? 'h-20 w-20' : 'h-16 w-16'
+  const size = step.type === 'checkpoint' ? 'h-20 w-20' : 'h-[4.5rem] w-[4.5rem]'
+  const theme = themeOf(unitId)
   const offset = OFFSETS[index % OFFSETS.length]
 
   return (
@@ -131,7 +134,7 @@ function PathNode({ step, unitId, index, open, onToggle }) {
         {/* Pulsing ring and a "START" bubble on the current node */}
         {step.status === 'current' && (
           <>
-            <span className="absolute -inset-2 animate-pulse-ring rounded-full border-4 border-brand" aria-hidden="true" />
+            <span className="absolute -inset-2 animate-pulse-ring rounded-full border-4 border-slate-300 dark:border-slate-600" aria-hidden="true" />
             <span className="absolute -top-9 left-1/2 -translate-x-1/2 animate-float whitespace-nowrap rounded-xl border-2 border-slate-200 bg-white px-3 py-1 font-display text-xs font-black uppercase tracking-wider text-brand-dark shadow dark:border-slate-700 dark:bg-card-dark dark:text-brand" aria-hidden="true">
               {t('learn.start')}
             </span>
@@ -145,27 +148,19 @@ function PathNode({ step, unitId, index, open, onToggle }) {
           type="button"
           onClick={onToggle}
           aria-expanded={open}
-          className={`btn-3d relative flex items-center justify-center rounded-full shadow-lg ${size} ${nodeColors(step)}`}
+          className={`btn-3d relative flex items-center justify-center rounded-full shadow-lg ${size} ${nodeColors(step, theme)}`}
           aria-label={`${title}: ${statusText}, ${xpText}`}
         >
-          <Icon className="h-7 w-7" strokeWidth={2.5} aria-hidden="true" />
+          <Icon className="h-8 w-8" strokeWidth={2.5} aria-hidden="true" />
         </button>
         {open && <NodePopover step={step} unitId={unitId} title={title} xpText={xpText} onClose={onToggle} />}
       </div>
-      {/* Status pill, e.g. "UP NEXT • +100 XP" */}
-      <span
-        className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-          step.status === 'current'
-            ? 'bg-brand/15 text-brand-dark dark:text-brand'
-            : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-        }`}
-        aria-hidden="true"
-      >
-        {statusText} • {xpText}
-      </span>
-      <span className="max-w-48 text-center font-display text-sm font-extrabold text-slate-800 dark:text-slate-100" aria-hidden="true">
-        {title}
-      </span>
+      {/* Only the next lesson shows its name (tap any node to see the others) */}
+      {step.status === 'current' && (
+        <span className={`max-w-48 text-center font-display text-sm font-extrabold ${theme.text}`} aria-hidden="true">
+          {title}
+        </span>
+      )}
     </li>
   )
 }
@@ -177,13 +172,16 @@ function UnitSection({ unit }) {
   const steps = withStatus(unit, completed, unlockAll)
   const [openId, setOpenId] = useState(null)
   const unitLocked = steps.every((step) => step.status === 'locked')
+  const theme = themeOf(unit.id)
+  const UnitIcon = theme.icon
+  const doneCount = steps.filter((step) => step.status === 'done').length
 
   return (
     <section aria-labelledby={`unit-${unit.id}`}>
       {/* The banner sticks under the header while you scroll through this unit */}
       <div
-        className={`sticky top-[4.5rem] z-10 flex items-center justify-between gap-4 rounded-3xl border-b-4 px-5 py-5 text-white shadow-md ${
-          unitLocked ? 'border-slate-600 bg-slate-500 dark:bg-slate-700' : 'border-brand-dark bg-linear-to-br from-brand-dark to-brand'
+        className={`sticky top-[4.5rem] z-10 flex items-center justify-between gap-4 rounded-3xl border-b-4 px-5 py-4 text-white shadow-md sm:py-5 ${
+          unitLocked ? 'border-slate-600 bg-slate-500 dark:bg-slate-700' : `${theme.dark} bg-linear-to-br ${theme.gradient}`
         }`}
       >
         <div className="min-w-0">
@@ -193,7 +191,8 @@ function UnitSection({ unit }) {
           <h2 id={`unit-${unit.id}`} className="mt-1 font-display text-xl font-black sm:text-2xl">
             {t('learn.unitLabel', { n: unit.number })}: {t(`learn.units.${unit.id}.title`)}
           </h2>
-          <p className="mt-1 text-sm opacity-90">{t(`learn.units.${unit.id}.description`)}</p>
+          <p className="mt-1 hidden text-sm opacity-90 sm:block">{t(`learn.units.${unit.id}.description`)}</p>
+          <p className="mt-1 text-xs font-bold opacity-90">{t('learn.unitProgress', { done: doneCount, total: steps.length })}</p>
         </div>
         <div className="flex shrink-0 flex-col gap-2">
           <Link
@@ -217,7 +216,11 @@ function UnitSection({ unit }) {
         </div>
       </div>
 
-      <ol className="flex flex-col items-center gap-9 py-12">
+      <div className="relative">
+      {/* Big faded unit icons beside the path, so the sides never look empty */}
+      <UnitIcon className={`pointer-events-none absolute right-2 top-16 h-24 w-24 -rotate-12 opacity-15 sm:right-10 ${theme.text}`} aria-hidden="true" />
+      <UnitIcon className={`pointer-events-none absolute bottom-16 left-2 h-20 w-20 rotate-12 opacity-10 sm:left-10 ${theme.text}`} aria-hidden="true" />
+      <ol className="relative flex flex-col items-center gap-7 py-12">
         {steps.map((step, index) => (
           <PathNode
             key={step.id}
@@ -229,6 +232,7 @@ function UnitSection({ unit }) {
           />
         ))}
       </ol>
+      </div>
     </section>
   )
 }

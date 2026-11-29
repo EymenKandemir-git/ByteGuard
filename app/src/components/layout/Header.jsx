@@ -1,6 +1,6 @@
 // The bar at the very top: logo, quick stats (phones only), language and theme.
 import { Part } from '../../admin/Part.jsx'
-import { Download, Flame, Globe, Moon, Shield, Sun, Zap } from 'lucide-react'
+import { Download, Flame, Gem, Globe, Moon, Shield, Sun } from 'lucide-react'
 import { Link } from 'react-router'
 import { APP_NAME } from '../../config.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
@@ -21,7 +21,7 @@ function StatPill({ icon: Icon, value, label, colorClass }) {
 
 export default function Header({ theme, onToggleTheme }) {
   const { t, language, setLanguage, languages, formatNumber } = useI18n()
-  const { streak, xp, shields } = useProgress()
+  const { streak, gems, shields } = useProgress()
   const { canInstall, install } = useInstallPrompt()
 
   return (
@@ -30,7 +30,7 @@ export default function Header({ theme, onToggleTheme }) {
         {/* Logo: clicking it goes back to the Learn page */}
         <Link to="/learn" className="flex items-center gap-2.5 rounded-2xl">
           <Mascot className="h-10 w-10" />
-          <span className="font-display text-xl font-black tracking-tight text-slate-900 dark:text-white">
+          <span className="hidden font-display text-xl font-black tracking-tight text-slate-900 min-[420px]:inline sm:inline dark:text-white">
             {APP_NAME}
           </span>
           <span className="hidden rounded-full bg-brand/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-dark sm:inline-block dark:text-brand">
@@ -42,7 +42,7 @@ export default function Header({ theme, onToggleTheme }) {
         <Part id="layout.headerStats">
         <div className="flex items-center gap-1.5 text-xs font-bold lg:hidden">
           <StatPill icon={Flame} value={streak} label={t('stats.streak')} colorClass="bg-xp/15 text-xp-dark dark:text-xp" />
-          <StatPill icon={Zap} value={formatNumber(xp)} label={t('stats.xp')} colorClass="bg-brand/15 text-brand-dark dark:text-brand" />
+          <StatPill icon={Gem} value={formatNumber(gems)} label={t('stats.gems')} colorClass="bg-sky-500/15 text-sky-700 dark:text-sky-400" />
           <StatPill icon={Shield} value={shields} label={t('stats.shields')} colorClass="bg-alert/15 text-alert" />
         </div>
         </Part>
@@ -50,13 +50,15 @@ export default function Header({ theme, onToggleTheme }) {
         <div className="flex items-center gap-2">
           {/* Language picker */}
           <Part id="layout.language">
-          <label className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-2 text-sm font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <label className="relative flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-2 text-sm font-semibold text-slate-700 focus-within:ring-2 focus-within:ring-brand dark:bg-slate-800 dark:text-slate-200">
             <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t('header.language')}</span>
+            {/* Phones: just "EN"; bigger screens: the full name */}
+            <span className="uppercase sm:hidden" aria-hidden="true">{language}</span>
             <select
               value={language}
               onChange={(event) => setLanguage(event.target.value)}
-              className="cursor-pointer bg-transparent outline-none"
+              className="absolute inset-0 cursor-pointer opacity-0 outline-none sm:static sm:bg-transparent sm:opacity-100"
             >
               {languages.map((lang) => (
                 <option key={lang.code} value={lang.code} className="text-slate-900">

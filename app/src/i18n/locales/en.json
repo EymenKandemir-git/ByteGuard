@@ -24,7 +24,8 @@
     "practice": "Practice",
     "labs": "Labs",
     "threat": "Threat",
-    "more": "More"
+    "more": "More",
+    "puzzles": "Puzzles"
   },
   "header": {
     "academy": "Academy",
@@ -250,7 +251,8 @@
     "review": "Review",
     "lockedHint": "Finish the steps before this one to unlock it.",
     "testOut": "Test out",
-    "testOutHint": "Already know this? Pass a test to skip ahead to this unit."
+    "testOutHint": "Already know this? Pass a test to skip ahead to this unit.",
+    "unitProgress": "{done} of {total} done"
   },
   "comingSoon": {
     "title": "Coming soon",
