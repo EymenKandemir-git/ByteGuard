@@ -17,7 +17,8 @@
     "ctf": "Mini-CTF",
     "careers": "Career Roadmaps",
     "cheatsheets": "Cheat Sheets",
-    "puzzles": "Puzzles"
+    "puzzles": "Puzzles",
+    "portfolio": "Portfolio"
   },
   "navShort": {
     "learn": "Learn",
@@ -443,7 +444,13 @@
     "label": "This week",
     "start": "Take the quick check",
     "again": "Take it again",
-    "done": "You've completed this week's check."
+    "done": "You've completed this week's check.",
+    "archiveLabel": "From the archive",
+    "week": "Week of {date}",
+    "archiveTitle": "Earlier threats",
+    "search": "Search the archive, e.g. QR or MFA",
+    "noResults": "No threats match your search.",
+    "skillLink": "Learn the defence: {lesson}"
   },
   "leagues": {
     "intro": "Earn XP to climb the league. Daily quests give you gems.",
@@ -1332,7 +1339,12 @@
       "spot": "Read line by line and tap each one that looks dangerous.",
       "match": "Tap a word on the left, then its partner on the right."
     },
-    "retry": "Second try"
+    "retry": "Second try",
+    "forYou": {
+      "home": "Example for you at home",
+      "work": "Example for you at work",
+      "school": "Example for you at school"
+    }
   },
   "puzzles": {
     "intro": "Questions from the question pool, served at your level like chess puzzles. Solve one and your rating goes up; miss one and it goes down a little.",
@@ -1427,7 +1439,8 @@
         "glossary": "Glossary",
         "settings": "Settings",
         "layout": "Menus and side panels (every page)",
-        "lesson": "Lesson screen"
+        "lesson": "Lesson screen",
+        "portfolio": "Portfolio"
       }
     },
     "parts": {
@@ -1448,7 +1461,8 @@
         "puzzles": "Puzzles card",
         "exam": "Practice exam",
         "phishGame": "Phish or Legit game",
-        "shieldTip": "Shield tip"
+        "shieldTip": "Shield tip",
+        "generated": "Fresh drills"
       },
       "puzzles": {
         "rated": "Rated puzzles",
@@ -1517,7 +1531,8 @@
         "rail": "Right panel (big screens)",
         "railQuests": "Right panel: quests",
         "railLeague": "Right panel: league",
-        "sidebarTip": "Left menu: Byte's tip"
+        "sidebarTip": "Left menu: Byte's tip",
+        "notifications": "Notification bell"
       },
       "lesson": {
         "coach": "Byte coaching tips",
@@ -1995,5 +2010,75 @@
         }
       }
     }
+  },
+  "gen": {
+    "title": "Fresh drills",
+    "short": "New questions every time, made from templates: addresses, passwords, ports and messages.",
+    "start": "Start a drill",
+    "domain": {
+      "q": "Who really controls {url}?",
+      "explain": "The registered domain is {owner}: read the address from the first single slash backwards."
+    },
+    "strongest": {
+      "q": "Which password is the strongest?",
+      "explain": "{pass} is a passphrase: long, random words. Names, years and common words are guessed first."
+    },
+    "port": {
+      "q": "Which service normally uses port {port}?",
+      "explain": "Port {port} is {service}."
+    },
+    "message": {
+      "statement": "This message is phishing: \"{text}\"",
+      "phish": "{brand}: your account is locked. Confirm your details within {hours} hours at {link}",
+      "legit": "{brand}: your monthly statement is ready. Open the {brand} app to see it. We will never ask for your password.",
+      "whyPhish": "A deadline plus a link to a lookalike domain: classic phishing.",
+      "whyLegit": "No link, no deadline, and it points you to the official app."
+    }
+  },
+  "portfolio": {
+    "intro": "Write up the labs you finished: what the goal was, what you did, what you found and how to defend. Great for a CV or an interview.",
+    "empty": "Finish a lab first, then write it up here.",
+    "count": "{n} of {total} labs written up",
+    "export": "Download as Markdown",
+    "written": "Written",
+    "notYet": "Not written yet",
+    "private": "Private: saved only in this browser. Nothing is shared unless you export it.",
+    "fileTitle": "My lab write-ups",
+    "fields": {
+      "goal": "Goal",
+      "did": "What I did",
+      "found": "What I found",
+      "defend": "How to detect and defend"
+    },
+    "hints": {
+      "goal": "e.g. Find out how the attacker got into the mailbox.",
+      "did": "e.g. Filtered the sign-in logs and compared the IP addresses.",
+      "found": "e.g. A login from a new country at 23:41, then a hidden inbox rule.",
+      "defend": "e.g. MFA for every account and alerts for new inbox rules."
+    }
+  },
+  "notify": {
+    "title": "Notifications ({n} new)",
+    "heading": "Notifications",
+    "empty": "Nothing yet. Badges, quests and chests will show up here.",
+    "clear": "Clear all",
+    "badge": "New badge: {badge}",
+    "quest": "Quest done: {quest} (+{n} gems)",
+    "chest": "Unit complete: {unit}. Bonus chest: +{n} gems",
+    "event": "Event won: {event}!",
+    "streak": "{n}-day streak! Keep it going.",
+    "repair": "Streak repaired: {n} days."
+  },
+  "refresher": {
+    "title": "Yearly refresher",
+    "never": "No refresher taken yet.",
+    "last": "Last refresher passed on {date}.",
+    "due": "A refresher is due: it keeps your certificate current.",
+    "start": "Take the 10-question refresher",
+    "passed": "Refresher passed: {n}%",
+    "passedText": "Your certificate is current for another year.",
+    "failed": "{n}%: not passed yet",
+    "failedText": "You need {pass}%. Review in the Practice Hub and try again.",
+    "back": "Back to the certificate"
   }
 }

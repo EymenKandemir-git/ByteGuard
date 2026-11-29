@@ -11,7 +11,7 @@ import { primaryButton, secondaryButton } from '../components/ui.jsx'
 import { quizQuestions } from '../content/index.js'
 import { TRACKS, findUnit, stepKey, visibleUnits } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
-import { CHECKPOINT_PASS, useProgress } from '../progress.jsx'
+import { CHECKPOINT_PASS, dayKey, useProgress } from '../progress.jsx'
 
 const EXAM_SIZE = rule('examSize')
 const EXAM_MINUTES = rule('examMinutes')
@@ -323,4 +323,41 @@ export function PlacementPage() {
   const track = TRACKS.find((item) => item.id === trackId)
   if (!track || !findUnit(track.units[0].id)) return <Navigate to="/learn" replace />
   return <PlacementTest key={trackId} track={track} />
+}
+
+// ---------- Yearly refresher (curriculum §10) ----------
+// 10 questions from the whole track. 80% or more renews the certificate's date.
+const REFRESHER_SIZE = 10
+
+function Refresher({ track }) {
+  const { t, language } = useI18n()
+  const navigate = useNavigate()
+  const progress = useProgress()
+  const [items] = useState(() => quizQuestions(language, visibleUnits(track).map((unit) => unit.id), REFRESHER_SIZE).items)
+  const [result, setResult] = useState(null)
+
+  function done(list) {
+    const score = Math.round((list.filter((r) => r.correct).length / list.length) * 100)
+    progress.finishStep({ key: null, type: 'practice', practice: true, answers: list.map((r) => ({ id: r.item.id, correct: r.correct })) })
+    // After finishStep (which saves a whole new state), so this change is kept.
+    if (score >= CHECKPOINT_PASS) progress.update({ refreshers: { ...progress.refreshers, [track.id]: dayKey() } })
+    setResult(score)
+  }
+
+  if (result !== null) {
+    const passed = result >= CHECKPOINT_PASS
+    return (
+      <Screen mood={passed ? 'cheer' : 'thinking'} title={t(passed ? 'refresher.passed' : 'refresher.failed', { n: result })} text={t(passed ? 'refresher.passedText' : 'refresher.failedText', { pass: CHECKPOINT_PASS })}>
+        <Link to={`/certificate/${track.id}`} className={primaryButton}>{t('refresher.back')}</Link>
+      </Screen>
+    )
+  }
+  return <QuizRunner items={items} onDone={done} onQuit={() => window.confirm(t('lesson.quitConfirm')) && navigate(`/certificate/${track.id}`)} />
+}
+
+export function RefresherPage() {
+  const { trackId } = useParams()
+  const track = TRACKS.find((item) => item.id === trackId)
+  if (!track) return <Navigate to="/profile" replace />
+  return <Refresher key={trackId} track={track} />
 }

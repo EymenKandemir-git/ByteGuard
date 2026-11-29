@@ -18,6 +18,8 @@ const AdminPage = lazy(() => import('./admin/AdminPage.jsx'))
 const PuzzlesPage = lazy(() => import('./pages/PuzzlesPage.jsx'))
 const PuzzlePlayPage = lazy(() => import('./pages/PuzzlePlayPage.jsx').then((m) => ({ default: m.PuzzlePlayPage })))
 const RushPage = lazy(() => import('./pages/PuzzlePlayPage.jsx').then((m) => ({ default: m.RushPage })))
+const PortfolioPage = lazy(() => import('./pages/PortfolioPage.jsx'))
+const RefresherPage = lazy(() => import('./pages/QuizPages.jsx').then((m) => ({ default: m.RefresherPage })))
 const InterviewPage = lazy(() => import('./pages/InterviewPage.jsx'))
 const CareersPage = lazy(() => import('./pages/CareersPage.jsx'))
 const CertificatePage = lazy(() => import('./pages/CertificatePage.jsx'))
@@ -49,6 +51,7 @@ export default function App() {
           <Route path="/practice" element={<PageGate page="practice"><PracticePage /></PageGate>} />
           <Route path="/labs" element={<PageGate page="labs"><LabsPage /></PageGate>} />
           <Route path="/threat" element={<PageGate page="threat"><ThreatPage /></PageGate>} />
+          <Route path="/threat/:threatId" element={<PageGate page="threat"><ThreatPage /></PageGate>} />
           <Route path="/leagues" element={<PageGate page="leagues"><LeaguesPage /></PageGate>} />
           <Route path="/shop" element={<PageGate page="shop"><ShopPage /></PageGate>} />
           <Route path="/profile" element={<PageGate page="profile"><ProfilePage /></PageGate>} />
@@ -61,6 +64,7 @@ export default function App() {
           <Route path="/ctf" element={<PageGate page="ctf"><CtfPage /></PageGate>} />
           <Route path="/careers" element={<PageGate page="careers"><CareersPage /></PageGate>} />
           <Route path="/careers/interview" element={<PageGate page="careers"><InterviewPage /></PageGate>} />
+          <Route path="/portfolio" element={<PageGate page="portfolio"><PortfolioPage /></PageGate>} />
           <Route path="/cheatsheets" element={<PageGate page="cheatsheets"><CheatSheetsPage /></PageGate>} />
         </Route>
 
@@ -72,6 +76,7 @@ export default function App() {
         <Route path="/practice/phish-or-legit" element={<PageGate page="practice"><PhishOrLegitPage /></PageGate>} />
         <Route path="/practice/exam" element={<PageGate page="practice"><ExamPage /></PageGate>} />
         <Route path="/placement/:trackId" element={<PlacementPage />} />
+        <Route path="/refresher/:trackId" element={<RefresherPage />} />
         <Route path="/labs/extra/:labId" element={<PageGate page="labs"><ExtraLabPage /></PageGate>} />
         <Route path="/puzzles/play/:topic" element={<PageGate page="puzzles"><PuzzlePlayPage /></PageGate>} />
         <Route path="/puzzles/rush" element={<PageGate page="puzzles"><RushPage /></PageGate>} />

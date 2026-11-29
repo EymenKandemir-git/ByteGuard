@@ -9,7 +9,12 @@
       {
         "type": "info",
         "title": "One password per account",
-        "text": "If every account has its own password, a leak at one site stays at that site. The other doors stay locked."
+        "text": "If every account has its own password, a leak at one site stays at that site. The other doors stay locked.",
+        "examples": {
+          "home": "If your shopping site leaks, a different password keeps your email and bank safe.",
+          "work": "If a supplier portal leaks, a unique password keeps your work email and company systems locked.",
+          "school": "If a game forum leaks, a different password keeps your school account and email safe."
+        }
       },
       {
         "type": "mc",
@@ -169,7 +174,12 @@
       {
         "type": "info",
         "title": "A second lock",
-        "text": "Multi-factor authentication (MFA) asks for more than your password: a code from an app, a security key or your fingerprint. A stolen password alone is then not enough."
+        "text": "Multi-factor authentication (MFA) asks for more than your password: a code from an app, a security key or your fingerprint. A stolen password alone is then not enough.",
+        "examples": {
+          "home": "Turn on MFA first for your email and banking: they protect everything else.",
+          "work": "Your company login, VPN and email are the accounts attackers want most: MFA on them matters most.",
+          "school": "Your school account opens your files, grades and email: turn on MFA there first."
+        }
       },
       {
         "type": "info",
@@ -435,7 +445,12 @@
       {
         "type": "info",
         "title": "Examples",
-        "text": "A leaked diary breaks confidentiality. A changed exam grade breaks integrity. A website knocked offline breaks availability."
+        "text": "A leaked diary breaks confidentiality. A changed exam grade breaks integrity. A website knocked offline breaks availability.",
+        "examples": {
+          "home": "At home: a stranger reading your messages (confidentiality), a changed bank account number (integrity), a broken router (availability).",
+          "work": "At work: leaked customer data (confidentiality), a changed invoice (integrity), the shop website offline (availability).",
+          "school": "At school: someone reading your grades (confidentiality), a changed grade (integrity), the exam portal down (availability)."
+        }
       },
       {
         "type": "match",
@@ -807,7 +822,12 @@
       {
         "type": "info",
         "title": "What is phishing?",
-        "text": "Phishing is a fake message that pretends to come from someone you trust, like a bank, your school, a delivery company or a friend. It tries to trick you into giving away passwords, money or personal details."
+        "text": "Phishing is a fake message that pretends to come from someone you trust, like a bank, your school, a delivery company or a friend. It tries to trick you into giving away passwords, money or personal details.",
+        "examples": {
+          "home": "A typical example: a fake parcel text asking for a small redelivery fee.",
+          "work": "A typical example: an email from 'the CEO' asking you to pay an urgent invoice today.",
+          "school": "A typical example: an email from 'school IT' saying your account will be closed unless you log in."
+        }
       },
       {
         "type": "info",
@@ -953,7 +973,12 @@
       {
         "type": "info",
         "title": "Pressure is a red flag",
-        "text": "Scammers want you to act before you think. Watch for urgency (\"within 24 hours!\"), fear (\"your account will be closed\"), greed (\"you won!\") and authority (\"this is the police\")."
+        "text": "Scammers want you to act before you think. Watch for urgency (\"within 24 hours!\"), fear (\"your account will be closed\"), greed (\"you won!\") and authority (\"this is the police\").",
+        "examples": {
+          "home": "Fake bank calls say your money is in danger and must be moved 'now'.",
+          "work": "Fake boss emails say a deal fails unless gift cards are bought within the hour.",
+          "school": "Fake messages say your exam results will be deleted unless you confirm your password today."
+        }
       },
       {
         "type": "info",
@@ -1261,7 +1286,12 @@
       {
         "type": "info",
         "title": "Turn on automatic updates",
-        "text": "Let your phone, computer, browser and apps update automatically, and restart when asked. Replace devices that no longer get security updates when you can."
+        "text": "Let your phone, computer, browser and apps update automatically, and restart when asked. Replace devices that no longer get security updates when you can.",
+        "examples": {
+          "home": "Turn on automatic updates on the family tablet and the smart TV too, not just the phone.",
+          "work": "Restart your work laptop when IT asks: many security updates only apply after a restart.",
+          "school": "Update your phone and laptop before exams week, not during it, so nothing restarts at a bad moment."
+        }
       },
       {
         "type": "mc",
@@ -1414,7 +1444,12 @@
       {
         "type": "info",
         "title": "The 3-2-1 rule",
-        "text": "Keep 3 copies of important files, on 2 different types of storage, with 1 copy somewhere else, like the cloud."
+        "text": "Keep 3 copies of important files, on 2 different types of storage, with 1 copy somewhere else, like the cloud.",
+        "examples": {
+          "home": "Family photos: one copy on the computer, one on an external drive, one in the cloud.",
+          "work": "Company files: the server, a backup system, and an off-site or cloud copy that ransomware can't change.",
+          "school": "Your thesis or project: the laptop, a USB stick, and your school cloud storage."
+        }
       },
       {
         "type": "match",
@@ -1752,7 +1787,12 @@
       {
         "type": "info",
         "title": "How rules work",
-        "text": "Rules are checked from top to bottom, and the first rule that matches decides. A good firewall ends with \"block everything else\" (default deny), so only what you allowed can pass."
+        "text": "Rules are checked from top to bottom, and the first rule that matches decides. A good firewall ends with \"block everything else\" (default deny), so only what you allowed can pass.",
+        "examples": {
+          "home": "Your home router already has a firewall that blocks unasked-for traffic from the internet.",
+          "work": "A company firewall might allow the website to everyone, but the database only to the web server.",
+          "school": "The school firewall may allow learning sites but block some game servers: that is a rule too."
+        }
       },
       {
         "type": "mc",
@@ -2721,7 +2761,12 @@
       {
         "type": "info",
         "title": "Three quick fixes",
-        "text": "Change the router's default admin password, use WPA3 (or WPA2) with a strong Wi-Fi password, and turn on automatic firmware updates."
+        "text": "Change the router's default admin password, use WPA3 (or WPA2) with a strong Wi-Fi password, and turn on automatic firmware updates.",
+        "examples": {
+          "home": "Do it once with a family member: it takes ten minutes and protects every device in the house.",
+          "work": "For a small office router the same three fixes apply, plus a separate network for guests.",
+          "school": "In student housing, ask the landlord whether the router password was ever changed."
+        }
       },
       {
         "type": "mc",
@@ -3107,7 +3152,12 @@
       {
         "type": "info",
         "title": "Your breach checklist",
-        "text": "Change the password there (and anywhere you reused it), turn on MFA, watch your bank statements, and expect phishing that uses your leaked details."
+        "text": "Change the password there (and anywhere you reused it), turn on MFA, watch your bank statements, and expect phishing that uses your leaked details.",
+        "examples": {
+          "home": "Example: your online shop sends a breach notice. Change that password today and watch your card statement.",
+          "work": "Example: a service your team uses is breached. Tell IT, change the password and expect convincing phishing.",
+          "school": "Example: a learning app you used is breached. Change the password and any accounts where you reused it."
+        }
       },
       {
         "type": "order",
@@ -4413,7 +4463,12 @@
       {
         "type": "info",
         "title": "Event or incident?",
-        "text": "An event is anything that happens, like a login or a blocked scan. It becomes an incident when it breaks a security rule or causes harm. Most events are normal."
+        "text": "An event is anything that happens, like a login or a blocked scan. It becomes an incident when it breaks a security rule or causes harm. Most events are normal.",
+        "examples": {
+          "home": "Event: a login alert you expected. Incident: a login alert from a country you've never been to.",
+          "work": "Event: a blocked port scan on the firewall. Incident: a successful login to the admin panel from an unknown address.",
+          "school": "Event: you mistyped your password. Incident: someone else changed your password and read your email."
+        }
       },
       {
         "type": "mc",
@@ -4915,6 +4970,218 @@
           }
         ]
       }
+    ],
+    "clickfix": [
+      {
+        "type": "info",
+        "title": "Fake 'I'm not a robot' checks",
+        "text": "Fake verification pages ask visitors to prove they are human by pressing Windows+R, pasting something and pressing Enter. What they paste is a command that downloads malware. Security teams have reported this trick widely."
+      },
+      {
+        "type": "info",
+        "title": "How it works",
+        "text": "The page secretly copies the command into your clipboard, then shows friendly step-by-step instructions that look like a normal check. You run the malware yourself, so it slips past many protections."
+      },
+      {
+        "type": "info",
+        "title": "Who is affected",
+        "text": "Anyone browsing the web, often after a search result, a fake software download or a hacked website. Home computers and office laptops alike."
+      },
+      {
+        "type": "mc",
+        "question": "A CAPTCHA says: press Windows+R, then Ctrl+V, then Enter to continue. What do you do?",
+        "options": [
+          "Close the page: real checks never ask you to run commands",
+          "Follow the steps",
+          "Do it in a private window"
+        ],
+        "answer": 0,
+        "explain": "Real CAPTCHAs ask you to tick a box or pick pictures, never to run anything."
+      },
+      {
+        "type": "tf",
+        "statement": "A real CAPTCHA never asks you to open the Run box or a terminal.",
+        "answer": true,
+        "explain": "That request alone is enough to know it is an attack."
+      },
+      {
+        "type": "mc",
+        "question": "Which company setting helps most against this trick?",
+        "options": [
+          "Stop normal users from running scripts and commands they don't need",
+          "Bigger screens",
+          "Turning off all CAPTCHAs"
+        ],
+        "answer": 0,
+        "explain": "If ordinary users can't launch command tools, the pasted command fails."
+      },
+      {
+        "type": "scenario",
+        "story": "A colleague tells you they followed those steps on a website five minutes ago.",
+        "question": "What should they do?",
+        "choices": [
+          {
+            "text": "Disconnect from the network and call IT right away",
+            "correct": true,
+            "outcome": "Right. Fast containment can stop the malware before it steals anything."
+          },
+          {
+            "text": "Restart the computer and forget about it",
+            "correct": false,
+            "outcome": "The malware may already be running and will start again."
+          },
+          {
+            "text": "Wait to see if anything strange happens",
+            "correct": false,
+            "outcome": "Info-stealers work silently: waiting gives them time."
+          }
+        ]
+      }
+    ],
+    "mfafatigue": [
+      {
+        "type": "info",
+        "title": "MFA fatigue (push bombing)",
+        "text": "Attackers who already have someone's password send sign-in approval requests again and again, sometimes in the middle of the night, hoping the victim taps Approve just to make it stop."
+      },
+      {
+        "type": "info",
+        "title": "How it works",
+        "text": "It is often combined with a call or message pretending to be IT: we are fixing your account, please approve the request. One tap gives the attacker a full sign-in."
+      },
+      {
+        "type": "info",
+        "title": "Who is affected",
+        "text": "Anyone using push-notification MFA, especially people with powerful accounts such as admins and managers."
+      },
+      {
+        "type": "mc",
+        "question": "Your phone shows 15 sign-in approval requests that you did not start. What do you do?",
+        "options": [
+          "Deny them, change your password and tell IT",
+          "Approve one so they stop",
+          "Turn the phone off and ignore it"
+        ],
+        "answer": 0,
+        "explain": "Requests you didn't start mean someone has your password."
+      },
+      {
+        "type": "tf",
+        "statement": "Number matching (typing the number shown on the sign-in screen) makes push bombing much harder.",
+        "answer": true,
+        "explain": "The attacker's screen shows the number, and the victim doesn't have it."
+      },
+      {
+        "type": "mc",
+        "question": "Which settings defend best against MFA fatigue?",
+        "options": [
+          "Number matching and a limit on repeated push requests",
+          "Turning MFA off",
+          "Silencing notifications at night"
+        ],
+        "answer": 0,
+        "explain": "Make approvals deliberate, and stop the flood."
+      },
+      {
+        "type": "scenario",
+        "story": "Right after the requests start, someone calls: IT here, just approve the request I sent so we can fix your mailbox.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Hang up and call IT back on the number you already know",
+            "correct": true,
+            "outcome": "Right. Real IT never needs you to approve a request you didn't start."
+          },
+          {
+            "text": "Approve it: they said they are IT",
+            "correct": false,
+            "outcome": "That is exactly the trick."
+          },
+          {
+            "text": "Read them the code from your app",
+            "correct": false,
+            "outcome": "Never share MFA codes with anyone."
+          }
+        ]
+      }
+    ],
+    "quishing": [
+      {
+        "type": "info",
+        "title": "QR-code phishing (quishing)",
+        "text": "Fake QR codes on parking meters, posters or in emails lead to fake payment or login pages. QR codes hide the real address, which makes this trick popular."
+      },
+      {
+        "type": "info",
+        "title": "How it works",
+        "text": "A sticker is placed over a real QR code, or an email asks you to scan a code to keep your account working. On your phone, a fake page then asks for card details or your password."
+      },
+      {
+        "type": "info",
+        "title": "Who is affected",
+        "text": "Anyone who scans codes in public places, and staff whose email filters check links but not pictures of codes."
+      },
+      {
+        "type": "mc",
+        "question": "A parking meter has a QR sticker saying Pay here. What is the safest way to pay?",
+        "options": [
+          "Use the official parking app or the meter itself",
+          "Scan the sticker and pay",
+          "Scan it and type your card details quickly"
+        ],
+        "answer": 0,
+        "explain": "Stickers can be stuck over real codes. Use a payment method you already trust."
+      },
+      {
+        "type": "tf",
+        "statement": "Your phone usually shows the address before opening a scanned QR link, so you can check it.",
+        "answer": true,
+        "explain": "Read the domain before you tap, just like a normal link."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each warning sign with why it matters",
+        "pairs": [
+          [
+            "Sticker over another code",
+            "It may hide the real code"
+          ],
+          [
+            "Email asking you to scan",
+            "Gets around email link filters"
+          ],
+          [
+            "Login page after scanning",
+            "Typical password trap"
+          ],
+          [
+            "Unknown short address",
+            "Hides where you really go"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "An email from IT says: scan this QR code within 24 hours to keep your MFA working.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Don't scan it; report it to IT through the usual channel",
+            "correct": true,
+            "outcome": "Right. Urgency plus a QR code in an email is a classic quishing attempt."
+          },
+          {
+            "text": "Scan it with your personal phone instead",
+            "correct": false,
+            "outcome": "The fake page would steal your work password on any phone."
+          },
+          {
+            "text": "Forward it to colleagues so they don't lose MFA",
+            "correct": false,
+            "outcome": "That spreads the attack."
+          }
+        ]
+      }
     ]
   },
   "internet": {
@@ -5313,7 +5580,12 @@
       {
         "type": "info",
         "title": "Prevention",
-        "text": "Keep tested backups that are offline or can't be changed, update quickly, use MFA for remote access, and limit who can change many files. Paying does not guarantee you get your files back."
+        "text": "Keep tested backups that are offline or can't be changed, update quickly, use MFA for remote access, and limit who can change many files. Paying does not guarantee you get your files back.",
+        "examples": {
+          "home": "At home: an external drive you unplug after each backup can't be encrypted by ransomware.",
+          "work": "At work: backups that can't be changed for 30 days (immutable) and are tested every month.",
+          "school": "At school: your work saved in the school cloud with version history can be restored to an earlier copy."
+        }
       },
       {
         "type": "mc",
@@ -5643,7 +5915,12 @@
       {
         "type": "info",
         "title": "Least privilege",
-        "text": "Give each person only the access their job needs, for only as long as they need it. If an account is hacked, the damage stays small."
+        "text": "Give each person only the access their job needs, for only as long as they need it. If an account is hacked, the damage stays small.",
+        "examples": {
+          "home": "At home: a child's tablet account without permission to make purchases.",
+          "work": "At work: a support agent who can read tickets but not change the payroll.",
+          "school": "At school: students can view the course page; only teachers can enter grades."
+        }
       },
       {
         "type": "info",

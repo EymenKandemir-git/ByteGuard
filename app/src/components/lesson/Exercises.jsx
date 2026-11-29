@@ -13,6 +13,7 @@ import { Paperclip, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { usePartOn } from '../../admin/Part.jsx'
 import { themeOf } from '../../data/unitThemes.js'
+import { useProgress } from '../../progress.jsx'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import GlossaryText from '../GlossaryText.jsx'
 import Mascot from '../Mascot.jsx'
@@ -56,6 +57,11 @@ export function InfoCard({ item, glossary, unitId }) {
   const theme = themeOf(unitId)
   const Icon = theme.icon
   const terms = glossary && partOn('lesson.wordChips') ? lessonTerms([item]) : []
+  // Blueprint #57: the same idea, with an example for the learner's own situation
+  // (from the onboarding goal: protect myself = home, school = school, career/IT = work).
+  const { goal } = useProgress()
+  const audience = { protect: 'home', school: 'school', career: 'work', it: 'work' }[goal] ?? 'home'
+  const example = item.examples?.[audience]
   return (
     <article className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-card-dark">
       <div className={`relative flex h-32 items-center justify-center overflow-hidden bg-linear-to-br sm:h-40 ${theme.gradient}`} aria-hidden="true">
@@ -72,6 +78,12 @@ export function InfoCard({ item, glossary, unitId }) {
         <p className="mt-3 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
           <GlossaryText text={item.text} enabled={glossary} />
         </p>
+        {example && (
+          <p className={`mt-4 rounded-2xl ${theme.soft} px-4 py-3 text-base leading-relaxed`}>
+            <span className={`block text-xs font-black uppercase tracking-widest ${theme.text}`}>{t(`lessonScene.forYou.${audience}`)}</span>
+            {example}
+          </p>
+        )}
         {terms.length > 0 && (
           <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700">
             <TermChips terms={terms} />

@@ -27,6 +27,9 @@ export default function CertificatePage() {
   const earned = track.units.every((unit) => isUnitComplete(unit, progress.completed))
   const date = dayKey()
   const name = progress.name.trim()
+  // A refresher is due when the last one is more than a year old (or never done).
+  const last = progress.refreshers?.[trackId]
+  const refresherDue = !last || (new Date(`${date}T12:00:00`) - new Date(`${last}T12:00:00`)) / 86400000 > 365
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
@@ -72,6 +75,14 @@ export default function CertificatePage() {
           <button type="button" onClick={() => window.print()} className={`${primaryButton} print:hidden`} disabled={!name}>
             <Printer className="h-4 w-4" aria-hidden="true" /> {t('certificate.print')}
           </button>
+          {/* Curriculum §10: an optional yearly refresher keeps the certificate current */}
+          <div className="mt-2 rounded-2xl border-2 border-dashed border-slate-300 p-4 text-sm print:hidden dark:border-slate-600">
+            <p className="font-bold">{t('refresher.title')}</p>
+            <p className="mt-1 text-slate-600 dark:text-slate-400">
+              {progress.refreshers?.[trackId] ? t('refresher.last', { date: progress.refreshers[trackId] }) : t('refresher.never')} {refresherDue ? t('refresher.due') : ''}
+            </p>
+            <Link to={`/refresher/${trackId}`} className="mt-2 inline-block font-bold text-brand-dark underline dark:text-brand">{t('refresher.start')}</Link>
+          </div>
         </>
       )}
     </div>

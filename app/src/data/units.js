@@ -272,14 +272,22 @@ export const TRACKS = [
 ]
 
 // "Threat of the Week": a short reading plus a quick check.
-export const THREAT_OF_THE_WEEK = { unitId: 'threat', stepId: 'smishing', type: 'threat' }
+// The archive of past threats (curriculum §11: a searchable library). Newest first:
+// the first one is this week's threat. skill = the lesson that teaches the defence.
+export const THREATS = [
+  { id: 'clickfix', week: '2026-11-23', skill: 'malware/infection' },
+  { id: 'mfafatigue', week: '2026-11-16', skill: 'accounts/mfa' },
+  { id: 'quishing', week: '2026-11-09', skill: 'scams/links' },
+  { id: 'smishing', week: '2026-11-02', skill: 'scams/phishing' },
+]
+export const THREAT_OF_THE_WEEK = { unitId: 'threat', stepId: THREATS[0].id, type: 'threat' }
 
 // The key used to remember a finished step, e.g. "accounts/reuse".
 export const stepKey = (unitId, stepId) => `${unitId}/${stepId}`
 
 // Finds a unit and step by their ids. Returns null if they don't exist.
 export function findStep(unitId, stepId) {
-  if (unitId === THREAT_OF_THE_WEEK.unitId && stepId === THREAT_OF_THE_WEEK.stepId) {
+  if (unitId === 'threat' && THREATS.some((threat) => threat.id === stepId)) {
     return { track: null, unit: null, step: { id: stepId, type: 'threat' } }
   }
   for (const track of TRACKS) {

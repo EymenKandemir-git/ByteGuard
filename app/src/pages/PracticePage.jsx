@@ -1,5 +1,5 @@
 // /practice  the Practice Hub: redo wrong answers, or review finished lessons.
-import { BrainCircuit, ClipboardCheck, Dumbbell, Fish, Puzzle, RotateCcw, Shield, Target, TrendingDown } from 'lucide-react'
+import { BrainCircuit, ClipboardCheck, Dumbbell, Fish, Puzzle, RotateCcw, Shield, Shuffle, Target, TrendingDown } from 'lucide-react'
 import { Part } from '../admin/Part.jsx'
 import { rule } from '../admin/store.js'
 import { Link } from 'react-router'
@@ -101,6 +101,22 @@ export default function PracticePage() {
           </div>
         </Card>
       )}
+      </Part>
+
+      {/* Fresh, generated questions (blueprint #56) */}
+      <Part id="practice.generated">
+      <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="flex items-center gap-3">
+          <Shuffle className="h-8 w-8 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+          <div>
+            <h2 className="font-display text-lg font-black">{t('gen.title')}</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{t('gen.short')}</p>
+          </div>
+        </div>
+        <Link to="/practice/session/generated" className={secondaryButton}>
+          {t('gen.start')}
+        </Link>
+      </Card>
       </Part>
 
       {/* Puzzles: the question pool at your level, with a rating like chess puzzles */}

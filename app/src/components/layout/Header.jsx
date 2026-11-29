@@ -7,6 +7,7 @@ import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useInstallPrompt } from '../../install.js'
 import { useProgress } from '../../progress.jsx'
 import Mascot from '../Mascot.jsx'
+import Notifications from './Notifications.jsx'
 
 // A small rounded "pill" showing an icon and a number.
 function StatPill({ icon: Icon, value, label, colorClass }) {
@@ -82,6 +83,11 @@ export default function Header({ theme, onToggleTheme }) {
               <span className="sr-only sm:not-sr-only">{t('header.install')}</span>
             </button>
           )}
+          </Part>
+
+          {/* Notification centre */}
+          <Part id="layout.notifications">
+            <Notifications />
           </Part>
 
           {/* Light / dark toggle */}

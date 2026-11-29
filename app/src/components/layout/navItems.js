@@ -1,7 +1,7 @@
 // The menu items. The sidebar shows all of them.
 // The phone bottom bar only has room for 5, so items with inBottomBar: false
 // go into its "More" menu instead.
-import { Award, BookA, Compass, Dumbbell, FileText, Flag, Gem, Map, Puzzle, Radar, Settings, Terminal, Trophy } from 'lucide-react'
+import { Award, BookA, Compass, Dumbbell, FileText, Flag, Gem, Map, NotebookPen, Puzzle, Radar, Settings, Terminal, Trophy } from 'lucide-react'
 
 export const NAV_ITEMS = [
   { id: 'learn', path: '/learn', icon: Compass, inBottomBar: true },
@@ -11,6 +11,7 @@ export const NAV_ITEMS = [
   { id: 'puzzles', path: '/puzzles', icon: Puzzle, inBottomBar: true },
   { id: 'ctf', path: '/ctf', icon: Flag, inBottomBar: false },
   { id: 'careers', path: '/careers', icon: Map, inBottomBar: false },
+  { id: 'portfolio', path: '/portfolio', icon: NotebookPen, inBottomBar: false },
   { id: 'cheatsheets', path: '/cheatsheets', icon: FileText, inBottomBar: false },
   { id: 'leagues', path: '/leagues', icon: Trophy, inBottomBar: false },
   { id: 'shop', path: '/shop', icon: Gem, inBottomBar: false },

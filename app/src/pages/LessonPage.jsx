@@ -5,7 +5,8 @@ import { lazy, useState } from 'react'
 import { Navigate, useParams } from 'react-router'
 import { ChallengeChip, useChallenge, withMode } from '../components/lab/labMode.jsx'
 import LessonPlayer from '../components/lesson/LessonPlayer.jsx'
-import { buildCheckpoint, buildFromIds, buildLesson, questionIds, shuffle } from '../content/index.js'
+import { buildCheckpoint, buildFromIds, buildLesson, prepare, questionIds, shuffle } from '../content/index.js'
+import { generateDrill } from '../data/generators.js'
 import { findStep, findUnit, stepKey, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { rule } from '../admin/store.js'
@@ -120,10 +121,12 @@ function todayIds({ dueCards, mistakes, completed, skills }) {
 }
 
 function PracticeSession({ mode }) {
-  const { language } = useI18n()
+  const { language, t } = useI18n()
   const progress = useProgress()
   const { mistakes, completed, dueCards, skills } = progress
   const [lesson] = useState(() => {
+    // Fresh questions made from templates (blueprint #56)
+    if (mode === 'generated') return { items: generateDrill(t, PRACTICE_SIZE).map((item) => prepare(item, item.id)), translated: true }
     let ids
     if (mode === 'mistakes') ids = mistakes
     else if (mode === 'due') ids = shuffle(dueCards)
@@ -150,7 +153,7 @@ function PracticeSession({ mode }) {
 
 export function PracticeSessionPage() {
   const { mode } = useParams()
-  const known = ['mistakes', 'review', 'due', 'today', 'weak'].includes(mode) || (mode.startsWith('fix-') && findUnit(mode.slice(4)))
+  const known = ['mistakes', 'review', 'due', 'today', 'weak', 'generated'].includes(mode) || (mode.startsWith('fix-') && findUnit(mode.slice(4)))
   if (!known) return <Navigate to="/practice" replace />
   return <PracticeSession key={mode} mode={mode} />
 }

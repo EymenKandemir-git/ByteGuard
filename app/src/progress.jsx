@@ -99,6 +99,8 @@ const EMPTY = {
   lostStreak: null, // { value, day } when a streak was just lost (it can be repaired in the shop)
   eventBadges: [], // ids of the monthly events won
   checkpointFails: {}, // failed checkpoint attempts per unit (2 fails = remediation lesson)
+  refreshers: {}, // last yearly refresher passed per track: { track1: '2027-01-10' }
+  notifications: [], // the notification centre: [{ id, kind, values, date, read }], newest first
   // Shop cosmetics for Byte
   owned: ['teal', 'none'],
   equipped: { color: 'teal', accessory: 'none' },
@@ -141,6 +143,13 @@ function refresh(state) {
   if (state.week.id !== weekKey()) next = { ...next, week: { ...EMPTY.week, id: weekKey() } }
   if (next.lostStreak && daysBetween(next.lostStreak.day, today) > REPAIR_DAYS) next = { ...next, lostStreak: null }
   return next
+}
+
+// Adds notifications (newest first, at most 40 kept).
+function pushNotes(list = [], notes) {
+  const now = new Date().toISOString()
+  const added = notes.map((note, i) => ({ ...note, id: `${now}-${i}`, date: now, read: false }))
+  return [...added, ...list].slice(0, 40)
 }
 
 // True when a lost streak can still be bought back in the shop.
@@ -236,6 +245,7 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
   const cards = { ...s.cards }
   const skills = { ...s.skills }
   for (const { id, correct, hinted } of answers) {
+    if (id.startsWith('gen/')) continue // generated questions never come back the same
     cards[id] = reviewCard(cards[id], correct ? (hinted ? 3 : 4) : 1, today)
     const unitId = id.split('/')[0]
     const skill = skills[unitId] ?? { answered: 0, correct: 0 }
@@ -300,6 +310,16 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
   // Badges that were not earned before but are now.
   const newBadges = BADGES.filter((badge) => !badge.earned(state) && badge.earned(s)).map((badge) => badge.id)
 
+  // Notification centre (blueprint #90): what just happened, kept for later.
+  const notes = [
+    ...newBadges.map((badge) => ({ kind: 'badge', values: { badge } })),
+    ...[...newQuests, ...newWeekly].map((quest) => ({ kind: 'quest', values: { quest: quest.id, goal: quest.goal, reward: quest.reward } })),
+    ...(unitChest ? [{ kind: 'chest', values: { unit: found.unit.id, gems: UNIT_CHEST_GEMS } }] : []),
+    ...wonEvents.map((event) => ({ kind: 'event', values: { event: event.id } })),
+    ...(streakExtended && [3, 7, 14, 30, 50, 100].includes(streak) ? [{ kind: 'streak', values: { n: streak } }] : []),
+  ]
+  if (notes.length) s = { ...s, notifications: pushNotes(s.notifications, notes) }
+
   return {
     state: s,
     summary: {
@@ -339,7 +359,7 @@ export function ProgressProvider({ children }) {
   const actions = {
     update: (changes) => setState((s) => ({ ...s, ...changes })), // onboarding answers, name, daily goal
     loseShield: () => setState((s) => ({ ...s, shields: Math.max(0, s.shields - 1) })),
-    addMistake: (id) => setState((s) => (s.mistakes.includes(id) ? s : { ...s, mistakes: [...s.mistakes, id] })),
+    addMistake: (id) => setState((s) => (s.mistakes.includes(id) || id.startsWith('gen/') ? s : { ...s, mistakes: [...s.mistakes, id] })),
     removeMistake: (id) => setState((s) => ({ ...s, mistakes: s.mistakes.filter((m) => m !== id) })),
     finishStep: (options) => {
       const result = applyFinish(state, options)
@@ -358,7 +378,7 @@ export function ProgressProvider({ children }) {
         setState((s) => {
           const yesterday = addDays(dayKey(), -1)
           const streak = s.lostStreak.value + s.streak
-          return { ...s, gems: s.gems - price, streak, bestStreak: Math.max(s.bestStreak, streak), lostStreak: null, lastActiveDay: s.lastActiveDay && s.lastActiveDay > yesterday ? s.lastActiveDay : yesterday }
+          return { ...s, notifications: pushNotes(s.notifications, [{ kind: 'repair', values: { n: streak } }]), gems: s.gems - price, streak, bestStreak: Math.max(s.bestStreak, streak), lostStreak: null, lastActiveDay: s.lastActiveDay && s.lastActiveDay > yesterday ? s.lastActiveDay : yesterday }
         })
         return true
       }
@@ -404,6 +424,8 @@ export function ProgressProvider({ children }) {
       setState((s) => ({ ...s, puzzles: next, week: { ...EMPTY.week, ...s.week, puzzles: (s.week.puzzles ?? 0) + 1 } }))
       return { delta, rating: ratings[topic] }
     },
+    readNotifications: () => setState((s) => ({ ...s, notifications: (s.notifications ?? []).map((note) => ({ ...note, read: true })) })),
+    clearNotifications: () => setState((s) => ({ ...s, notifications: [] })),
     recordCheckpointFail: (unitId) => setState((s) => ({ ...s, checkpointFails: { ...s.checkpointFails, [unitId]: (s.checkpointFails?.[unitId] ?? 0) + 1 } })),
     recordRush: (score) => setState((s) => ({ ...s, puzzles: { ...EMPTY.puzzles, ...s.puzzles, rushBest: Math.max(s.puzzles?.rushBest ?? 0, score) } })),
     equip: (kind, id) => setState((s) => ({ ...s, equipped: { ...s.equipped, [kind]: id } })),
