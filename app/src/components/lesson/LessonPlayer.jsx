@@ -8,11 +8,11 @@
 // - At the end, progress.finishStep() gives XP, streak, quest gems and badges.
 //
 // Keyboard: 1-9 picks an answer, Enter checks / continues.
-import { Award, Check, Clock, Flag, Flame, Gem, Infinity as InfinityIcon, Share2, Shield, X, Zap } from 'lucide-react'
+import { Award, Check, Clock, Flag, Flame, Gem, Gift, Infinity as InfinityIcon, Lightbulb, Share2, Shield, X, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
-import { MAX_SHIELDS, useProgress } from '../../progress.jsx'
+import { CHECKPOINT_PASS, MAX_SHIELDS, useProgress } from '../../progress.jsx'
 import { addReport } from '../../reports.js'
 import { useSettings } from '../../settings.jsx'
 import { play } from '../../sound.js'
@@ -131,7 +131,9 @@ function GoalRing({ value, goal }) {
 export function FinishScreen({ summary, accuracy, perfect, practice, exitTo, seconds }) {
   const { t } = useI18n()
   const { sound } = useSettings()
-  useEffect(() => play('complete', sound), [sound])
+  useEffect(() => {
+    play('complete', sound)
+  }, [sound])
   const minutes = Math.floor((seconds ?? 0) / 60)
   const time = `${minutes}:${String((seconds ?? 0) % 60).padStart(2, '0')}`
 
@@ -170,7 +172,7 @@ export function FinishScreen({ summary, accuracy, perfect, practice, exitTo, sec
 
       <GoalRing value={summary.dayXp} goal={summary.dailyGoal} />
 
-      {(summary.quests.length > 0 || summary.shieldEarned || summary.newBadges.length > 0 || summary.bonusXp > 0) && (
+      {(summary.quests.length > 0 || summary.shieldEarned || summary.newBadges.length > 0 || summary.bonusXp > 0 || summary.unitChest) && (
         <ul className="w-full space-y-2 text-left">
           {summary.bonusXp > 0 && (
             <li className="flex items-center gap-2 rounded-xl bg-brand/10 px-3 py-2 text-sm font-bold text-brand-dark dark:text-brand">
@@ -188,6 +190,12 @@ export function FinishScreen({ summary, accuracy, perfect, practice, exitTo, sec
               {t('lesson.questDone', { quest: t(`quests.${quest.id}`, { n: quest.goal }) })} ({t('rail.questReward', { n: quest.reward })})
             </li>
           ))}
+          {summary.unitChest && (
+            <li className="flex animate-bounce-in items-center gap-2 rounded-xl bg-lab/15 px-3 py-2 text-sm font-bold text-lab dark:text-violet-300">
+              <Gift className="h-5 w-5 shrink-0" aria-hidden="true" />
+              {t('lesson.unitChest', { unit: t(`learn.units.${summary.unitChest.unitId}.title`), n: summary.unitChest.gems })}
+            </li>
+          )}
           {summary.newBadges.map((id) => (
             <li key={id} className="flex animate-pop items-center gap-2 rounded-xl bg-xp/15 px-3 py-2 text-sm font-bold text-xp-dark dark:text-xp">
               <Award className="h-4 w-4 shrink-0" aria-hidden="true" /> {t('lesson.badgeUnlocked', { badge: t(`profile.badges.${id}.title`) })}
@@ -283,6 +291,9 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
   const [combo, setCombo] = useState(0)
   const [summary, setSummary] = useState(null)
   const [reporting, setReporting] = useState(false)
+  const [hintLevel, setHintLevel] = useState(0) // 0 = none, 1 = clue shown, 2 = one wrong answer removed
+  const [hintedIds, setHintedIds] = useState([])
+  const [failed, setFailed] = useState(null) // checkpoint below the pass mark: the score
   const [startedAt] = useState(() => Date.now())
   const [seconds, setSeconds] = useState(0)
 
@@ -305,7 +316,8 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
       : item?.choices
 
   function recordFirstAnswer(correct) {
-    setFirstAnswers((list) => (list.some((entry) => entry.id === item.id) ? list : [...list, { id: item.id, correct }]))
+    const hinted = hintedIds.includes(item.id)
+    setFirstAnswers((list) => (list.some((entry) => entry.id === item.id) ? list : [...list, { id: item.id, correct, hinted }]))
   }
 
   function recordWrong() {
@@ -342,12 +354,29 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
     if (item.type === 'info') setDoneCount((n) => n + 1)
     if (position + 1 >= queue.length) {
       setSeconds(Math.round((Date.now() - startedAt) / 1000))
+      // Curriculum rule: a checkpoint needs 80% of first answers right to pass.
+      const score = questionCount ? Math.round(((questionCount - wrongIds.length) / questionCount) * 100) : 100
+      if (finish.type === 'checkpoint' && score < CHECKPOINT_PASS) {
+        setFailed(score)
+        return
+      }
       setSummary(progress.finishStep({ ...finish, perfect: wrongIds.length === 0, answers: firstAnswers }))
       return
     }
     setPosition(position + 1)
     setAnswer(null)
     setFeedback(null)
+    setHintLevel(0)
+  }
+
+  // Hint ladder: first a clue (if the question has one), then remove one wrong answer.
+  const hintable = ['mc', 'fill', 'scenario'].includes(item?.type)
+  const answerList = item?.type === 'scenario' ? item.choices : choices
+  const removedChoice = hintLevel >= 2 && hintable ? answerList.findIndex((choice, i) => !choice.correct && i !== answer) : -1
+  function takeHint() {
+    setHintLevel((level) => (level === 0 && item.hint ? 1 : 2))
+    setHintedIds((ids) => (ids.includes(item.id) ? ids : [...ids, item.id]))
+    if (answer !== null && hintLevel >= 1) setAnswer(null)
   }
 
   function quit() {
@@ -388,6 +417,15 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
     return (
       <MessageScreen title={t('lesson.emptyTitle')} text={t('lesson.emptyText')} mood="thinking">
         <Link to={exitTo} className={primaryButton}>{t('lesson.back')}</Link>
+      </MessageScreen>
+    )
+  }
+  if (failed !== null) {
+    return (
+      <MessageScreen title={t('lesson.checkpointFailed')} text={t('lesson.checkpointFailedText', { score: failed, pass: CHECKPOINT_PASS })} mood="worried">
+        <button type="button" className={primaryButton} onClick={() => window.location.reload()}>{t('lesson.tryAgain')}</button>
+        <Link to="/practice" className={secondaryButton}>{t('lesson.goPracticeFirst')}</Link>
+        <Link to="/learn" className={secondaryButton}>{t('lesson.backToLearn')}</Link>
       </MessageScreen>
     )
   }
@@ -439,8 +477,8 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
               }}
             />
           )}
-          {['mc', 'fill', 'tf'].includes(item.type) && <ChoiceExercise {...exerciseProps} choices={choices} />}
-          {item.type === 'scenario' && <ScenarioExercise {...exerciseProps} />}
+          {['mc', 'fill', 'tf'].includes(item.type) && <ChoiceExercise {...exerciseProps} choices={choices} removed={removedChoice} />}
+          {item.type === 'scenario' && <ScenarioExercise {...exerciseProps} removed={removedChoice} />}
           {(item.type === 'build' || item.type === 'order') && <ArrangeExercise {...exerciseProps} />}
           {item.type === 'inspect' && <InspectExercise {...exerciseProps} />}
           {item.type === 'spot' && <SpotExercise {...exerciseProps} />}
@@ -485,6 +523,21 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
                   <Flag className="h-3 w-3" aria-hidden="true" /> {t('report.link')}
                 </button>
               </div>
+            </div>
+          )}
+
+          {!feedback && hintable && (
+            <div className="flex min-w-0 items-start gap-2">
+              <button
+                type="button"
+                onClick={takeHint}
+                disabled={hintLevel >= 2}
+                className="flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-xp/50 px-3 py-2 text-sm font-bold text-xp-dark disabled:opacity-50 dark:text-xp"
+              >
+                <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t('lesson.hint')}
+              </button>
+              {hintLevel >= 1 && item.hint && <p className="animate-pop text-sm text-slate-700 dark:text-slate-300" role="status">{item.hint}</p>}
+              {hintLevel >= 2 && <p className="animate-pop text-sm text-slate-700 dark:text-slate-300" role="status">{t('lesson.hintRemoved')}</p>}
             </div>
           )}
 

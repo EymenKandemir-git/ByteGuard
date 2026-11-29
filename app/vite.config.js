@@ -1,7 +1,22 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+
+// The security headers from public/_headers (the '/*' block), so the local
+// preview behaves like the real website.
+function securityHeaders() {
+  // The lines after "/*", up to the first empty line.
+  const lines = readFileSync('public/_headers', 'utf8').split('/*')[1].split('\n')
+  const block = lines.slice(1, lines.findIndex((line, i) => i > 0 && line.trim() === ''))
+  return Object.fromEntries(
+    block
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#'))
+      .map((line) => [line.slice(0, line.indexOf(':')), line.slice(line.indexOf(':') + 1).trim()]),
+  )
+}
 
 // Vite builds and serves the app.
 // - react(): lets Vite understand React (.jsx) files
@@ -44,5 +59,5 @@ export default defineConfig({
   ],
   // Always open on http://localhost:3001 (3000 is used by another project).
   server: { port: 3001, strictPort: true },
-  preview: { port: 3002, strictPort: true },
+  preview: { port: 3002, strictPort: true, headers: securityHeaders() },
 })

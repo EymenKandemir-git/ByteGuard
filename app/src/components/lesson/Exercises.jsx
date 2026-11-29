@@ -60,7 +60,7 @@ export function InfoCard({ item, glossary }) {
 }
 
 // choices: [{ text, correct }]; value: index of the picked choice or null.
-export function ChoiceExercise({ item, choices, value, onChange, revealed, glossary }) {
+export function ChoiceExercise({ item, choices, value, onChange, revealed, glossary, removed = -1 }) {
   const { t } = useI18n()
   const instruction = { mc: 'lesson.pickAnswer', fill: 'lesson.fillGap', tf: 'lesson.trueOrFalse' }[item.type]
 
@@ -90,14 +90,14 @@ export function ChoiceExercise({ item, choices, value, onChange, revealed, gloss
             type="button"
             role="radio"
             aria-checked={value === index}
-            disabled={revealed}
+            disabled={revealed || index === removed}
             onClick={() => onChange(index)}
             className={`btn-3d flex items-center rounded-2xl border-2 px-4 py-4 text-left font-semibold transition ${
               item.type === 'tf' ? 'justify-center text-lg' : ''
             } ${choiceClass({ isSelected: value === index, revealed, correct: choice.correct })}`}
           >
             <KeyHint n={index + 1} />
-            {choice.text}
+            <span className={index === removed ? 'line-through opacity-40' : ''}>{choice.text}</span>
           </button>
         ))}
       </div>
@@ -106,7 +106,7 @@ export function ChoiceExercise({ item, choices, value, onChange, revealed, gloss
 }
 
 // A story moment: pick what to do. Every choice has its own outcome text.
-export function ScenarioExercise({ item, value, onChange, revealed, glossary }) {
+export function ScenarioExercise({ item, value, onChange, revealed, glossary, removed = -1 }) {
   const { t } = useI18n()
   return (
     <div>
@@ -125,7 +125,7 @@ export function ScenarioExercise({ item, value, onChange, revealed, glossary }) 
             type="button"
             role="radio"
             aria-checked={value === index}
-            disabled={revealed}
+            disabled={revealed || index === removed}
             onClick={() => onChange(index)}
             className={`btn-3d flex items-center rounded-2xl border-2 px-4 py-4 text-left font-semibold transition ${choiceClass({
               isSelected: value === index,
@@ -134,7 +134,7 @@ export function ScenarioExercise({ item, value, onChange, revealed, glossary }) 
             })}`}
           >
             <KeyHint n={index + 1} />
-            {choice.text}
+            <span className={index === removed ? 'line-through opacity-40' : ''}>{choice.text}</span>
           </button>
         ))}
       </div>

@@ -25,7 +25,7 @@ import tr from './tr.json'
 
 const CONTENT = { en, tr }
 
-const CHECKPOINT_SIZE = 8
+const CHECKPOINT_SIZE = 12 // curriculum: 12-15 mixed exercises per checkpoint
 
 // Returns a shuffled copy of a list.
 export function shuffle(list) {
@@ -104,14 +104,26 @@ export function buildFromIds(language, ids) {
   return { items, translated }
 }
 
-// The ids of every question in the finished steps (for "review" practice).
-export function questionIds(completedKeys) {
+// The ids of every question in the given steps (for "review" practice).
+// types: only keep these item types (e.g. ['spot', 'inspect']).
+export function questionIds(completedKeys, types = null) {
   return completedKeys.flatMap((key) => {
     const [unitId, stepId] = key.split('/')
     return (en[unitId]?.[stepId] ?? [])
-      .map((item, index) => (isQuestion(item) ? `${key}/${index}` : null))
+      .map((item, index) => (isQuestion(item) && (!types || types.includes(item.type)) ? `${key}/${index}` : null))
       .filter(Boolean)
   })
+}
+
+// Questions for a quiz (exam / placement) from some units, without match pairs
+// (they give feedback while you tap). Returns prepared items.
+export function quizQuestions(language, unitIds, size) {
+  const keys = unitIds.flatMap((unitId) => findUnit(unitId)?.unit.steps.map((step) => stepKey(unitId, step.id)) ?? [])
+  const ids = shuffle(questionIds(keys).filter((id) => {
+    const [unitId, stepId, index] = id.split('/')
+    return en[unitId][stepId][Number(index)].type !== 'match'
+  }))
+  return buildFromIds(language, ids.slice(0, size))
 }
 
 // The teaching cards of one step (used by the Guidebook and Threat page).

@@ -4,8 +4,11 @@ import {
   BadgeCheck,
   BrickWall,
   CalendarCheck,
+  ClipboardCheck,
+  Crown,
   Database,
   Fish,
+  Flag,
   Flame,
   FlaskConical,
   Footprints,
@@ -14,6 +17,7 @@ import {
   Medal,
   Moon,
   Search,
+  ShieldCheck,
   Sparkles,
   Star,
   Trophy,
@@ -25,10 +29,11 @@ import { Card, ProgressBar } from '../components/ui.jsx'
 import { BADGES } from '../data/badges.js'
 import { TRACKS, stepKey } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
-import { getRank, useProgress } from '../progress.jsx'
+import { SCORE_WEIGHTS, securityScore } from '../insights.js'
+import { dayKey, getRank, useProgress } from '../progress.jsx'
 
 // Badge icon names (from data/badges.js) to icon components.
-const BADGE_ICONS = { Footprints, Sparkles, Gem, Flame, CalendarCheck, Medal, Fish, BrickWall, Database, FlaskConical, Moon, Star, Search }
+const BADGE_ICONS = { Footprints, Sparkles, Gem, Flame, CalendarCheck, Medal, Fish, BrickWall, Database, FlaskConical, Moon, Star, Search, Flag, Crown, ClipboardCheck }
 
 const unitSteps = (unit) => unit.steps.map((step) => stepKey(unit.id, step.id))
 
@@ -40,6 +45,65 @@ function Stat({ icon: Icon, value, label, tone }) {
         <p className="font-display text-xl font-black leading-none">{value}</p>
         <p className="mt-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">{label}</p>
       </div>
+    </div>
+  )
+}
+
+// The last 35 days as a calendar grid. A flame = XP earned that day.
+function ActivityCalendar({ history }) {
+  const { t, language } = useI18n()
+  const today = new Date()
+  const days = Array.from({ length: 35 }, (_, i) => {
+    const date = new Date(today)
+    date.setDate(today.getDate() - (34 - i))
+    return date
+  })
+  return (
+    <ol className="mt-4 grid grid-cols-7 gap-1.5">
+      {days.map((date) => {
+        const key = dayKey(date)
+        const xp = history[key] ?? 0
+        const isToday = key === dayKey(today)
+        const when = date.toLocaleDateString(language, { day: 'numeric', month: 'short' })
+        const label = `${when}: ${xp > 0 ? t('profile.xpThatDay', { n: xp }) : t('profile.noActivity')}`
+        return (
+          <li
+            key={key}
+            title={label}
+            aria-label={label}
+            className={`flex aspect-square items-center justify-center rounded-lg text-xs font-bold ${
+              xp > 0 ? 'bg-xp text-white' : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
+            } ${isToday ? 'ring-2 ring-brand ring-offset-2 ring-offset-white dark:ring-offset-card-dark' : ''}`}
+          >
+            {xp > 0 ? <Flame className="h-4 w-4" fill="currentColor" aria-hidden="true" /> : date.getDate()}
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+// XP per day for the last 7 days. One series: one colour, values on the bars, no legend.
+function WeekChart({ history }) {
+  const { t, language } = useI18n()
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date()
+    date.setDate(date.getDate() - (6 - i))
+    return { date, xp: history[dayKey(date)] ?? 0 }
+  })
+  const max = Math.max(50, ...days.map((day) => day.xp))
+  return (
+    <div className="mt-4 flex h-40 items-end gap-2" role="img" aria-label={days.map((d) => `${d.date.toLocaleDateString(language, { weekday: 'long' })} ${d.xp} XP`).join(', ')}>
+      {days.map(({ date, xp }) => (
+        <div key={dayKey(date)} className="flex h-full flex-1 flex-col items-center justify-end gap-1" title={t('profile.xpThatDay', { n: xp })}>
+          <span className="text-xs font-bold tabular-nums text-slate-600 dark:text-slate-400">{xp > 0 ? xp : ''}</span>
+          {/* The bar area: bars grow from the bottom, 100% = the best day */}
+          <div className="flex w-full flex-1 items-end justify-center">
+            <div className="w-full max-w-10 rounded-t bg-brand-dark transition-all duration-700 dark:bg-brand" style={{ height: `${(xp / max) * 100}%`, minHeight: xp > 0 ? 4 : 0 }} />
+          </div>
+          <span className="text-xs text-slate-500">{date.toLocaleDateString(language, { weekday: 'short' })}</span>
+        </div>
+      ))}
     </div>
   )
 }
@@ -69,6 +133,55 @@ function SkillChart({ skills }) {
         )
       })}
     </ul>
+  )
+}
+
+// Security Score (blueprint #64): one number out of 1000, with the four parts it
+// is made of as labelled meters (a single series, so no legend is needed).
+function ScoreCard({ progress }) {
+  const { t } = useI18n()
+  const { score, level, parts, activeDays } = securityScore(progress)
+  const details = {
+    knowledge: t('profile.score.knowledgeText', { n: Math.round(parts.knowledge * 100) }),
+    accuracy: t('profile.score.accuracyText'),
+    consistency: t('profile.score.consistencyText', { n: activeDays }),
+    handsOn: t('profile.score.handsOnText'),
+  }
+  return (
+    <Card className="p-5">
+      <div className="flex flex-wrap items-center gap-5">
+        <div className="text-center">
+          <p className="font-display text-5xl font-black tabular-nums text-brand-dark dark:text-brand">{score}</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t('profile.score.outOf')}</p>
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="flex items-center gap-2 font-display text-lg font-black">
+            <ShieldCheck className="h-5 w-5 text-brand" aria-hidden="true" /> {t('profile.score.title')}
+          </h2>
+          <p className="mt-0.5 inline-block rounded-full bg-brand/15 px-2.5 py-0.5 text-sm font-bold text-brand-dark dark:text-brand">{t(`profile.score.levels.${level}`)}</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t('profile.score.text')}</p>
+        </div>
+      </div>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        {Object.entries(SCORE_WEIGHTS).map(([id, weight]) => {
+          const percent = Math.round(parts[id] * 100)
+          return (
+            <li key={id} title={details[id]}>
+              <div className="mb-1 flex justify-between gap-2 text-sm">
+                <span className="font-semibold">
+                  {t(`profile.score.parts.${id}`)} <span className="text-xs text-slate-500">({Math.round(weight * 100)}%)</span>
+                </span>
+                <span className="tabular-nums text-slate-600 dark:text-slate-400">{percent}%</span>
+              </div>
+              <div className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">
+                <div className="h-full rounded-full bg-brand-dark transition-all duration-700 dark:bg-brand" style={{ width: `${percent}%` }} />
+              </div>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{details[id]}</p>
+            </li>
+          )
+        })}
+      </ul>
+    </Card>
   )
 }
 
@@ -102,6 +215,19 @@ export default function ProfilePage() {
           <Stat icon={Sparkles} value={progress.perfectCount} label={t('profile.perfectLessons')} tone="border-lab/30 bg-lab/10 text-lab dark:text-violet-300" />
         </div>
       </Card>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Card className="p-5">
+          <h2 className="font-display text-lg font-black">{t('profile.calendarTitle')}</h2>
+          <ActivityCalendar history={progress.history} />
+        </Card>
+        <Card className="p-5">
+          <h2 className="font-display text-lg font-black">{t('profile.weekTitle')}</h2>
+          <WeekChart history={progress.history} />
+        </Card>
+      </div>
+
+      <ScoreCard progress={progress} />
 
       <Card className="p-5">
         <h2 className="font-display text-lg font-black">{t('profile.skillsTitle')}</h2>

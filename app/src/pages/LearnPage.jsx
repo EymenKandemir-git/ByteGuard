@@ -1,11 +1,12 @@
 // The home page: a track picker, then for each unit a banner and the winding
 // path of lesson "nodes". Tapping a node opens a small card with a Start button.
-import { BookOpen, Check, FastForward, FlaskConical, Lock, ShieldCheck, Star, Trophy } from 'lucide-react'
+import { BookOpen, CalendarCheck, Check, FastForward, FlaskConical, Lock, ShieldCheck, Sparkles, Star, TrendingDown, Trophy, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
 import { STEP_XP, TRACKS, trackStats, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
+import { nextStep, weakestUnit } from '../insights.js'
 import { REPLAY_XP, useProgress } from '../progress.jsx'
 
 const TRACK_STORAGE_KEY = 'track'
@@ -229,6 +230,85 @@ function UnitSection({ unit }) {
   )
 }
 
+// ---------- Today's plan (blueprint #9 daily session + #60 next-best lesson) ----------
+function PlanRow({ icon: Icon, done, title, text, to, action }) {
+  return (
+    <li className="flex items-center gap-3 py-2.5">
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${done ? 'bg-success text-white' : 'bg-brand/15 text-brand-dark dark:text-brand'}`}>
+        {done ? <Check className="h-5 w-5" aria-hidden="true" /> : <Icon className="h-5 w-5" aria-hidden="true" />}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={`block font-bold ${done ? 'text-slate-500 line-through dark:text-slate-400' : ''}`}>{title}</span>
+        {text && <span className="block truncate text-xs text-slate-600 dark:text-slate-400">{text}</span>}
+      </span>
+      {to && !done && (
+        <Link to={to} className="shrink-0 rounded-xl bg-brand px-3 py-1.5 text-xs font-black uppercase tracking-wider text-white hover:bg-brand-dark">
+          {action}
+        </Link>
+      )}
+    </li>
+  )
+}
+
+function TodayPlan({ trackId }) {
+  const { t } = useI18n()
+  const progress = useProgress()
+  const next = nextStep(progress.completed, trackId)
+  const weak = weakestUnit(progress.skills)
+  const started = progress.completed.length > 0
+  const goalDone = progress.day.xp >= progress.dailyGoal
+
+  return (
+    <section className="rounded-3xl border-2 border-brand/30 bg-white p-5 dark:bg-card-dark" aria-labelledby="today-title">
+      <h2 id="today-title" className="flex items-center gap-2 font-display text-lg font-black">
+        <CalendarCheck className="h-5 w-5 text-brand" aria-hidden="true" /> {t('today.title')}
+      </h2>
+      <ul className="mt-1 divide-y divide-slate-200 dark:divide-slate-700">
+        {started && (
+          <PlanRow
+            icon={Sparkles}
+            done={Boolean(progress.day.session)}
+            title={t('today.session')}
+            text={t('today.sessionText', { n: progress.dueReviews })}
+            to="/practice/session/today"
+            action={t('today.start')}
+          />
+        )}
+        {next ? (
+          <PlanRow
+            icon={Star}
+            title={t('today.next', { lesson: t(`learn.units.${next.unit.id}.lessons.${next.step.id}`) })}
+            text={t(`learn.units.${next.unit.id}.title`)}
+            to={`/lesson/${next.unit.id}/${next.step.id}`}
+            action={t('today.go')}
+          />
+        ) : (
+          <PlanRow icon={Trophy} done title={t('today.trackDone')} />
+        )}
+        {weak ? (
+          <PlanRow
+            icon={TrendingDown}
+            title={t('today.weak', { unit: t(`learn.units.${weak.unit.id}.title`) })}
+            text={t('today.weakText', { n: weak.percent })}
+            to="/practice/session/weak"
+            action={t('today.practise')}
+          />
+        ) : (
+          <PlanRow icon={Zap} done={goalDone} title={t('today.goal', { xp: progress.day.xp, goal: progress.dailyGoal })} />
+        )}
+      </ul>
+      {!started && !progress.placementDone && (
+        <p className="mt-3 rounded-xl bg-slate-100 px-3 py-2 text-sm dark:bg-midnight">
+          {t('today.placement')}{' '}
+          <Link to={`/placement/${trackId}`} className="font-bold text-brand-dark underline dark:text-brand">
+            {t('today.placementLink')}
+          </Link>
+        </p>
+      )}
+    </section>
+  )
+}
+
 export default function LearnPage() {
   const { t } = useI18n()
   // Remember the chosen track between visits.
@@ -255,6 +335,7 @@ export default function LearnPage() {
           </Link>
         </p>
       )}
+      <TodayPlan trackId={trackId} />
       <TrackCard track={track} selectedId={trackId} onSelect={selectTrack} />
       {track.units.map((unit) => (
         <UnitSection key={unit.id} unit={unit} />

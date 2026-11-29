@@ -73,10 +73,10 @@ export default function OnboardingPage() {
     progress.update({ onboarded: true, goal, experience, dailyGoal, pledged: true })
     settings.update({ sound })
     localStorage.setItem('track', chosen.track)
-    // Blueprint: start the first lesson straight away. Experienced learners go
-    // to the path, where they can "test out" of units they already know.
+    // Blueprint: start the first lesson straight away. Learners with some
+    // experience are offered the placement test, so they skip what they know.
     const firstUnit = TRACKS.find((track) => track.id === chosen.track).units[0]
-    navigate(experience === 'experienced' ? '/learn' : `/lesson/${firstUnit.id}/${firstUnit.steps[0].id}`)
+    navigate(experience === 'new' ? `/lesson/${firstUnit.id}/${firstUnit.steps[0].id}` : `/placement/${chosen.track}`)
   }
 
   function next() {

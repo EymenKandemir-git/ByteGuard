@@ -1,6 +1,9 @@
 // Badges (achievements). Each has a test that says whether it is earned,
 // given the learner's progress. Text: profile.badges.<id>.title / .text
+import { CTF_IDS } from './extras.js'
 import { TRACKS, allSteps, stepKey } from './units.js'
+
+const CTF_COUNT = CTF_IDS.length
 
 const unitDone = (p, unitId) => {
   const unit = TRACKS.flatMap((track) => track.units).find((item) => item.id === unitId)
@@ -22,4 +25,8 @@ export const BADGES = [
   { id: 'nightOwl', icon: 'Moon', earned: (p) => Boolean(p.nightOwl) },
   { id: 'scout', icon: 'Star', earned: (p) => p.xp >= 500 },
   { id: 'analyst', icon: 'Search', earned: (p) => p.xp >= 2000 },
+  // Blueprint badge name: "First Blood" = first CTF flag
+  { id: 'firstBlood', icon: 'Flag', earned: (p) => (p.extras ?? []).some((id) => id.startsWith('ctf/')) },
+  { id: 'ctfChampion', icon: 'Crown', earned: (p) => (p.extras ?? []).filter((id) => id.startsWith('ctf/')).length >= CTF_COUNT },
+  { id: 'examReady', icon: 'ClipboardCheck', earned: (p) => (p.bestExam ?? 0) >= 80 },
 ]

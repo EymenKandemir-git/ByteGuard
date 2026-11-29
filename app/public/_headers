@@ -1,0 +1,22 @@
+# Security headers, sent with every page by the web host (Netlify reads this file).
+# The local preview (npm run preview) uses the same file, so they can be tested.
+#
+# Content-Security-Policy: the browser only runs scripts and loads files from
+#   our own site. 'sha256-...' allows the one small script inside index.html
+#   (the dark-mode script). If that script is changed, its hash must be updated:
+#   the browser console will say which hash it expected.
+# X-Frame-Options / frame-ancestors: other sites can't show ByteGuard in a frame
+#   (stops "clickjacking").
+# Referrer-Policy: other sites don't see which page you came from.
+# Permissions-Policy: the app never uses the camera, microphone or location.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-U23/daG/XKe4eWqCWZOthN+sOSMANGoaddOiUCbA0zI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000
+
+# The service worker must always be checked for updates.
+/sw.js
+  Cache-Control: no-cache

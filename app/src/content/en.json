@@ -2049,6 +2049,1694 @@
       }
     ]
   },
+  "homenet": {
+    "router": [
+      {
+        "type": "info",
+        "title": "Your router is the front door",
+        "text": "Your Wi-Fi router connects every device at home to the internet. If an attacker controls it, they can watch or redirect your traffic."
+      },
+      {
+        "type": "info",
+        "title": "Three quick fixes",
+        "text": "Change the router's default admin password, use WPA3 (or WPA2) with a strong Wi-Fi password, and turn on automatic firmware updates."
+      },
+      {
+        "type": "mc",
+        "question": "Why change the router's default admin password?",
+        "options": [
+          "Default passwords are published online for every model",
+          "It makes the Wi-Fi faster",
+          "The law requires it every week"
+        ],
+        "answer": 0,
+        "explain": "Lists of default router passwords are easy to find online.",
+        "hint": "Who else knows \"admin / admin\"?"
+      },
+      {
+        "type": "tf",
+        "statement": "WPA3 is a newer and stronger kind of Wi-Fi security than WPA2.",
+        "answer": true,
+        "explain": "Use WPA3 if your router and devices support it, otherwise WPA2."
+      },
+      {
+        "type": "fill",
+        "sentence": "The software inside a router is called ___, and it needs updates too.",
+        "options": [
+          "firmware",
+          "malware",
+          "hardware"
+        ],
+        "answer": 0,
+        "explain": "Firmware updates fix security holes in the router itself."
+      },
+      {
+        "type": "scenario",
+        "story": "Your Wi-Fi password is printed on a sticker under the router, which sits on the windowsill facing the street.",
+        "question": "What is the best improvement?",
+        "choices": [
+          {
+            "text": "Set a new strong Wi-Fi password and keep the router out of sight",
+            "correct": true,
+            "outcome": "Now passers-by cannot read or photograph your key."
+          },
+          {
+            "text": "Rename the network to something funny",
+            "correct": false,
+            "outcome": "A name does not stop anyone. The password is what matters."
+          },
+          {
+            "text": "Switch the router off every night",
+            "correct": false,
+            "outcome": "That does not fix the weak, visible password."
+          }
+        ]
+      }
+    ],
+    "vpn": [
+      {
+        "type": "info",
+        "title": "A VPN in plain language",
+        "text": "A VPN builds an encrypted tunnel from your device to a VPN server. People on the same Wi-Fi can't read your traffic, and websites see the VPN server's address instead of yours."
+      },
+      {
+        "type": "info",
+        "title": "What a VPN does not do",
+        "text": "A VPN does not stop phishing, malware or tracking by the sites you log in to. And the VPN company can see your traffic instead, so you must trust it."
+      },
+      {
+        "type": "mc",
+        "question": "When is a VPN most useful?",
+        "options": [
+          "On public Wi-Fi you don't trust",
+          "When opening a phishing email",
+          "To make a weak password strong"
+        ],
+        "answer": 0,
+        "explain": "It protects your traffic on networks shared with strangers."
+      },
+      {
+        "type": "tf",
+        "statement": "A VPN protects you from downloading malware.",
+        "answer": false,
+        "explain": "A VPN only protects the connection. A harmful file is still harmful."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "VPN",
+            "An encrypted tunnel to a server"
+          ],
+          [
+            "Public Wi-Fi",
+            "A network shared with strangers"
+          ],
+          [
+            "VPN provider",
+            "Can see your traffic instead"
+          ],
+          [
+            "HTTPS",
+            "Encrypts traffic to one website"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which VPN should you avoid?",
+        "options": [
+          "A \"free unlimited\" VPN from an unknown company",
+          "A well-known VPN with a clear privacy policy",
+          "Your school or work VPN"
+        ],
+        "answer": 0,
+        "explain": "If you are not paying, your data may be the product."
+      }
+    ],
+    "smarthome": [
+      {
+        "type": "info",
+        "title": "Smart devices are computers too",
+        "text": "Cameras, speakers, TVs, doorbells and baby monitors are connected computers. Many come with weak default passwords and rarely get updates."
+      },
+      {
+        "type": "info",
+        "title": "Keep them in check",
+        "text": "Change default passwords, install updates, turn off features you don't use, and put them on a guest network so a hacked gadget can't reach your laptop."
+      },
+      {
+        "type": "mc",
+        "question": "Why put smart devices on a separate guest network?",
+        "options": [
+          "So a hacked device can't reach your other computers",
+          "To make them cheaper",
+          "Because guest networks need no password"
+        ],
+        "answer": 0,
+        "explain": "Keeping them apart limits the damage if one is hacked."
+      },
+      {
+        "type": "tf",
+        "statement": "A smart camera with the default password \"admin\" can be found and watched by strangers online.",
+        "answer": true,
+        "explain": "There are websites that list exposed cameras with default passwords."
+      },
+      {
+        "type": "fill",
+        "sentence": "Keeping smart devices on their own network is called network ___.",
+        "options": [
+          "segmentation",
+          "encryption",
+          "streaming"
+        ],
+        "answer": 0,
+        "explain": "Segmentation means splitting a network into separate parts."
+      },
+      {
+        "type": "mc",
+        "question": "Which smart device setup is the riskiest?",
+        "options": [
+          "Remote viewing on, with the default password",
+          "Automatic updates on",
+          "A long unique password"
+        ],
+        "answer": 0,
+        "explain": "Remote access plus a default password is an open door."
+      }
+    ],
+    "sharing": [
+      {
+        "type": "info",
+        "title": "Sharing settings",
+        "text": "Phones and laptops can share files with nearby devices (Bluetooth, AirDrop, Nearby Share, file sharing). Left open to \"Everyone\", strangers can send you files or see your device."
+      },
+      {
+        "type": "info",
+        "title": "Safe defaults",
+        "text": "Set sharing to \"Contacts only\" or off, turn Bluetooth off when you don't need it, and turn off file sharing on public networks."
+      },
+      {
+        "type": "mc",
+        "question": "You're on a train. What should nearby sharing be set to?",
+        "options": [
+          "Contacts only, or off",
+          "Everyone, for 24 hours",
+          "It does not matter"
+        ],
+        "answer": 0,
+        "explain": "On \"Everyone\", any passenger can send you files."
+      },
+      {
+        "type": "tf",
+        "statement": "Accepting a file from a stranger on a train is a safe way to get free music.",
+        "answer": false,
+        "explain": "Unexpected files from strangers can be harmful or upsetting."
+      },
+      {
+        "type": "scenario",
+        "story": "At a café, your laptop asks: \"Do you want to allow other devices on this network to find this PC?\"",
+        "question": "What do you choose?",
+        "choices": [
+          {
+            "text": "No: treat it as a public network",
+            "correct": true,
+            "outcome": "Your laptop hides itself and turns off file sharing here."
+          },
+          {
+            "text": "Yes: it's a nice café",
+            "correct": false,
+            "outcome": "Everyone on the café Wi-Fi could now see and try to reach your shared folders."
+          },
+          {
+            "text": "Yes, but only for today",
+            "correct": false,
+            "outcome": "Even for one day, strangers on the network can see your device."
+          }
+        ]
+      },
+      {
+        "type": "fill",
+        "sentence": "Turn ___ off when you are not using it.",
+        "options": [
+          "Bluetooth",
+          "the screen lock",
+          "updates"
+        ],
+        "answer": 0,
+        "explain": "Bluetooth left on lets nearby devices find you."
+      }
+    ]
+  },
+  "money": {
+    "shopping": [
+      {
+        "type": "info",
+        "title": "Fake shops",
+        "text": "Scam web shops copy real brands, offer huge discounts and take your money without sending anything. Many exist only for a few weeks."
+      },
+      {
+        "type": "info",
+        "title": "Check before you buy",
+        "text": "Search the shop name with \"reviews\" or \"scam\", check contact details and the returns policy, and pay by card or a trusted payment service. Never by bank transfer or gift card."
+      },
+      {
+        "type": "mc",
+        "question": "A shop sells brand-new phones at 80% off and only accepts bank transfer. What is it most likely?",
+        "options": [
+          "A scam shop",
+          "A great deal",
+          "A bank"
+        ],
+        "answer": 0,
+        "explain": "Too good to be true, plus a payment you cannot undo.",
+        "hint": "There are two red flags: the price and the payment method."
+      },
+      {
+        "type": "tf",
+        "statement": "A padlock in the address bar proves that a web shop is honest.",
+        "answer": false,
+        "explain": "The padlock only means the connection is encrypted. Scam shops have padlocks too."
+      },
+      {
+        "type": "mc",
+        "question": "Which payment method protects you best if a shop never delivers?",
+        "options": [
+          "A credit card or a trusted payment service",
+          "A bank transfer",
+          "Gift cards"
+        ],
+        "answer": 0,
+        "explain": "Card payments can usually be disputed and refunded."
+      },
+      {
+        "type": "inspect",
+        "prompt": "Tap everything suspicious in this advert email.",
+        "parts": [
+          {
+            "field": "from",
+            "text": "DealsOutlet <offers@mega-deals-outlet.shop>",
+            "bad": true,
+            "why": "An unknown shop on an unusual domain. Check reviews first."
+          },
+          {
+            "field": "subject",
+            "text": "LAST DAY! Brand-new phones 80% off",
+            "bad": true,
+            "why": "A huge discount plus a deadline: classic pressure."
+          },
+          {
+            "field": "body",
+            "text": "Only 3 left. Payment by bank transfer only.",
+            "bad": true,
+            "why": "Scarcity, and a payment method you cannot get back."
+          },
+          {
+            "field": "body",
+            "text": "Free shipping on all orders."
+          },
+          {
+            "field": "link",
+            "text": "Shop now: https://mega-deals-outlet.shop/phones"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "type": "info",
+        "title": "Your card details are a key",
+        "text": "Your card number, expiry date and the 3-digit security code (CVV) are enough to shop online. Your PIN is for cash machines and shop terminals: never for websites or phone calls."
+      },
+      {
+        "type": "info",
+        "title": "Extra protection",
+        "text": "Turn on payment notifications, use your bank app to freeze a lost card instantly, and approve online payments in the app only when you started the payment yourself."
+      },
+      {
+        "type": "mc",
+        "question": "Someone calls from \"your bank\" and asks for your PIN to cancel a payment. What do you do?",
+        "options": [
+          "Hang up: banks never ask for your PIN",
+          "Give the PIN quickly",
+          "Give only half of the PIN"
+        ],
+        "answer": 0,
+        "explain": "Nobody, not even your bank, needs your PIN."
+      },
+      {
+        "type": "tf",
+        "statement": "You should approve a payment in your bank app even if you did not start it, to see what it is.",
+        "answer": false,
+        "explain": "Approving sends the money. Never approve something you did not start."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "PIN",
+            "For cash machines and shop terminals"
+          ],
+          [
+            "CVV",
+            "The 3-digit code on the back"
+          ],
+          [
+            "Card freeze",
+            "Blocks a lost card instantly"
+          ],
+          [
+            "Payment alert",
+            "Tells you about every payment"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "Your bank app pops up: \"Approve payment of €349.00 to TechStore?\" You are watching TV and did not buy anything.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Decline it and call your bank on the number on your card",
+            "correct": true,
+            "outcome": "Someone has your card details. The bank can block the card and send a new one."
+          },
+          {
+            "text": "Approve it, maybe it's a subscription",
+            "correct": false,
+            "outcome": "Approving sends €349 to a criminal."
+          },
+          {
+            "text": "Ignore it and keep watching",
+            "correct": false,
+            "outcome": "Declining is better, and your bank needs to know your details leaked."
+          }
+        ]
+      }
+    ],
+    "breach": [
+      {
+        "type": "info",
+        "title": "When a company is breached",
+        "text": "A data breach means a company lost customer data: emails, passwords, addresses, sometimes card numbers. You may get an email from the company or see it in the news."
+      },
+      {
+        "type": "info",
+        "title": "Your breach checklist",
+        "text": "Change the password there (and anywhere you reused it), turn on MFA, watch your bank statements, and expect phishing that uses your leaked details."
+      },
+      {
+        "type": "order",
+        "prompt": "A shop you use was breached. Put these steps in a sensible order.",
+        "items": [
+          "Change the password for that shop",
+          "Change it anywhere you reused it",
+          "Turn on MFA",
+          "Watch for phishing and odd payments"
+        ],
+        "explain": "Close the open doors first, then add a lock, then keep watch."
+      },
+      {
+        "type": "tf",
+        "statement": "After a breach, criminals may send phishing emails that mention real details about you.",
+        "answer": true,
+        "explain": "Leaked details make their messages more convincing."
+      },
+      {
+        "type": "mc",
+        "question": "Which leaked detail is the most urgent to act on?",
+        "options": [
+          "Your password, if you reused it",
+          "Your favourite colour",
+          "The date you joined the shop"
+        ],
+        "answer": 0,
+        "explain": "A reused password opens your other accounts."
+      },
+      {
+        "type": "mc",
+        "question": "A breach email says \"Click here to reset your password.\" What is safest?",
+        "options": [
+          "Go to the site yourself and reset it there",
+          "Click the link in the email",
+          "Reply with your new password"
+        ],
+        "answer": 0,
+        "explain": "Scammers copy breach emails. Going to the site yourself avoids fake links."
+      }
+    ],
+    "identity": [
+      {
+        "type": "info",
+        "title": "Identity theft",
+        "text": "Identity theft is when someone uses your personal details (name, birth date, ID number) to open accounts, borrow money or commit fraud in your name."
+      },
+      {
+        "type": "info",
+        "title": "Warning signs and recovery",
+        "text": "Watch for letters about loans you didn't take or accounts you don't know. Report it to the police and the companies involved, and ask for a credit freeze where available."
+      },
+      {
+        "type": "mc",
+        "question": "Which of these should you be most careful about sharing?",
+        "options": [
+          "A photo of your ID card or passport",
+          "Your favourite film",
+          "Your shoe size"
+        ],
+        "answer": 0,
+        "explain": "An ID copy is exactly what criminals need to pretend to be you."
+      },
+      {
+        "type": "tf",
+        "statement": "A credit freeze stops anyone from opening new credit in your name.",
+        "answer": true,
+        "explain": "Lenders cannot check your file while it is frozen, so they refuse new credit."
+      },
+      {
+        "type": "mc",
+        "question": "You get a letter about a loan you never took out. What do you do first?",
+        "options": [
+          "Contact the lender and report it as fraud",
+          "Pay it so it goes away",
+          "Ignore it"
+        ],
+        "answer": 0,
+        "explain": "Acting fast limits the damage and starts the investigation."
+      },
+      {
+        "type": "scenario",
+        "story": "A \"rental agent\" asks for a photo of your passport and a selfie holding it before you can view a flat.",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Refuse, and show your ID in person without handing over copies",
+            "correct": true,
+            "outcome": "A passport photo plus a selfie is all a criminal needs to open accounts in your name."
+          },
+          {
+            "text": "Send it, everyone asks for this",
+            "correct": false,
+            "outcome": "That copy can be used for bank accounts or loans in your name."
+          },
+          {
+            "text": "Send it but blur your face",
+            "correct": false,
+            "outcome": "Your name, number and birth date are still enough for fraud."
+          }
+        ]
+      }
+    ]
+  },
+  "family": {
+    "privacy": [
+      {
+        "type": "info",
+        "title": "Privacy settings",
+        "text": "Social apps often start with your profile public. Check who can see your posts, who can find you by phone number, and who can tag you."
+      },
+      {
+        "type": "info",
+        "title": "Do a privacy check-up",
+        "text": "Set your account to private, limit who can message you, turn off location in posts, and remove apps you no longer use from your account."
+      },
+      {
+        "type": "mc",
+        "question": "Who should be able to see a 13-year-old's posts?",
+        "options": [
+          "Only friends they know in real life",
+          "Everyone on the internet",
+          "Anyone with lots of followers"
+        ],
+        "answer": 0,
+        "explain": "A private account keeps strangers out."
+      },
+      {
+        "type": "tf",
+        "statement": "With a private account, strangers can't see your posts.",
+        "answer": true,
+        "explain": "Only followers you approve can see them."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each setting with what it does",
+        "pairs": [
+          [
+            "Private account",
+            "Only approved followers see posts"
+          ],
+          [
+            "Location tags",
+            "Show where a photo was taken"
+          ],
+          [
+            "Connected apps",
+            "Other apps that can read your account"
+          ],
+          [
+            "Tag approval",
+            "You decide before tags appear"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "A quiz app wants to \"access your profile and friends list\" to find your celebrity look-alike. What do you do?",
+        "options": [
+          "Skip it: it collects data about you and your friends",
+          "Allow it, quizzes are harmless",
+          "Allow it and share it with friends"
+        ],
+        "answer": 0,
+        "explain": "Fun quizzes are a popular way to harvest personal data."
+      }
+    ],
+    "oversharing": [
+      {
+        "type": "info",
+        "title": "What not to post",
+        "text": "Your full birth date, home address, school, live location, boarding passes and photos of keys or ID help criminals guess passwords, steal identities or find you."
+      },
+      {
+        "type": "info",
+        "title": "Think before you post",
+        "text": "Ask: could a stranger use this to find me, pretend to be me, or guess my security answers? Post holiday photos after you are home."
+      },
+      {
+        "type": "inspect",
+        "prompt": "Tap every detail in this post that shares too much.",
+        "parts": [
+          {
+            "field": "from",
+            "text": "@lina_2011",
+            "bad": true,
+            "why": "A birth year in the username helps guess her age and passwords."
+          },
+          {
+            "field": "body",
+            "text": "Finally 13!! Party at our house tonight, 14 Elm Street!",
+            "bad": true,
+            "why": "A home address, shared with everyone."
+          },
+          {
+            "field": "body",
+            "text": "Thanks Mum for the cake!"
+          },
+          {
+            "field": "body",
+            "text": "Off to Spain for 2 weeks tomorrow, the house will be so quiet!",
+            "bad": true,
+            "why": "Tells everyone the house will be empty."
+          },
+          {
+            "field": "attachment",
+            "text": "boarding-pass.jpg",
+            "bad": true,
+            "why": "The barcode holds the booking code: enough to change or cancel the flight."
+          }
+        ]
+      },
+      {
+        "type": "tf",
+        "statement": "It is safer to post holiday photos after you are back home.",
+        "answer": true,
+        "explain": "Then nobody knows the house is empty while you are away."
+      },
+      {
+        "type": "mc",
+        "question": "Which security-question answer is easiest to find on social media?",
+        "options": [
+          "Your pet's name",
+          "A random word you made up",
+          "A long passphrase"
+        ],
+        "answer": 0,
+        "explain": "Pets star in many photos. Use made-up answers, saved in a password manager."
+      },
+      {
+        "type": "fill",
+        "sentence": "Photos can contain hidden ___ data, such as where they were taken.",
+        "options": [
+          "location",
+          "battery",
+          "colour"
+        ],
+        "answer": 0,
+        "explain": "Many phones save GPS location inside photos."
+      }
+    ],
+    "seniors": [
+      {
+        "type": "info",
+        "title": "Scams aimed at older relatives",
+        "text": "Common ones are the \"grandchild in trouble\" message asking for money, fake tech-support pop-ups, and romance scams."
+      },
+      {
+        "type": "info",
+        "title": "Help them stay safe",
+        "text": "Agree a family code word for emergencies, tell them it's always OK to hang up and call back, and set up their devices with updates and a password manager."
+      },
+      {
+        "type": "scenario",
+        "story": "Your grandma gets a message from an unknown number: \"Hi Gran, it's me, I broke my phone. This is my new number. Can you pay a bill for me today? I'll pay you back.\"",
+        "question": "What should she do?",
+        "choices": [
+          {
+            "text": "Call you on your old number to check",
+            "correct": true,
+            "outcome": "You pick up and say you never sent it. Scam stopped."
+          },
+          {
+            "text": "Pay quickly, family comes first",
+            "correct": false,
+            "outcome": "The money goes to a criminal and is almost never recovered."
+          },
+          {
+            "text": "Ask the sender for a selfie as proof",
+            "correct": false,
+            "outcome": "Scammers can send stolen or AI-made photos. Calling the known number is safer."
+          }
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "What is a family code word for?",
+        "options": [
+          "Checking that an \"emergency\" call really is family",
+          "Unlocking the Wi-Fi",
+          "Logging in to bank accounts"
+        ],
+        "answer": 0,
+        "explain": "A scammer will not know the code word."
+      },
+      {
+        "type": "tf",
+        "statement": "A pop-up saying \"Your computer is infected, call this number now\" is almost always a scam.",
+        "answer": true,
+        "explain": "Real security software does not ask you to phone a number."
+      },
+      {
+        "type": "mc",
+        "question": "A \"technician\" phones Grandpa offering to fix his computer remotely. What is the advice?",
+        "options": [
+          "Hang up: tech companies don't cold-call",
+          "Let them in, they sound professional",
+          "Pay them only after the fix"
+        ],
+        "answer": 0,
+        "explain": "Remote access lets the scammer take control of the computer."
+      }
+    ],
+    "kids": [
+      {
+        "type": "info",
+        "title": "Talking with kids",
+        "text": "Children learn best from calm, regular conversations, not scary warnings. Agree on rules together: which apps and games, and who to tell when something feels wrong."
+      },
+      {
+        "type": "info",
+        "title": "Tools that help",
+        "text": "Use parental controls for age ratings and screen time, keep young children's devices in family rooms, and make sure kids know they won't get in trouble for telling you."
+      },
+      {
+        "type": "mc",
+        "question": "Your child says a stranger in a game asked for photos. What is the best first reaction?",
+        "options": [
+          "Stay calm, thank them for telling you, then block and report",
+          "Shout and take the game away",
+          "Ignore it, it happens to everyone"
+        ],
+        "answer": 0,
+        "explain": "If children fear punishment, they stop telling you."
+      },
+      {
+        "type": "tf",
+        "statement": "Children should know they won't be punished for telling you about something scary online.",
+        "answer": true,
+        "explain": "That keeps them talking to you when it matters."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "Parental controls",
+            "Limit apps by age and screen time"
+          ],
+          [
+            "Block",
+            "Stop someone contacting you"
+          ],
+          [
+            "Report",
+            "Tell the platform about bad behaviour"
+          ],
+          [
+            "Cyberbullying",
+            "Bullying through messages or posts"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "Your 10-year-old wants a new game that asks for a credit card \"just for verification\".",
+        "question": "What do you do?",
+        "choices": [
+          {
+            "text": "Look at it together and say no to the card",
+            "correct": true,
+            "outcome": "Games that want a card \"for verification\" often charge it. Checking together teaches why."
+          },
+          {
+            "text": "Type in the card, it says it is free",
+            "correct": false,
+            "outcome": "\"Free\" apps asking for a card often start a paid subscription."
+          },
+          {
+            "text": "Let them use your card without checking",
+            "correct": false,
+            "outcome": "Unchecked purchases can be large and hard to refund."
+          }
+        ]
+      }
+    ]
+  },
+  "linux": {
+    "whylinux": [
+      {
+        "type": "info",
+        "title": "Linux runs the internet",
+        "text": "Most web servers, cloud machines and security tools run Linux. Defenders use it every day, often through a text window called the terminal (or shell)."
+      },
+      {
+        "type": "info",
+        "title": "The terminal",
+        "text": "In the terminal you type a command and press Enter: ls lists files, cd changes folder, cat shows a file. It looks old-school, but it is fast and precise."
+      },
+      {
+        "type": "mc",
+        "question": "Why do security defenders learn Linux?",
+        "options": [
+          "Most servers and security tools run on it",
+          "It has no security problems at all",
+          "It is the only system with a mouse"
+        ],
+        "answer": 0,
+        "explain": "You cannot defend what you cannot use."
+      },
+      {
+        "type": "tf",
+        "statement": "The terminal is where you type commands instead of clicking.",
+        "answer": true,
+        "explain": "Every command is a line of text."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each command with what it does",
+        "pairs": [
+          [
+            "ls",
+            "List files"
+          ],
+          [
+            "cd",
+            "Change folder"
+          ],
+          [
+            "cat",
+            "Show what is in a file"
+          ],
+          [
+            "pwd",
+            "Show which folder you are in"
+          ]
+        ]
+      },
+      {
+        "type": "fill",
+        "sentence": "The program that reads your typed commands is called the ___.",
+        "options": [
+          "shell",
+          "browser",
+          "router"
+        ],
+        "answer": 0,
+        "explain": "Bash is the most common shell on Linux."
+      }
+    ],
+    "files": [
+      {
+        "type": "info",
+        "title": "Folders start at /",
+        "text": "Linux has one big tree of folders starting at / (the root). Your home folder is usually /home/yourname. A path like /var/log/auth.log says exactly where a file is."
+      },
+      {
+        "type": "info",
+        "title": "Moving around",
+        "text": "pwd shows where you are, ls lists what is here, cd /srv/shared goes into that folder, and cd .. goes up one level."
+      },
+      {
+        "type": "build",
+        "prompt": "Build the command that goes into the folder /srv/shared.",
+        "tokens": [
+          "cd",
+          "/srv/shared"
+        ],
+        "distractors": [
+          "ls",
+          "cat"
+        ],
+        "explain": "cd + the path of the folder."
+      },
+      {
+        "type": "mc",
+        "question": "You are in /home/sam. Where does cd .. take you?",
+        "options": [
+          "/home",
+          "/",
+          "/srv"
+        ],
+        "answer": 0,
+        "explain": "Two dots mean \"one level up\".",
+        "hint": "Remove the last part of the path."
+      },
+      {
+        "type": "tf",
+        "statement": "The folder / is the top of the whole Linux folder tree.",
+        "answer": true,
+        "explain": "Everything else lives somewhere below /."
+      },
+      {
+        "type": "mc",
+        "question": "What does ls -l show that plain ls does not?",
+        "options": [
+          "Details such as permissions, owner and size",
+          "Only hidden files",
+          "A list of websites"
+        ],
+        "answer": 0,
+        "explain": "The -l means \"long\" listing."
+      }
+    ],
+    "permissions": [
+      {
+        "type": "info",
+        "title": "Who can do what",
+        "text": "Every file has permissions for three groups: the owner (u), the file's group (g) and everyone else (o). Each can be allowed to read (r), write (w) and execute, meaning run (x)."
+      },
+      {
+        "type": "info",
+        "title": "Reading permissions",
+        "text": "ls -l shows them like -rw-r----- : the owner can read and write, the group can read, others nothing. As numbers r=4, w=2, x=1, so rw- is 6 and r-- is 4. chmod 640 file sets rw- r-- ---."
+      },
+      {
+        "type": "mc",
+        "question": "What does -rw-rw-rw- mean?",
+        "options": [
+          "Everyone can read and change the file",
+          "Only the owner can read it",
+          "Nobody can open it"
+        ],
+        "answer": 0,
+        "explain": "Owner, group and others all have r and w.",
+        "hint": "Read it in three groups of three: rw- rw- rw-."
+      },
+      {
+        "type": "fill",
+        "sentence": "chmod 600 secret.txt lets ___ read and write the file.",
+        "options": [
+          "only the owner",
+          "everyone",
+          "only the group"
+        ],
+        "answer": 0,
+        "explain": "6 for the owner (rw-), 0 for the group and 0 for others."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each letter with its meaning",
+        "pairs": [
+          [
+            "r",
+            "Read"
+          ],
+          [
+            "w",
+            "Write (change)"
+          ],
+          [
+            "x",
+            "Execute (run)"
+          ],
+          [
+            "o",
+            "Everyone else"
+          ]
+        ]
+      },
+      {
+        "type": "spot",
+        "kind": "log",
+        "prompt": "A file listing. Tap the files that EVERYONE can change.",
+        "lines": [
+          "-rw-r-----  alex  staff  report.txt",
+          "-rw-rw-rw-  alex  staff  budget.xlsx",
+          "-rwxr-xr-x  root  root   backup.sh",
+          "-rwxrwxrwx  root  root   cleanup.sh",
+          "-rw-------  alex  alex   notes.txt"
+        ],
+        "bad": [
+          1,
+          3
+        ],
+        "explain": "A \"w\" in the last group of three means anyone can change the file."
+      }
+    ],
+    "processes": [
+      {
+        "type": "info",
+        "title": "Processes and services",
+        "text": "Every running program is a process. Services are processes that run in the background all the time, like a web server or SSH."
+      },
+      {
+        "type": "info",
+        "title": "Checking what runs",
+        "text": "ps aux lists processes and systemctl status shows services. Defenders look for unknown programs and turn off services nobody uses, to shrink the attack surface."
+      },
+      {
+        "type": "mc",
+        "question": "A server runs a service nobody uses. What should you do?",
+        "options": [
+          "Turn it off to shrink the attack surface",
+          "Leave it, it might be useful one day",
+          "Make it public"
+        ],
+        "answer": 0,
+        "explain": "Every unused service is another door to defend."
+      },
+      {
+        "type": "tf",
+        "statement": "A service is a program that keeps running in the background.",
+        "answer": true,
+        "explain": "Web servers, databases and SSH all run as services."
+      },
+      {
+        "type": "spot",
+        "kind": "log",
+        "prompt": "The process list of a web server. Tap the process that looks suspicious.",
+        "lines": [
+          "USER   PID   COMMAND",
+          "root     1   /sbin/init",
+          "www    812   nginx: worker process",
+          "root   901   /usr/sbin/sshd",
+          "www   1337   /tmp/.x/cryptominer --threads 8",
+          "alex  2044   bash"
+        ],
+        "bad": [
+          4
+        ],
+        "explain": "A hidden program in /tmp, named \"cryptominer\", running as the web user: a classic sign of a hacked server."
+      },
+      {
+        "type": "mc",
+        "question": "Which command lists running processes?",
+        "options": [
+          "ps aux",
+          "cd /tmp",
+          "chmod 600"
+        ],
+        "answer": 0,
+        "explain": "ps stands for \"process status\"."
+      }
+    ],
+    "logs": [
+      {
+        "type": "info",
+        "title": "Logs tell the story",
+        "text": "Linux writes events to log files, mostly in /var/log. auth.log records logins and admin commands; the web server keeps access logs."
+      },
+      {
+        "type": "info",
+        "title": "Reading a log line",
+        "text": "A line usually has a time, a computer name, a program and a message, for example: Nov 29 02:14:07 web1 sshd: Failed password for mara from 198.51.100.23"
+      },
+      {
+        "type": "mc",
+        "question": "In which folder are most Linux logs kept?",
+        "options": [
+          "/var/log",
+          "/home",
+          "/tmp"
+        ],
+        "answer": 0,
+        "explain": "\"var\" holds files that change often, like logs."
+      },
+      {
+        "type": "fill",
+        "sentence": "Logins, failed and successful, are usually recorded in ___.",
+        "options": [
+          "auth.log",
+          "index.html",
+          "notes.txt"
+        ],
+        "answer": 0,
+        "explain": "auth = authentication."
+      },
+      {
+        "type": "spot",
+        "kind": "log",
+        "prompt": "Tap the lines that show a SUCCESSFUL login.",
+        "lines": [
+          "Nov 29 02:14:07 web1 sshd: Failed password for mara from 198.51.100.23",
+          "Nov 29 02:14:09 web1 sshd: Failed password for mara from 198.51.100.23",
+          "Nov 29 02:16:41 web1 sshd: Accepted password for mara from 198.51.100.23",
+          "Nov 29 08:02:13 web1 sshd: Accepted publickey for alex from 10.0.0.12",
+          "Nov 29 08:05:55 web1 sudo: alex : COMMAND=/usr/bin/apt update"
+        ],
+        "bad": [
+          2,
+          3
+        ],
+        "explain": "\"Accepted\" means the login worked. Mara's came right after failures from the same address: suspicious!"
+      },
+      {
+        "type": "tf",
+        "statement": "Logs only matter after an incident, so it is fine to delete them every day.",
+        "answer": false,
+        "explain": "Without logs, you cannot find out what happened."
+      }
+    ]
+  },
+  "crypto": {
+    "hashing": [
+      {
+        "type": "info",
+        "title": "A fingerprint for data",
+        "text": "A hash function turns any data into a short, fixed-length code, like a fingerprint. The same input always gives the same hash; change one letter and the hash changes completely."
+      },
+      {
+        "type": "info",
+        "title": "Hashes check integrity",
+        "text": "Compare the hash of your download with the one on the official website: if they match, the file wasn't changed. You cannot turn a hash back into the data."
+      },
+      {
+        "type": "mc",
+        "question": "What happens to a SHA-256 hash if one letter of the file changes?",
+        "options": [
+          "It changes completely",
+          "It changes by one letter",
+          "It stays the same"
+        ],
+        "answer": 0,
+        "explain": "This \"avalanche effect\" makes tampering easy to spot."
+      },
+      {
+        "type": "tf",
+        "statement": "You can reverse a hash to get the original file back.",
+        "answer": false,
+        "explain": "Hashing is one-way."
+      },
+      {
+        "type": "fill",
+        "sentence": "SHA-256 is an example of a ___ function.",
+        "options": [
+          "hash",
+          "printing",
+          "network"
+        ],
+        "answer": 0,
+        "explain": "SHA = Secure Hash Algorithm."
+      },
+      {
+        "type": "mc",
+        "question": "Your download's hash does not match the one on the official website. What does that mean?",
+        "options": [
+          "The file was changed or damaged, so don't run it",
+          "It's a newer version, so run it",
+          "Hashes never match, ignore it"
+        ],
+        "answer": 0,
+        "explain": "A mismatch means it is not the file the publisher released."
+      }
+    ],
+    "storing": [
+      {
+        "type": "info",
+        "title": "Never store plain passwords",
+        "text": "Good websites store a hash of your password, not the password itself. When you log in, they hash what you typed and compare."
+      },
+      {
+        "type": "info",
+        "title": "Salt and slow hashes",
+        "text": "A salt is random data added before hashing, so two people with the same password get different hashes. Slow hashes like Argon2 or bcrypt make guessing millions of passwords very slow."
+      },
+      {
+        "type": "mc",
+        "question": "Why add a salt to each password before hashing?",
+        "options": [
+          "So identical passwords get different hashes",
+          "To make the hash shorter",
+          "So the password can be decrypted later"
+        ],
+        "answer": 0,
+        "explain": "Salts stop attackers cracking many accounts at once."
+      },
+      {
+        "type": "tf",
+        "statement": "Very fast hash functions are the best choice for storing passwords.",
+        "answer": false,
+        "explain": "Fast for you is fast for an attacker trying billions of guesses."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "Hash",
+            "A one-way fingerprint"
+          ],
+          [
+            "Salt",
+            "Random data added per user"
+          ],
+          [
+            "Argon2",
+            "A slow password hash"
+          ],
+          [
+            "Plain text",
+            "Readable by anyone who steals it"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "At a new job, you notice the user database stores passwords like \"sunflower22\" and \"Summer2024!\" in plain text.",
+        "question": "What do you tell your manager?",
+        "choices": [
+          {
+            "text": "Store them with a slow, salted hash like Argon2, and ask users to change their passwords",
+            "correct": true,
+            "outcome": "Right: anyone who steals that table today knows every password."
+          },
+          {
+            "text": "Nothing, the database is behind a firewall",
+            "correct": false,
+            "outcome": "Firewalls fail. Defence in depth means protecting the data itself."
+          },
+          {
+            "text": "Encrypt the column with a key stored right next to it",
+            "correct": false,
+            "outcome": "That is a key under the doormat. Passwords should be hashed, not encrypted."
+          }
+        ]
+      }
+    ],
+    "symmetric": [
+      {
+        "type": "info",
+        "title": "One key for both",
+        "text": "Symmetric encryption uses the same secret key to lock (encrypt) and unlock (decrypt). It is fast, so it protects disks, files and most internet traffic. AES is the common standard."
+      },
+      {
+        "type": "info",
+        "title": "The key problem",
+        "text": "Both sides need the same key, and it must stay secret. Getting the key to the other side safely is the hard part. Public-key cryptography solves that."
+      },
+      {
+        "type": "mc",
+        "question": "How many keys does symmetric encryption use?",
+        "options": [
+          "One shared secret key",
+          "A public and a private key",
+          "No keys"
+        ],
+        "answer": 0,
+        "explain": "Symmetric = the same key on both sides."
+      },
+      {
+        "type": "tf",
+        "statement": "AES is a widely used symmetric encryption standard.",
+        "answer": true,
+        "explain": "AES protects Wi-Fi, disks, messaging apps and HTTPS traffic."
+      },
+      {
+        "type": "fill",
+        "sentence": "Turning readable data into scrambled data is called ___.",
+        "options": [
+          "encryption",
+          "decryption",
+          "compression"
+        ],
+        "answer": 0,
+        "explain": "Decryption is the way back."
+      },
+      {
+        "type": "mc",
+        "question": "What is the biggest challenge with symmetric encryption?",
+        "options": [
+          "Sharing the secret key safely",
+          "It is too slow for files",
+          "It only works on Linux"
+        ],
+        "answer": 0,
+        "explain": "Whoever gets the key can read everything."
+      }
+    ],
+    "publickey": [
+      {
+        "type": "info",
+        "title": "Two keys",
+        "text": "Public-key cryptography uses a pair: a public key that anyone may have, and a private key only you keep. What is locked with the public key can only be opened with the private key."
+      },
+      {
+        "type": "info",
+        "title": "How HTTPS uses it",
+        "text": "Your browser uses the website's public key to agree on a fresh symmetric key, then encrypts everything quickly with that. The best of both worlds."
+      },
+      {
+        "type": "mc",
+        "question": "Who should have your private key?",
+        "options": [
+          "Only you",
+          "Everyone who emails you",
+          "The websites you visit"
+        ],
+        "answer": 0,
+        "explain": "If someone else has it, they can pretend to be you."
+      },
+      {
+        "type": "tf",
+        "statement": "A message locked with your public key can be opened with your private key.",
+        "answer": true,
+        "explain": "That is exactly how people send you secrets."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each term with its meaning",
+        "pairs": [
+          [
+            "Public key",
+            "Shared with anyone"
+          ],
+          [
+            "Private key",
+            "Kept secret by its owner"
+          ],
+          [
+            "Symmetric key",
+            "One key both sides use"
+          ],
+          [
+            "Key exchange",
+            "Agreeing on a key safely"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Why does HTTPS switch to a symmetric key after the start?",
+        "options": [
+          "Symmetric encryption is much faster",
+          "Public keys expire after one second",
+          "Browsers can't store public keys"
+        ],
+        "answer": 0,
+        "explain": "Public-key maths is slow; it is used just to share the key."
+      }
+    ],
+    "certificates": [
+      {
+        "type": "info",
+        "title": "Whose key is this?",
+        "text": "A certificate says \"this public key belongs to shop.example.test\", signed by a Certificate Authority (CA) that your browser trusts. That is what the padlock checks."
+      },
+      {
+        "type": "info",
+        "title": "Digital signatures",
+        "text": "A signature is made with a private key and checked with the public key. It proves who signed and that nothing changed. Browsers warn about certificates that are expired, for the wrong name, or from an unknown CA."
+      },
+      {
+        "type": "mc",
+        "question": "What does a website certificate prove?",
+        "options": [
+          "That the key belongs to that website name",
+          "That the website is honest",
+          "That the website has no bugs"
+        ],
+        "answer": 0,
+        "explain": "It proves identity, not good intentions."
+      },
+      {
+        "type": "tf",
+        "statement": "A browser warning about an expired or mismatched certificate should make you stop.",
+        "answer": true,
+        "explain": "Someone may be intercepting the connection."
+      },
+      {
+        "type": "fill",
+        "sentence": "A Certificate ___ is a trusted organisation that signs certificates.",
+        "options": [
+          "Authority",
+          "Account",
+          "Antivirus"
+        ],
+        "answer": 0,
+        "explain": "CA = Certificate Authority."
+      },
+      {
+        "type": "mc",
+        "question": "A certificate for \"shop.example.test\" is shown on \"shop-example.test\". What is wrong?",
+        "options": [
+          "The name does not match the site",
+          "It is too new",
+          "Nothing"
+        ],
+        "answer": 0,
+        "explain": "A certificate is only valid for the exact name it was issued to."
+      }
+    ]
+  },
+  "incident": {
+    "what": [
+      {
+        "type": "info",
+        "title": "What is an incident?",
+        "text": "A security incident is something that harms, or could harm, the confidentiality, integrity or availability of systems or data: a stolen laptop, ransomware, a leaked password, a phishing click."
+      },
+      {
+        "type": "info",
+        "title": "Event or incident?",
+        "text": "An event is anything that happens, like a login or a blocked scan. It becomes an incident when it breaks a security rule or causes harm. Most events are normal."
+      },
+      {
+        "type": "mc",
+        "question": "Which of these is a security incident?",
+        "options": [
+          "A laptop with customer data is stolen",
+          "A user logs in normally",
+          "The firewall blocks a scan"
+        ],
+        "answer": 0,
+        "explain": "Data on a stolen laptop may now be in the wrong hands."
+      },
+      {
+        "type": "tf",
+        "statement": "Every failed login is a security incident.",
+        "answer": false,
+        "explain": "People mistype passwords all the time. A pattern of failures is what matters."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each incident with its description",
+        "pairs": [
+          [
+            "Ransomware",
+            "Files locked for money"
+          ],
+          [
+            "Data leak",
+            "Private data exposed"
+          ],
+          [
+            "Phishing click",
+            "A user gave away a password"
+          ],
+          [
+            "Lost laptop",
+            "A device with data is missing"
+          ]
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "Which part of the CIA triad does ransomware hit first?",
+        "options": [
+          "Availability",
+          "Only confidentiality",
+          "None of them"
+        ],
+        "answer": 0,
+        "explain": "Locked files cannot be used: availability is gone."
+      }
+    ],
+    "lifecycle": [
+      {
+        "type": "info",
+        "title": "The incident-response lifecycle",
+        "text": "Teams follow the same steps every time (from NIST): Prepare, Detect and analyse, Contain, eradicate and recover, then Review what happened."
+      },
+      {
+        "type": "info",
+        "title": "Why a plan matters",
+        "text": "In a crisis people panic. A written plan, a contact list and practised steps make the response faster and calmer."
+      },
+      {
+        "type": "order",
+        "prompt": "Put the incident-response phases in order.",
+        "items": [
+          "Prepare",
+          "Detect and analyse",
+          "Contain, eradicate and recover",
+          "Review lessons learned"
+        ],
+        "explain": "Prepare before, detect, contain and recover during, review after."
+      },
+      {
+        "type": "mc",
+        "question": "Which phase happens before any incident?",
+        "options": [
+          "Prepare",
+          "Contain",
+          "Review"
+        ],
+        "answer": 0,
+        "explain": "Plans, backups and training come first."
+      },
+      {
+        "type": "tf",
+        "statement": "The review after an incident is about finding someone to blame.",
+        "answer": false,
+        "explain": "Good reviews are \"blameless\": they fix the process, so people report problems openly."
+      },
+      {
+        "type": "fill",
+        "sentence": "Stopping an attack from spreading further is called ___.",
+        "options": [
+          "containment",
+          "eradication",
+          "preparation"
+        ],
+        "answer": 0,
+        "explain": "Contain first, then remove the threat."
+      }
+    ],
+    "triage": [
+      {
+        "type": "info",
+        "title": "Triage",
+        "text": "Not every alert is equal. Triage means quickly deciding how serious something is and what to handle first, like in a hospital emergency room."
+      },
+      {
+        "type": "info",
+        "title": "Judging severity",
+        "text": "Ask: what is affected, how many people, is data leaving, and is it still happening? Ransomware spreading on servers is critical; one spam email is low."
+      },
+      {
+        "type": "mc",
+        "question": "Which alert should be handled first?",
+        "options": [
+          "Ransomware spreading across file servers",
+          "One spam email in a user's inbox",
+          "A printer low on toner"
+        ],
+        "answer": 0,
+        "explain": "It is spreading right now and affects everyone."
+      },
+      {
+        "type": "tf",
+        "statement": "Triage means handling alerts in the order they arrived.",
+        "answer": false,
+        "explain": "Impact decides the order, not arrival time."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each severity with an example",
+        "pairs": [
+          [
+            "Critical",
+            "Ransomware spreading now"
+          ],
+          [
+            "High",
+            "An admin account used from abroad"
+          ],
+          [
+            "Medium",
+            "Malware blocked on one laptop"
+          ],
+          [
+            "Low",
+            "A single spam email"
+          ]
+        ]
+      },
+      {
+        "type": "scenario",
+        "story": "Two alerts arrive at once. A: the CEO's account just logged in from a new country. B: a colleague reports a phishing email they did NOT click.",
+        "question": "Which do you look at first?",
+        "choices": [
+          {
+            "text": "A: a possibly hijacked, powerful account",
+            "correct": true,
+            "outcome": "A high-privilege account may be in an attacker's hands right now."
+          },
+          {
+            "text": "B: it was reported first",
+            "correct": false,
+            "outcome": "Impact matters more than arrival. B can wait a few minutes."
+          },
+          {
+            "text": "Neither: wait for more alerts",
+            "correct": false,
+            "outcome": "Waiting gives the attacker time."
+          }
+        ]
+      }
+    ],
+    "readlogs": [
+      {
+        "type": "info",
+        "title": "Finding the story",
+        "text": "Logs rarely shout \"attack\". You find it through patterns: many failures then a success, logins at odd hours, new locations, or big downloads."
+      },
+      {
+        "type": "info",
+        "title": "Build a timeline",
+        "text": "Write down what happened, when, from where and to which account. A clear timeline shows what to contain and what to report."
+      },
+      {
+        "type": "spot",
+        "kind": "log",
+        "prompt": "Tap the line where the attacker got in.",
+        "lines": [
+          "02:14:07 Failed password for mara from 198.51.100.23",
+          "02:14:08 Failed password for mara from 198.51.100.23",
+          "02:14:10 Failed password for mara from 198.51.100.23",
+          "02:16:41 Accepted password for mara from 198.51.100.23",
+          "02:17:03 mara downloaded customers.csv (48 MB)",
+          "08:02:13 Accepted publickey for alex from 10.0.0.12"
+        ],
+        "bad": [
+          3
+        ],
+        "explain": "The first \"Accepted\" after a run of failures from the same address is the break-in."
+      },
+      {
+        "type": "mc",
+        "question": "Which pattern is the most suspicious?",
+        "options": [
+          "Many failed logins followed by a success from the same address",
+          "One login at 9 a.m. from the office",
+          "A user changing their own password"
+        ],
+        "answer": 0,
+        "explain": "That is a brute force attack that worked."
+      },
+      {
+        "type": "order",
+        "prompt": "Put these events into a timeline.",
+        "items": [
+          "A phishing email arrives",
+          "The user types their password on a fake site",
+          "The attacker logs in",
+          "The attacker downloads data"
+        ],
+        "explain": "Each step made the next one possible."
+      },
+      {
+        "type": "tf",
+        "statement": "Logs from different systems should use the same time zone, or the timeline gets confusing.",
+        "answer": true,
+        "explain": "Many teams log everything in UTC for this reason."
+      }
+    ],
+    "contain": [
+      {
+        "type": "info",
+        "title": "Containment decisions",
+        "text": "Containment stops the damage growing: disable a hijacked account, cut an infected laptop off the network, block an attacking address."
+      },
+      {
+        "type": "info",
+        "title": "Keep the evidence",
+        "text": "Don't just wipe everything. Isolating a device keeps evidence for the investigation; then remove the threat and restore from clean backups."
+      },
+      {
+        "type": "scenario",
+        "story": "A laptop shows a ransomware note, and its files are being renamed one by one.",
+        "question": "What do you do first?",
+        "choices": [
+          {
+            "text": "Disconnect it from the network (unplug the cable, turn off Wi-Fi)",
+            "correct": true,
+            "outcome": "Isolating it stops the ransomware spreading to shared drives and keeps the evidence."
+          },
+          {
+            "text": "Pay the ransom quickly",
+            "correct": false,
+            "outcome": "Paying funds criminals, often fails, and does not stop the spread."
+          },
+          {
+            "text": "Keep working and tell IT tomorrow",
+            "correct": false,
+            "outcome": "By tomorrow the shared drives could be locked too."
+          }
+        ]
+      },
+      {
+        "type": "mc",
+        "question": "An attacker logged into Mara's account. What is a good containment step?",
+        "options": [
+          "Disable the account, reset its password and sign out all sessions",
+          "Delete the logs",
+          "Send the attacker a warning"
+        ],
+        "answer": 0,
+        "explain": "That kicks the attacker out and stops them coming back."
+      },
+      {
+        "type": "tf",
+        "statement": "Wiping an infected computer immediately is always the best first step.",
+        "answer": false,
+        "explain": "Isolate first. Wiping too early destroys the evidence you need."
+      },
+      {
+        "type": "match",
+        "prompt": "Match each step with what it means",
+        "pairs": [
+          [
+            "Isolate",
+            "Cut the device off the network"
+          ],
+          [
+            "Eradicate",
+            "Remove the malware or access"
+          ],
+          [
+            "Recover",
+            "Restore from clean backups"
+          ],
+          [
+            "Review",
+            "Learn and improve"
+          ]
+        ]
+      }
+    ]
+  },
   "threat": {
     "smishing": [
       {

@@ -2,13 +2,14 @@
 import { Check, FlaskConical, Lock, Terminal } from 'lucide-react'
 import { Link } from 'react-router'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
+import { EXTRA_LABS } from '../data/extras.js'
 import { STEP_XP, allSteps, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useProgress } from '../progress.jsx'
 
 export default function LabsPage() {
   const { t } = useI18n()
-  const { completed, unlockAll } = useProgress()
+  const { completed, unlockAll, extras = [] } = useProgress()
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -50,6 +51,36 @@ export default function LabsPage() {
         )
       })}
 
+      {/* Extra labs: open to everyone, outside the learning path */}
+      <h2 className="pt-2 font-display text-xl font-black">{t('labs.extraTitle')}</h2>
+      <p className="-mt-4 text-sm text-slate-600 dark:text-slate-400">{t('labs.extraText')}</p>
+      {EXTRA_LABS.map(({ id }) => {
+        const done = extras.includes(`lab/${id}`)
+        return (
+          <Card key={id} className="p-5">
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lab text-white">
+                <FlaskConical className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-lg font-black">{t(`extraLabs.${id}.title`)}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400">{t(`extraLabs.${id}.text`)}</p>
+                <p className="text-sm font-bold text-lab dark:text-violet-300">{t('learn.xpReward', { n: STEP_XP.lab })}</p>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <Link to={`/labs/extra/${id}`} className={done ? secondaryButton : primaryButton}>
+                {t(done ? 'labs.replay' : 'labs.open')}
+              </Link>
+              {done && (
+                <span className="flex items-center gap-1 text-sm font-bold text-success-dark dark:text-success">
+                  <Check className="h-4 w-4" aria-hidden="true" /> {t('learn.status.done')}
+                </span>
+              )}
+            </div>
+          </Card>
+        )
+      })}
     </div>
   )
 }

@@ -13,7 +13,10 @@
     "shop": "Gem Shop",
     "profile": "Profile & Certificates",
     "glossary": "Glossary",
-    "settings": "Settings"
+    "settings": "Settings",
+    "ctf": "Mini-CTF",
+    "careers": "Career Roadmaps",
+    "cheatsheets": "Cheat Sheets"
   },
   "navShort": {
     "learn": "Learn",
@@ -169,6 +172,78 @@
           "checkpoint": "Unit checkpoint",
           "lab": "Lab: Break and fix a login"
         }
+      },
+      "homenet": {
+        "title": "Safe Networks",
+        "description": "Your home router, VPNs in plain language, smart-home devices and sharing settings.",
+        "lessons": {
+          "router": "Your home router",
+          "vpn": "VPNs in plain language",
+          "smarthome": "Smart-home devices",
+          "sharing": "Sharing settings",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "money": {
+        "title": "Money and Identity",
+        "description": "Safe online shopping, card safety, what to do after a data breach, and identity theft.",
+        "lessons": {
+          "shopping": "Safe online shopping",
+          "cards": "Card safety",
+          "breach": "After a data breach",
+          "identity": "Identity theft",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "family": {
+        "title": "Family and Kids",
+        "description": "Privacy settings, oversharing, scams aimed at older relatives, and talking with children.",
+        "lessons": {
+          "privacy": "Privacy settings",
+          "oversharing": "Think before you post",
+          "seniors": "Protecting older relatives",
+          "kids": "Talking with kids",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "linux": {
+        "title": "Linux Basics",
+        "description": "The terminal, files and folders, permissions, processes and logs: the defender's toolkit.",
+        "lessons": {
+          "whylinux": "Why defenders use Linux",
+          "files": "Files and folders",
+          "permissions": "Users and permissions",
+          "processes": "Processes and services",
+          "logs": "Where logs live",
+          "lab": "Lab: Fix the permissions",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "crypto": {
+        "title": "Cryptography Basics",
+        "description": "Hashing, storing passwords, symmetric and public-key encryption, signatures and certificates.",
+        "lessons": {
+          "hashing": "Hashing and integrity",
+          "storing": "Storing passwords",
+          "symmetric": "Symmetric encryption",
+          "publickey": "Public-key encryption",
+          "certificates": "Signatures and certificates",
+          "lab": "Lab: Hash and certificate checker",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "incident": {
+        "title": "Incident Response",
+        "description": "What counts as an incident, the response lifecycle, triage, reading logs and containment.",
+        "lessons": {
+          "what": "What is an incident?",
+          "lifecycle": "The response lifecycle",
+          "triage": "Triage and severity",
+          "readlogs": "Reading logs to find the story",
+          "contain": "Containment decisions",
+          "lab": "Lab: Log Detective",
+          "checkpoint": "Unit checkpoint"
+        }
       }
     },
     "review": "Review",
@@ -220,7 +295,14 @@
     "perfectBonus": "+{n} XP bonus for a perfect lesson",
     "badgeUnlocked": "New badge: {badge}",
     "share": "Share",
-    "shareText": "I just finished a cybersecurity lesson on ByteGuard. Streak: {streak} days!"
+    "shareText": "I just finished a cybersecurity lesson on ByteGuard. Streak: {streak} days!",
+    "unitChest": "Unit complete: {unit}! Bonus chest: +{n} gems",
+    "checkpointFailed": "Not quite there yet",
+    "checkpointFailedText": "You got {score}% right the first time. You need {pass}% to pass this checkpoint. Review your mistakes, then try again.",
+    "tryAgain": "Try again",
+    "goPracticeFirst": "Practise my mistakes first",
+    "hint": "Hint",
+    "hintRemoved": "One wrong answer has been crossed out."
   },
   "guidebook": {
     "title": "Guidebook: {unit}",
@@ -265,13 +347,19 @@
     "dueCount": "{n} questions are ready to review",
     "noneDue": "Nothing due today. Come back tomorrow!",
     "dueExplain": "Questions come back just before you would forget them (spaced repetition): first after 1 day, then 6 days, then longer and longer.",
-    "startDue": "Review now"
+    "startDue": "Review now",
+    "weakTitle": "Your weak spot",
+    "weakText": "{unit}: {n}% of your first answers were right. Practise questions from this unit to make it stick.",
+    "startWeak": "Practise this unit",
+    "readGuidebook": "Read the guidebook"
   },
   "labs": {
     "intro": "Practise real security tasks in safe, made-up situations.",
     "open": "Start lab",
     "replay": "Do it again",
-    "locked": "Finish the earlier lessons in this unit to unlock this lab."
+    "locked": "Finish the earlier lessons in this unit to unlock this lab.",
+    "extraTitle": "Extra labs",
+    "extraText": "Open to everyone, outside the learning path. Each one practises a real job skill."
   },
   "threat": {
     "label": "This week",
@@ -384,6 +472,18 @@
       "analyst": {
         "title": "Analyst",
         "text": "Reach 2,000 XP."
+      },
+      "firstBlood": {
+        "title": "First Blood",
+        "text": "Capture your first CTF flag"
+      },
+      "ctfChampion": {
+        "title": "CTF Champion",
+        "text": "Capture every CTF flag"
+      },
+      "examReady": {
+        "title": "Exam-Ready",
+        "text": "Score 80% or more in the practice exam"
       }
     },
     "certificatesTitle": "Certificates",
@@ -403,7 +503,33 @@
     "skillsText": "How often your first answer was right, per unit.",
     "skillTooltip": "{correct} of {answered} first answers right",
     "notStarted": "Not started",
-    "viewCertificate": "View certificate"
+    "viewCertificate": "View certificate",
+    "calendarTitle": "Streak calendar",
+    "weekTitle": "XP this week",
+    "xpThatDay": "{n} XP",
+    "noActivity": "no lessons",
+    "score": {
+      "title": "Security Score",
+      "outOf": "out of 1000",
+      "text": "One number for your knowledge, accuracy, consistency and hands-on work.",
+      "parts": {
+        "knowledge": "Knowledge",
+        "accuracy": "Accuracy",
+        "consistency": "Consistency",
+        "handsOn": "Hands-on"
+      },
+      "knowledgeText": "{n}% of the learning path finished",
+      "accuracyText": "First answers right (full weight after 40 answers)",
+      "consistencyText": "{n} active days in the last 4 weeks (20 = full marks)",
+      "handsOnText": "Labs and CTF flags completed",
+      "levels": {
+        "starter": "Starter",
+        "developing": "Developing",
+        "capable": "Capable",
+        "strong": "Strong",
+        "expert": "Expert"
+      }
+    }
   },
   "firewall": {
     "title": "Firewall lab",
@@ -668,5 +794,378 @@
     "id": "Certificate ID",
     "note": "Issued by ByteGuard Academy, a student project for InfoMatrix. Online verification will come with user accounts.",
     "print": "Print or save as PDF"
+  },
+  "terminal": {
+    "title": "Linux lab: Fix the permissions",
+    "welcome": "Welcome to the lab machine. Type \"help\" to see the commands you can use.",
+    "mission": "The shared folder is too open",
+    "goal": "Alex says the team's shared folder /srv/shared has unsafe permissions. Find the problem files and fix them, without breaking the backup script.",
+    "objectives": "Objectives",
+    "objectives_": {
+      "cd": "Go to the shared folder /srv/shared",
+      "list": "List the files with their permissions",
+      "salaries": "Make salaries.csv unreadable for \"others\"",
+      "backup": "Stop the group and others from changing backup.sh (the owner must still be able to run it)",
+      "verify": "List the files again to check your fix"
+    },
+    "hint": "Hint ({n}/2)",
+    "hints": {
+      "cd": {
+        "nudge": "The command for \"change directory\" is cd.",
+        "command": "cd /srv/shared"
+      },
+      "list": {
+        "nudge": "ls lists files. Add an option for the long format.",
+        "command": "ls -l"
+      },
+      "salaries": {
+        "nudge": "The last three letters are for \"others\". Use chmod to remove all of them.",
+        "command": "chmod 660 salaries.csv   (or: chmod o-rwx salaries.csv)"
+      },
+      "backup": {
+        "nudge": "Remove \"w\" for the group and others, but keep \"x\" for the owner.",
+        "command": "chmod 755 backup.sh   (or: chmod go-w backup.sh)"
+      },
+      "verify": {
+        "nudge": "Run the long listing again.",
+        "command": "ls -l"
+      }
+    },
+    "rules": "Simulated lab machine. Never change permissions on systems you do not own or manage.",
+    "doneTitle": "Folder secured!",
+    "doneText": "Salaries are private again and nobody else can tamper with the backup script.",
+    "helpText": "Commands you can use:\n  pwd            show where you are\n  ls [-l] [path] list files (-l shows permissions)\n  cd <path>      go to a folder (cd .. = up one level)\n  cat <file>     show a file\n  chmod <mode> <file>  change permissions (e.g. 640 or o-rwx)\n  whoami         show your user name\n  clear          clear the screen",
+    "noDir": "cd: {path}: No such folder",
+    "notFound": "{path}: No such file or folder",
+    "isDir": "cat: {path}: Is a folder",
+    "chmodUsage": "usage: chmod <mode> <file>   for example: chmod 640 report.txt",
+    "badMode": "chmod: invalid mode \"{mode}\". Try a number like 640, or letters like o-rwx",
+    "unknown": "{command}: command not found. Type \"help\" to see the commands."
+  },
+  "hashLab": {
+    "title": "Crypto lab: Hashes and certificates",
+    "avalanche": {
+      "title": "The avalanche effect",
+      "goal": "Below is the SHA-256 hash of the word \"ByteGuard\". Change just one letter and watch the hash.",
+      "label": "Type here",
+      "yours": "your text",
+      "lesson": "One tiny change gave a completely different hash. That is why hashes reveal any tampering."
+    },
+    "download": {
+      "title": "Verify the download",
+      "goal": "The official website lists the SHA-256 hash of ByteGuard-Setup.exe. Three mirror sites offer the file. Calculate each hash and install only the real one.",
+      "official": "Official SHA-256 (from the publisher's website)",
+      "mirror": "Mirror {n}",
+      "calculate": "Calculate SHA-256",
+      "install": "Install",
+      "lesson": "Only an exact hash match proves the file is the one the publisher released."
+    },
+    "certs": {
+      "title": "Check the certificates",
+      "goal": "You visit https://shop.example.test four times and see four different certificates. Tap every certificate your browser should warn you about, then press Check.",
+      "card": "Certificate",
+      "issuedTo": "Issued to",
+      "issuer": "Signed by",
+      "valid": "Valid",
+      "lesson": "A certificate must match the exact site name, be in date, and be signed by a trusted authority."
+    },
+    "downloadRight": "Correct! Its hash matches the official one exactly.",
+    "downloadWrong": "Careful: that file's hash does not match the official one, so it was changed. Calculate the hashes and compare them.",
+    "certsRight": "Correct: expired, wrong name and untrusted signer all mean \"do not trust\".",
+    "certsWrong": "Not quite. Check each one for three things: the exact name, the dates, and who signed it."
+  },
+  "logLab": {
+    "title": "Log Detective",
+    "mission": "Something happened last night",
+    "goal": "The web server's login log has about 200 lines. Use the search and the filter to work out what happened.",
+    "rules": "Invented log data. Real logs contain personal data: only investigate logs you are authorised to see.",
+    "viewer": "Log viewer: auth.log",
+    "search": "Search the log, e.g. Failed or mara",
+    "onlyFailures": "Only failures",
+    "count": "{shown} of {total} lines",
+    "noMatches": "No lines match your search.",
+    "doneTitle": "Case solved!",
+    "doneText": "You found the brute force attack, the hacked account and the break-in time, and chose the right response.",
+    "questions": {
+      "ip": {
+        "q": "Which IP address is attacking?",
+        "tip": "Filter on failures. Which address appears over and over in a short time?",
+        "why": "About 45 failed passwords in two minutes from 198.51.100.23: a brute force attack."
+      },
+      "account": {
+        "q": "Which account did the attacker get into?",
+        "tip": "Search for \"Accepted password\" and look at the attacker's address.",
+        "why": "Right after the failures, the same address logged in to mara."
+      },
+      "time": {
+        "q": "At what time did the attacker log in?",
+        "tip": "Search for the attacker's IP and find the line that says Accepted.",
+        "why": "The \"Accepted password\" line is at 02:16:41. A minute later they copied customers.csv."
+      },
+      "action": {
+        "q": "What should you do first?",
+        "tip": "Think \"contain\": stop the attacker without destroying evidence.",
+        "why": "Contain first: lock the attacker out and keep the logs as evidence."
+      }
+    },
+    "actions": {
+      "contain": "Disable mara's account, reset the password and block 198.51.100.23",
+      "deleteLogs": "Delete auth.log so the attacker leaves no traces",
+      "wait": "Wait until tomorrow to see if it happens again"
+    }
+  },
+  "phishGame": {
+    "title": "Phish or Legit?",
+    "intro": "{n} messages. Decide for each one: is it phishing, or legit? Every answer is explained.",
+    "short": "10 quick messages: can you spot every phish?",
+    "play": "Play",
+    "best": "Best score: {n}",
+    "newBest": "New best score!",
+    "score": "You scored {score} out of {total}",
+    "relaxed": "Relaxed (no timer)",
+    "speed": "Speed round ({s} seconds)",
+    "keys": "Keyboard: ← or P = Phish, → or L = Legit, Enter = next",
+    "progress": "{n} / {total}",
+    "points": "{n} points",
+    "phish": "Phish",
+    "legit": "Legit",
+    "wasPhish": "This was phishing.",
+    "wasLegit": "This one was legit."
+  },
+  "quiz": {
+    "next": "Next",
+    "timeLeft": "Time left: {time}"
+  },
+  "exam": {
+    "title": "Practice exam",
+    "short": "20 questions, 15 minutes, a score for every unit",
+    "open": "Open",
+    "intro": "{n} questions in {minutes} minutes, from the units you have started. You need {pass}% to be exam-ready.",
+    "needLesson": "Finish a lesson first: the exam uses questions from the units you have started.",
+    "rule1": "You have {minutes} minutes. Questions not answered in time count as wrong.",
+    "rule2": "No feedback until the end, just like a real exam.",
+    "units": "Units: {units}",
+    "best": "Best score: {n}%",
+    "start": "Start the exam",
+    "back": "Back to the Practice Hub",
+    "passed": "Exam-ready!",
+    "notYet": "Not exam-ready yet",
+    "resultText": "{right} of {total} right. The pass mark is {pass}%.",
+    "perUnit": "Score per unit",
+    "reviewTitle": "Review your {n} wrong answers",
+    "timedOut": "Not answered in time.",
+    "again": "Take it again"
+  },
+  "placement": {
+    "title": "Placement test",
+    "intro": "Answer a few questions about each unit of \"{track}\". Every unit you already know is skipped. It takes about 5 minutes, and wrong answers cost nothing.",
+    "start": "Start the test",
+    "skip": "Skip: I will start from the beginning",
+    "unitLabel": "Unit {n} of {total}: {unit}",
+    "resultTitle": "Great, you can skip ahead!",
+    "resultText": "You already know {n} units ({questions} questions answered). They are now marked as done.",
+    "fromStart": "Let's start from the beginning",
+    "fromStartText": "No problem! The first unit is short, and you will fly through it.",
+    "skipped": "skipped",
+    "toLearn": "to learn",
+    "startAt": "Start {unit}",
+    "allKnown": "You know it all! See the path",
+    "seePath": "See the learning path"
+  },
+  "today": {
+    "title": "Today's plan",
+    "session": "Today's session",
+    "sessionText": "Reviews, mistakes and one hands-on challenge ({n} waiting)",
+    "start": "Start",
+    "next": "Next lesson: {lesson}",
+    "go": "Go",
+    "trackDone": "You finished this track!",
+    "weak": "Weak spot: {unit}",
+    "weakText": "{n}% of your first answers were right. A short practice will help.",
+    "practise": "Practise",
+    "goal": "Daily goal: {xp}/{goal} XP",
+    "placement": "Already know some of this?",
+    "placementLink": "Take the placement test"
+  },
+  "extraLabs": {
+    "packets": {
+      "title": "Packet Detective",
+      "text": "Filter captured network traffic to catch ARP spoofing and data hidden in DNS."
+    },
+    "cloud": {
+      "title": "Cloud misconfiguration",
+      "text": "Fix public storage, too many permissions and a leaked key in a pretend cloud console."
+    },
+    "code": {
+      "title": "Code review",
+      "text": "Find the dangerous line in five pieces of code and choose the right fix."
+    }
+  },
+  "packetLab": {
+    "title": "Packet Detective",
+    "mission": "Something is wrong on the home network",
+    "goal": "Here is captured traffic from a home network (about 50 packets). Use the protocol filter and the search to find two problems.",
+    "rules": "Invented traffic. Only capture traffic on networks you own or are allowed to monitor.",
+    "viewer": "Packet viewer",
+    "protocol": "Protocol filter",
+    "all": "All",
+    "search": "Search, e.g. 192.168.1.1 or query",
+    "columns": {
+      "no": "No.",
+      "time": "Time",
+      "source": "Source",
+      "destination": "Destination",
+      "protocol": "Protocol",
+      "info": "Info"
+    },
+    "showPacket": "Show packet {n}",
+    "clickPacket": "Click a packet to see its details here.",
+    "questions": {
+      "spoofer": {
+        "q": "Which MAC address is pretending to be the router (192.168.1.1)?",
+        "tip": "Filter on ARP. Two different MAC addresses say they are 192.168.1.1. Which one keeps repeating it without being asked?",
+        "why": "de:ad:be:ef:66:66 keeps announcing itself as the router. That is ARP spoofing: it lets the attacker read other devices' traffic."
+      },
+      "tunnel": {
+        "q": "Which device is hiding data inside DNS requests?",
+        "tip": "Filter on DNS. Which device asks for very long, random-looking names?",
+        "why": "192.168.1.37 sends many queries with random names: data cut into pieces and smuggled out. This is called a DNS tunnel."
+      },
+      "domain": {
+        "q": "Which domain receives the hidden data?",
+        "tip": "Look at the end of the long random names.",
+        "why": "Every random name ends in x7.exfil-cdn.test, the attacker's server."
+      },
+      "action": {
+        "q": "What should you do first?",
+        "tip": "Think \"contain\": stop the damage and keep the evidence.",
+        "why": "Contain first: take both devices off the network and keep the capture as evidence."
+      }
+    },
+    "actions": {
+      "isolate": "Disconnect 192.168.1.37 and the device with MAC de:ad:be:ef:66:66, and keep the capture as evidence",
+      "reboot": "Restart the router and delete the capture",
+      "ignore": "Nothing: ARP and DNS are normal protocols"
+    },
+    "doneTitle": "Network cleaned up!",
+    "doneText": "You caught ARP spoofing and a DNS tunnel, two things real analysts hunt for."
+  },
+  "cloudLab": {
+    "title": "Cloud lab: Fix the misconfigurations",
+    "mission": "NovaCart's cloud is wide open",
+    "goal": "A security review found five problems in the NovaCart cloud account. Fix them all, but keep the website and its automatic updates working.",
+    "rules": "A pretend console. Never change settings in a cloud account that is not yours to manage.",
+    "console": "NovaCart Cloud Console (simulated)",
+    "tabs": {
+      "storage": "Storage",
+      "users": "Users",
+      "keys": "Access keys",
+      "security": "Security"
+    },
+    "storageHelp": "Public buckets can be read by anyone on the internet.",
+    "usersHelp": "Give each user only the rights their job needs (least privilege).",
+    "keysHelp": "Access keys let programs log in. Old or leaked keys should be switched off.",
+    "public": "Public",
+    "private": "Private",
+    "publicSwitch": "Public access for {name}",
+    "jobs": {
+      "admin": "Cloud administrator",
+      "intern": "Intern: only reads the monitoring dashboards",
+      "robot": "Robot that uploads the website"
+    },
+    "roles": {
+      "admin": "Administrator (everything)",
+      "deploy": "Deploy (upload the website)",
+      "readonly": "Read-only (look, don't change)"
+    },
+    "roleFor": "Role for {name}",
+    "keyInfo": "Owner: {owner} • {age} days old • last used {last}",
+    "lastUsed": {
+      "unknown": "2 hours ago from an unknown country",
+      "build": "today, from our build server"
+    },
+    "active": "Active",
+    "inactive": "Off",
+    "keySwitch": "Access key {name} active",
+    "mfa": "MFA on the root account",
+    "mfaHelp": "The root account can do anything. A second factor means a stolen password is not enough.",
+    "logging": "Audit logging",
+    "loggingHelp": "Records who changed what. Without it, nobody can investigate an incident.",
+    "objectives": {
+      "bucket": "Make the customer export bucket private",
+      "intern": "Give the intern only the rights they need",
+      "key": "Switch off the access key that leaked",
+      "mfa": "Turn on MFA for the root account",
+      "logging": "Turn on audit logging"
+    },
+    "broken": {
+      "website": "The website lost its logo and styles: website-assets must stay public!",
+      "role": "{user} now has a role that does not fit their job.",
+      "deploys": "Website updates stopped: the build robot still needs its key."
+    },
+    "doneTitle": "Cloud locked down!",
+    "doneText": "Customer data is private, rights match each job, the leaked key is dead, and every change is logged."
+  },
+  "codeLab": {
+    "title": "Code review",
+    "count": "Snippet {n} of {total}",
+    "findLine": "Tap the dangerous line",
+    "pickFix": "Now choose the right fix",
+    "goal": "Each piece of code has one line that attackers could abuse. Find it, then pick the fix a security engineer would choose.",
+    "code": "{language} code",
+    "lineLabel": "Line {n}: {code}",
+    "empty": "(empty line)",
+    "notThatLine": "Not that line.",
+    "whichFix": "Which change fixes line {n}?",
+    "notThatFix": "That one is still unsafe. Read the options again.",
+    "fixed": "{name} fixed!",
+    "next": "Next snippet",
+    "rules": "Invented code for learning. If you find a security bug in real software, report it responsibly."
+  },
+  "ctf": {
+    "intro": "Capture the Flag: each challenge hides a flag. Find it and type it in. Flags look like BG{...}.",
+    "flagsFound": "{n} of {total} flags found",
+    "rules": "Everything here is invented and runs only in your browser. Only ever hack things you have permission to test.",
+    "toolbox": "Toolbox",
+    "toolInput": "Paste text here",
+    "toolOutput": "Result",
+    "toolError": "That doesn't look like valid input for this tool.",
+    "shift": "Caesar shift",
+    "viewSource": "View source",
+    "wordlist": "Common passwords (word list)",
+    "flagLabel": "Flag",
+    "submit": "Submit flag",
+    "correct": "Flag captured! +{xp} XP",
+    "wrong": "Not the right flag. Keep looking!",
+    "format": "Flags look like BG{...}.",
+    "paused": "Wait {s}s",
+    "solved": "Solved!",
+    "allDone": "All flags captured. You are a real CTF player now!",
+    "collapse": "Close all",
+    "categories": {
+      "crypto": "Cryptography",
+      "web": "Web",
+      "forensics": "Forensics",
+      "osint": "OSINT (open sources)"
+    }
+  },
+  "cheatsheets": {
+    "intro": "Quick references to keep next to you. Pick one and print it.",
+    "print": "Print",
+    "footer": "ByteGuard Academy cheat sheet. Only use these skills on systems you own or have permission to test."
+  },
+  "careers": {
+    "intro": "Pick a security job to see which skills you already have and what is still missing.",
+    "readiness": "{n}% ready",
+    "dayToDay": "A typical day",
+    "skills": "Skills for this role",
+    "unitDone": "{n}% done",
+    "accuracy": "{n}% right",
+    "labTodo": "lab to do",
+    "certs": "Certifications people often take",
+    "next": "Next: {unit}",
+    "nextLab": "Next: {lab}",
+    "ready": "You have covered every skill in this roadmap. Time to build a portfolio!",
+    "disclaimer": "Roadmaps are a guide, not a guarantee. The certifications are examples: check the current requirements with the organisations that run them."
   }
 }

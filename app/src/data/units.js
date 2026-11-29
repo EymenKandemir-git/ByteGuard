@@ -10,7 +10,7 @@
 // stage: 'explorer' | 'practitioner' | 'specialist' (from the curriculum)
 
 // XP a learner earns the first time they finish each kind of step.
-export const STEP_XP = { lesson: 100, lab: 200, checkpoint: 150, threat: 50 }
+export const STEP_XP = { lesson: 100, lab: 200, checkpoint: 150, threat: 50, ctf: 50 }
 
 export const TRACKS = [
   {
@@ -56,6 +56,42 @@ export const TRACKS = [
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },
+      {
+        id: 'homenet',
+        number: 4,
+        stage: 'explorer',
+        steps: [
+          { id: 'router', type: 'lesson' },
+          { id: 'vpn', type: 'lesson' },
+          { id: 'smarthome', type: 'lesson' },
+          { id: 'sharing', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'money',
+        number: 5,
+        stage: 'explorer',
+        steps: [
+          { id: 'shopping', type: 'lesson' },
+          { id: 'cards', type: 'lesson' },
+          { id: 'breach', type: 'lesson' },
+          { id: 'identity', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'family',
+        number: 6,
+        stage: 'explorer',
+        steps: [
+          { id: 'privacy', type: 'lesson' },
+          { id: 'oversharing', type: 'lesson' },
+          { id: 'seniors', type: 'lesson' },
+          { id: 'kids', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
     ],
   },
   {
@@ -90,8 +126,38 @@ export const TRACKS = [
         ],
       },
       {
-        id: 'webapps',
+        id: 'linux',
         number: 3,
+        stage: 'practitioner',
+        steps: [
+          { id: 'whylinux', type: 'lesson' },
+          { id: 'files', type: 'lesson' },
+          { id: 'permissions', type: 'lesson' },
+          { id: 'processes', type: 'lesson' },
+          { id: 'logs', type: 'lesson' },
+          // kind: 'terminal' = the simulated Linux terminal lab
+          { id: 'lab', type: 'lab', kind: 'terminal' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'crypto',
+        number: 4,
+        stage: 'practitioner',
+        steps: [
+          { id: 'hashing', type: 'lesson' },
+          { id: 'storing', type: 'lesson' },
+          { id: 'symmetric', type: 'lesson' },
+          { id: 'publickey', type: 'lesson' },
+          { id: 'certificates', type: 'lesson' },
+          // kind: 'hash' = the hash and certificate checker lab
+          { id: 'lab', type: 'lab', kind: 'hash' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'webapps',
+        number: 5,
         stage: 'practitioner',
         steps: [
           { id: 'web', type: 'lesson' },
@@ -101,6 +167,21 @@ export const TRACKS = [
           { id: 'defences', type: 'lesson' },
           // kind: 'sql' = the interactive SQL injection lab
           { id: 'lab', type: 'lab', kind: 'sql' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'incident',
+        number: 6,
+        stage: 'specialist',
+        steps: [
+          { id: 'what', type: 'lesson' },
+          { id: 'lifecycle', type: 'lesson' },
+          { id: 'triage', type: 'lesson' },
+          { id: 'readlogs', type: 'lesson' },
+          { id: 'contain', type: 'lesson' },
+          // kind: 'logs' = the Log Detective lab
+          { id: 'lab', type: 'lab', kind: 'logs' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },

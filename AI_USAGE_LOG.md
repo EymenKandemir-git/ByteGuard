@@ -406,3 +406,101 @@ One entry per AI interaction. Each entry records:
 - **Tokens:** _fill in from `/cost`_
 - **Duration:** _fill in_
 - **Human review:** _fill in after trying the new features_
+
+---
+
+## Entry 017 — Hosting preparation (deployment postponed by the team)
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Yes put it online", then later: "We will do that later."
+- **What the AI did before the team paused it:**
+  - Prepared Netlify hosting (`app/netlify.toml`).
+  - Added **security headers** in `app/public/_headers`: Content-Security-Policy, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS, nosniff. The local preview now sends the same headers, so they can be tested.
+  - The full click test, run with the headers on, found that small fonts built into the page as `data:` were blocked. The AI allowed `data:` for fonts only and retested: 0 errors.
+- **Not done:** the Netlify login (a human step: it needs the team's own account), so nothing has been published yet.
+- **Human decision:** the team chose to add more features first and deploy later.
+
+---
+
+## Entry 018 — Curriculum batch: 6 units, 3 labs, game and learning rules
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Can you keep adding features from the blueprint and the other PDF I sent you?"
+- **How:** the AI extracted and read the whole Curriculum PDF (14 pages) and built the parts that run in the browser.
+- **Built:**
+  - **6 new units, 27 lessons, 162 cards/questions (English):**
+    - Track 0 is now complete (6 units, as in the curriculum), with *Safe Networks*, *Money and Identity* and *Family and Kids*.
+    - Track 1 gained *Linux Basics*, *Cryptography Basics* and *Incident Response*.
+    - Every unit uses the mixed exercise types (scenarios, inspector, spot-the-line, ordering…).
+  - **3 labs from the curriculum's "Phase 1, simulated in the browser" list:**
+    - *Fix the permissions*: a simulated Linux terminal with `ls -l`, `cd`, `cat`, `chmod` (numbers and letters), help, history and objectives that tick themselves. Nothing real is executed.
+    - *Hash and certificate checker*: real SHA-256 calculated by the browser, with the avalanche effect, a tampered-download hunt, and spotting bad certificates.
+    - *Log Detective*: about 150 generated log lines with search and a failures filter; find the attacking IP, the hacked account and the break-in time, then choose containment.
+  - **"Phish or Legit?" game**, which the curriculum puts at the end of every Track 0 unit: 16 invented messages, a relaxed or 60-second mode (the timer is optional, as the blueprint requires), keyboard keys, and a saved best score.
+  - **Curriculum learning rules:**
+    - checkpoints have 12 questions and need **80%** first-time accuracy to pass;
+    - a **hint ladder** (a clue, then one wrong answer removed); hinted answers count as weaker in spaced repetition and earn no perfect bonus;
+    - a **50-gem chest** for finishing a unit.
+  - **Profile:** a 35-day **streak calendar** and an **XP-this-week** bar chart. The chart follows the data-visualisation guidelines: one series, one colour, values on the bars, a text alternative.
+  - The lesson pages and labs now load on demand, so the first download stayed at about 381 KB.
+- **Bugs found by testing and fixed:**
+  1. **A real crash (would have affected users):** newer Chrome versions return a Promise from `scrollIntoView()`, and a one-line React effect passed it back to React, which crashed the terminal lab with "destroy is not a function". The fix was to wrap the effect in braces; the other one-line effect was fixed the same way.
+  2. The terminal lab's "check your work" objective could untick itself after a later failed command. The machine now remembers the successful check.
+  3. **Test-tool problems, not app bugs:** Git Bash rewrote a `#/lesson` argument into a Windows path, and the shell mangled code containing backticks (template strings). The AI switched to writing files with the editor instead of putting code inside shell commands.
+- **Checks run:**
+  - A content check of 186+162 items found 0 problems; the linter found 0 errors; the build succeeded.
+  - The terminal engine was tested with real commands, including `rm -rf /`, which is refused safely.
+  - **Click tests in a hidden Chrome window**, with **0 page errors**, covered:
+    - all 3 labs played by "typing" and clicking;
+    - Phish or Legit 10/10;
+    - all 5 lessons of *Safe Networks* plus its checkpoint, which opened the unit chest (+50 gems);
+    - the calendar showing the active day;
+    - a checkpoint answered badly on purpose: 8% → "Not quite there yet", not marked as passed.
+- **Not built (needs a server or human experts):** placement test with adaptive questions, real containers and terminals, AI "explain it differently", events with other players, framework mapping claims (these need expert review before being shown).
+- **Files:**
+  - New: `data/terminalLab.js`, `data/logLab.js`, `data/phishOrLegit.js`, `components/lab/TerminalLab.jsx`, `HashLab.jsx`, `LogLab.jsx`, `pages/PhishOrLegitPage.jsx`, `app/netlify.toml`, `app/public/_headers`.
+  - Changed: `data/units.js`, `content/en.json`, `content/index.js`, `progress.jsx`, `components/lesson/LessonPlayer.jsx`, `Exercises.jsx`, `pages/LessonPage.jsx`, `PracticePage.jsx`, `ProfilePage.jsx`, `App.jsx`, `locales/en.json`, `vite.config.js`.
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after trying the new labs and units_
+
+## Entry 019 — Ten more blueprint features
+
+- **Date / time:** 2026-11-29 (UTC+03:00)
+- **Prompt (summary):** "Before committing all, can you add 10 major features from the PDFs I have given to you? Also, what exactly is committing?"
+- **How:** the AI re-read the blueprint's 100-feature list, skipped what was already built, and picked 10 features that can run fully in the browser without a server.
+- **Built (blueprint feature numbers in brackets):**
+  1. **Placement test [#4]:** adaptive. Each unit asks 2 questions, and a 3rd decides a tie. Known units are skipped (marked as done), and the test stops at the first unit the learner doesn't know. Onboarding now offers it to anyone who is not "brand new".
+  2. **Today's plan and Today's session [#9, #60]:** a card on the Learn page with the next lesson, the weak spot, and one session that mixes due reviews, mistakes, weak-spot questions and one hands-on micro-challenge.
+  3. **Mini-CTF [#23]:** 6 flag challenges (Base64, Caesar, page source, photo metadata, OSINT, unsalted hash) with a decoding toolbox. Flags are stored only as SHA-256 hashes, and wrong tries are rate-limited [#97]. New badges: "First Blood" and "CTF Champion".
+  4. **Packet Detective lab [#18]:** a Wireshark-style packet table with protocol filter and search; find ARP spoofing and a DNS tunnel.
+  5. **Cloud misconfiguration lab [#28]:** a pretend cloud console. Make storage private, apply least privilege, switch off a leaked key, turn on MFA and logging, without breaking the website.
+  6. **Code review lab [#19]:** five snippets (SQL injection, XSS, hard-coded secret, MD5 passwords, path traversal). Tap the bad line, then choose the fix.
+  7. **Cheat sheets [#76]:** five printable references (everyday safety, Linux, ports, OWASP Top 10 2021, incident response).
+  8. **Career roadmaps and skill-gap check [#70, #59]:** six roles, each with its units and labs, a readiness % from the learner's progress, example certifications and the next thing to learn.
+  9. **Security Score [#64]:** 0–1000 from knowledge (40%), accuracy (25%), consistency (20%) and hands-on work (15%), shown on the Profile with one meter per part.
+  10. **Timed practice exam [#68]:** 20 questions in 15 minutes, no feedback until the end, a score per unit, and a review of every wrong answer. New badge: "Exam-Ready" (80%+).
+- **Design decisions:**
+  - Extra labs and CTF flags are saved in a separate list (`extras`), so they don't count as "lessons completed".
+  - Long content (CTF, cheat sheets, careers, code snippets) is English-only for now and will be translated in the final translation step.
+- **Bugs found by testing and fixed:**
+  1. **Real bug:** the placement test's "done" flag was lost, because saving the skipped units replaced the whole progress state just after it. Fixed by saving the flag afterwards.
+  2. Two lint warnings in the new code were fixed: the clock was read during drawing, and a function was passed to `useMemo`.
+  3. **Test-script problems, not app bugs:** the answer finder matched questions to teaching cards, and to a fill-in sentence starting with just "A ___". It was fixed to ignore cards and pick the longest match.
+- **Checks run:**
+  - The linter found 0 errors; the build succeeded (main bundle about 399 KB, new pages load on demand).
+  - **Click tests in a hidden Chrome window**, with **0 page errors**, covered:
+    - onboarding, then Today's session;
+    - the exam: 20/20 → "Exam-ready!" and badge; then 7/20 = 35% → per-unit scores and 13 reviewed answers;
+    - the placement test: 2 units known, unit 3 failed → Linux Basics suggested, and the first 2 units marked done;
+    - all 6 CTF flags (plus a wrong one and the toolbox);
+    - all 3 extra labs, including the "website broke" warning;
+    - the weak spot (40% unit) card and session;
+    - the careers, cheat sheets and profile pages.
+- **Not built (needs a server, other people or AI):** friends and leagues with real people, an AI tutor, real containers, push notifications, public profiles.
+- **Files:**
+  - New: `insights.js`, `data/extras.js`, `data/ctf.js`, `data/packetLab.js`, `data/cloudLab.js`, `data/codeLab.js`, `data/cheatSheets.js`, `data/careers.js`, `components/lesson/QuizRunner.jsx`, `components/lab/PacketLab.jsx`, `CloudLab.jsx`, `CodeLab.jsx`, `pages/QuizPages.jsx`, `CtfPage.jsx`, `ExtraLabPage.jsx`, `CheatSheetsPage.jsx`, `CareersPage.jsx`.
+  - Changed: `progress.jsx`, `data/units.js`, `data/badges.js`, `content/index.js`, `App.jsx`, `navItems.js`, `pages/LessonPage.jsx`, `LearnPage.jsx`, `LabsPage.jsx`, `PracticePage.jsx`, `ProfilePage.jsx`, `OnboardingPage.jsx`, `locales/en.json`.
+- **Tokens:** _fill in from `/cost`_
+- **Duration:** _fill in_
+- **Human review:** _fill in after trying the new features_

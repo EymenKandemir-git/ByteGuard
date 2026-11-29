@@ -5,15 +5,25 @@ import { Suspense, lazy } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router'
 import AppShell from './components/layout/AppShell.jsx'
 import LearnPage from './pages/LearnPage.jsx'
-import { LessonPage, PracticeSessionPage, TestOutPage } from './pages/LessonPage.jsx'
 
 // Pages that are not needed right away are loaded only when opened (smaller first download).
+// The lesson pages carry all the lesson content, so they load on demand too.
+const LessonPage = lazy(() => import('./pages/LessonPage.jsx').then((m) => ({ default: m.LessonPage })))
+const PracticeSessionPage = lazy(() => import('./pages/LessonPage.jsx').then((m) => ({ default: m.PracticeSessionPage })))
+const TestOutPage = lazy(() => import('./pages/LessonPage.jsx').then((m) => ({ default: m.TestOutPage })))
+const ExamPage = lazy(() => import('./pages/QuizPages.jsx').then((m) => ({ default: m.ExamPage })))
+const PlacementPage = lazy(() => import('./pages/QuizPages.jsx').then((m) => ({ default: m.PlacementPage })))
+const CareersPage = lazy(() => import('./pages/CareersPage.jsx'))
 const CertificatePage = lazy(() => import('./pages/CertificatePage.jsx'))
+const CheatSheetsPage = lazy(() => import('./pages/CheatSheetsPage.jsx'))
+const CtfPage = lazy(() => import('./pages/CtfPage.jsx'))
+const ExtraLabPage = lazy(() => import('./pages/ExtraLabPage.jsx'))
 const GlossaryPage = lazy(() => import('./pages/GlossaryPage.jsx'))
 const GuidebookPage = lazy(() => import('./pages/GuidebookPage.jsx'))
 const LabsPage = lazy(() => import('./pages/LabsPage.jsx'))
 const LeaguesPage = lazy(() => import('./pages/LeaguesPage.jsx'))
 const OnboardingPage = lazy(() => import('./pages/OnboardingPage.jsx'))
+const PhishOrLegitPage = lazy(() => import('./pages/PhishOrLegitPage.jsx'))
 const PracticePage = lazy(() => import('./pages/PracticePage.jsx'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage.jsx'))
 const RulesPage = lazy(() => import('./pages/RulesPage.jsx'))
@@ -41,6 +51,9 @@ export default function App() {
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/certificate/:trackId" element={<CertificatePage />} />
+          <Route path="/ctf" element={<CtfPage />} />
+          <Route path="/careers" element={<CareersPage />} />
+          <Route path="/cheatsheets" element={<CheatSheetsPage />} />
         </Route>
 
         {/* Lessons fill the whole screen, without the menu, so learners can focus */}
@@ -48,6 +61,10 @@ export default function App() {
         <Route path="/practice/session/:mode" element={<PracticeSessionPage />} />
         <Route path="/testout/:unitId" element={<TestOutPage />} />
         <Route path="/welcome" element={<OnboardingPage />} />
+        <Route path="/practice/phish-or-legit" element={<PhishOrLegitPage />} />
+        <Route path="/practice/exam" element={<ExamPage />} />
+        <Route path="/placement/:trackId" element={<PlacementPage />} />
+        <Route path="/labs/extra/:labId" element={<ExtraLabPage />} />
 
         {/* Any unknown address goes to Learn */}
         <Route path="*" element={<Navigate to="/learn" replace />} />

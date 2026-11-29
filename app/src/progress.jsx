@@ -12,7 +12,7 @@
 
 import { createContext, useContext, useEffect, useState } from 'react'
 import { BADGES } from './data/badges.js'
-import { STEP_XP, TRACKS, stepKey } from './data/units.js'
+import { STEP_XP, TRACKS, findStep, isUnitComplete, stepKey } from './data/units.js'
 
 export const DAILY_GOALS = [20, 50, 100, 150] // XP per day: casual, regular, serious, intense
 export const MAX_SHIELDS = 5
@@ -21,6 +21,9 @@ export const PRACTICE_XP = 10 // XP for a practice session
 export const PERFECT_BONUS_XP = 10 // extra XP for a lesson without mistakes
 export const PRICES = { refill: 20, freeze: 50 } // gem prices in the shop
 export const MAX_FREEZES = 2
+export const UNIT_CHEST_GEMS = 50 // bonus chest for finishing every step of a unit
+export const CHECKPOINT_PASS = 80 // % of first answers right needed to pass a checkpoint (curriculum)
+const HISTORY_DAYS = 120 // how many days of XP history to keep
 
 // The rank ladder from the curriculum: a rank unlocks at this many XP.
 export const RANKS = [
@@ -79,6 +82,12 @@ const EMPTY = {
   // Answers per unit, for the skill chart: { unitId: { answered, correct } }
   skills: {},
   nightOwl: false, // finished a lesson between midnight and 4 a.m.
+  history: {}, // XP earned per day: { '2026-11-29': 120 } (streak calendar, XP chart)
+  bestPhish: 0, // best score in the Phish or Legit? game
+  bestExam: 0, // best score (%) in the timed practice exam
+  placementDone: false, // took the placement test
+  // Things outside the learning path: extra labs ("lab/packets") and CTF flags ("ctf/base64")
+  extras: [],
   day: { date: null, xp: 0, labs: 0, perfect: 0, claimed: [] }, // today's counters
   week: { id: null, xp: 0 }, // this week's XP (for the league)
   // Shop cosmetics for Byte
@@ -141,7 +150,7 @@ export function getRank(xp) {
 }
 
 // ---------- Spaced repetition (SM-2, as in the blueprint) ----------
-// quality: 0-5. We use 4 for a right first answer and 1 for a wrong one.
+// quality: 0-5. We use 4 for a right first answer, 3 if a hint was used, 1 for a wrong one.
 function reviewCard(card = { reps: 0, interval: 0, ease: 2.5 }, quality, today) {
   let { reps, interval, ease } = card
   if (quality < 3) {
@@ -176,12 +185,17 @@ function stepsUpTo(unitId) {
 // What happens when a lesson, lab, checkpoint or practice session is finished.
 // answers: [{ id, correct }] — the first answer to each question.
 // Returns the new state and a summary for the "Lesson complete" screen.
-function applyFinish(state, { key, type, perfect, practice, answers = [], testOut }) {
+// extra: an id outside the path (extra lab or CTF flag), remembered in "extras".
+// examScore: the % of a practice exam (the best one is kept).
+// session: this was "Today's session" (ticks it off in Today's plan).
+// xp: XP for the first time, instead of the usual amount for the type (CTF points).
+function applyFinish(state, { key, type, perfect, practice, answers = [], testOut, extra, examScore, session, xp }) {
   let s = refresh(state)
   const today = s.day.date
-  const firstTime = Boolean(key) && !s.completed.includes(key)
-  const baseXp = practice ? PRACTICE_XP : firstTime ? STEP_XP[type] : REPLAY_XP
-  const bonusXp = perfect && !practice && answers.length > 0 ? PERFECT_BONUS_XP : 0
+  const firstTime = extra ? !s.extras.includes(extra) : Boolean(key) && !s.completed.includes(key)
+  const baseXp = practice ? PRACTICE_XP : firstTime ? (xp ?? STEP_XP[type]) : REPLAY_XP
+  const usedHints = answers.some((answer) => answer.hinted)
+  const bonusXp = perfect && !practice && !usedHints && answers.length > 0 ? PERFECT_BONUS_XP : 0
   const xpGained = baseXp + bonusXp
   const countsAsPerfect = perfect && !practice
 
@@ -193,8 +207,8 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
   // Review cards and skill stats from the answers.
   const cards = { ...s.cards }
   const skills = { ...s.skills }
-  for (const { id, correct } of answers) {
-    cards[id] = reviewCard(cards[id], correct ? 4 : 1, today)
+  for (const { id, correct, hinted } of answers) {
+    cards[id] = reviewCard(cards[id], correct ? (hinted ? 3 : 4) : 1, today)
     const unitId = id.split('/')[0]
     const skill = skills[unitId] ?? { answered: 0, correct: 0 }
     skills[unitId] = { answered: skill.answered + 1, correct: skill.correct + (correct ? 1 : 0) }
@@ -202,6 +216,10 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
 
   let completed = firstTime ? [...s.completed, key] : s.completed
   if (testOut) completed = [...new Set([...completed, ...stepsUpTo(testOut)])]
+
+  // XP history, keeping only the last HISTORY_DAYS days.
+  const history = { ...s.history, [today]: (s.history[today] ?? 0) + xpGained }
+  for (const day of Object.keys(history)) if (daysBetween(day, today) > HISTORY_DAYS) delete history[day]
 
   const hour = new Date().getHours()
   s = {
@@ -211,6 +229,9 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
     bestStreak: Math.max(s.bestStreak, streak),
     lastActiveDay: today,
     completed,
+    extras: extra && firstTime ? [...s.extras, extra] : s.extras,
+    bestExam: examScore === undefined ? s.bestExam : Math.max(s.bestExam, examScore),
+    history,
     cards,
     skills,
     nightOwl: s.nightOwl || hour < 4,
@@ -221,6 +242,7 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
       xp: s.day.xp + xpGained,
       labs: s.day.labs + (type === 'lab' ? 1 : 0),
       perfect: s.day.perfect + (countsAsPerfect ? 1 : 0),
+      session: Boolean(s.day.session || session),
     },
     week: { ...s.week, xp: s.week.xp + xpGained },
   }
@@ -229,6 +251,11 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
   const newQuests = getDailyQuests(s).filter((quest) => quest.done >= quest.goal && !s.day.claimed.includes(quest.id))
   const reward = newQuests.reduce((total, quest) => total + quest.reward, 0)
   s = { ...s, gems: s.gems + reward, day: { ...s.day, claimed: [...s.day.claimed, ...newQuests.map((q) => q.id)] } }
+
+  // Bonus chest: this finish completed every step of its unit for the first time.
+  const found = key ? findStep(...key.split('/')) : null
+  const unitChest = Boolean(found?.unit) && !isUnitComplete(found.unit, state.completed) && isUnitComplete(found.unit, s.completed)
+  if (unitChest) s = { ...s, gems: s.gems + UNIT_CHEST_GEMS }
 
   // Badges that were not earned before but are now.
   const newBadges = BADGES.filter((badge) => !badge.earned(state) && badge.earned(s)).map((badge) => badge.id)
@@ -244,6 +271,7 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
       shieldEarned: practice,
       firstTime,
       newBadges,
+      unitChest: unitChest ? { unitId: found.unit.id, gems: UNIT_CHEST_GEMS } : null,
       dayXp: s.day.xp,
       dailyGoal: s.dailyGoal,
     },

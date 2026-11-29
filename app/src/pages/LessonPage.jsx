@@ -1,15 +1,21 @@
 // /lesson/:unitId/:lessonId  plays a lesson, lab, checkpoint or the threat check.
 // /testout/:unitId           a hard test that skips a unit (and the ones before it) if passed.
 // /practice/session/:mode    plays a practice session ("due", "mistakes" or "review").
-import { useState } from 'react'
+import { lazy, useState } from 'react'
 import { Navigate, useParams } from 'react-router'
-import FirewallLab from '../components/lab/FirewallLab.jsx'
-import SqlLab from '../components/lab/SqlLab.jsx'
 import LessonPlayer from '../components/lesson/LessonPlayer.jsx'
 import { buildCheckpoint, buildFromIds, buildLesson, questionIds, shuffle } from '../content/index.js'
 import { findStep, findUnit, stepKey, withStatus } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
+import { weakestUnit } from '../insights.js'
 import { useProgress } from '../progress.jsx'
+
+// Labs are loaded only when opened (they are big and not needed for normal lessons).
+const FirewallLab = lazy(() => import('../components/lab/FirewallLab.jsx'))
+const HashLab = lazy(() => import('../components/lab/HashLab.jsx'))
+const LogLab = lazy(() => import('../components/lab/LogLab.jsx'))
+const SqlLab = lazy(() => import('../components/lab/SqlLab.jsx'))
+const TerminalLab = lazy(() => import('../components/lab/TerminalLab.jsx'))
 
 const PRACTICE_SIZE = 8
 const TEST_OUT_SIZE = 12
@@ -46,6 +52,9 @@ export function LessonPage() {
   const finish = { key: stepKey(unitId, lessonId), type: 'lab' }
   if (found.step.kind === 'firewall') return <FirewallLab key={key} finish={finish} exitTo="/learn" />
   if (found.step.kind === 'sql') return <SqlLab key={key} finish={finish} exitTo="/learn" />
+  if (found.step.kind === 'terminal') return <TerminalLab key={key} finish={finish} exitTo="/learn" />
+  if (found.step.kind === 'hash') return <HashLab key={key} finish={finish} exitTo="/learn" />
+  if (found.step.kind === 'logs') return <LogLab key={key} finish={finish} exitTo="/learn" />
   return <LessonSession key={key} unitId={unitId} lessonId={lessonId} type={found.step.type} />
 }
 
@@ -68,25 +77,61 @@ export function TestOutPage() {
   return <TestOutSession key={unitId} unitId={unitId} />
 }
 
+// The questions of a unit's finished steps (or all of its steps if none are finished).
+function unitQuestionIds(unitId, completed) {
+  const keys = findUnit(unitId)?.unit.steps.map((step) => stepKey(unitId, step.id)) ?? []
+  const done = keys.filter((key) => completed.includes(key))
+  return questionIds(done.length ? done : keys)
+}
+
+// "Today's session" (blueprint #9): due reviews first, then mistakes, then the
+// weak spot, topped up with older questions, plus one hands-on micro-challenge
+// (spot the bad line / inspect the message / a scenario) at the end.
+function todayIds({ dueCards, mistakes, completed, skills }) {
+  const picked = []
+  const add = (ids, max) => {
+    for (const id of shuffle(ids)) {
+      if (picked.length >= PRACTICE_SIZE - 1 || max <= 0) break
+      if (!picked.includes(id)) {
+        picked.push(id)
+        max--
+      }
+    }
+  }
+  add(dueCards, 4)
+  add(mistakes, 2)
+  const weak = weakestUnit(skills)
+  if (weak) add(unitQuestionIds(weak.unit.id, completed), 2)
+  add(questionIds(completed), PRACTICE_SIZE)
+  const challenge = shuffle(questionIds(completed, ['spot', 'inspect', 'scenario'])).find((id) => !picked.includes(id))
+  return challenge ? [...picked, challenge] : picked
+}
+
 function PracticeSession({ mode }) {
   const { language } = useI18n()
-  const { mistakes, completed, dueCards } = useProgress()
+  const progress = useProgress()
+  const { mistakes, completed, dueCards, skills } = progress
   const [lesson] = useState(() => {
-    const ids = mode === 'mistakes' ? mistakes : mode === 'due' ? shuffle(dueCards) : shuffle(questionIds(completed))
+    let ids
+    if (mode === 'mistakes') ids = mistakes
+    else if (mode === 'due') ids = shuffle(dueCards)
+    else if (mode === 'today') ids = todayIds(progress)
+    else if (mode === 'weak') ids = shuffle(unitQuestionIds(weakestUnit(skills)?.unit.id, completed))
+    else ids = shuffle(questionIds(completed))
     return buildFromIds(language, ids.slice(0, PRACTICE_SIZE))
   })
   return (
     <LessonPlayer
       items={lesson.items}
       translated={lesson.translated}
-      finish={{ key: null, type: 'practice', practice: true }}
-      exitTo="/practice"
+      finish={{ key: null, type: 'practice', practice: true, session: mode === 'today' }}
+      exitTo={mode === 'today' ? '/learn' : '/practice'}
     />
   )
 }
 
 export function PracticeSessionPage() {
   const { mode } = useParams()
-  if (!['mistakes', 'review', 'due'].includes(mode)) return <Navigate to="/practice" replace />
+  if (!['mistakes', 'review', 'due', 'today', 'weak'].includes(mode)) return <Navigate to="/practice" replace />
   return <PracticeSession key={mode} mode={mode} />
 }
