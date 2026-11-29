@@ -1167,5 +1167,40 @@
     "nextLab": "Next: {lab}",
     "ready": "You have covered every skill in this roadmap. Time to build a portfolio!",
     "disclaimer": "Roadmaps are a guide, not a guarantee. The certifications are examples: check the current requirements with the organisations that run them."
+  },
+  "lessonScene": {
+    "steps": "Your way through this lesson",
+    "state": {
+      "done": "Step {n}: done",
+      "wrong": "Step {n}: missed, it comes back",
+      "current": "Step {n}: now",
+      "todo": "Step {n}: still to come"
+    },
+    "words": "Words to know",
+    "sidebar": "About this lesson",
+    "right": "right",
+    "combo": "in a row",
+    "best": "best run",
+    "newIdea": "New idea",
+    "questionOf": "Question {n} of {total}",
+    "practiceTitle": "Practice session",
+    "practiceGoal": "Keep what you learned fresh. Every right answer makes it stick a little longer.",
+    "testOutTitle": "Test out: {unit}",
+    "niceWork": "Nice work! Read why, then keep going.",
+    "onFire": "{n} in a row! You are on fire.",
+    "keepGoing": "No worries, mistakes are how we learn. This one comes back at the end.",
+    "streakTip": "{n} right in a row. Can you keep it going?",
+    "tips": {
+      "info": "A new idea! Read it calmly, tap a word to learn more, then press Continue.",
+      "mc": "Read every option before you pick. The tricky ones look almost right.",
+      "fill": "Which word fits the gap best? Try saying the sentence out loud.",
+      "tf": "Is it always true? Think of one example where it would not be.",
+      "scenario": "Imagine it is really happening to you. What would a careful person do?",
+      "build": "Tap the tiles in the right order. Tap a placed tile to take it back.",
+      "order": "Put the steps in order, from first to last.",
+      "inspect": "Tap everything that looks suspicious. There can be more than one!",
+      "spot": "Read line by line and tap each one that looks dangerous.",
+      "match": "Tap a word on the left, then its partner on the right."
+    }
   }
 }

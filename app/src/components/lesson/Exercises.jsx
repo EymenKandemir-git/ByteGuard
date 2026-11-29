@@ -11,9 +11,11 @@
 // - MatchExercise:   tap the pairs that belong together
 import { Paperclip, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
+import { themeOf } from '../../data/unitThemes.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import GlossaryText from '../GlossaryText.jsx'
 import Mascot from '../Mascot.jsx'
+import { TermChips, lessonTerms } from './LessonScene.jsx'
 
 const instructionClass = 'text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400'
 const neutralTile = 'border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-card-dark dark:hover:bg-slate-800'
@@ -45,17 +47,36 @@ function SimulationRibbon() {
   )
 }
 
-export function InfoCard({ item, glossary }) {
+// A teaching card: a coloured picture band with the unit's icon, the idea,
+// and the "words to know" that appear in it.
+export function InfoCard({ item, glossary, unitId }) {
+  const { t } = useI18n()
+  const theme = themeOf(unitId)
+  const Icon = theme.icon
+  const terms = glossary ? lessonTerms([item]) : []
   return (
-    <div className="flex flex-col items-center gap-5 text-center">
-      <Mascot className="h-20 w-20 animate-float" mood="happy" />
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-card-dark">
-        <h2 className="font-display text-2xl font-black">{item.title}</h2>
+    <article className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-card-dark">
+      <div className={`relative flex h-32 items-center justify-center overflow-hidden bg-linear-to-br sm:h-40 ${theme.gradient}`} aria-hidden="true">
+        <span className="absolute -left-8 -top-10 h-32 w-32 rounded-full bg-white/15" />
+        <span className="absolute -bottom-12 right-6 h-36 w-36 rounded-full bg-white/10" />
+        <span className="absolute right-1/4 top-4 h-5 w-5 rounded-full bg-white/25" />
+        <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/25 ring-4 ring-white/30 sm:h-24 sm:w-24">
+          <Icon className="h-10 w-10 text-white sm:h-12 sm:w-12" />
+        </span>
+      </div>
+      <div className="p-5 sm:p-6">
+        <p className={`text-xs font-black uppercase tracking-widest ${theme.text}`}>{t('lessonScene.newIdea')}</p>
+        <h2 className="mt-1 font-display text-2xl font-black">{item.title}</h2>
         <p className="mt-3 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
           <GlossaryText text={item.text} enabled={glossary} />
         </p>
+        {terms.length > 0 && (
+          <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700">
+            <TermChips terms={terms} />
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   )
 }
 

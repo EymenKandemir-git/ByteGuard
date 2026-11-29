@@ -9,7 +9,7 @@
 //
 // Keyboard: 1-9 picks an answer, Enter checks / continues.
 import { Award, Check, Clock, Flag, Flame, Gem, Gift, Infinity as InfinityIcon, Lightbulb, Share2, Shield, X, Zap } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { CHECKPOINT_PASS, MAX_SHIELDS, useProgress } from '../../progress.jsx'
@@ -19,7 +19,9 @@ import { play } from '../../sound.js'
 import Confetti from '../Confetti.jsx'
 import GlossaryText from '../GlossaryText.jsx'
 import Mascot from '../Mascot.jsx'
+import { themeOf } from '../../data/unitThemes.js'
 import { primaryButton as primary, secondaryButton as secondary } from '../ui.jsx'
+import { CoachBubble, LessonSidebar, StepDots, lessonTerms } from './LessonScene.jsx'
 import {
   ArrangeExercise,
   ChoiceExercise,
@@ -289,6 +291,8 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
   const [wrongIds, setWrongIds] = useState([])
   const [firstAnswers, setFirstAnswers] = useState([]) // [{ id, correct }] for review cards and skills
   const [combo, setCombo] = useState(0)
+  const [bestCombo, setBestCombo] = useState(0)
+  const [results, setResults] = useState({}) // queue position -> 'done' | 'wrong' (for the step dots)
   const [summary, setSummary] = useState(null)
   const [reporting, setReporting] = useState(false)
   const [hintLevel, setHintLevel] = useState(0) // 0 = none, 1 = clue shown, 2 = one wrong answer removed
@@ -305,6 +309,18 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
   const questionCount = startItems.filter((entry) => entry.type !== 'info').length
   // Glossary underlines only make sense when the lesson text is in English.
   const glossary = language === 'en' || !translated
+  const terms = useMemo(() => (glossary ? lessonTerms(startItems) : []), [glossary, startItems])
+
+  // The lesson's name and goal, shown at the top and in the side panel.
+  const [keyUnit, keyStep] = (finish.key ?? '').split('/')
+  const lessonTitle = practice
+    ? t('lessonScene.practiceTitle')
+    : finish.type === 'threat'
+      ? t('nav.threat')
+      : finish.testOut
+        ? t('lessonScene.testOutTitle', { unit: t(`learn.units.${keyUnit}.title`) })
+        : t(`learn.units.${keyUnit}.lessons.${keyStep}`)
+  const lessonGoal = practice || finish.type === 'threat' ? t('lessonScene.practiceGoal') : t(`learn.units.${keyUnit}.description`)
 
   // True/false questions use the same buttons as multiple choice.
   const choices =
@@ -334,6 +350,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
     recordFirstAnswer(true)
     const nextCombo = combo + 1
     setCombo(nextCombo)
+    setBestCombo((best) => Math.max(best, nextCombo))
     play(nextCombo >= 3 && nextCombo % 3 === 0 ? 'combo' : 'correct', settings.sound)
   }
 
@@ -347,11 +364,15 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
       recordWrong()
       setQueue((list) => [...list, item]) // try again at the end
     }
+    setResults((r) => ({ ...r, [position]: correct ? 'done' : 'wrong' }))
     setFeedback({ correct, choice: item.type === 'scenario' ? item.choices[answer] : null })
   }
 
   function next() {
-    if (item.type === 'info') setDoneCount((n) => n + 1)
+    if (item.type === 'info') {
+      setDoneCount((n) => n + 1)
+      setResults((r) => ({ ...r, [position]: 'done' }))
+    }
     if (position + 1 >= queue.length) {
       setSeconds(Math.round((Date.now() - startedAt) / 1000))
       // Curriculum rule: a checkpoint needs 80% of first answers right to pass.
@@ -447,20 +468,54 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
   const ready = isReady(item, answer)
   const rightAnswer = feedback && !feedback.correct ? correctAnswerText(item, choices, t) : null
 
+  // What the coach (Byte) says: a tip before answering, praise or comfort after.
+  const unitId = item.id.split('/')[0]
+  const theme = themeOf(unitId)
+  const UnitIcon = theme.icon
+  let coachMood = 'happy'
+  let coachText = t(`lessonScene.tips.${item.type}`)
+  if (feedback?.correct) {
+    coachMood = combo >= 3 ? 'cheer' : 'proud'
+    coachText = combo >= 2 ? t('lessonScene.onFire', { n: combo }) : t('lessonScene.niceWork')
+  } else if (feedback) {
+    coachMood = 'worried'
+    coachText = t('lessonScene.keepGoing')
+  } else if (combo >= 2 && item.type !== 'info') {
+    coachMood = 'cheer'
+    coachText = t('lessonScene.streakTip', { n: combo })
+  }
+  const questionNumber = queue.slice(0, position + 1).filter((entry) => entry.type !== 'info').length
+  const dotStates = queue.map((_, i) => results[i] ?? (i === position ? 'current' : 'todo'))
+  const answeredCount = firstAnswers.length
+  const rightCount = firstAnswers.filter((entry) => entry.correct).length
+
   // ---- The normal lesson screen ----
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="lesson-bg flex min-h-screen flex-col">
       <TopBar percent={(doneCount / total) * 100} shields={progress.shields} practice={practice} onQuit={quit} combo={combo} />
 
-      <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-56 pt-8">
+      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-56 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8">
+       <div className="mx-auto flex min-h-[calc(100dvh-17rem)] w-full max-w-2xl flex-col gap-6">
         {!translated && (
-          <p className="mb-6 rounded-xl bg-xp/15 px-4 py-2 text-sm font-semibold text-xp-dark dark:text-xp">
+          <p className="rounded-xl bg-xp/15 px-4 py-2 text-sm font-semibold text-xp-dark dark:text-xp">
             {t('lesson.notTranslated')}
           </p>
         )}
+        {/* Where we are: the unit, the lesson and the question number */}
+        <div className={`flex items-center gap-2 text-sm font-black ${theme.text}`}>
+          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${theme.solid} text-white`}>
+            <UnitIcon className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <span className="truncate">{lessonTitle}</span>
+          {item.type !== 'info' && (
+            <span className="ml-auto shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs text-slate-600 shadow-sm dark:bg-card-dark dark:text-slate-300">
+              {t('lessonScene.questionOf', { n: questionNumber, total: questionCount })}
+            </span>
+          )}
+        </div>
         {/* "key" makes React start each item fresh (no leftover selection) */}
-        <div key={position}>
-          {item.type === 'info' && <InfoCard item={item} glossary={glossary} />}
+        <div key={position} className="animate-pop">
+          {item.type === 'info' && <InfoCard item={item} glossary={glossary} unitId={unitId} />}
           {item.type === 'match' && (
             <MatchExercise
               item={item}
@@ -473,6 +528,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
                 } else {
                   recordRight()
                 }
+                setResults((r) => ({ ...r, [position]: hadWrong ? 'wrong' : 'done' }))
                 setFeedback({ correct: true })
               }}
             />
@@ -483,6 +539,26 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
           {item.type === 'inspect' && <InspectExercise {...exerciseProps} />}
           {item.type === 'spot' && <SpotExercise {...exerciseProps} />}
         </div>
+
+        {/* Byte coaching at the bottom, and the dots that show the way through */}
+        <div className="mt-auto space-y-5 pt-2">
+          <div className={feedback ? 'hidden sm:block' : ''}>
+            <CoachBubble mood={coachMood}>{coachText}</CoachBubble>
+          </div>
+          <StepDots states={dotStates} />
+        </div>
+       </div>
+
+        <LessonSidebar
+          unitId={unitId}
+          title={lessonTitle}
+          goal={lessonGoal}
+          terms={terms}
+          correct={rightCount}
+          answered={answeredCount}
+          combo={combo}
+          bestCombo={bestCombo}
+        />
       </main>
 
       {/* Bottom bar: "Check", or the feedback with "Continue" */}
