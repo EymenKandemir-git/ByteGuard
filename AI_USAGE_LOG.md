@@ -699,3 +699,19 @@ One entry per AI interaction. Each entry records:
   - Screenshots of the Learn page and a lesson in Turkish show no English.
   - A browser test of the glossary, CTF, cheat sheets, careers, interview, Phish or Legit and the code lab in Turkish: 8 of 8 passed, 0 page errors.
 - **Tokens / Duration / Human review:** _fill in_ (a Turkish speaker should read the lessons for tone and correctness).
+
+## Entry 026 — French interface and a zip file for a friend
+
+- **Date / time:** 2026-11-30 (UTC+03:00)
+- **Prompt (summary):** "Can you finish what you were doing and make me a downloadable .zip file." Then: "Is there anything my friend needs to download in order to open the file?"
+- **Done:**
+  - **French interface:** all 1,321 missing French texts were translated, so every key that exists in English now exists in French. A script checked that each `{placeholder}` matches the English one.
+  - **Start files:** `start-windows.bat` and `start-mac.command`. A double-click checks for Node.js, downloads the tools the first time, then opens the app.
+  - **README:** easier steps; Git is only needed for cloning, not for the zip.
+  - **Zip:** made from the committed files with `git archive`, so it never contains `node_modules`, `dist` or anything outside the project.
+- **Not done yet (honest status):**
+  - French lessons are still English, so in French the lesson cards show English text, the same mix the team reported for Turkish.
+  - German, Spanish and Russian still have only the older ~190 interface texts and no translated lessons.
+  - This is roughly 160,000 characters of lessons per language, plus about 42,000 characters of interface text for each of German, Spanish and Russian.
+- **Checks:** 0 lint errors; the build succeeded.
+- **Tokens / Duration / Human review:** _fill in_ (a French speaker should read the interface).
