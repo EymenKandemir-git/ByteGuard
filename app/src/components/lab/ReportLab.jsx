@@ -78,24 +78,24 @@ export default function ReportLab({ finish, exitTo }) {
     <div className="flex min-h-screen flex-col">
       <TopBar percent={graded ? (total / 10) * 100 : 0} practice onQuit={quit} />
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 space-y-5 px-4 pb-40 pt-6">
-        <section className="rounded-3xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md print:hidden">
-          <p className="text-xs font-bold uppercase tracking-widest opacity-90">{t('reportLab.title')}</p>
-          <h1 className="mt-1 font-display text-xl font-black">{t('reportLab.mission')}</h1>
+        <section className="rounded-2xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md print:hidden">
+          <p className="text-xs font-bold font-mono opacity-90">{t('reportLab.title')}</p>
+          <h1 className="mt-1 font-display text-xl font-extrabold">{t('reportLab.mission')}</h1>
           <p className="mt-2 text-sm leading-relaxed">{t('reportLab.goal', { pass: PASS })}</p>
         </section>
 
         {SECTIONS.map((section, index) => {
           const row = graded?.find((r) => r.id === section.id)
           return (
-            <fieldset key={section.id} className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
-              <legend className="px-1 font-display font-black">
+            <fieldset key={section.id} className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
+              <legend className="px-1 font-display font-extrabold">
                 {index + 1}. {t(`reportLab.sections.${section.id}.title`)} <span className="text-xs font-semibold text-slate-500">{t(section.multi ? 'reportLab.pickAll' : 'reportLab.pickOne')}</span>
               </legend>
               <div className="mt-2 grid gap-2">
                 {section.options.map((option) => {
                   const on = answers[section.id].includes(option)
                   return (
-                    <label key={option} className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 px-3 py-2 text-sm ${on ? 'border-brand bg-brand/10' : 'border-slate-200 dark:border-slate-700'}`}>
+                    <label key={option} className={`flex cursor-pointer items-start gap-3 rounded-xl border-[1.5px] px-3 py-2 text-sm ${on ? 'border-brand bg-brand/10' : 'border-line'}`}>
                       <input type={section.multi ? 'checkbox' : 'radio'} name={section.id} checked={on} onChange={() => toggle(section, option)} className="mt-0.5 h-4 w-4 accent-teal-500" />
                       {t(`reportLab.sections.${section.id}.options.${option}`)}
                     </label>
@@ -113,10 +113,10 @@ export default function ReportLab({ finish, exitTo }) {
         ].map(([id, value, setValue, min]) => {
           const row = graded?.find((r) => r.id === id)
           return (
-            <label key={id} className="block rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
-              <span className="font-display font-black">{t(`reportLab.${id}Title`)}</span>
-              <span className="mt-0.5 block text-sm text-slate-600 dark:text-slate-400">{t(`reportLab.${id}Help`, { n: min })}</span>
-              <textarea value={value} onChange={(e) => { setValue(e.target.value); setGraded(null) }} rows={id === 'summary' ? 7 : 3} className="mt-2 w-full rounded-xl border-2 border-slate-300 bg-white p-3 text-sm dark:border-slate-600 dark:bg-midnight" />
+            <label key={id} className="block rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
+              <span className="font-display font-extrabold">{t(`reportLab.${id}Title`)}</span>
+              <span className="mt-0.5 block text-sm text-muted">{t(`reportLab.${id}Help`, { n: min })}</span>
+              <textarea value={value} onChange={(e) => { setValue(e.target.value); setGraded(null) }} rows={id === 'summary' ? 7 : 3} className="mt-2 w-full rounded-xl border-[1.5px] border-slate-300 bg-white p-3 text-sm dark:border-line-strong dark:bg-midnight" />
               <span className={`text-xs font-bold ${words(value) >= min ? 'text-success-dark dark:text-success' : 'text-slate-500'}`}>{t('reportLab.words', { n: words(value), min })}</span>
               {row && <Feedback row={row} text={t(`reportLab.${id}Feedback`, { n: min })} />}
             </label>
@@ -124,10 +124,10 @@ export default function ReportLab({ finish, exitTo }) {
         })}
       </main>
 
-      <footer className={`fixed inset-x-0 bottom-0 border-t-2 print:hidden ${graded ? (passed ? 'border-success/40 bg-green-50 dark:bg-green-950' : 'border-alert/40 bg-red-50 dark:bg-red-950') : 'border-slate-200 bg-cloud dark:border-slate-800 dark:bg-midnight'}`} aria-live="polite">
+      <footer className={`fixed inset-x-0 bottom-0 border-t-[1.5px] print:hidden ${graded ? (passed ? 'border-xpbox-bd bg-xpbox-bg' : 'border-shield-bd bg-shield-bg') : 'border-line bg-card'}`} aria-live="polite">
         <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           {graded && (
-            <p className={`flex items-center gap-2 font-display text-lg font-black ${passed ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
+            <p className={`flex items-center gap-2 font-display text-lg font-extrabold ${passed ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
               <ClipboardList className="h-5 w-5" aria-hidden="true" /> {t(passed ? 'reportLab.passed' : 'reportLab.notYet', { n: total, pass: PASS })}
             </p>
           )}

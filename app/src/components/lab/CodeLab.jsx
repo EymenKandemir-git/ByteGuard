@@ -80,16 +80,16 @@ export default function CodeLab({ finish, exitTo }) {
       <TopBar percent={(solvedCount / SNIPPETS.length) * 100} practice onQuit={quit} />
 
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 space-y-5 px-4 pb-40 pt-6">
-        <section className="rounded-3xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
-          <p className="text-xs font-bold uppercase tracking-widest opacity-90">
+        <section className="rounded-2xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
+          <p className="text-xs font-bold font-mono opacity-90">
             {t('codeLab.title')} • {t('codeLab.count', { n: index + 1, total: SNIPPETS.length })}
           </p>
-          <h1 className="mt-1 font-display text-xl font-black">{phase === 'line' ? t('codeLab.findLine') : t('codeLab.pickFix')}</h1>
+          <h1 className="mt-1 font-display text-xl font-extrabold">{phase === 'line' ? t('codeLab.findLine') : t('codeLab.pickFix')}</h1>
           <p className="mt-2 text-sm leading-relaxed">{t('codeLab.goal')}</p>
         </section>
 
         {/* The code: each line is a button */}
-        <section className="overflow-hidden rounded-2xl border-2 border-slate-700 bg-midnight shadow-lg" aria-label={t('codeLab.code', { language: snippet.language })}>
+        <section className="overflow-hidden rounded-2xl border-[1.5px] border-slate-700 bg-midnight shadow-lg" aria-label={t('codeLab.code', { language: snippet.language })}>
           <div className="flex items-center justify-between border-b border-slate-700 px-3 py-2 text-xs text-slate-400">
             <span className="font-mono">{snippet.language}</span>
             {phase !== 'line' && (
@@ -131,7 +131,7 @@ export default function CodeLab({ finish, exitTo }) {
         {/* Choosing the fix */}
         {phase !== 'line' && (
           <section className="animate-pop space-y-2">
-            <h2 className="flex items-center gap-2 font-display font-black">
+            <h2 className="flex items-center gap-2 font-display font-extrabold">
               <Wrench className="h-5 w-5 text-brand" aria-hidden="true" /> {t('codeLab.whichFix', { n: snippet.bad + 1 })}
             </h2>
             <div className="grid gap-2" role="radiogroup">
@@ -145,8 +145,8 @@ export default function CodeLab({ finish, exitTo }) {
                     aria-checked={right || wrongFix === i}
                     onClick={() => pickFix(i)}
                     disabled={phase === 'done'}
-                    className={`overflow-x-auto whitespace-pre rounded-xl border-2 px-3 py-2.5 text-left font-mono text-xs sm:text-sm ${
-                      right ? 'border-success bg-success/10' : wrongFix === i ? 'animate-shake border-alert bg-alert/10' : 'border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-600 dark:bg-card-dark dark:hover:bg-slate-800'
+                    className={`overflow-x-auto whitespace-pre rounded-xl border-[1.5px] px-3 py-2.5 text-left font-mono text-xs sm:text-sm ${
+                      right ? 'border-success bg-success/10' : wrongFix === i ? 'animate-shake border-alert bg-alert/10' : 'border-slate-300 bg-white hover:bg-slate-50 dark:border-line-strong dark:bg-card-dark dark:hover:bg-slate-800'
                     }`}
                   >
                     {fix}
@@ -164,10 +164,10 @@ export default function CodeLab({ finish, exitTo }) {
       </main>
 
       {phase === 'done' && (
-        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-2 border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
+        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-[1.5px] border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
           <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-success-dark dark:text-success">
-              <p className="flex items-center gap-2 font-display text-lg font-black">
+              <p className="flex items-center gap-2 font-display text-lg font-extrabold">
                 <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> {t('codeLab.fixed', { name: snippet.name })}
               </p>
               <p className="text-sm text-slate-700 dark:text-slate-300">{snippet.explain}</p>

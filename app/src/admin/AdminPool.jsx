@@ -18,7 +18,7 @@ import { setConfig, useAdmin } from './store.js'
 const TYPES = ['mc', 'tf', 'fill', 'scenario', 'match', 'build', 'order', 'inspect', 'spot']
 const FORM_TYPES = ['mc', 'tf', 'fill', 'scenario'] // the others are edited as JSON
 const STATUSES = ['published', 'draft', 'disabled']
-const input = 'w-full rounded-xl border-2 border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-midnight'
+const input = 'w-full rounded-xl border-[1.5px] border-slate-300 bg-white px-3 py-2 text-sm dark:border-line-strong dark:bg-midnight'
 
 export const questionText = (item) => item.question ?? item.statement ?? item.sentence ?? item.prompt ?? item.story ?? ''
 
@@ -162,7 +162,7 @@ function Editor({ entry, unitId, onClose }) {
         </div>
       ))}
       {item[key].length < 6 && (
-        <button type="button" onClick={() => set({ [key]: [...item[key], ''] })} className="text-sm font-bold text-brand-dark dark:text-brand">
+        <button type="button" onClick={() => set({ [key]: [...item[key], ''] })} className="text-sm font-bold text-brand-ink">
           + {t('admin.pool.addOption')}
         </button>
       )}
@@ -182,9 +182,9 @@ function Editor({ entry, unitId, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-      <div className="w-full max-w-5xl rounded-3xl bg-cloud p-5 shadow-2xl dark:bg-midnight">
+      <div className="w-full max-w-5xl rounded-2xl bg-cloud p-5 shadow-2xl dark:bg-midnight">
         <div className="flex items-center gap-3">
-          <h2 id="editor-title" className="flex-1 font-display text-xl font-black">{isNew ? t('admin.pool.newTitle') : t('admin.pool.editTitle', { id: entry.id })}</h2>
+          <h2 id="editor-title" className="flex-1 font-display text-xl font-extrabold">{isNew ? t('admin.pool.newTitle') : t('admin.pool.editTitle', { id: entry.id })}</h2>
           <button type="button" onClick={onClose} className="rounded-xl p-2 hover:bg-slate-200 dark:hover:bg-slate-800" aria-label={t('admin.pool.close')}>
             <X className="h-5 w-5" />
           </button>
@@ -255,7 +255,7 @@ function Editor({ entry, unitId, onClose }) {
                       </div>
                     ))}
                     {item.choices.length < 4 && (
-                      <button type="button" onClick={() => set({ choices: [...item.choices, { text: '', correct: false, outcome: '' }] })} className="text-sm font-bold text-brand-dark dark:text-brand">
+                      <button type="button" onClick={() => set({ choices: [...item.choices, { text: '', correct: false, outcome: '' }] })} className="text-sm font-bold text-brand-ink">
                         + {t('admin.pool.addOption')}
                       </button>
                     )}
@@ -274,8 +274,8 @@ function Editor({ entry, unitId, onClose }) {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-black uppercase tracking-wider text-slate-500">{t('admin.pool.preview')}</p>
-            <div className="rounded-2xl border-2 border-dashed border-slate-300 p-4 dark:border-slate-600">
+            <p className="mb-2 text-xs font-extrabold text-slate-500">{t('admin.pool.preview')}</p>
+            <div className="rounded-2xl border-[1.5px] border-dashed border-slate-300 p-4 dark:border-line-strong">
               <Preview key={JSON.stringify(item)} item={item} />
             </div>
           </div>
@@ -394,7 +394,7 @@ export default function AdminPool() {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t('admin.pool.intro')}</p>
+      <p className="text-sm text-muted">{t('admin.pool.intro')}</p>
 
       {/* Topics */}
       <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('admin.pool.topics')}>
@@ -408,7 +408,7 @@ export default function AdminPool() {
               role="tab"
               aria-selected={unit.id === topic}
               onClick={() => { setParam('topic', unit.id); setParam('q', '') }}
-              className={`flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-sm font-bold ${unit.id === topic ? `border-transparent ${theme.solid} text-white` : 'border-slate-300 dark:border-slate-600'}`}
+              className={`flex items-center gap-1.5 rounded-full border-[1.5px] px-3 py-1 text-sm font-bold ${unit.id === topic ? `border-transparent ${theme.solid} text-white` : 'border-line-strong'}`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" /> {t(`learn.units.${unit.id}.title`)} <span className="opacity-70">{counts[unit.id]}</span>
             </button>
@@ -453,7 +453,7 @@ export default function AdminPool() {
         {rows.map((entry) => (
           <li key={entry.id}>
             <Card className={`flex flex-wrap items-center gap-3 p-3 ${entry.status !== 'published' ? 'opacity-70' : ''}`}>
-              <span className="w-20 shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-center text-xs font-black uppercase dark:bg-midnight">{t(`admin.pool.types.${entry.item.type}`)}</span>
+              <span className="w-20 shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-center text-xs font-extrabold uppercase dark:bg-midnight">{t(`admin.pool.types.${entry.item.type}`)}</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{questionText(entry.item) || '—'}</p>
                 <p className="font-mono text-xs text-slate-500">
@@ -470,10 +470,10 @@ export default function AdminPool() {
                   defaultValue={entry.rating}
                   key={`${entry.id}-${entry.rating}`}
                   onBlur={(e) => Number(e.target.value) !== entry.rating && quickSet(entry, { rating: Math.max(100, Math.min(3000, Math.round(Number(e.target.value) || entry.rating))) })}
-                  className="w-20 rounded-lg border-2 border-slate-300 bg-white px-2 py-1 text-sm dark:border-slate-600 dark:bg-midnight"
+                  className="w-20 rounded-lg border-[1.5px] border-slate-300 bg-white px-2 py-1 text-sm dark:border-line-strong dark:bg-midnight"
                 />
               </label>
-              <select value={entry.status} onChange={(e) => quickSet(entry, { status: e.target.value })} className="rounded-lg border-2 border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-slate-600 dark:bg-midnight" aria-label={t('admin.pool.statusOf', { id: entry.id })}>
+              <select value={entry.status} onChange={(e) => quickSet(entry, { status: e.target.value })} className="rounded-lg border-[1.5px] border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-line-strong dark:bg-midnight" aria-label={t('admin.pool.statusOf', { id: entry.id })}>
                 {STATUSES.map((x) => <option key={x} value={x}>{t(`admin.pool.statuses.${x}`)}</option>)}
               </select>
               <button type="button" onClick={() => setEditing(entry)} className="rounded-lg p-2 text-brand-dark hover:bg-brand/10 dark:text-brand" aria-label={t('admin.pool.edit', { id: entry.id })}>

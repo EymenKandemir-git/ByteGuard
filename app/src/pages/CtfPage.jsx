@@ -34,11 +34,11 @@ function Toolbox() {
 
   const tool = 'rounded-lg bg-slate-800 px-2.5 py-1.5 font-mono text-xs font-bold text-slate-100 hover:bg-slate-700'
   return (
-    <Card className="border-2 border-slate-700 bg-midnight! p-4 text-slate-100">
-      <h2 className="flex items-center gap-2 font-display font-black text-white">
+    <Card className="border-[1.5px] border-slate-700 bg-midnight! p-4 text-slate-100">
+      <h2 className="flex items-center gap-2 font-display font-extrabold text-white">
         <Wrench className="h-5 w-5 text-brand" aria-hidden="true" /> {t('ctf.toolbox')}
       </h2>
-      <label htmlFor="ctf-tool-input" className="mt-3 block text-xs font-bold uppercase tracking-wider text-slate-400">
+      <label htmlFor="ctf-tool-input" className="mt-3 block text-xs font-bold text-slate-400">
         {t('ctf.toolInput')}
       </label>
       <textarea id="ctf-tool-input" value={input} onChange={(e) => setInput(e.target.value)} rows={2} spellCheck={false} className="mt-1 w-full rounded-lg border border-slate-600 bg-slate-900 p-2 font-mono text-sm outline-none focus:border-brand" />
@@ -55,7 +55,7 @@ function Toolbox() {
         </span>
         <button type="button" className={tool} onClick={() => runTool('sha256')}>SHA-256</button>
       </div>
-      <p className="mt-3 text-xs font-bold uppercase tracking-wider text-slate-400">{t('ctf.toolOutput')}</p>
+      <p className="mt-3 text-xs font-bold text-slate-400">{t('ctf.toolOutput')}</p>
       <output className="mt-1 block min-h-10 break-all rounded-lg bg-slate-900 p-2 font-mono text-sm text-brand" aria-live="polite">
         {output}
       </output>
@@ -79,7 +79,7 @@ function Artifact({ artifact }) {
   }
   if (artifact.kind === 'page') {
     return (
-      <div className="mt-3 overflow-hidden rounded-xl border-2 border-slate-300 dark:border-slate-600">
+      <div className="mt-3 overflow-hidden rounded-xl border-[1.5px] border-line-strong">
         <div className="flex items-center justify-between gap-2 bg-slate-200 px-3 py-1.5 text-xs dark:bg-slate-800">
           <span className="truncate font-semibold">{artifact.title}</span>
           <button type="button" onClick={() => setShowSource(!showSource)} aria-pressed={showSource} className="flex items-center gap-1 rounded-md bg-white px-2 py-0.5 font-bold dark:bg-slate-700">
@@ -89,7 +89,7 @@ function Artifact({ artifact }) {
         {showSource ? (
           <pre className="overflow-x-auto bg-midnight p-3 text-xs leading-relaxed text-slate-100">{artifact.source.join('\n')}</pre>
         ) : (
-          <p className="bg-white p-6 text-center font-display text-lg font-black dark:bg-card-dark">{artifact.visible}</p>
+          <p className="bg-white p-6 text-center font-display text-lg font-extrabold dark:bg-card-dark">{artifact.visible}</p>
         )}
       </div>
     )
@@ -101,7 +101,7 @@ function Artifact({ artifact }) {
         <table className="mt-1 w-full text-left text-xs sm:text-sm">
           <tbody>
             {artifact.rows.map(([name, value]) => (
-              <tr key={name} className="border-t border-slate-200 dark:border-slate-700">
+              <tr key={name} className="border-t border-line">
                 <th scope="row" className="py-1 pr-3 font-bold">{name}</th>
                 <td className="select-all break-all py-1">{value}</td>
               </tr>
@@ -178,16 +178,16 @@ function Challenge({ challenge, solved, open, onToggle }) {
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-3 p-4 text-left">
         {solved ? <CheckCircle2 className="h-6 w-6 shrink-0 text-success" aria-hidden="true" /> : <Flag className="h-6 w-6 shrink-0 text-lab" aria-hidden="true" />}
         <span className="min-w-0 flex-1">
-          <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t(`ctf.categories.${challenge.category}`)}</span>
-          <span className="block font-display text-lg font-black">{challenge.title}</span>
+          <span className="block text-xs font-bold text-muted">{t(`ctf.categories.${challenge.category}`)}</span>
+          <span className="block font-display text-lg font-extrabold">{challenge.title}</span>
         </span>
-        <span className="shrink-0 rounded-full bg-xp/15 px-2.5 py-1 text-xs font-black text-xp-dark dark:text-xp">{challenge.points} XP</span>
+        <span className="shrink-0 rounded-full bg-xp/15 px-2.5 py-1 text-xs font-extrabold text-xp-dark dark:text-xp">{challenge.points} XP</span>
         <ChevronDown className={`h-5 w-5 shrink-0 transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
         <span className="sr-only">{solved ? t('learn.status.done') : ''}</span>
       </button>
 
       {open && (
-        <div className="border-t border-slate-200 p-4 dark:border-slate-700">
+        <div className="border-t border-slate-200 p-4 dark:border-line">
           <p>{challenge.story}</p>
           <Artifact artifact={challenge.artifact} />
 
@@ -205,7 +205,7 @@ function Challenge({ challenge, solved, open, onToggle }) {
                 placeholder="BG{...}"
                 autoComplete="off"
                 spellCheck={false}
-                className="min-w-0 flex-1 rounded-xl border-2 border-slate-300 bg-transparent px-3 py-2.5 font-mono dark:border-slate-600"
+                className="min-w-0 flex-1 rounded-xl border-[1.5px] border-slate-300 bg-transparent px-3 py-2.5 font-mono dark:border-line-strong"
               />
               <button type="submit" disabled={paused} className={primaryButton}>
                 {paused ? t('ctf.paused', { s: secondsLeft }) : t('ctf.submit')}
@@ -252,7 +252,7 @@ export default function CtfPage() {
           <span className="tabular-nums">{earned}/{total} XP</span>
         </div>
         <ProgressBar percent={(solvedIds.length / CTF.length) * 100} colorClass="bg-lab" label={t('ctf.flagsFound', { n: solvedIds.length, total: CTF.length })} />
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t('ctf.rules')}</p>
+        <p className="mt-3 text-xs text-muted">{t('ctf.rules')}</p>
       </Card>
 
       {partOn('ctf.toolbox') && <Toolbox />}
@@ -270,7 +270,7 @@ export default function CtfPage() {
       </div>
 
       {solvedIds.length === CTF.length && (
-        <p className="rounded-xl bg-success/10 p-4 text-center font-display font-black text-success-dark dark:text-success">{t('ctf.allDone')}</p>
+        <p className="rounded-xl bg-success/10 p-4 text-center font-display font-extrabold text-success-dark dark:text-success">{t('ctf.allDone')}</p>
       )}
       <p className="pb-4 text-center">
         <button type="button" className={secondaryButton} onClick={() => setOpenId(null)}>

@@ -1,15 +1,17 @@
-// The frame around every page: header on top, sidebar left, page in the middle,
-// right panel on big screens, bottom bar on phones.
+// The frame around every page (the son.html design):
+//   top:    Header (section pill, hide/show menu, the menu of pill links)
+//   middle: the left panel (stats, quests, league) + the page itself
+//   bottom: Footer (language, notifications, theme, log-out)
+// Under 980px wide everything is one column and the page comes first.
 // <Outlet /> is where React Router puts the current page.
-import { Part } from '../../admin/Part.jsx'
 import { Navigate, Outlet } from 'react-router'
+import { Part } from '../../admin/Part.jsx'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useProgress } from '../../progress.jsx'
 import { useTheme } from '../../theme.js'
-import BottomNav from './BottomNav.jsx'
+import Footer from './Footer.jsx'
 import Header from './Header.jsx'
-import RightRail from './RightRail.jsx'
-import Sidebar from './Sidebar.jsx'
+import SidePanel from './SidePanel.jsx'
 
 export default function AppShell() {
   const { t } = useI18n()
@@ -24,31 +26,28 @@ export default function AppShell() {
       {/* Keyboard users can jump straight to the content (appears when focused with Tab) */}
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-brand focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-brand focus:px-4 focus:py-2 focus:font-bold focus:text-on-brand"
       >
         {t('a11y.skipToContent')}
       </a>
 
       <div className="contents print:hidden">
-        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <Header />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1">
-        <div className="contents print:hidden">
-          <Sidebar />
-        </div>
-        <main id="main" className="min-w-0 flex-1 px-4 pb-24 pt-6 sm:px-6 md:pb-8">
+      <div className="mx-auto grid w-full max-w-[1400px] flex-1 items-start gap-5 px-4 pt-5 sm:px-6 min-[980px]:grid-cols-[276px_minmax(0,1fr)]">
+        <main id="main" className="min-w-0 min-[980px]:col-start-2 min-[980px]:row-start-1">
           <Outlet />
         </main>
-        <div className="contents print:hidden">
+        <div className="print:hidden min-[980px]:col-start-1 min-[980px]:row-start-1">
           <Part id="layout.rail">
-          <RightRail />
+            <SidePanel />
           </Part>
         </div>
       </div>
 
       <div className="print:hidden">
-        <BottomNav />
+        <Footer theme={theme} onToggleTheme={toggleTheme} />
       </div>
     </div>
   )

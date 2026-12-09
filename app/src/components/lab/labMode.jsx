@@ -19,7 +19,7 @@ export const withMode = (finish, challenge) => (challenge ? { ...finish, challen
 export function ChallengeChip() {
   const { t } = useI18n()
   return (
-    <p className="pointer-events-none fixed right-3 top-4 z-30 flex items-center gap-1.5 rounded-full bg-xp px-3 py-1 text-xs font-black uppercase tracking-wider text-white shadow" role="note">
+    <p className="pointer-events-none fixed right-3 top-4 z-30 flex items-center gap-1.5 rounded-full bg-xp px-3 py-1 text-xs font-extrabold text-white shadow" role="note">
       <Swords className="h-3.5 w-3.5" aria-hidden="true" /> {t('labs.challengeChip')}
     </p>
   )

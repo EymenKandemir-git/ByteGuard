@@ -17,7 +17,7 @@ export default function GlossaryPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <PageHeader icon={BookA} title={t('nav.glossary')} intro={t('glossary.intro', { n: GLOSSARY.length })} />
-      <label className="flex items-center gap-2 rounded-2xl border-2 border-slate-300 bg-white px-4 py-3 focus-within:border-brand dark:border-slate-600 dark:bg-card-dark">
+      <label className="flex items-center gap-2 rounded-2xl border-[1.5px] border-slate-300 bg-white px-4 py-3 focus-within:border-brand dark:border-line-strong dark:bg-card-dark">
         <Search className="h-5 w-5 text-slate-400" aria-hidden="true" />
         <span className="sr-only">{t('glossary.search')}</span>
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('glossary.search')} className="w-full bg-transparent outline-none" />
@@ -26,7 +26,7 @@ export default function GlossaryPage() {
       <dl className="grid gap-3 sm:grid-cols-2">
         {entries.map((entry) => (
           <Card key={entry.id} as="div">
-            <dt className="font-display font-black text-brand-dark dark:text-brand">{entry.term}</dt>
+            <dt className="font-display font-extrabold text-brand-ink">{entry.term}</dt>
             <dd className="mt-1 text-sm text-slate-700 dark:text-slate-300">{entry.text}</dd>
           </Card>
         ))}

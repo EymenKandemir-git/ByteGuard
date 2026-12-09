@@ -11,12 +11,12 @@ import { primaryButton } from '../ui.jsx'
 import { FinishScreen, TopBar } from '../lesson/LessonPlayer.jsx'
 
 const inputClass =
-  'w-full rounded-xl border-2 border-slate-300 bg-white px-3 py-2.5 font-mono text-sm outline-none focus:border-brand dark:border-slate-600 dark:bg-midnight'
+  'w-full rounded-xl border-[1.5px] border-slate-300 bg-white px-3 py-2.5 font-mono text-sm outline-none focus:border-brand dark:border-line-strong dark:bg-midnight'
 
 function Box({ title, icon: Icon, children }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
-      <h2 className="flex items-center gap-2 font-display text-lg font-black">
+    <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
+      <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
         {Icon && <Icon className="h-5 w-5 text-lab dark:text-violet-300" aria-hidden="true" />}
         {title}
       </h2>
@@ -41,7 +41,7 @@ function QueryView({ username, password, safe }) {
           ),
         )}
       </pre>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+      <p className="mt-2 text-xs text-muted">
         {safe ? t('sqlLab.safeNote', { username, password }) : t('sqlLab.weakNote')}
       </p>
     </div>
@@ -73,7 +73,7 @@ function ResultView({ attempt }) {
         <UserCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
         {t('sqlLab.loggedIn', { user: user.username, role: user.role })}
       </p>
-      <p className="mt-1 text-slate-600 dark:text-slate-400">{t('sqlLab.rowsReturned', { n: result.rows.length })}</p>
+      <p className="mt-1 text-muted">{t('sqlLab.rowsReturned', { n: result.rows.length })}</p>
     </div>
   )
 }
@@ -134,11 +134,11 @@ export default function SqlLab({ finish, exitTo }) {
 
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 space-y-5 px-4 pb-48 pt-6">
         {/* The mission */}
-        <section className="rounded-3xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
-          <p className="text-xs font-bold uppercase tracking-widest opacity-90">
+        <section className="rounded-2xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
+          <p className="text-xs font-bold font-mono opacity-90">
             {t('sqlLab.title')} • {t('firewall.missionLabel', { n: missionIndex + 1, total: MISSIONS.length })}
           </p>
-          <h1 className="mt-1 font-display text-2xl font-black">{t(`sqlLab.missions.${mission.id}.title`)}</h1>
+          <h1 className="mt-1 font-display text-2xl font-extrabold">{t(`sqlLab.missions.${mission.id}.title`)}</h1>
           <p className="mt-2 leading-relaxed">{t(`sqlLab.missions.${mission.id}.goal`, DEMO_LOGIN)}</p>
           {!finish.challenge && (<>
           <button
@@ -171,12 +171,12 @@ export default function SqlLab({ finish, exitTo }) {
                     setSafe(option)
                     setAttempt(null)
                   }}
-                  className={`btn-3d rounded-xl border-2 px-3 py-3 text-left text-sm font-bold ${
+                  className={`btn-3d rounded-xl border-[1.5px] px-3 py-3 text-left text-sm font-bold ${
                     safe === option
                       ? option
                         ? 'border-success bg-success/10 text-success-dark dark:text-success'
                         : 'border-alert bg-alert/10 text-alert'
-                      : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-card-dark'
+                      : 'border-slate-300 bg-white dark:border-line dark:bg-card-dark'
                   }`}
                 >
                   {t(option ? 'sqlLab.safeMode' : 'sqlLab.weakMode')}
@@ -216,10 +216,10 @@ export default function SqlLab({ finish, exitTo }) {
       </main>
 
       {passed && (
-        <footer className="fixed inset-x-0 bottom-0 border-t-2 border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
+        <footer className="fixed inset-x-0 bottom-0 border-t-[1.5px] border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
           <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-success-dark dark:text-success">
-              <p className="font-display text-lg font-black">{t('sqlLab.missionDone')}</p>
+              <p className="font-display text-lg font-extrabold">{t('sqlLab.missionDone')}</p>
               <p className="text-sm text-slate-700 dark:text-slate-300">{t(`sqlLab.missions.${mission.id}.lesson`)}</p>
             </div>
             <div className="sm:w-56 sm:shrink-0">

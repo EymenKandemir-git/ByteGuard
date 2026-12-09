@@ -100,8 +100,8 @@ export default function PhishOrLegitPage() {
     return (
       <div>
         <div className="mx-auto max-w-md px-6 pt-8 text-center">
-          <p className="font-display text-xl font-black">{t('phishGame.score', { score: result.score, total: result.answered })}</p>
-          <p className="text-sm text-slate-600 dark:text-slate-400">{result.newBest ? t('phishGame.newBest') : t('phishGame.best', { n: result.best })}</p>
+          <p className="font-display text-xl font-extrabold">{t('phishGame.score', { score: result.score, total: result.answered })}</p>
+          <p className="text-sm text-muted">{result.newBest ? t('phishGame.newBest') : t('phishGame.best', { n: result.best })}</p>
         </div>
         <FinishScreen summary={summary} accuracy={result.answered ? Math.round((result.score / result.answered) * 100) : 0} perfect={false} practice exitTo="/practice" />
       </div>
@@ -112,9 +112,9 @@ export default function PhishOrLegitPage() {
   if (!mode) {
     return (
       <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-5 px-6 text-center">
-        <Mascot className="h-24 w-24 animate-float" mood="thinking" />
-        <h1 className="font-display text-3xl font-black">{t('phishGame.title')}</h1>
-        <p className="text-slate-600 dark:text-slate-400">{t('phishGame.intro', { n: ROUND_SIZE })}</p>
+        <Mascot className="h-24 w-24" mood="thinking" />
+        <h1 className="font-display text-3xl font-extrabold">{t('phishGame.title')}</h1>
+        <p className="text-muted">{t('phishGame.intro', { n: ROUND_SIZE })}</p>
         {progress.bestPhish > 0 && <p className="text-sm font-bold text-xp-dark dark:text-xp">{t('phishGame.best', { n: progress.bestPhish })}</p>}
         <div className="flex w-full flex-col gap-3">
           <button type="button" className={`${primaryButton} w-full`} onClick={() => start('relaxed')}>
@@ -141,10 +141,10 @@ export default function PhishOrLegitPage() {
         <button type="button" onClick={() => navigate('/practice')} className="rounded-xl p-2 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800" aria-label={t('lesson.quit')}>
           <X className="h-6 w-6" />
         </button>
-        <span className="flex-1 font-display font-black">{t('phishGame.progress', { n: index + 1, total: deck.length })}</span>
-        <span className="font-display font-black text-success-dark dark:text-success">{t('phishGame.points', { n: score })}</span>
+        <span className="flex-1 font-display font-extrabold">{t('phishGame.progress', { n: index + 1, total: deck.length })}</span>
+        <span className="font-display font-extrabold text-success-dark dark:text-success">{t('phishGame.points', { n: score })}</span>
         {mode === 'speed' && (
-          <span className={`flex items-center gap-1 font-display font-black ${secondsLeft <= 10 ? 'animate-shake text-alert' : ''}`} aria-live="off">
+          <span className={`flex items-center gap-1 font-display font-extrabold ${secondsLeft <= 10 ? 'animate-shake text-alert' : ''}`} aria-live="off">
             <Timer className="h-5 w-5" aria-hidden="true" /> {secondsLeft}s
           </span>
         )}
@@ -152,10 +152,10 @@ export default function PhishOrLegitPage() {
 
       <main id="main" className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-8">
         {/* The message card */}
-        <article key={index} className="animate-pop overflow-hidden rounded-3xl border-2 border-slate-300 bg-white shadow-lg dark:border-slate-600 dark:bg-card-dark">
-          <div className="flex items-center gap-1.5 bg-alert px-3 py-1 text-xs font-black uppercase tracking-widest text-white">{t('exercise.simulation')}</div>
+        <article key={index} className="animate-pop overflow-hidden rounded-2xl border-[1.5px] border-slate-300 bg-white shadow-lg dark:border-line-strong dark:bg-card-dark">
+          <div className="flex items-center gap-1.5 bg-alert px-3 py-1 text-xs font-extrabold font-mono text-white">{t('exercise.simulation')}</div>
           <div className="p-5">
-            <p className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+            <p className="flex items-center gap-2 text-sm text-muted">
               <Icon className="h-4 w-4" aria-hidden="true" /> {message.from}
             </p>
             <p className="mt-3 text-lg leading-relaxed">{message.text}</p>
@@ -164,7 +164,7 @@ export default function PhishOrLegitPage() {
 
         {last ? (
           <div className={`mt-5 animate-slide-up rounded-2xl p-4 ${last.correct ? 'bg-success/15 text-success-dark dark:text-success' : 'bg-alert/10 text-alert'}`} role="status">
-            <p className="font-display text-lg font-black">
+            <p className="font-display text-lg font-extrabold">
               {last.correct ? t('lesson.correct') : t('lesson.incorrect')} {t(last.message.phish ? 'phishGame.wasPhish' : 'phishGame.wasLegit')}
             </p>
             <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{last.message.why}</p>
@@ -174,10 +174,10 @@ export default function PhishOrLegitPage() {
           </div>
         ) : (
           <div className="mt-6 grid grid-cols-2 gap-3">
-            <button type="button" onClick={() => answer(true)} className="btn-3d flex items-center justify-center gap-2 rounded-2xl border-alert bg-alert/90 px-4 py-4 font-display text-lg font-black text-white">
+            <button type="button" onClick={() => answer(true)} className="btn-3d flex items-center justify-center gap-2 rounded-2xl border-alert bg-alert/90 px-4 py-4 font-display text-lg font-extrabold text-white">
               <ArrowLeft className="h-5 w-5" aria-hidden="true" /> <Fish className="h-5 w-5" aria-hidden="true" /> {t('phishGame.phish')}
             </button>
-            <button type="button" onClick={() => answer(false)} className="btn-3d flex items-center justify-center gap-2 rounded-2xl border-success-dark bg-success px-4 py-4 font-display text-lg font-black text-white">
+            <button type="button" onClick={() => answer(false)} className="btn-3d flex items-center justify-center gap-2 rounded-2xl border-success-dark bg-success px-4 py-4 font-display text-lg font-extrabold text-white">
               {t('phishGame.legit')} <ShieldCheck className="h-5 w-5" aria-hidden="true" /> <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>

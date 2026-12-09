@@ -67,7 +67,7 @@ export function QuestionView({ item, onAnswer, buttonLabel }) {
       {item.type === 'inspect' && <InspectExercise {...props} />}
       {item.type === 'spot' && <SpotExercise {...props} />}
 
-      <footer className="fixed inset-x-0 bottom-0 border-t-2 border-slate-200 bg-cloud dark:border-slate-800 dark:bg-midnight">
+      <footer className="fixed inset-x-0 bottom-0 border-t-[1.5px] border-line bg-card">
         <div className="mx-auto flex max-w-2xl justify-end px-4 py-4">
           <button type="button" onClick={submit} disabled={!ready} className={`${primaryButton} w-full sm:w-56`}>
             {buttonLabel ?? t('quiz.next')}
@@ -101,7 +101,7 @@ export function QuizTopBar({ percent, secondsLeft, onQuit }) {
         <div className="h-full rounded-full bg-brand transition-all duration-500" style={{ width: `${percent}%` }} />
       </div>
       {secondsLeft !== undefined && (
-        <span className={`flex items-center gap-1 font-display font-black tabular-nums ${low ? 'text-alert' : 'text-slate-600 dark:text-slate-300'}`} role="timer" aria-label={t('quiz.timeLeft', { time: clock(secondsLeft) })}>
+        <span className={`flex items-center gap-1 font-display font-extrabold tabular-nums ${low ? 'text-alert' : 'text-muted'}`} role="timer" aria-label={t('quiz.timeLeft', { time: clock(secondsLeft) })}>
           <Clock className="h-5 w-5" aria-hidden="true" /> {clock(secondsLeft)}
         </span>
       )}

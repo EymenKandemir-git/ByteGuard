@@ -1,10 +1,11 @@
-// The bell in the header (blueprint #90: notification centre). It lists what
+// The bell in the footer (blueprint #90: notification centre); the list opens upwards. It lists what
 // happened recently: badges, quests, unit chests, streak milestones, events.
 // Everything stays on this device; there are no emails or push messages.
 import { Award, Bell, CalendarCheck, Flame, Gem, Gift, Wrench } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useProgress } from '../../progress.jsx'
+import { iconButton } from '../ui.jsx'
 
 const ICONS = { badge: Award, quest: CalendarCheck, chest: Gift, event: Gift, streak: Flame, repair: Wrench }
 
@@ -62,33 +63,33 @@ export default function Notifications() {
         aria-expanded={open}
         aria-label={t('notify.title', { n: unread })}
         title={t('notify.title', { n: unread })}
-        className="relative rounded-xl bg-slate-100 p-2.5 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+        className={iconButton}
       >
         <Bell className="h-4 w-4" aria-hidden="true" />
-        {unread > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-alert px-1 text-[11px] font-black text-white">{unread}</span>}
+        {unread > 0 && <span className="absolute right-1.5 top-1.5 h-[7px] w-[7px] rounded-full border-[1.5px] border-card bg-red-500" aria-hidden="true" />}
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-80 max-w-[calc(100vw-1.5rem)] animate-pop rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-card-dark" role="dialog" aria-label={t('notify.heading')}>
-          <div className="flex items-center justify-between px-1">
-            <h2 className="font-display font-black">{t('notify.heading')}</h2>
+        <div className="fixed inset-x-3 bottom-20 z-50 overflow-hidden rounded-[14px] border-[1.5px] border-line bg-card shadow-[0_12px_28px_rgba(0,0,0,0.14)] sm:absolute sm:inset-x-auto sm:bottom-full sm:right-0 sm:mb-2.5 sm:w-80" role="dialog" aria-label={t('notify.heading')}>
+          <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
+            <h2 className="text-[12.5px] font-extrabold">{t('notify.heading')}</h2>
             {notifications.length > 0 && (
-              <button type="button" onClick={clearNotifications} className="text-xs font-bold text-slate-500 hover:underline">
+              <button type="button" onClick={clearNotifications} className="font-mono text-[11px] font-bold text-brand-ink hover:underline">
                 {t('notify.clear')}
               </button>
             )}
           </div>
           {notifications.length === 0 ? (
-            <p className="px-1 py-4 text-sm text-slate-500">{t('notify.empty')}</p>
+            <p className="px-3.5 py-4 text-[12.5px] text-muted">{t('notify.empty')}</p>
           ) : (
-            <ul className="mt-2 max-h-80 space-y-1 overflow-y-auto">
+            <ul className="max-h-60 divide-y divide-line overflow-y-auto">
               {notifications.map((note) => {
                 const Icon = ICONS[note.kind] ?? Gem
                 return (
-                  <li key={note.id} className={`flex items-start gap-2 rounded-xl px-2 py-2 text-sm ${note.read ? '' : 'bg-brand/10'}`}>
-                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  <li key={note.id} className={`flex items-start gap-2 px-3.5 py-2.5 text-[12.5px] leading-snug ${note.read ? '' : 'bg-brand-soft/60'}`}>
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" />
                     <span className="flex-1">
                       {noteText(note, t)}
-                      <span className="block text-xs text-slate-500">{new Date(note.date).toLocaleString(language, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+                      <span className="mt-1 block font-mono text-[10.5px] text-muted">{new Date(note.date).toLocaleString(language, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
                     </span>
                   </li>
                 )

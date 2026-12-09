@@ -90,14 +90,14 @@ export default function TerminalLab({ finish, exitTo }) {
       <main id="main" className="mx-auto grid w-full max-w-5xl flex-1 gap-5 px-4 pb-32 pt-6 lg:grid-cols-[18rem_1fr]">
         {/* Left: mission, objectives, rules */}
         <div className="space-y-4">
-          <section className="rounded-3xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
-            <p className="text-xs font-bold uppercase tracking-widest opacity-90">{t('terminal.title')}</p>
-            <h1 className="mt-1 font-display text-xl font-black">{t('terminal.mission')}</h1>
+          <section className="rounded-2xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
+            <p className="text-xs font-bold font-mono opacity-90">{t('terminal.title')}</p>
+            <h1 className="mt-1 font-display text-xl font-extrabold">{t('terminal.mission')}</h1>
             <p className="mt-2 text-sm leading-relaxed">{t('terminal.goal')}</p>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
-            <h2 className="font-display font-black">{t('terminal.objectives')}</h2>
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
+            <h2 className="font-display font-extrabold">{t('terminal.objectives')}</h2>
             <ul className="mt-3 space-y-2">
               {OBJECTIVES.map((objective, i) => (
                 <li key={objective.id} className={`flex items-start gap-2 text-sm ${done[i] ? 'text-success-dark dark:text-success' : ''}`}>
@@ -126,7 +126,7 @@ export default function TerminalLab({ finish, exitTo }) {
         </div>
 
         {/* Right: the terminal */}
-        <section className="flex min-h-96 flex-col overflow-hidden rounded-2xl border-2 border-slate-700 bg-midnight shadow-lg" aria-label={t('terminal.title')}>
+        <section className="flex min-h-96 flex-col overflow-hidden rounded-2xl border-[1.5px] border-slate-700 bg-midnight shadow-lg" aria-label={t('terminal.title')}>
           <div className="flex items-center gap-1.5 border-b border-slate-700 px-3 py-2">
             <span className="h-3 w-3 rounded-full bg-alert" aria-hidden="true" />
             <span className="h-3 w-3 rounded-full bg-xp" aria-hidden="true" />
@@ -178,10 +178,10 @@ export default function TerminalLab({ finish, exitTo }) {
       </main>
 
       {allDone && (
-        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-2 border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
+        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-[1.5px] border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
           <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-success-dark dark:text-success">
-              <p className="font-display text-lg font-black">{t('terminal.doneTitle')}</p>
+              <p className="font-display text-lg font-extrabold">{t('terminal.doneTitle')}</p>
               <p className="text-sm text-slate-700 dark:text-slate-300">{t('terminal.doneText')}</p>
             </div>
             <button type="button" className={`${primaryButton} sm:w-56`} onClick={finishLab} autoFocus>

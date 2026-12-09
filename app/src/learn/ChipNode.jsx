@@ -29,21 +29,21 @@ export default function ChipNode({ step, index, unitId, selected, onSelect }) {
     >
       <svg viewBox="0 0 204 108" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
         {/* A solid base, so the circuit lines behind the chip never show through */}
-        <polygon points="14,1 203,1 203,93 189,107 1,107 1,15" className="fill-white dark:fill-card-dark" />
+        <polygon points="14,1 203,1 203,93 189,107 1,107 1,15" className="fill-card" />
         <polygon
           points="14,1 203,1 203,93 189,107 1,107 1,15"
           className={`fill-transparent transition-colors [stroke-width:1.8] ${
-            selected ? 'stroke-brand-dark! [stroke-width:2.8]! dark:stroke-brand!' : 'stroke-slate-300 dark:stroke-slate-600'
-          } group-data-[state=current]:fill-brand/15 group-data-[state=done]:stroke-brand group-data-[state=current]:stroke-brand group-data-[state=open]:stroke-brand/60 group-data-[state=locked]:fill-slate-100 group-data-[state=locked]:stroke-slate-200 dark:group-data-[state=locked]:fill-midnight dark:group-data-[state=locked]:stroke-slate-800`}
+            selected ? 'stroke-brand! [stroke-width:2.8]!' : 'stroke-line-strong'
+          } group-data-[state=current]:fill-brand-soft group-data-[state=done]:stroke-brand group-data-[state=current]:stroke-brand group-data-[state=open]:stroke-brand-border group-data-[state=locked]:fill-[var(--chip-locked)] group-data-[state=locked]:stroke-line`}
         />
       </svg>
-      <span className="relative flex h-full flex-col justify-between px-4 py-3 group-data-[state=locked]:text-slate-400 dark:group-data-[state=locked]:text-slate-500">
-        <span className="flex items-center justify-between font-mono text-[11px] font-bold text-slate-500 group-data-[state=current]:text-brand-dark group-data-[state=done]:text-brand-dark dark:text-slate-400 dark:group-data-[state=current]:text-brand dark:group-data-[state=done]:text-brand">
+      <span className="relative flex h-full flex-col justify-between px-4 py-3 group-data-[state=locked]:text-locked">
+        <span className="flex items-center justify-between font-mono text-[11px] font-bold text-muted group-data-[state=current]:text-brand-ink group-data-[state=done]:text-brand-ink group-data-[state=locked]:text-locked">
           <span>0x{String(index + 1).padStart(2, '0')}</span>
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
-        <span className="line-clamp-2 font-display text-[13px] font-extrabold leading-snug">{title}</span>
-        <span className="self-start rounded-md font-mono text-[10.5px] font-bold uppercase text-slate-500 group-data-[state=current]:bg-brand-dark group-data-[state=current]:px-2 group-data-[state=current]:py-0.5 group-data-[state=current]:text-white group-data-[state=done]:text-brand-dark dark:text-slate-400 dark:group-data-[state=current]:bg-brand dark:group-data-[state=current]:text-midnight dark:group-data-[state=done]:text-brand">
+        <span className="line-clamp-2 text-[13px] font-bold leading-snug">{title}</span>
+        <span className="self-start rounded-md font-mono text-[10.5px] font-bold text-locked group-data-[state=current]:bg-brand group-data-[state=current]:px-2 group-data-[state=current]:py-0.5 group-data-[state=current]:text-on-brand group-data-[state=done]:text-brand-ink group-data-[state=open]:text-muted">
           {tag}
         </span>
       </span>

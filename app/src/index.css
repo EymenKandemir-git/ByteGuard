@@ -2,17 +2,21 @@
    Global styles.
    Fonts are stored inside the project (not loaded from Google), so no
    visitor data is sent to a third party. That's better for privacy (GDPR).
-   Each font file includes Latin, Turkish and Cyrillic (Russian) letters.
+   Plus Jakarta Sans is the main font (it has the Turkish letters). It has no
+   Russian letters, so Inter fills in for those: the browser only downloads
+   the Inter file when a page really contains Russian text.
    ------------------------------------------------------------------ */
-@import '@fontsource/nunito/700.css';
-@import '@fontsource/nunito/800.css';
-@import '@fontsource/nunito/900.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
 @import '@fontsource/inter/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/700.css'; /* bold labels on the Learn page chips */
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/jetbrains-mono/700.css'; /* the small "code" labels (badges, counters, chips) */
 /* Optional font for readers with dyslexia (Settings > Reading) */
 @import '@fontsource/opendyslexic/400.css';
 @import '@fontsource/opendyslexic/700.css';
@@ -22,18 +26,95 @@
 /* Dark mode turns on when the <html> element has the class "dark". */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Our design tokens: one place to change colours and fonts.
-   Each colour becomes Tailwind classes, e.g. --color-brand -> bg-brand, text-brand */
+/* ------------------------------------------------------------------
+   The ByteGuard look (from the son.html design): calm slate surfaces, thin
+   1.5px borders, one teal accent, flat buttons and small "code" labels.
+   Light and dark each have their own colours below; components only use the
+   names (bg-card, text-muted, border-line, bg-brand...), never the hex codes.
+   ------------------------------------------------------------------ */
+:root {
+  --page: #f8fafc;          /* page background */
+  --surface: #f4f7f9;       /* header and inset areas */
+  --card: #ffffff;
+  --line: #e2e8f0;          /* card borders, dividers */
+  --line-strong: #cbd5e1;   /* control borders (buttons, inputs) */
+  --hover: #e9eff4;
+  --ink: #1e293b;           /* main text */
+  --nav: #475569;           /* menu text */
+  --muted: #64748b;         /* secondary text */
+  --locked: #94a3b8;
+  --chip-locked: #eef2f6;
+  --grid-line: #e5ecf2;
+  --brand: #137a6f;
+  --brand-hover: #0f665d;
+  --brand-soft: #d7ece9;
+  --brand-border: #9ad3cb;
+  --on-brand: #ffffff;      /* text on a teal button */
+  --stat-streak-bg: #fff7ed; --stat-streak-bd: #fed7aa; --stat-streak-tx: #c2410c;
+  --stat-xp-bg: #f0fdf4;     --stat-xp-bd: #bbf7d0;     --stat-xp-tx: #15803d;
+  --stat-shield-bg: #fef2f2; --stat-shield-bd: #fecaca; --stat-shield-tx: #b91c1c;
+  --stat-gems-bg: #eff6ff;   --stat-gems-bd: #bfdbfe;   --stat-gems-tx: #1d4ed8;
+  color-scheme: light;
+}
+.dark {
+  --page: #0b1120;
+  --surface: #111827;
+  --card: #162032;
+  --line: #263348;
+  --line-strong: #334155;
+  --hover: #1e293b;
+  --ink: #f1f5f9;
+  --nav: #cbd5e1;
+  --muted: #94a3b8;
+  --locked: #64748b;
+  --chip-locked: #131c2e;
+  --grid-line: #1e293b;
+  --brand: #2dd4bf;
+  --brand-hover: #14b8a6;
+  --brand-soft: #133938;
+  --brand-border: #1f5c58;
+  --on-brand: #0b1120;
+  --stat-streak-bg: #2a1b12; --stat-streak-bd: #5c3419; --stat-streak-tx: #fb923c;
+  --stat-xp-bg: #11291e;     --stat-xp-bd: #1f543b;     --stat-xp-tx: #4ade80;
+  --stat-shield-bg: #2c1519; --stat-shield-bd: #5e232c; --stat-shield-tx: #f87171;
+  --stat-gems-bg: #13223b;   --stat-gems-bd: #234275;   --stat-gems-tx: #60a5fa;
+  color-scheme: dark;
+}
+
+/* Tailwind names for the colours above (they switch with light/dark). */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-nav: var(--nav);
+  --color-muted: var(--muted);
+  --color-locked: var(--locked);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-hover);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --color-brand-ink: var(--brand); /* teal text that is readable in both themes */
+  --color-on-brand: var(--on-brand);
+  --color-streak-bg: var(--stat-streak-bg); --color-streak-bd: var(--stat-streak-bd); --color-streak-tx: var(--stat-streak-tx);
+  --color-xpbox-bg: var(--stat-xp-bg);      --color-xpbox-bd: var(--stat-xp-bd);      --color-xpbox-tx: var(--stat-xp-tx);
+  --color-shield-bg: var(--stat-shield-bg); --color-shield-bd: var(--stat-shield-bd); --color-shield-tx: var(--stat-shield-tx);
+  --color-gems-bg: var(--stat-gems-bg);     --color-gems-bd: var(--stat-gems-bd);     --color-gems-tx: var(--stat-gems-tx);
+}
+
+/* Fixed colours and fonts. Each becomes Tailwind classes, e.g. --color-xp -> bg-xp */
 @theme {
-  --font-display: 'Nunito', sans-serif;
-  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --color-midnight: #0f172a;   /* dark background */
-  --color-card-dark: #1e293b;  /* cards in dark mode */
-  --color-cloud: #f1f5f9;      /* light background */
-  --color-brand: #14b8a6;      /* teal: brand, active menu, main buttons */
-  --color-brand-dark: #0f766e;
+  --color-midnight: #0b1120;   /* dark background */
+  --color-card-dark: #162032;  /* cards in dark mode */
+  --color-cloud: #f8fafc;      /* light background */
   --color-success: #22c55e;    /* correct answers (our own green, not Duolingo's) */
   --color-success-dark: #15803d;
   --color-lab: #7c3aed;        /* violet: hands-on labs */
@@ -47,7 +128,6 @@
   --animate-slide-up: slide-up 0.22s ease-out;
   --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   --animate-bounce-in: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  --animate-float: float 3s ease-in-out infinite;
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-5px); }
@@ -66,25 +146,24 @@
     60% { transform: scale(1.08); opacity: 1; }
     100% { transform: scale(1); }
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
   @keyframes pulse-ring {
     0%, 100% { transform: scale(1); opacity: 0.85; }
     50% { transform: scale(1.18); opacity: 0.3; }
   }
 }
 
-/* Chunky "3D" buttons: a thick bottom border that disappears when pressed. */
+/* Flat buttons and answer tiles (the old name "btn-3d" is kept so every page
+   picks up the new look): a thin border, a soft hover, a tiny press. */
 @layer components {
   .btn-3d {
-    border-bottom-width: 4px;
-    transition: transform 80ms ease, border-bottom-width 80ms ease, filter 150ms ease;
+    border-width: 1.5px;
+    transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+  }
+  .btn-3d:hover:not(:disabled) {
+    filter: brightness(0.97);
   }
   .btn-3d:active:not(:disabled) {
-    transform: translateY(3px);
-    border-bottom-width: 1px;
+    transform: scale(0.985);
   }
   .btn-3d:disabled {
     opacity: 0.45;
@@ -113,10 +192,13 @@
   }
 }
 
-/* A soft dotted background for lessons, so the screen never looks empty. */
+/* The lesson screens sit on the same faint circuit grid as the Learn board. */
 .lesson-bg {
-  background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.22) 1px, transparent 0);
-  background-size: 22px 22px;
+  background-color: var(--page);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 /* Line spacing (Settings > Reading) */
@@ -126,14 +208,9 @@
 /* Circuit board background for the Learn page (learn/CircuitTrack.jsx) */
 .circuit-grid {
   background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.18) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 26px 26px;
-}
-.dark .circuit-grid {
-  background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
 }
 /* A slim scroll bar under the board */
 .circuit-scroll {

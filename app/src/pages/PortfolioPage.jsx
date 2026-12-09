@@ -65,7 +65,7 @@ export default function PortfolioPage() {
       {labs.length === 0 ? (
         <Card className="p-5 text-center">
           <FlaskConical className="mx-auto h-10 w-10 text-lab" aria-hidden="true" />
-          <p className="mt-2 text-slate-600 dark:text-slate-400">{t('portfolio.empty')}</p>
+          <p className="mt-2 text-muted">{t('portfolio.empty')}</p>
           <Link to="/labs" className={`${primaryButton} mt-4`}>{t('nav.labs')}</Link>
         </Card>
       ) : (
@@ -87,12 +87,12 @@ export default function PortfolioPage() {
               <Card key={lab.id} className={`p-0 ${!hasText ? 'print:hidden' : ''}`}>
                 <button type="button" onClick={() => setOpenId(open ? null : lab.id)} aria-expanded={open} className="flex w-full items-center gap-3 p-4 text-left print:hidden">
                   <FlaskConical className="h-6 w-6 shrink-0 text-lab" aria-hidden="true" />
-                  <span className="flex-1 font-display font-black">{lab.title}</span>
+                  <span className="flex-1 font-display font-extrabold">{lab.title}</span>
                   <span className={`text-xs font-bold ${hasText ? 'text-success-dark dark:text-success' : 'text-slate-500'}`}>{t(hasText ? 'portfolio.written' : 'portfolio.notYet')}</span>
                 </button>
-                <h2 className="hidden px-4 pt-4 font-display text-xl font-black print:block">{lab.title}</h2>
+                <h2 className="hidden px-4 pt-4 font-display text-xl font-extrabold print:block">{lab.title}</h2>
                 {(open || hasText) && (
-                  <div className={`space-y-3 border-t border-slate-200 p-4 dark:border-slate-700 ${open ? '' : 'hidden print:block'}`}>
+                  <div className={`space-y-3 border-t border-slate-200 p-4 dark:border-line ${open ? '' : 'hidden print:block'}`}>
                     {FIELDS.map((field) => (
                       <label key={field} className="block text-sm font-bold">
                         {t(`portfolio.fields.${field}`)}
@@ -101,7 +101,7 @@ export default function PortfolioPage() {
                           onBlur={(e) => e.target.value !== (note[field] ?? '') && save(lab.id, { [field]: e.target.value })}
                           rows={3}
                           placeholder={t(`portfolio.hints.${field}`)}
-                          className="mt-1 w-full rounded-xl border-2 border-slate-300 bg-white p-2 text-sm font-normal dark:border-slate-600 dark:bg-midnight print:border-0 print:p-0"
+                          className="mt-1 w-full rounded-xl border-[1.5px] border-slate-300 bg-white p-2 text-sm font-normal dark:border-line-strong dark:bg-midnight print:border-0 print:p-0"
                         />
                       </label>
                     ))}

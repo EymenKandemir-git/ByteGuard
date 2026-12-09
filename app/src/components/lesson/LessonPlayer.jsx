@@ -45,18 +45,23 @@ export function TopBar({ percent, shields, practice, onQuit, combo = 0 }) {
   const { t } = useI18n()
   const { unlimitedShields } = useSettings()
   return (
-    <div className="mx-auto flex w-full max-w-2xl items-center gap-4 px-4 pt-5">
+    // A slim control bar like the Learn board's header: quit, progress, shields.
+    <div className="sticky top-0 z-30 border-b-[1.5px] border-line bg-surface">
+     <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-2.5">
       <button
         type="button"
         onClick={onQuit}
-        className="rounded-xl p-2 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800"
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-[9px] border-[1.5px] border-line-strong bg-card text-ink hover:border-muted hover:bg-hover"
         aria-label={t('lesson.quit')}
         title={t('lesson.quit')}
       >
-        <X className="h-6 w-6" />
+        <X className="h-4 w-4" />
       </button>
+      <span className="w-10 shrink-0 text-right font-mono text-xs font-bold text-brand-ink" aria-hidden="true">
+        {Math.round(percent)}%
+      </span>
       <div
-        className="relative h-4 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
+        className="relative h-[7px] flex-1 overflow-hidden rounded-full bg-line"
         role="progressbar"
         aria-label={t('lesson.progress')}
         aria-valuemin={0}
@@ -64,18 +69,19 @@ export function TopBar({ percent, shields, practice, onQuit, combo = 0 }) {
         aria-valuenow={Math.round(percent)}
       >
         <div
-          className={`h-full rounded-full transition-all duration-500 ${combo >= 3 ? 'bg-linear-to-r from-success to-xp' : 'bg-success'}`}
+          className={`h-full rounded-full transition-all duration-500 ${combo >= 3 ? 'bg-xp' : 'bg-brand'}`}
           style={{ width: `${percent}%` }}
         />
       </div>
       {!practice && (
         // "key" restarts the shake animation every time the number changes
-        <span key={shields} className="flex animate-shake items-center gap-1 font-display font-black text-alert" title={t('stats.shields')}>
-          <Shield className="h-5 w-5" fill="currentColor" aria-hidden="true" />
-          {unlimitedShields ? <InfinityIcon className="h-5 w-5" aria-label={t('settings.unlimitedShields')} /> : shields}
+        <span key={shields} className="flex shrink-0 animate-shake items-center gap-1 rounded-lg border border-shield-bd bg-shield-bg px-2 py-1 font-mono text-xs font-bold text-shield-tx" title={t('stats.shields')}>
+          <Shield className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />
+          {unlimitedShields ? <InfinityIcon className="h-4 w-4" aria-label={t('settings.unlimitedShields')} /> : shields}
           <span className="sr-only">{t('stats.shields')}</span>
         </span>
       )}
+     </div>
     </div>
   )
 }
@@ -85,8 +91,8 @@ function MessageScreen({ title, text, mood = 'happy', children }) {
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-16 text-center">
       <Mascot className="h-24 w-24" mood={mood} />
-      <h1 className="font-display text-2xl font-black">{title}</h1>
-      {text && <p className="text-slate-600 dark:text-slate-400">{text}</p>}
+      <h1 className="font-display text-2xl font-extrabold">{title}</h1>
+      {text && <p className="text-muted">{text}</p>}
       <div className="mt-2 flex w-full flex-col gap-3">{children}</div>
     </div>
   )
@@ -94,10 +100,10 @@ function MessageScreen({ title, text, mood = 'happy', children }) {
 
 function ResultTile({ icon: Icon, label, value, tone }) {
   return (
-    <div className={`flex animate-pop flex-col items-center gap-1 rounded-2xl border-2 p-3 ${tone}`}>
+    <div className={`flex animate-pop flex-col items-center gap-1 rounded-2xl border-[1.5px] p-3 ${tone}`}>
       <Icon className="h-6 w-6" aria-hidden="true" />
-      <span className="font-display text-xl font-black">{value}</span>
-      <span className="text-xs font-bold uppercase tracking-wider">{label}</span>
+      <span className="font-display text-xl font-extrabold">{value}</span>
+      <span className="text-xs font-bold">{label}</span>
     </div>
   )
 }
@@ -109,7 +115,7 @@ function GoalRing({ value, goal }) {
   const radius = 28
   const circumference = 2 * Math.PI * radius
   return (
-    <div className="flex w-full items-center gap-3 rounded-2xl border-2 border-xp/40 p-3 text-left">
+    <div className="flex w-full items-center gap-3 rounded-2xl border-[1.5px] border-xp/40 p-3 text-left">
       <svg viewBox="0 0 70 70" className="h-16 w-16 shrink-0 -rotate-90" aria-hidden="true">
         <circle cx="35" cy="35" r={radius} strokeWidth="8" className="fill-none stroke-slate-200 dark:stroke-slate-700" />
         <circle
@@ -124,8 +130,8 @@ function GoalRing({ value, goal }) {
         />
       </svg>
       <div>
-        <p className="font-display font-black">{percent >= 1 ? t('lesson.goalReached') : t('lesson.dailyGoal')}</p>
-        <p className="text-sm text-slate-600 dark:text-slate-400">{t('lesson.goalProgress', { xp: Math.min(value, goal), goal })}</p>
+        <p className="font-display font-extrabold">{percent >= 1 ? t('lesson.goalReached') : t('lesson.dailyGoal')}</p>
+        <p className="text-sm text-muted">{t('lesson.goalProgress', { xp: Math.min(value, goal), goal })}</p>
       </div>
     </div>
   )
@@ -152,13 +158,13 @@ export function FinishScreen({ summary, accuracy, perfect, practice, exitTo, sec
     <div className="mx-auto flex max-w-md flex-col items-center gap-5 px-6 py-10 text-center">
       <Confetti />
       <Mascot className="h-28 w-28 animate-bounce-in" mood="cheer" />
-      <h1 className="font-display text-3xl font-black text-brand-dark dark:text-brand">
+      <h1 className="font-display text-3xl font-extrabold text-brand-ink">
         {t(practice ? 'lesson.practiceCompleteTitle' : 'lesson.completeTitle')}
       </h1>
       {perfect && !practice && <p className="font-bold text-success-dark dark:text-success">{t('lesson.perfect')}</p>}
 
       <div className="grid w-full grid-cols-3 gap-3">
-        <ResultTile icon={Zap} label={t('lesson.xpEarned')} value={`+${summary.xpGained}`} tone="border-brand/40 text-brand-dark dark:text-brand" />
+        <ResultTile icon={Zap} label={t('lesson.xpEarned')} value={`+${summary.xpGained}`} tone="border-brand/40 text-brand-ink" />
         <ResultTile icon={Award} label={t('lesson.accuracy')} value={`${accuracy}%`} tone="border-success/40 text-success-dark dark:text-success" />
         {seconds !== undefined ? (
           <ResultTile icon={Clock} label={t('lesson.time')} value={time} tone="border-sky-500/40 text-sky-700 dark:text-sky-400" />
@@ -168,7 +174,7 @@ export function FinishScreen({ summary, accuracy, perfect, practice, exitTo, sec
       </div>
 
       {summary.streakExtended && (
-        <p className="flex animate-bounce-in items-center gap-2 rounded-full bg-xp/15 px-4 py-2 font-display font-black text-xp-dark dark:text-xp">
+        <p className="flex animate-bounce-in items-center gap-2 rounded-full bg-xp/15 px-4 py-2 font-display font-extrabold text-xp-dark dark:text-xp">
           <Flame className="h-5 w-5" fill="currentColor" aria-hidden="true" /> {t('lesson.streakUp', { n: summary.streak })}
         </p>
       )}
@@ -178,7 +184,7 @@ export function FinishScreen({ summary, accuracy, perfect, practice, exitTo, sec
       {(summary.quests.length > 0 || summary.shieldEarned || summary.newBadges.length > 0 || summary.bonusXp > 0 || summary.unitChest) && (
         <ul className="w-full space-y-2 text-left">
           {summary.bonusXp > 0 && (
-            <li className="flex items-center gap-2 rounded-xl bg-brand/10 px-3 py-2 text-sm font-bold text-brand-dark dark:text-brand">
+            <li className="flex items-center gap-2 rounded-xl bg-brand/10 px-3 py-2 text-sm font-bold text-brand-ink">
               <Zap className="h-4 w-4" aria-hidden="true" /> {t('lesson.perfectBonus', { n: summary.bonusXp })}
             </li>
           )}
@@ -238,7 +244,7 @@ function ReportDialog({ itemId, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="report-title">
       <form onSubmit={send} className="w-full max-w-sm animate-pop rounded-2xl bg-white p-5 shadow-2xl dark:bg-card-dark">
-        <h2 id="report-title" className="font-display text-lg font-black">{t('report.title')}</h2>
+        <h2 id="report-title" className="font-display text-lg font-extrabold">{t('report.title')}</h2>
         {sent ? (
           <p className="mt-3 font-bold text-success-dark dark:text-success">{t('report.thanks')}</p>
         ) : (
@@ -255,7 +261,7 @@ function ReportDialog({ itemId, onClose }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder={t('report.note')}
-              className="mt-3 w-full rounded-xl border-2 border-slate-300 bg-transparent p-2 text-sm dark:border-slate-600"
+              className="mt-3 w-full rounded-xl border-[1.5px] border-slate-300 bg-transparent p-2 text-sm dark:border-line-strong"
               rows={3}
               maxLength={500}
             />
@@ -500,7 +506,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
     <div className="lesson-bg flex min-h-screen flex-col">
       <TopBar percent={(doneCount / total) * 100} shields={progress.shields} practice={practice} onQuit={quit} combo={combo} />
 
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-56 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8">
+      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-56 pt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8">
        <div className="mx-auto flex min-h-[calc(100dvh-17rem)] w-full max-w-2xl flex-col gap-6">
         {!translated && (
           <p className="rounded-xl bg-xp/15 px-4 py-2 text-sm font-semibold text-xp-dark dark:text-xp">
@@ -508,13 +514,13 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
           </p>
         )}
         {/* Where we are: the unit, the lesson and the question number */}
-        <div className={`flex items-center gap-2 text-sm font-black ${theme.text}`}>
-          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${theme.solid} text-white`}>
+        <div className="flex items-center gap-2 text-sm font-bold">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-brand-border bg-brand-soft text-brand-ink">
             <UnitIcon className="h-4 w-4" aria-hidden="true" />
           </span>
           <span className="truncate">{lessonTitle}</span>
           {item.type !== 'info' && (
-            <span className="ml-auto shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs text-slate-600 shadow-sm dark:bg-card-dark dark:text-slate-300">
+            <span className="ml-auto shrink-0 rounded-md border border-line bg-card px-2 py-0.5 font-mono text-[11px] font-bold text-muted">
               {position >= total ? t('lessonScene.retry') : t('lessonScene.questionOf', { n: questionNumber, total: questionCount })}
             </span>
           )}
@@ -575,31 +581,31 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
 
       {/* Bottom bar: "Check", or the feedback with "Continue" */}
       <footer
-        className={`fixed inset-x-0 bottom-0 border-t-2 ${
+        className={`fixed inset-x-0 bottom-0 border-t-[1.5px] ${
           !feedback
-            ? 'border-slate-200 bg-cloud dark:border-slate-800 dark:bg-midnight'
+            ? 'border-line bg-card'
             : feedback.correct
-              ? 'animate-slide-up border-success/40 bg-green-50 dark:bg-green-950'
-              : 'animate-slide-up border-alert/40 bg-red-50 dark:bg-red-950'
+              ? 'animate-slide-up border-xpbox-bd bg-xpbox-bg'
+              : 'animate-slide-up border-shield-bd bg-shield-bg'
         }`}
         aria-live="polite"
       >
         <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           {feedback && (
-            <div className={`flex items-start gap-3 ${feedback.correct ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
-              <Mascot className="hidden h-14 w-14 shrink-0 animate-pop sm:block" mood={feedback.correct ? (combo >= 3 ? 'cheer' : 'proud') : 'worried'} />
+            <div className={`flex items-start gap-3 ${feedback.correct ? 'text-xpbox-tx' : 'text-shield-tx'}`}>
+              <Mascot className="hidden h-12 w-12 shrink-0 animate-pop sm:block" mood={feedback.correct ? (combo >= 3 ? 'cheer' : 'proud') : 'worried'} />
               <div className="min-w-0">
-                <p className="flex flex-wrap items-center gap-2 font-display text-xl font-black">
-                  {feedback.correct ? <Check className="h-6 w-6" aria-hidden="true" /> : <X className="h-6 w-6" aria-hidden="true" />}
+                <p className="flex flex-wrap items-center gap-2 text-lg font-extrabold">
+                  {feedback.correct ? <Check className="h-5 w-5" aria-hidden="true" /> : <X className="h-5 w-5" aria-hidden="true" />}
                   {t(feedback.correct ? 'lesson.correct' : 'lesson.incorrect')}
                   {feedback.correct && combo >= 3 && (
-                    <span className="animate-pop rounded-full bg-xp px-2.5 py-0.5 text-sm text-white">{t('lesson.combo', { n: combo })}</span>
+                    <span className="animate-pop rounded-md bg-xp px-2 py-0.5 font-mono text-xs text-midnight">{t('lesson.combo', { n: combo })}</span>
                   )}
                 </p>
-                {feedback.choice?.outcome && <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{feedback.choice.outcome}</p>}
+                {feedback.choice?.outcome && <p className="mt-1 text-sm text-ink">{feedback.choice.outcome}</p>}
                 {rightAnswer && <p className="mt-1 text-sm font-bold">{t('lesson.correctAnswerIs', { answer: rightAnswer })}</p>}
                 {item.explain && (
-                  <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                  <p className="mt-1 text-sm text-ink">
                     <GlossaryText text={item.explain} enabled={glossary} />
                   </p>
                 )}
@@ -607,7 +613,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
                 <button
                   type="button"
                   onClick={() => setReporting(true)}
-                  className="mt-1 flex items-center gap-1 text-xs font-semibold text-slate-500 hover:underline dark:text-slate-400"
+                  className="mt-1 flex items-center gap-1 text-xs font-semibold text-muted hover:underline"
                 >
                   <Flag className="h-3 w-3" aria-hidden="true" /> {t('report.link')}
                 </button>
@@ -623,7 +629,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
                 type="button"
                 onClick={takeHint}
                 disabled={hintLevel >= 2}
-                className="flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-xp/50 px-3 py-2 text-sm font-bold text-xp-dark disabled:opacity-50 dark:text-xp"
+                className="flex shrink-0 items-center gap-1.5 rounded-[10px] border-[1.5px] border-streak-bd bg-streak-bg px-3 py-2 text-sm font-bold text-streak-tx disabled:opacity-50"
               >
                 <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t('lesson.hint')}
               </button>

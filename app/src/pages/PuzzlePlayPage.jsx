@@ -65,7 +65,7 @@ function PuzzleBoard({ puzzle, onChecked, revealed }) {
       {puzzle.item.type === 'inspect' && <InspectExercise {...props} />}
       {puzzle.item.type === 'spot' && <SpotExercise {...props} />}
       {!revealed && (
-        <footer className="fixed inset-x-0 bottom-0 border-t-2 border-slate-200 bg-cloud dark:border-slate-800 dark:bg-midnight">
+        <footer className="fixed inset-x-0 bottom-0 border-t-[1.5px] border-line bg-card">
           <div className="mx-auto flex max-w-2xl justify-end px-4 py-4">
             <button type="button" data-footer="true" disabled={!ready} onClick={check} className={`${primaryButton} w-full sm:w-56`}>
               {t('lesson.check')}
@@ -82,10 +82,10 @@ function Feedback({ correct, delta, item, choices, onNext, onFinish, nextLabel }
   const { t } = useI18n()
   const right = correct ? null : correctAnswerText(item, choices, t)
   return (
-    <footer className={`fixed inset-x-0 bottom-0 animate-slide-up border-t-2 ${correct ? 'border-success/40 bg-green-50 dark:bg-green-950' : 'border-alert/40 bg-red-50 dark:bg-red-950'}`} aria-live="polite">
+    <footer className={`fixed inset-x-0 bottom-0 animate-slide-up border-t-[1.5px] ${correct ? 'border-xpbox-bd bg-xpbox-bg' : 'border-shield-bd bg-shield-bg'}`} aria-live="polite">
       <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center">
         <div className={`min-w-0 flex-1 ${correct ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
-          <p className="flex items-center gap-2 font-display text-xl font-black">
+          <p className="flex items-center gap-2 font-display text-xl font-extrabold">
             {correct ? <Check className="h-6 w-6" aria-hidden="true" /> : <X className="h-6 w-6" aria-hidden="true" />}
             {t(correct ? 'lesson.correct' : 'lesson.incorrect')}
             {delta !== undefined && (
@@ -168,8 +168,8 @@ function RatedPuzzles({ topic }) {
     return (
       <main id="main" className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-16 text-center">
         <Mascot className="h-24 w-24" mood="thinking" />
-        <h1 className="font-display text-2xl font-black">{t('puzzles.emptyTitle')}</h1>
-        <p className="text-slate-600 dark:text-slate-400">{t('puzzles.emptyText')}</p>
+        <h1 className="font-display text-2xl font-extrabold">{t('puzzles.emptyTitle')}</h1>
+        <p className="text-muted">{t('puzzles.emptyText')}</p>
         <Link to="/puzzles" className={primaryButton}>{t('lesson.back')}</Link>
       </main>
     )
@@ -181,15 +181,15 @@ function RatedPuzzles({ topic }) {
   return (
     <div className="lesson-bg flex min-h-screen flex-col">
       <Header onQuit={finish}>
-        <span className="flex flex-1 items-center gap-2 font-display font-black">
+        <span className="flex flex-1 items-center gap-2 font-display font-extrabold">
           <Puzzle className="h-5 w-5 text-brand" aria-hidden="true" /> {topic === 'all' ? t('puzzles.mixed') : t(`learn.units.${topic}.title`)}
         </span>
-        <span className="rounded-xl bg-brand/15 px-3 py-1 font-display font-black tabular-nums text-brand-dark dark:text-brand" title={t('puzzles.yourRating')}>
+        <span className="rounded-xl bg-brand/15 px-3 py-1 font-display font-extrabold tabular-nums text-brand-ink" title={t('puzzles.yourRating')}>
           {progress.puzzles?.ratings?.[topic] ?? rule('puzzleStart')}
         </span>
       </Header>
       <main id="main" className="mx-auto flex min-h-[calc(100dvh-12rem)] w-full max-w-2xl flex-1 flex-col gap-5 px-4 pb-56 pt-6">
-        <div className={`flex items-center gap-2 text-sm font-black ${theme.text}`}>
+        <div className={`flex items-center gap-2 text-sm font-extrabold ${theme.text}`}>
           <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${theme.solid} text-white`}>
             <Icon className="h-4 w-4" aria-hidden="true" />
           </span>
@@ -292,9 +292,9 @@ export function RushPage() {
     const best = progress.puzzles?.rushBest ?? 0
     return (
       <main id="main" className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-16 text-center">
-        <Mascot className="h-24 w-24 animate-float" mood={over ? 'cheer' : 'wow'} />
-        <h1 className="font-display text-2xl font-black">{over ? t('puzzles.rushScore', { n: score }) : t('puzzles.rushTitle')}</h1>
-        <p className="text-slate-600 dark:text-slate-400">
+        <Mascot className="h-24 w-24" mood={over ? 'cheer' : 'wow'} />
+        <h1 className="font-display text-2xl font-extrabold">{over ? t('puzzles.rushScore', { n: score }) : t('puzzles.rushTitle')}</h1>
+        <p className="text-muted">
           {over ? (score >= best && score > 0 ? t('phishGame.newBest') : t('puzzles.rushBest', { n: best })) : t('puzzles.rushRules', { minutes: Math.round(seconds / 60), strikes: RUSH_STRIKES })}
         </p>
         <button type="button" onClick={start} className={`${primaryButton} w-full`} autoFocus>
@@ -308,7 +308,7 @@ export function RushPage() {
   return (
     <div className="lesson-bg flex min-h-screen flex-col">
       <Header onQuit={() => (window.confirm(t('lesson.quitConfirm')) ? navigate('/puzzles') : null)}>
-        <span className="flex-1 font-display text-2xl font-black tabular-nums" role="timer" aria-label={t('quiz.timeLeft', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}>
+        <span className="flex-1 font-display text-2xl font-extrabold tabular-nums" role="timer" aria-label={t('quiz.timeLeft', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}>
           {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
         </span>
         <span className="flex gap-0.5" aria-label={t('puzzles.livesLeft', { n: RUSH_STRIKES - strikes })}>
@@ -316,7 +316,7 @@ export function RushPage() {
             <Heart key={i} className={`h-6 w-6 ${i < RUSH_STRIKES - strikes ? 'fill-alert text-alert' : 'text-slate-300 dark:text-slate-600'}`} aria-hidden="true" />
           ))}
         </span>
-        <span className="rounded-xl bg-xp/20 px-3 py-1 font-display font-black tabular-nums text-xp-dark dark:text-xp">{score}</span>
+        <span className="rounded-xl bg-xp/20 px-3 py-1 font-display font-extrabold tabular-nums text-xp-dark dark:text-xp">{score}</span>
       </Header>
       <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-56 pt-6">
         {puzzle ? (

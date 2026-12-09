@@ -29,7 +29,7 @@ export function Announcement({ announcement }) {
     warning: 'border-xp/50 bg-xp/15 text-xp-dark dark:text-xp',
   }
   return (
-    <p className={`flex items-start gap-2 rounded-2xl border-2 px-4 py-3 text-sm font-semibold ${tones[announcement.tone] ?? tones.info}`} role="note">
+    <p className={`flex items-start gap-2 rounded-2xl border-[1.5px] px-4 py-3 text-sm font-semibold ${tones[announcement.tone] ?? tones.info}`} role="note">
       <Megaphone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {announcement.text}
     </p>
   )

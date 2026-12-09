@@ -12,7 +12,7 @@ import CircuitTrack from './CircuitTrack.jsx'
 import ModuleBrief from './ModuleBrief.jsx'
 
 const linkClass =
-  'flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-700 hover:border-brand/40 hover:bg-brand/10 dark:border-slate-700 dark:bg-card-dark dark:text-slate-200'
+  'flex items-center gap-1.5 rounded-[10px] border-[1.5px] border-line-strong bg-card px-3 py-2 text-xs font-bold text-ink hover:border-muted hover:bg-hover'
 
 export default function CircuitUnit({ unit }) {
   const { t } = useI18n()
@@ -31,16 +31,16 @@ export default function CircuitUnit({ unit }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white ${unitLocked ? 'bg-slate-400 dark:bg-slate-700' : `bg-linear-to-br ${theme.gradient}`}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-[1.5px] ${unitLocked ? 'border-line bg-[var(--chip-locked)] text-locked' : 'border-brand-border bg-brand-soft text-brand-ink'}`}
             aria-hidden="true"
           >
             <UnitIcon className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <p className="font-mono text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
+            <p className="font-mono text-xs font-semibold text-muted">
               {t(`learn.stages.${unit.stage}`)} • {t('learn.unitProgress', { done: doneCount, total: steps.length })}
             </p>
-            <h2 id={`unit-${unit.id}`} className="font-display text-xl font-black sm:text-2xl">
+            <h2 id={`unit-${unit.id}`} className="text-lg font-extrabold tracking-tight sm:text-xl">
               {t('learn.unitLabel', { n: unit.number })}: {t(`learn.units.${unit.id}.title`)}
             </h2>
           </div>

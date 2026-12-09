@@ -33,9 +33,9 @@ function Term({ word, entry }) {
       {open && (
         <span
           role="tooltip"
-          className="absolute left-1/2 top-full z-30 mt-2 block w-64 -translate-x-1/2 animate-pop rounded-xl border border-slate-200 bg-white p-3 text-left text-sm font-normal normal-case leading-snug tracking-normal text-slate-700 shadow-xl dark:border-slate-700 dark:bg-card-dark dark:text-slate-200"
+          className="absolute left-1/2 top-full z-30 mt-2 block w-64 -translate-x-1/2 animate-pop rounded-xl border border-slate-200 bg-white p-3 text-left text-sm font-normal normal-case leading-snug tracking-normal text-slate-700 shadow-xl dark:border-line dark:bg-card-dark dark:text-slate-200"
         >
-          <span className="block font-display font-black text-brand-dark dark:text-brand">{entry.term}</span>
+          <span className="block font-display font-extrabold text-brand-ink">{entry.term}</span>
           {entry.text}
         </span>
       )}

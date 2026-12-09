@@ -134,18 +134,18 @@ export default function HashLab({ finish, exitTo }) {
   }
 
   const id = MISSIONS[mission]
-  const card = 'rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark'
+  const card = 'rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark'
 
   return (
     <div className="flex min-h-screen flex-col">
       <TopBar percent={((mission + (passed ? 1 : 0)) / MISSIONS.length) * 100} practice onQuit={quit} />
 
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 space-y-5 px-4 pb-48 pt-6">
-        <section className="rounded-3xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
-          <p className="text-xs font-bold uppercase tracking-widest opacity-90">
+        <section className="rounded-2xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
+          <p className="text-xs font-bold font-mono opacity-90">
             {t('hashLab.title')} • {t('firewall.missionLabel', { n: mission + 1, total: MISSIONS.length })}
           </p>
-          <h1 className="mt-1 font-display text-2xl font-black">{t(`hashLab.${id}.title`)}</h1>
+          <h1 className="mt-1 font-display text-2xl font-extrabold">{t(`hashLab.${id}.title`)}</h1>
           <p className="mt-2 leading-relaxed">{t(`hashLab.${id}.goal`)}</p>
         </section>
 
@@ -154,10 +154,10 @@ export default function HashLab({ finish, exitTo }) {
             <label className="block text-sm font-bold" htmlFor="hash-text">
               {t('hashLab.avalanche.label')}
             </label>
-            <input id="hash-text" value={text} onChange={(e) => setText(e.target.value)} className="mt-1 w-full rounded-xl border-2 border-slate-300 bg-transparent px-3 py-2 font-mono dark:border-slate-600" />
-            <p className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">SHA-256 ({original})</p>
+            <input id="hash-text" value={text} onChange={(e) => setText(e.target.value)} className="mt-1 w-full rounded-xl border-[1.5px] border-slate-300 bg-transparent px-3 py-2 font-mono dark:border-line-strong" />
+            <p className="mt-4 text-xs font-bold text-slate-500">SHA-256 ({original})</p>
             <HashText value={originalHash} />
-            <p className="mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">SHA-256 ({t('hashLab.avalanche.yours')})</p>
+            <p className="mt-3 text-xs font-bold text-slate-500">SHA-256 ({t('hashLab.avalanche.yours')})</p>
             <HashText value={textHash} compareTo={originalHash} />
           </section>
         )}
@@ -180,7 +180,7 @@ export default function HashLab({ finish, exitTo }) {
                     <button type="button" onClick={() => compute(file.id)} className="rounded-lg bg-slate-200 px-3 py-1.5 text-sm font-bold dark:bg-slate-700">
                       {t('hashLab.download.calculate')}
                     </button>
-                    <button type="button" onClick={() => chooseDownload(file.id)} disabled={passed} className="rounded-lg bg-brand px-3 py-1.5 text-sm font-bold text-white disabled:opacity-50">
+                    <button type="button" onClick={() => chooseDownload(file.id)} disabled={passed} className="rounded-lg bg-brand px-3 py-1.5 text-sm font-bold text-on-brand disabled:opacity-50">
                       {t('hashLab.download.install')}
                     </button>
                   </div>
@@ -207,7 +207,7 @@ export default function HashLab({ finish, exitTo }) {
                       aria-pressed={picked}
                       disabled={passed}
                       onClick={() => setPickedCerts(picked ? pickedCerts.filter((x) => x !== cert.id) : [...pickedCerts, cert.id])}
-                      className={`w-full rounded-2xl border-2 p-4 text-left text-sm transition ${picked ? 'border-alert bg-alert/10' : 'border-slate-300 bg-white dark:border-slate-600 dark:bg-card-dark'}`}
+                      className={`w-full rounded-2xl border-[1.5px] p-4 text-left text-sm transition ${picked ? 'border-alert bg-alert/10' : 'border-slate-300 bg-white dark:border-line-strong dark:bg-card-dark'}`}
                     >
                       <p className="flex items-center gap-2 font-bold">
                         {picked ? <FileWarning className="h-4 w-4 text-alert" aria-hidden="true" /> : <Lock className="h-4 w-4" aria-hidden="true" />}
@@ -239,12 +239,12 @@ export default function HashLab({ finish, exitTo }) {
       </main>
 
       {passed && (
-        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-2 border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
+        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-[1.5px] border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
           <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2 text-success-dark dark:text-success">
               <CheckCircle2 className="mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
               <div>
-                <p className="font-display text-lg font-black">{t('sqlLab.missionDone')}</p>
+                <p className="font-display text-lg font-extrabold">{t('sqlLab.missionDone')}</p>
                 <p className="text-sm text-slate-700 dark:text-slate-300">{t(`hashLab.${id}.lesson`)}</p>
               </div>
             </div>

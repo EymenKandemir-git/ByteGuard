@@ -17,7 +17,7 @@ let nextId = 1
 const withIds = (rules) => rules.map((rule) => ({ ...rule, id: nextId++ }))
 
 const selectClass =
-  'w-full rounded-lg border-2 border-slate-300 bg-white px-2 py-1.5 text-sm font-semibold dark:border-slate-600 dark:bg-midnight'
+  'w-full rounded-lg border-[1.5px] border-slate-300 bg-white px-2 py-1.5 text-sm font-semibold dark:border-line-strong dark:bg-midnight'
 const iconButton =
   'rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-700'
 
@@ -26,8 +26,8 @@ function RuleRow({ rule, index, count, onChange, onMove, onRemove }) {
   const label = (part) => `${t('firewall.ruleNumber', { n: index + 1 })}: ${t(`firewall.columns.${part}`)}`
 
   return (
-    <li className="flex flex-col gap-2 rounded-xl border border-slate-200 p-3 sm:flex-row sm:items-center dark:border-slate-700">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-black dark:bg-slate-700">
+    <li className="flex flex-col gap-2 rounded-xl border border-slate-200 p-3 sm:flex-row sm:items-center dark:border-line">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-extrabold dark:bg-slate-700">
         {index + 1}
       </span>
       <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-[7rem_1fr_1fr]">
@@ -77,8 +77,8 @@ function TrafficRow({ packet, result }) {
 
   return (
     <li
-      className={`flex flex-col gap-1 rounded-xl border-2 p-3 sm:flex-row sm:items-center sm:justify-between ${
-        !result ? 'border-slate-200 dark:border-slate-700' : correct ? 'border-success/50 bg-success/5' : 'border-alert/50 bg-alert/5'
+      className={`flex flex-col gap-1 rounded-xl border-[1.5px] p-3 sm:flex-row sm:items-center sm:justify-between ${
+        !result ? 'border-line' : correct ? 'border-success/50 bg-success/5' : 'border-alert/50 bg-alert/5'
       }`}
     >
       <div className="flex items-start gap-3">
@@ -87,16 +87,16 @@ function TrafficRow({ packet, result }) {
           <p className="text-sm font-bold">
             {t(`firewall.origin.${packet.from}`)} → {t(`firewall.service.${packet.service}`)}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{t(`firewall.should.${packet.expect}`)}</p>
+          <p className="text-xs text-muted">{t(`firewall.should.${packet.expect}`)}</p>
         </div>
       </div>
       {result && (
         <div className="flex items-center gap-2 pl-8 text-sm sm:pl-0 sm:text-right">
           <div>
-            <p className={`font-black ${result.action === 'allow' ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
+            <p className={`font-extrabold ${result.action === 'allow' ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
               {t(`firewall.result.${result.action}`)}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               {result.ruleIndex === null ? t('firewall.matchedDefault') : t('firewall.matched', { n: result.ruleIndex + 1 })}
             </p>
           </div>
@@ -178,11 +178,11 @@ export default function FirewallLab({ finish, exitTo }) {
 
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 space-y-5 px-4 pb-48 pt-6">
         {/* The mission */}
-        <section className="rounded-3xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
-          <p className="text-xs font-bold uppercase tracking-widest opacity-90">
+        <section className="rounded-2xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
+          <p className="text-xs font-bold font-mono opacity-90">
             {t('firewall.title')} • {t('firewall.missionLabel', { n: missionIndex + 1, total: MISSIONS.length })}
           </p>
-          <h1 className="mt-1 font-display text-2xl font-black">{t(`firewall.missions.${mission.id}.title`)}</h1>
+          <h1 className="mt-1 font-display text-2xl font-extrabold">{t(`firewall.missions.${mission.id}.title`)}</h1>
           <p className="mt-2 leading-relaxed">{t(`firewall.missions.${mission.id}.goal`)}</p>
           {!finish.challenge && (<>
           <button
@@ -197,11 +197,11 @@ export default function FirewallLab({ finish, exitTo }) {
           </>)}
         </section>
 
-        <p className="text-sm text-slate-600 dark:text-slate-400">{t('firewall.howItWorks')}</p>
+        <p className="text-sm text-muted">{t('firewall.howItWorks')}</p>
 
         {/* The rules */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
-          <h2 className="font-display text-lg font-black">{t('firewall.rulesTitle')}</h2>
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
+          <h2 className="font-display text-lg font-extrabold">{t('firewall.rulesTitle')}</h2>
           <ol className="mt-3 space-y-2">
             {rules.map((rule, index) => (
               <RuleRow
@@ -214,7 +214,7 @@ export default function FirewallLab({ finish, exitTo }) {
                 onRemove={() => removeRule(index)}
               />
             ))}
-            <li className="flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 text-sm font-bold text-alert dark:border-slate-600 dark:bg-midnight">
+            <li className="flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 text-sm font-bold text-alert dark:border-line-strong dark:bg-midnight">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs dark:bg-slate-700">∞</span>
               {t('firewall.defaultRule')}
             </li>
@@ -225,14 +225,14 @@ export default function FirewallLab({ finish, exitTo }) {
         </section>
 
         {/* The test traffic */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
-          <h2 className="font-display text-lg font-black">{t('firewall.trafficTitle')}</h2>
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
+          <h2 className="font-display text-lg font-extrabold">{t('firewall.trafficTitle')}</h2>
           <ul className="mt-3 space-y-2">
             {mission.traffic.map((packet, i) => (
               <TrafficRow key={`${packet.from}-${packet.service}`} packet={packet} result={results?.[i]} />
             ))}
           </ul>
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-3 text-xs text-muted">
             {t('firewall.portsNote', { https: PORTS.https, http: PORTS.http, ssh: PORTS.ssh, db: PORTS.db })}
           </p>
         </section>
@@ -240,18 +240,18 @@ export default function FirewallLab({ finish, exitTo }) {
 
       {/* Bottom bar: run the test, then the result */}
       <footer
-        className={`fixed inset-x-0 bottom-0 border-t-2 ${
+        className={`fixed inset-x-0 bottom-0 border-t-[1.5px] ${
           !results
-            ? 'border-slate-200 bg-cloud dark:border-slate-800 dark:bg-midnight'
+            ? 'border-line bg-card'
             : passed
-              ? 'border-success/40 bg-green-50 dark:bg-green-950'
-              : 'border-alert/40 bg-red-50 dark:bg-red-950'
+              ? 'border-xpbox-bd bg-xpbox-bg'
+              : 'border-shield-bd bg-shield-bg'
         }`}
         aria-live="polite"
       >
         <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           {results && (
-            <p className={`font-display text-lg font-black ${passed ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
+            <p className={`font-display text-lg font-extrabold ${passed ? 'text-success-dark dark:text-success' : 'text-alert'}`}>
               {passed ? t('firewall.pass') : t('firewall.fail', { n: wrongCount })}
             </p>
           )}

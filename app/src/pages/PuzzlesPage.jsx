@@ -26,8 +26,8 @@ export default function PuzzlesPage() {
       <Part id="puzzles.rated">
         <Card className="overflow-hidden p-0">
           <div className="bg-linear-to-br from-brand to-sky-500 p-5 text-white">
-            <p className="text-xs font-black uppercase tracking-widest opacity-90">{t('puzzles.yourRating')}</p>
-            <p className="font-display text-5xl font-black tabular-nums">{overall}</p>
+            <p className="text-xs font-extrabold font-mono opacity-90">{t('puzzles.yourRating')}</p>
+            <p className="font-display text-5xl font-extrabold tabular-nums">{overall}</p>
             <p className="mt-1 text-sm opacity-90">{t('puzzles.stats', { played: puzzles.played ?? 0, solved: puzzles.solved ?? 0, best: puzzles.bestRun ?? 0 })}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3 p-5">
@@ -37,7 +37,7 @@ export default function PuzzlesPage() {
             {log.length > 0 && (
               <ol className="flex flex-wrap gap-1" aria-label={t('puzzles.recent')}>
                 {log.slice(0, 10).map((entry, i) => (
-                  <li key={i} className={`flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-xs font-black tabular-nums ${entry.delta >= 0 ? 'bg-success/15 text-success-dark dark:text-success' : 'bg-alert/10 text-alert'}`}>
+                  <li key={i} className={`flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-xs font-extrabold tabular-nums ${entry.delta >= 0 ? 'bg-success/15 text-success-dark dark:text-success' : 'bg-alert/10 text-alert'}`}>
                     {entry.delta >= 0 ? <TrendingUp className="h-3 w-3" aria-hidden="true" /> : <TrendingDown className="h-3 w-3" aria-hidden="true" />}
                     {entry.delta >= 0 ? `+${entry.delta}` : entry.delta}
                   </li>
@@ -53,8 +53,8 @@ export default function PuzzlesPage() {
           <div className="flex items-center gap-3">
             <Timer className="h-8 w-8 text-xp-dark dark:text-xp" aria-hidden="true" />
             <div>
-              <h2 className="font-display text-lg font-black">{t('puzzles.rushTitle')}</h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400">{t('puzzles.rushText', { minutes: Math.round(rule('rushSeconds') / 60) })}</p>
+              <h2 className="font-display text-lg font-extrabold">{t('puzzles.rushTitle')}</h2>
+              <p className="text-sm text-muted">{t('puzzles.rushText', { minutes: Math.round(rule('rushSeconds') / 60) })}</p>
               {(puzzles.rushBest ?? 0) > 0 && <p className="text-sm font-bold text-xp-dark dark:text-xp">{t('puzzles.rushBest', { n: puzzles.rushBest })}</p>}
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function PuzzlesPage() {
       {partOn('puzzles.topics') &&
         TRACKS.map((track) => (
           <section key={track.id}>
-            <h2 className="mb-3 font-display text-lg font-black">{t(`learn.tracks.${track.id}.title`)}</h2>
+            <h2 className="mb-3 font-display text-lg font-extrabold">{t(`learn.tracks.${track.id}.title`)}</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
               {visibleUnits(track).map((unit) => {
                 const theme = themeOf(unit.id)
@@ -75,13 +75,13 @@ export default function PuzzlesPage() {
                 const rating = ratings[unit.id]
                 return (
                   <li key={unit.id}>
-                    <Link to={`/puzzles/play/${unit.id}`} className="btn-3d flex items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-3 hover:border-brand dark:border-slate-700 dark:bg-card-dark">
+                    <Link to={`/puzzles/play/${unit.id}`} className="btn-3d flex items-center gap-3 rounded-2xl border-[1.5px] border-slate-200 bg-white p-3 hover:border-brand dark:border-line dark:bg-card-dark">
                       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${theme.solid} text-white`}>
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-bold">{t(`learn.units.${unit.id}.title`)}</span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400">{rating ? t('puzzles.topicRating', { n: rating }) : t('puzzles.unrated')}</span>
+                        <span className="text-xs text-muted">{rating ? t('puzzles.topicRating', { n: rating }) : t('puzzles.unrated')}</span>
                       </span>
                     </Link>
                   </li>
@@ -90,7 +90,7 @@ export default function PuzzlesPage() {
             </ul>
           </section>
         ))}
-      <p className="pb-4 text-xs text-slate-500 dark:text-slate-400">{t('puzzles.howItWorks', { start })}</p>
+      <p className="pb-4 text-xs text-muted">{t('puzzles.howItWorks', { start })}</p>
     </div>
   )
 }

@@ -35,15 +35,15 @@ export default function PracticePage() {
 
       {/* Spaced repetition: questions come back just before you would forget them */}
       <Part id="practice.due">
-      <Card className="border-2 border-brand/40 p-5">
+      <Card className="border-[1.5px] border-brand/40 p-5">
         <div className="flex items-center gap-3">
           <BrainCircuit className="h-6 w-6 text-brand" aria-hidden="true" />
-          <h2 className="font-display text-lg font-black">{t('practice.dueTitle')}</h2>
+          <h2 className="font-display text-lg font-extrabold">{t('practice.dueTitle')}</h2>
         </div>
-        <p className="mt-2 text-slate-600 dark:text-slate-400">
+        <p className="mt-2 text-muted">
           {dueCards.length > 0 ? t('practice.dueCount', { n: dueCards.length }) : t('practice.noneDue')}
         </p>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t('practice.dueExplain')}</p>
+        <p className="mt-1 text-xs text-muted">{t('practice.dueExplain')}</p>
         <ActionLink to="/practice/session/due" enabled={dueCards.length > 0} className={`${primaryButton} mt-4`}>
           {t('practice.startDue')}
         </ActionLink>
@@ -54,9 +54,9 @@ export default function PracticePage() {
       <Card className="p-5">
         <div className="flex items-center gap-3">
           <Target className="h-6 w-6 text-xp" aria-hidden="true" />
-          <h2 className="font-display text-lg font-black">{t('practice.mistakesTitle')}</h2>
+          <h2 className="font-display text-lg font-extrabold">{t('practice.mistakesTitle')}</h2>
         </div>
-        <p className="mt-2 text-slate-600 dark:text-slate-400">
+        <p className="mt-2 text-muted">
           {mistakes.length > 0 ? t('practice.mistakesCount', { n: mistakes.length }) : t('practice.noMistakes')}
         </p>
         <ActionLink to="/practice/session/mistakes" enabled={mistakes.length > 0} className={`${primaryButton} mt-4`}>
@@ -69,9 +69,9 @@ export default function PracticePage() {
       <Card className="p-5">
         <div className="flex items-center gap-3">
           <RotateCcw className="h-6 w-6 text-brand" aria-hidden="true" />
-          <h2 className="font-display text-lg font-black">{t('practice.reviewTitle')}</h2>
+          <h2 className="font-display text-lg font-extrabold">{t('practice.reviewTitle')}</h2>
         </div>
-        <p className="mt-2 text-slate-600 dark:text-slate-400">
+        <p className="mt-2 text-muted">
           {completed.length > 0 ? t('practice.reviewText') : t('practice.needLesson')}
         </p>
         <ActionLink to="/practice/session/review" enabled={completed.length > 0} className={`${secondaryButton} mt-4`}>
@@ -86,9 +86,9 @@ export default function PracticePage() {
         <Card className="p-5">
           <div className="flex items-center gap-3">
             <TrendingDown className="h-6 w-6 text-alert" aria-hidden="true" />
-            <h2 className="font-display text-lg font-black">{t('practice.weakTitle')}</h2>
+            <h2 className="font-display text-lg font-extrabold">{t('practice.weakTitle')}</h2>
           </div>
-          <p className="mt-2 text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-muted">
             {t('practice.weakText', { unit: t(`learn.units.${weak.unit.id}.title`), n: weak.percent })}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -109,8 +109,8 @@ export default function PracticePage() {
         <div className="flex items-center gap-3">
           <Shuffle className="h-8 w-8 text-sky-600 dark:text-sky-400" aria-hidden="true" />
           <div>
-            <h2 className="font-display text-lg font-black">{t('gen.title')}</h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{t('gen.short')}</p>
+            <h2 className="font-display text-lg font-extrabold">{t('gen.title')}</h2>
+            <p className="text-sm text-muted">{t('gen.short')}</p>
           </div>
         </div>
         <Link to="/practice/session/generated" className={secondaryButton}>
@@ -125,8 +125,8 @@ export default function PracticePage() {
         <div className="flex items-center gap-3">
           <Puzzle className="h-8 w-8 text-brand" aria-hidden="true" />
           <div>
-            <h2 className="font-display text-lg font-black">{t('nav.puzzles')}</h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{t('puzzles.short', { n: puzzles?.ratings?.all ?? rule('puzzleStart') })}</p>
+            <h2 className="font-display text-lg font-extrabold">{t('nav.puzzles')}</h2>
+            <p className="text-sm text-muted">{t('puzzles.short', { n: puzzles?.ratings?.all ?? rule('puzzleStart') })}</p>
           </div>
         </div>
         <Link to="/puzzles" className={primaryButton}>
@@ -141,8 +141,8 @@ export default function PracticePage() {
         <div className="flex items-center gap-3">
           <ClipboardCheck className="h-8 w-8 text-lab" aria-hidden="true" />
           <div>
-            <h2 className="font-display text-lg font-black">{t('exam.title')}</h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{bestExam > 0 ? t('exam.best', { n: bestExam }) : t('exam.short')}</p>
+            <h2 className="font-display text-lg font-extrabold">{t('exam.title')}</h2>
+            <p className="text-sm text-muted">{bestExam > 0 ? t('exam.best', { n: bestExam }) : t('exam.short')}</p>
           </div>
         </div>
         <Link to="/practice/exam" className={secondaryButton}>
@@ -157,8 +157,8 @@ export default function PracticePage() {
         <div className="flex items-center gap-3">
           <Fish className="h-8 w-8 text-sky-600 dark:text-sky-400" aria-hidden="true" />
           <div>
-            <h2 className="font-display text-lg font-black">{t('phishGame.title')}</h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{bestPhish > 0 ? t('phishGame.best', { n: bestPhish }) : t('phishGame.short')}</p>
+            <h2 className="font-display text-lg font-extrabold">{t('phishGame.title')}</h2>
+            <p className="text-sm text-muted">{bestPhish > 0 ? t('phishGame.best', { n: bestPhish }) : t('phishGame.short')}</p>
           </div>
         </div>
         <Link to="/practice/phish-or-legit" className={primaryButton}>
@@ -168,7 +168,7 @@ export default function PracticePage() {
       </Part>
 
       <Part id="practice.shieldTip">
-      <p className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
+      <p className="flex items-center gap-2 text-sm font-semibold text-muted">
         <Shield className="h-4 w-4 shrink-0 text-alert" aria-hidden="true" />
         {t('practice.shieldTip', { xp: PRACTICE_XP })}
       </p>

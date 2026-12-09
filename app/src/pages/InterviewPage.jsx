@@ -34,8 +34,8 @@ export default function InterviewPage() {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-4 py-10 text-center">
         <Mascot className="h-24 w-24" mood={percent >= 70 ? 'cheer' : 'thinking'} />
-        <h1 className="font-display text-2xl font-black">{t('interview.doneTitle', { n: percent })}</h1>
-        <p className="text-slate-600 dark:text-slate-400">{t('interview.doneText')}</p>
+        <h1 className="font-display text-2xl font-extrabold">{t('interview.doneTitle', { n: percent })}</h1>
+        <p className="text-muted">{t('interview.doneText')}</p>
         <button type="button" className={`${primaryButton} w-full`} onClick={() => { setIndex(0); setScores([]) }}>
           {t('exam.again')}
         </button>
@@ -47,16 +47,16 @@ export default function InterviewPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <PageHeader icon={MessagesSquare} title={t('interview.title')} intro={t('interview.intro')} />
-      <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
+      <p className="text-sm font-bold text-muted">
         {t('interview.count', { n: index + 1, total: INTERVIEW.length })} • {t(`interview.kinds.${question.kind}`)}
       </p>
       <Card className="flex items-start gap-3 p-5">
         <Mascot className="h-14 w-14 shrink-0" mood="thinking" />
-        <h2 className="font-display text-xl font-black">{question.q}</h2>
+        <h2 className="font-display text-xl font-extrabold">{question.q}</h2>
       </Card>
       <label className="block text-sm font-bold">
         {t('interview.yourAnswer')}
-        <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={5} className="mt-1 w-full rounded-2xl border-2 border-slate-300 bg-white p-3 text-base font-normal dark:border-slate-600 dark:bg-card-dark" placeholder={t('interview.placeholder')} />
+        <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={5} className="mt-1 w-full rounded-2xl border-[1.5px] border-slate-300 bg-white p-3 text-base font-normal dark:border-line-strong dark:bg-card-dark" placeholder={t('interview.placeholder')} />
       </label>
       {!revealed ? (
         <button type="button" onClick={() => setRevealed(true)} className={primaryButton}>
@@ -64,7 +64,7 @@ export default function InterviewPage() {
         </button>
       ) : (
         <Card className="animate-pop space-y-3 p-5">
-          <h3 className="font-display font-black">{t('interview.keyPoints')}</h3>
+          <h3 className="font-display font-extrabold">{t('interview.keyPoints')}</h3>
           <ul className="space-y-2">
             {question.points.map((point, i) => (
               <li key={point}>
@@ -83,7 +83,7 @@ export default function InterviewPage() {
           </button>
         </Card>
       )}
-      <p className="pb-4 text-xs text-slate-500 dark:text-slate-400">{t('interview.privacy')}</p>
+      <p className="pb-4 text-xs text-muted">{t('interview.privacy')}</p>
     </div>
   )
 }

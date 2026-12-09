@@ -76,9 +76,9 @@ export default function LogLab({ finish, exitTo }) {
 
       <main id="main" className="mx-auto grid w-full max-w-6xl flex-1 gap-5 px-4 pb-32 pt-6 lg:grid-cols-[20rem_1fr]">
         <div className="space-y-4">
-          <section className="rounded-3xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
-            <p className="text-xs font-bold uppercase tracking-widest opacity-90">{t('logLab.title')}</p>
-            <h1 className="mt-1 font-display text-xl font-black">{t('logLab.mission')}</h1>
+          <section className="rounded-2xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
+            <p className="text-xs font-bold font-mono opacity-90">{t('logLab.title')}</p>
+            <h1 className="mt-1 font-display text-xl font-extrabold">{t('logLab.mission')}</h1>
             <p className="mt-2 text-sm leading-relaxed">{t('logLab.goal')}</p>
           </section>
 
@@ -87,8 +87,8 @@ export default function LogLab({ finish, exitTo }) {
             const open = i === openIndex
             if (!isSolved && !open) return null
             return (
-              <section key={question.id} className="animate-pop rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
-                <h2 className="flex items-start gap-2 font-display font-black">
+              <section key={question.id} className="animate-pop rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
+                <h2 className="flex items-start gap-2 font-display font-extrabold">
                   {isSolved && <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />}
                   {i + 1}. {t(`logLab.questions.${question.id}.q`)}
                 </h2>
@@ -104,12 +104,12 @@ export default function LogLab({ finish, exitTo }) {
                         aria-checked={picked}
                         disabled={isSolved}
                         onClick={() => answer(question, index)}
-                        className={`rounded-xl border-2 px-3 py-2 text-left text-sm font-semibold ${
+                        className={`rounded-xl border-[1.5px] px-3 py-2 text-left text-sm font-semibold ${
                           picked && isSolved
                             ? 'border-success bg-success/10'
                             : picked && wrong[question.id]
                               ? 'animate-shake border-alert bg-alert/10'
-                              : 'border-slate-300 hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800'
+                              : 'border-slate-300 hover:bg-slate-50 dark:border-line-strong dark:hover:bg-slate-800'
                         } ${question.id !== 'action' ? 'font-mono' : ''}`}
                       >
                         {label}
@@ -129,7 +129,7 @@ export default function LogLab({ finish, exitTo }) {
         </div>
 
         {/* The log viewer */}
-        <section className="flex flex-col overflow-hidden rounded-2xl border-2 border-slate-700 bg-midnight shadow-lg" aria-label={t('logLab.viewer')}>
+        <section className="flex flex-col overflow-hidden rounded-2xl border-[1.5px] border-slate-700 bg-midnight shadow-lg" aria-label={t('logLab.viewer')}>
           <div className="flex flex-wrap items-center gap-2 border-b border-slate-700 p-2">
             <label className="flex min-w-48 flex-1 items-center gap-2 rounded-lg bg-slate-800 px-2 py-1.5 text-slate-200">
               <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -159,10 +159,10 @@ export default function LogLab({ finish, exitTo }) {
       </main>
 
       {allSolved && (
-        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-2 border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
+        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-[1.5px] border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-success-dark dark:text-success">
-              <p className="font-display text-lg font-black">{t('logLab.doneTitle')}</p>
+              <p className="font-display text-lg font-extrabold">{t('logLab.doneTitle')}</p>
               <p className="text-sm text-slate-700 dark:text-slate-300">{t('logLab.doneText')}</p>
             </div>
             <button type="button" className={`${primaryButton} sm:w-56`} onClick={() => setSummary(progress.finishStep({ ...finish, perfect: mistakes === 0 }))} autoFocus>

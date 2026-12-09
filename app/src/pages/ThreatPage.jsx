@@ -36,21 +36,21 @@ export default function ThreatPage() {
 
       <Card className="overflow-hidden p-0">
         <div className="bg-linear-to-br from-alert to-xp px-5 py-5 text-white">
-          <p className="text-xs font-bold uppercase tracking-widest opacity-90">
+          <p className="text-xs font-bold font-mono opacity-90">
             {isCurrent ? t('threat.label') : t('threat.archiveLabel')} • {t('threat.week', { date: week })}
           </p>
-          <h2 className="mt-1 font-display text-2xl font-black">{headline.title}</h2>
+          <h2 className="mt-1 font-display text-2xl font-extrabold">{headline.title}</h2>
         </div>
         <div className="space-y-4 p-5">
           <p className="leading-relaxed text-slate-700 dark:text-slate-300">{headline.text}</p>
           {cards.map((card) => (
             <div key={card.title}>
-              <h3 className="font-display font-black">{card.title}</h3>
+              <h3 className="font-display font-extrabold">{card.title}</h3>
               <p className="mt-0.5 leading-relaxed text-slate-700 dark:text-slate-300">{card.text}</p>
             </div>
           ))}
           {findStep(skillUnit, skillStep) && (
-            <Link to={`/guidebook/${skillUnit}`} className="flex items-center gap-2 rounded-xl bg-brand/10 px-3 py-2 text-sm font-bold text-brand-dark dark:text-brand">
+            <Link to={`/guidebook/${skillUnit}`} className="flex items-center gap-2 rounded-xl bg-brand/10 px-3 py-2 text-sm font-bold text-brand-ink">
               <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" /> {t('threat.skillLink', { lesson: t(`learn.units.${skillUnit}.lessons.${skillStep}`) })}
             </Link>
           )}
@@ -70,20 +70,20 @@ export default function ThreatPage() {
 
       {/* The archive */}
       <section className="space-y-3 pb-4" aria-labelledby="archive-title">
-        <h2 id="archive-title" className="font-display text-xl font-black">{t('threat.archiveTitle')}</h2>
-        <label className="flex items-center gap-2 rounded-xl border-2 border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-card-dark">
+        <h2 id="archive-title" className="font-display text-xl font-extrabold">{t('threat.archiveTitle')}</h2>
+        <label className="flex items-center gap-2 rounded-xl border-[1.5px] border-slate-300 bg-white px-3 py-2 dark:border-line-strong dark:bg-card-dark">
           <Search className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
           <span className="sr-only">{t('threat.search')}</span>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('threat.search')} className="w-full bg-transparent text-sm outline-none" />
         </label>
         {archive.map((item) => (
-          <Link key={item.id} to={item.id === THREATS[0].id ? '/threat' : `/threat/${item.id}`} className="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-brand dark:border-slate-700 dark:bg-card-dark">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <Link key={item.id} to={item.id === THREATS[0].id ? '/threat' : `/threat/${item.id}`} className="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-brand dark:border-line dark:bg-card-dark">
+            <p className="text-xs font-bold text-muted">
               {t('threat.week', { date: new Date(`${item.week}T12:00:00`).toLocaleDateString(language, { day: 'numeric', month: 'long' }) })}
               {completed.includes(stepKey('threat', item.id)) && ` • ${t('threat.done')}`}
             </p>
-            <p className="font-display font-black">{item.cards[0]?.title}</p>
-            <p className="line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{item.cards[0]?.text}</p>
+            <p className="font-display font-extrabold">{item.cards[0]?.title}</p>
+            <p className="line-clamp-2 text-sm text-muted">{item.cards[0]?.text}</p>
           </Link>
         ))}
         {archive.length === 0 && <p className="text-sm text-slate-500">{t('threat.noResults')}</p>}

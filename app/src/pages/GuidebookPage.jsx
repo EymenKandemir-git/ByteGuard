@@ -29,13 +29,13 @@ export default function GuidebookPage() {
       />
       {steps.map((step, index) => (
         <Card key={step.id} className="p-5">
-          <h2 className="font-display text-lg font-black">
+          <h2 className="font-display text-lg font-extrabold">
             {index + 1}. {t(`learn.units.${unitId}.lessons.${step.id}`)}
           </h2>
           <div className="mt-3 space-y-3">
             {step.cards.map((card) => (
               <div key={card.title}>
-                <h3 className="font-bold text-brand-dark dark:text-brand">{card.title}</h3>
+                <h3 className="font-bold text-brand-ink">{card.title}</h3>
                 <p className="mt-0.5 leading-relaxed text-slate-700 dark:text-slate-300">{card.text}</p>
               </div>
             ))}

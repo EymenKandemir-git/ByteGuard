@@ -27,10 +27,10 @@ export default function RulesPage() {
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="font-display font-black">
+              <h2 className="font-display font-extrabold">
                 {index + 1}. {t(`rules.${id}.title`)}
               </h2>
-              <p className="mt-0.5 text-slate-600 dark:text-slate-400">{t(`rules.${id}.text`)}</p>
+              <p className="mt-0.5 text-muted">{t(`rules.${id}.text`)}</p>
             </div>
           </Card>
         ))}

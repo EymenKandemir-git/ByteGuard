@@ -23,9 +23,9 @@ const questionText = (item) => item.question ?? item.statement ?? item.sentence 
 function Screen({ mood = 'happy', title, text, children }) {
   return (
     <main id="main" className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-6 py-12 text-center">
-      <Mascot className="h-24 w-24 animate-float" mood={mood} />
-      <h1 className="font-display text-2xl font-black">{title}</h1>
-      {text && <p className="text-slate-600 dark:text-slate-400">{text}</p>}
+      <Mascot className="h-24 w-24" mood={mood} />
+      <h1 className="font-display text-2xl font-extrabold">{title}</h1>
+      {text && <p className="text-muted">{text}</p>}
       <div className="mt-2 flex w-full flex-col gap-3">{children}</div>
     </main>
   )
@@ -52,9 +52,9 @@ function ExamResults({ results, summary }) {
     <main id="main" className="mx-auto w-full max-w-2xl space-y-6 px-4 py-10">
       <div className="flex flex-col items-center gap-3 text-center">
         <Mascot className="h-24 w-24" mood={passed ? 'cheer' : 'thinking'} />
-        <h1 className="font-display text-3xl font-black">{t(passed ? 'exam.passed' : 'exam.notYet')}</h1>
-        <p className="font-display text-5xl font-black tabular-nums text-brand-dark dark:text-brand">{score}%</p>
-        <p className="text-slate-600 dark:text-slate-400">{t('exam.resultText', { right, total: results.length, pass: CHECKPOINT_PASS })}</p>
+        <h1 className="font-display text-3xl font-extrabold">{t(passed ? 'exam.passed' : 'exam.notYet')}</h1>
+        <p className="font-display text-5xl font-extrabold tabular-nums text-brand-ink">{score}%</p>
+        <p className="text-muted">{t('exam.resultText', { right, total: results.length, pass: CHECKPOINT_PASS })}</p>
         <p className="text-sm font-bold text-xp-dark dark:text-xp">+{summary.xpGained} XP</p>
         {summary.newBadges.map((id) => (
           <p key={id} className="rounded-xl bg-xp/15 px-3 py-2 text-sm font-bold text-xp-dark dark:text-xp">
@@ -64,8 +64,8 @@ function ExamResults({ results, summary }) {
       </div>
 
       {/* One meter per unit: right answers out of the unit's questions */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-card-dark">
-        <h2 className="font-display text-lg font-black">{t('exam.perUnit')}</h2>
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-line dark:bg-card-dark">
+        <h2 className="font-display text-lg font-extrabold">{t('exam.perUnit')}</h2>
         <ul className="mt-4 space-y-3">
           {Object.entries(perUnit).map(([unitId, { right: ok, total }]) => {
             const percent = Math.round((ok / total) * 100)
@@ -73,7 +73,7 @@ function ExamResults({ results, summary }) {
               <li key={unitId}>
                 <div className="mb-1 flex justify-between gap-2 text-sm">
                   <span className="font-semibold">{t(`learn.units.${unitId}.title`)}</span>
-                  <span className="tabular-nums text-slate-600 dark:text-slate-400">
+                  <span className="tabular-nums text-muted">
                     {ok}/{total} ({percent}%)
                   </span>
                 </div>
@@ -87,8 +87,8 @@ function ExamResults({ results, summary }) {
       </section>
 
       {missed.length > 0 && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-card-dark">
-          <h2 className="font-display text-lg font-black">{t('exam.reviewTitle', { n: missed.length })}</h2>
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-line dark:bg-card-dark">
+          <h2 className="font-display text-lg font-extrabold">{t('exam.reviewTitle', { n: missed.length })}</h2>
           <ol className="mt-3 space-y-3">
             {missed.map(({ item, timedOut }) => {
               const answer =
@@ -102,7 +102,7 @@ function ExamResults({ results, summary }) {
                     {answer}
                   </p>
                   {timedOut && <p className="mt-1 text-xs text-slate-500">{t('exam.timedOut')}</p>}
-                  {item.explain && <p className="mt-1 text-slate-600 dark:text-slate-400">{item.explain}</p>}
+                  {item.explain && <p className="mt-1 text-muted">{item.explain}</p>}
                 </li>
               )
             })}
@@ -164,7 +164,7 @@ export function ExamPage() {
   return (
     <Screen mood="thinking" title={t('exam.title')} text={units.length ? t('exam.intro', { n: EXAM_SIZE, minutes: EXAM_MINUTES, pass: CHECKPOINT_PASS }) : t('exam.needLesson')}>
       {units.length > 0 && (
-        <ul className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 text-left text-sm dark:border-slate-700 dark:bg-card-dark">
+        <ul className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 text-left text-sm dark:border-line dark:bg-card-dark">
           <li className="flex gap-2">
             <Clock className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" /> {t('exam.rule1', { minutes: EXAM_MINUTES })}
           </li>
@@ -176,7 +176,7 @@ export function ExamPage() {
           </li>
         </ul>
       )}
-      {progress.bestExam > 0 && <p className="text-sm font-bold text-slate-600 dark:text-slate-400">{t('exam.best', { n: progress.bestExam })}</p>}
+      {progress.bestExam > 0 && <p className="text-sm font-bold text-muted">{t('exam.best', { n: progress.bestExam })}</p>}
       {units.length > 0 && (
         <button type="button" onClick={start} className={primaryButton} autoFocus>
           {t('exam.start')}
@@ -268,7 +268,7 @@ function PlacementTest({ track }) {
     return (
       <Screen mood={passed > 0 ? 'cheer' : 'happy'} title={t(passed > 0 ? 'placement.resultTitle' : 'placement.fromStart')} text={passed > 0 ? t('placement.resultText', { n: passed, questions: asked }) : t('placement.fromStartText')}>
         {passed > 0 && (
-          <ul className="space-y-1.5 rounded-2xl border border-slate-200 bg-white p-4 text-left text-sm dark:border-slate-700 dark:bg-card-dark">
+          <ul className="space-y-1.5 rounded-2xl border border-slate-200 bg-white p-4 text-left text-sm dark:border-line dark:bg-card-dark">
             {units.map((unit, i) => (
               <li key={unit.id} className="flex items-center gap-2">
                 {i < passed ? <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" /> : <X className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />}
@@ -309,7 +309,7 @@ function PlacementTest({ track }) {
     <div className="flex min-h-screen flex-col">
       <QuizTopBar percent={(unitIndex / units.length) * 100} onQuit={() => window.confirm(t('lesson.quitConfirm')) && navigate('/learn')} />
       <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-40 pt-8">
-        <p className="mb-4 text-sm font-bold text-slate-500 dark:text-slate-400">{t('placement.unitLabel', { n: unitIndex + 1, total: units.length, unit: t(`learn.units.${units[unitIndex].id}.title`) })}</p>
+        <p className="mb-4 text-sm font-bold text-muted">{t('placement.unitLabel', { n: unitIndex + 1, total: units.length, unit: t(`learn.units.${units[unitIndex].id}.title`) })}</p>
         <div key={`${unitIndex}-${unitResults.length}`} className="animate-pop">
           <QuestionView item={item} onAnswer={answer} />
         </div>

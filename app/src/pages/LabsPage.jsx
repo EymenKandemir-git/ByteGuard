@@ -28,15 +28,15 @@ export default function LabsPage() {
                 <FlaskConical className="h-6 w-6" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-bold text-muted">
                   {t(`learn.tracks.${track.id}.tab`)} • {t(`learn.units.${unit.id}.title`)}
                 </p>
-                <h2 className="font-display text-lg font-black">{t(`learn.units.${unit.id}.lessons.${step.id}`)}</h2>
+                <h2 className="font-display text-lg font-extrabold">{t(`learn.units.${unit.id}.lessons.${step.id}`)}</h2>
                 <p className="text-sm font-bold text-lab dark:text-violet-300">{t('learn.xpReward', { n: STEP_XP.lab })}</p>
               </div>
             </div>
             {status === 'locked' ? (
-              <p className="mt-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-4 flex items-center gap-2 text-sm text-muted">
                 <Lock className="h-4 w-4 shrink-0" aria-hidden="true" /> {t('labs.locked')}
               </p>
             ) : (
@@ -59,8 +59,8 @@ export default function LabsPage() {
       })}
 
       {/* Extra labs: open to everyone, outside the learning path */}
-      <h2 className="pt-2 font-display text-xl font-black">{t('labs.extraTitle')}</h2>
-      <p className="-mt-4 text-sm text-slate-600 dark:text-slate-400">{t('labs.extraText')}</p>
+      <h2 className="pt-2 font-display text-xl font-extrabold">{t('labs.extraTitle')}</h2>
+      <p className="-mt-4 text-sm text-muted">{t('labs.extraText')}</p>
       {EXTRA_LABS.filter(({ id }) => partOn(`labs.extra_${id}`)).map(({ id }) => {
         const done = extras.includes(`lab/${id}`)
         return (
@@ -70,8 +70,8 @@ export default function LabsPage() {
                 <FlaskConical className="h-6 w-6" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
-                <h3 className="font-display text-lg font-black">{t(`extraLabs.${id}.title`)}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{t(`extraLabs.${id}.text`)}</p>
+                <h3 className="font-display text-lg font-extrabold">{t(`extraLabs.${id}.title`)}</h3>
+                <p className="text-sm text-muted">{t(`extraLabs.${id}.text`)}</p>
                 <p className="text-sm font-bold text-lab dark:text-violet-300">{t('learn.xpReward', { n: STEP_XP.lab })}</p>
               </div>
             </div>

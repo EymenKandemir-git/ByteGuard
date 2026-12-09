@@ -1,128 +1,118 @@
-// The bar at the very top: logo, quick stats (phones only), language, theme
-// and (when logged in) the log-out button.
+// The top of every page (the son.html design):
+//   - a slim bar: the Byte logo, "Section: <current page>" and a button that
+//     hides or shows the menu (the choice is remembered),
+//   - under it, the menu itself: one rounded "pill" link per page, wrapping
+//     onto more lines when the screen is narrow.
+// On phones the menu starts hidden and closes again after picking a page, so
+// it never covers the lesson content. Quick stats sit in the bar on screens
+// where the left panel is not beside the page.
+import { ChevronUp, Flame, Gem, Shield } from 'lucide-react'
+import { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router'
 import { Part } from '../../admin/Part.jsx'
-import { Download, Flame, Gem, Globe, LogOut, Moon, Shield, Sun } from 'lucide-react'
-import { Link } from 'react-router'
-import { useAuth } from '../../auth/AuthProvider.jsx'
-import { APP_NAME } from '../../config.js'
+import { isPageOn, useAdmin } from '../../admin/store.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
-import { useInstallPrompt } from '../../install.js'
 import { useProgress } from '../../progress.jsx'
 import Mascot from '../Mascot.jsx'
-import Notifications from './Notifications.jsx'
+import { NAV_ITEMS as ALL_NAV_ITEMS, sectionFor } from './navItems.js'
 
-// A small rounded "pill" showing an icon and a number.
-function StatPill({ icon: Icon, value, label, colorClass }) {
+const MENU_KEY = 'menuHidden'
+const isPhone = () => window.matchMedia('(max-width: 639px)').matches
+
+// A small number with an icon (phones and tablets only).
+function MiniStat({ icon: Icon, value, label, className }) {
   return (
-    <span className={`flex items-center gap-1 rounded-full px-1.5 py-1 min-[400px]:px-2 ${colorClass}`} title={label}>
+    <span className={`inline-flex items-center gap-1 rounded-lg border px-1.5 py-1 font-mono text-[11px] font-bold ${className}`} title={label}>
       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-      <span>{value}</span>
+      {value}
       <span className="sr-only">{label}</span>
     </span>
   )
 }
 
-export default function Header({ theme, onToggleTheme }) {
-  const { t, language, setLanguage, languages, formatNumber } = useI18n()
-  const { streak, gems, shields } = useProgress()
-  const { canInstall, install } = useInstallPrompt()
-  const auth = useAuth()
+export default function Header() {
+  const { t, language, formatNumber } = useI18n()
+  const { streak, gems, shields, dueReviews } = useProgress()
+  const adminConfig = useAdmin()
+  const location = useLocation()
+  // Pages the admin switched off are left out of the menu.
+  const items = ALL_NAV_ITEMS.filter((item) => isPageOn(item.id, adminConfig))
+  const [hidden, setHidden] = useState(() => {
+    const saved = localStorage.getItem(MENU_KEY)
+    return saved === null ? isPhone() : saved === '1'
+  })
+
+  function toggle() {
+    localStorage.setItem(MENU_KEY, hidden ? '0' : '1')
+    setHidden(!hidden)
+  }
+
+  const compactGems =
+    gems >= 1000 ? new Intl.NumberFormat(language, { notation: 'compact', maximumFractionDigits: 1 }).format(gems) : formatNumber(gems)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-midnight/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
-        {/* Logo: clicking it goes back to the Learn page */}
-        <Link to="/learn" className="flex items-center gap-2.5 rounded-2xl">
-          <Mascot className="h-10 w-10" />
-          <span className="hidden font-display text-xl font-black tracking-tight text-slate-900 min-[420px]:inline sm:inline dark:text-white">
-            {APP_NAME}
-          </span>
-          <span className="hidden rounded-full bg-brand/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-dark sm:inline-block dark:text-brand">
-            {t('header.academy')}
-          </span>
-        </Link>
-
-        {/* Quick stats: only on small screens (the right panel shows them on big screens) */}
-        <Part id="layout.headerStats">
-        <div className="flex items-center gap-1.5 text-xs font-bold lg:hidden">
-          <StatPill icon={Flame} value={streak} label={t('stats.streak')} colorClass="bg-xp/15 text-xp-dark dark:text-xp" />
-          <StatPill icon={Gem} value={gems >= 1000 ? new Intl.NumberFormat(language, { notation: 'compact', maximumFractionDigits: 1 }).format(gems) : formatNumber(gems)} label={`${formatNumber(gems)} ${t('stats.gems')}`} colorClass="bg-sky-500/15 text-sky-700 dark:text-sky-400" />
-          <StatPill icon={Shield} value={shields} label={t('stats.shields')} colorClass="bg-alert/15 text-alert" />
+    <header className="sticky top-0 z-40 border-b-[1.5px] border-line bg-surface">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Link to="/learn" className="shrink-0 rounded-lg" aria-label={t('nav.learn')}>
+            <Mascot className="h-8 w-8" />
+          </Link>
+          <p className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-muted">
+            <span className="hidden sm:inline">{t('header.section')}</span>
+            <span className="min-w-0 truncate rounded-full border-[1.5px] border-brand-border bg-brand-soft px-3 py-1 text-[12.5px] font-bold leading-none text-brand-ink">
+              {t(`nav.${sectionFor(location.pathname)}`)}
+            </span>
+          </p>
         </div>
-        </Part>
 
-        <div className="flex items-center gap-1.5 min-[400px]:gap-2">
-          {/* Language picker */}
-          <Part id="layout.language">
-          <label className="relative flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-2 text-sm font-semibold text-slate-700 focus-within:ring-2 focus-within:ring-brand dark:bg-slate-800 dark:text-slate-200">
-            <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="sr-only">{t('header.language')}</span>
-            {/* Phones: just "EN"; bigger screens: the full name */}
-            <span className="uppercase sm:hidden" aria-hidden="true">{language}</span>
-            <select
-              value={language}
-              onChange={(event) => setLanguage(event.target.value)}
-              className="absolute inset-0 cursor-pointer opacity-0 outline-none sm:static sm:bg-transparent sm:opacity-100"
-            >
-              {languages.map((lang) => (
-                <option key={lang.code} value={lang.code} className="text-slate-900">
-                  {lang.label}
-                </option>
-              ))}
-            </select>
-          </label>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Part id="layout.headerStats">
+            <div className="flex items-center gap-1 min-[980px]:hidden">
+              <MiniStat icon={Flame} value={streak} label={t('stats.streak')} className="border-streak-bd bg-streak-bg text-streak-tx" />
+              <MiniStat icon={Gem} value={compactGems} label={`${formatNumber(gems)} ${t('stats.gems')}`} className="border-gems-bd bg-gems-bg text-gems-tx" />
+              <MiniStat icon={Shield} value={shields} label={t('stats.shields')} className="hidden border-shield-bd bg-shield-bg text-shield-tx min-[400px]:inline-flex" />
+            </div>
           </Part>
-
-          {/* Install button: only shown when the browser says the app can be installed
-              (not on very narrow phones, where the header has no room; the browser menu can install it there) */}
-          <Part id="layout.install">
-          {canInstall && (
-            <button
-              type="button"
-              onClick={install}
-              className="hidden items-center gap-1.5 rounded-xl bg-brand min-[400px]:flex px-2.5 py-2 text-sm font-bold text-white transition hover:bg-brand-dark"
-              title={t('header.install')}
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only sm:not-sr-only">{t('header.install')}</span>
-            </button>
-          )}
-          </Part>
-
-          {/* Notification centre */}
-          <Part id="layout.notifications">
-            <Notifications />
-          </Part>
-
-          {/* Light / dark toggle */}
-          <Part id="layout.theme">
           <button
             type="button"
-            onClick={onToggleTheme}
-            className="rounded-xl bg-slate-100 p-2.5 text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            aria-label={theme === 'dark' ? t('header.switchToLight') : t('header.switchToDark')}
-            title={theme === 'dark' ? t('header.switchToLight') : t('header.switchToDark')}
+            onClick={toggle}
+            aria-expanded={!hidden}
+            aria-controls="main-menu"
+            className="inline-flex h-[34px] items-center gap-1.5 rounded-[10px] border-[1.5px] border-line-strong bg-card px-2.5 text-[12.5px] font-bold text-ink transition hover:border-muted hover:bg-hover sm:px-3"
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4 text-xp" /> : <Moon className="h-4 w-4" />}
+            <span className="sr-only sm:not-sr-only">{t(hidden ? 'header.showMenu' : 'header.hideMenu')}</span>
+            <ChevronUp className={`h-3.5 w-3.5 transition-transform ${hidden ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
-          </Part>
-
-          {/* Logged-in learner: name and a log-out button (only with the server).
-              Phones have no room for it: there it is in Settings > Account. */}
-          {auth?.user && (
-            <button
-              type="button"
-              onClick={auth.logout}
-              className="hidden items-center gap-1.5 rounded-xl bg-slate-100 sm:flex p-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-              title={t('auth.logoutAs', { name: auth.user.displayName })}
-            >
-              <span className="hidden max-w-28 truncate xl:inline">{auth.user.displayName}</span>
-              <LogOut className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">{t('auth.logoutAs', { name: auth.user.displayName })}</span>
-            </button>
-          )}
         </div>
       </div>
+
+      <nav id="main-menu" aria-label={t('a11y.mainMenu')} hidden={hidden} className="mx-auto max-w-[1400px] px-4 pb-3.5 pt-1 sm:px-6">
+        <ul className="flex flex-wrap items-center gap-1.5">
+          {items.map(({ id, path, icon: Icon }) => (
+            <li key={id}>
+              <NavLink
+                to={path}
+                onClick={() => isPhone() && (setHidden(true), localStorage.removeItem(MENU_KEY))}
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-2 whitespace-nowrap rounded-[14px] border-[1.5px] px-3 py-2 text-[13.5px] leading-tight transition sm:gap-2.5 sm:px-[15px] sm:py-[9px] ${
+                    isActive || sectionFor(location.pathname) === id
+                      ? 'border-brand-border bg-brand-soft font-bold text-brand-ink'
+                      : 'border-transparent font-semibold text-nav hover:bg-hover hover:text-ink'
+                  }`
+                }
+              >
+                <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                {t(`nav.${id}`)}
+                {id === 'practice' && dueReviews > 0 && (
+                  <span className="rounded-md bg-xp px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-midnight" aria-label={t('stats.dueReviews', { n: dueReviews })}>
+                    {dueReviews}
+                  </span>
+                )}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   )
 }

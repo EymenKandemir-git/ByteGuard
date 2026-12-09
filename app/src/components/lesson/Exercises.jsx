@@ -19,21 +19,21 @@ import GlossaryText from '../GlossaryText.jsx'
 import Mascot from '../Mascot.jsx'
 import { TermChips, lessonTerms } from './LessonScene.jsx'
 
-const instructionClass = 'text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400'
-const neutralTile = 'border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-card-dark dark:hover:bg-slate-800'
+const instructionClass = 'text-sm font-bold text-muted'
+const neutralTile = 'border-line-strong bg-card hover:border-muted hover:bg-hover'
 
 // Colours of an answer button before and after "Check".
 function choiceClass({ isSelected, revealed, correct }) {
-  if (revealed && correct) return 'border-success bg-success/15 text-success-dark dark:text-success'
-  if (revealed && isSelected) return 'border-alert bg-alert/10 text-alert'
-  if (isSelected) return 'border-brand bg-brand/10 text-brand-dark dark:text-brand'
+  if (revealed && correct) return 'border-xpbox-tx bg-xpbox-bg text-xpbox-tx'
+  if (revealed && isSelected) return 'border-shield-tx bg-shield-bg text-shield-tx'
+  if (isSelected) return 'border-brand bg-brand-soft text-brand-ink'
   return neutralTile
 }
 
 // Small number shown on answers, for keyboard users (press 1, 2, 3...).
 function KeyHint({ n }) {
   return (
-    <span className="mr-3 hidden h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current text-xs opacity-60 sm:inline-flex" aria-hidden="true">
+    <span className="mr-3 hidden h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current font-mono text-xs opacity-60 sm:inline-flex" aria-hidden="true">
       {n}
     </span>
   )
@@ -43,7 +43,7 @@ function KeyHint({ n }) {
 function SimulationRibbon() {
   const { t } = useI18n()
   return (
-    <div className="flex items-center gap-1.5 bg-alert px-3 py-1 text-xs font-black uppercase tracking-widest text-white">
+    <div className="flex items-center gap-1.5 bg-alert px-3 py-1 text-xs font-extrabold font-mono text-white">
       <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" /> {t('exercise.simulation')}
     </div>
   )
@@ -63,29 +63,30 @@ export function InfoCard({ item, glossary, unitId }) {
   const audience = { protect: 'home', school: 'school', career: 'work', it: 'work' }[goal] ?? 'home'
   const example = item.examples?.[audience]
   return (
-    <article className="overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-card-dark">
-      <div className={`relative flex h-32 items-center justify-center overflow-hidden bg-linear-to-br sm:h-40 ${theme.gradient}`} aria-hidden="true">
-        <span className="absolute -left-8 -top-10 h-32 w-32 rounded-full bg-white/15" />
-        <span className="absolute -bottom-12 right-6 h-36 w-36 rounded-full bg-white/10" />
-        <span className="absolute right-1/4 top-4 h-5 w-5 rounded-full bg-white/25" />
-        <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/25 ring-4 ring-white/30 sm:h-24 sm:w-24">
-          <Icon className="h-10 w-10 text-white sm:h-12 sm:w-12" />
+    <article className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-card">
+      {/* A strip of circuit board with the unit's icon in a chip */}
+      <div className="circuit-grid relative flex h-24 items-center gap-4 border-b-[1.5px] border-line bg-surface px-5 sm:h-28 sm:px-6" aria-hidden="true">
+        <span className="absolute inset-x-0 top-1/2 h-[2.5px] -translate-y-1/2 bg-brand-border" />
+        <span className="relative flex h-14 w-14 items-center justify-center rounded-xl border-[1.5px] border-brand bg-brand-soft text-brand-ink sm:h-16 sm:w-16">
+          <Icon className="h-7 w-7 sm:h-8 sm:w-8" />
+        </span>
+        <span className="relative rounded-md border-[1.5px] border-brand-border bg-card px-2 py-1 font-mono text-[11px] font-bold text-brand-ink">
+          {t('lessonScene.newIdea')}
         </span>
       </div>
       <div className="p-5 sm:p-6">
-        <p className={`text-xs font-black uppercase tracking-widest ${theme.text}`}>{t('lessonScene.newIdea')}</p>
-        <h2 className="mt-1 font-display text-2xl font-black">{item.title}</h2>
-        <p className="mt-3 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+        <h2 className="text-2xl font-extrabold tracking-tight">{item.title}</h2>
+        <p className="mt-3 text-lg leading-relaxed text-ink">
           <GlossaryText text={item.text} enabled={glossary} />
         </p>
         {example && (
-          <p className={`mt-4 rounded-2xl ${theme.soft} px-4 py-3 text-base leading-relaxed`}>
-            <span className={`block text-xs font-black uppercase tracking-widest ${theme.text}`}>{t(`lessonScene.forYou.${audience}`)}</span>
+          <p className="mt-4 rounded-r-xl border-l-[3px] border-brand bg-surface px-4 py-3 text-base leading-relaxed">
+            <span className="block font-mono text-xs font-bold text-brand-ink">{t(`lessonScene.forYou.${audience}`)}</span>
             {example}
           </p>
         )}
         {terms.length > 0 && (
-          <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700">
+          <div className="mt-5 border-t border-line pt-4">
             <TermChips terms={terms} />
           </div>
         )}
@@ -106,7 +107,7 @@ export function ChoiceExercise({ item, choices, value, onChange, revealed, gloss
     prompt = (
       <>
         {before}
-        <span className="mx-1 inline-block min-w-20 border-b-4 border-brand px-1 text-brand-dark dark:text-brand">
+        <span className="mx-1 inline-block min-w-20 border-b-4 border-brand px-1 text-brand-ink">
           {value !== null ? choices[value].text : ' '}
         </span>
         {after}
@@ -117,7 +118,7 @@ export function ChoiceExercise({ item, choices, value, onChange, revealed, gloss
   return (
     <div>
       <p className={instructionClass}>{t(instruction)}</p>
-      <h2 className="mt-2 font-display text-2xl font-black leading-snug">{prompt}</h2>
+      <h2 className="mt-2 font-display text-2xl font-extrabold leading-snug">{prompt}</h2>
       <div className={`mt-6 grid gap-3 ${item.type === 'tf' ? 'grid-cols-2' : ''}`} role="radiogroup">
         {choices.map((choice, index) => (
           <button
@@ -127,7 +128,7 @@ export function ChoiceExercise({ item, choices, value, onChange, revealed, gloss
             aria-checked={value === index}
             disabled={revealed || index === removed}
             onClick={() => onChange(index)}
-            className={`btn-3d flex items-center rounded-2xl border-2 px-4 py-4 text-left font-semibold transition ${
+            className={`btn-3d flex items-center rounded-2xl border-[1.5px] px-4 py-4 text-left font-semibold transition ${
               item.type === 'tf' ? 'justify-center text-lg' : ''
             } ${choiceClass({ isSelected: value === index, revealed, correct: choice.correct })}`}
           >
@@ -148,11 +149,11 @@ export function ScenarioExercise({ item, value, onChange, revealed, glossary, re
       <p className={instructionClass}>{t('exercise.scenario')}</p>
       <div className="mt-3 flex items-start gap-3">
         <Mascot className="h-14 w-14 shrink-0" mood="thinking" />
-        <div className="rounded-2xl rounded-tl-sm border border-slate-200 bg-white p-4 leading-relaxed shadow-sm dark:border-slate-700 dark:bg-card-dark">
+        <div className="rounded-2xl rounded-tl-sm border-[1.5px] border-line bg-card p-4 leading-relaxed">
           <GlossaryText text={item.story} enabled={glossary} />
         </div>
       </div>
-      <h2 className="mt-5 font-display text-xl font-black">{item.question}</h2>
+      <h2 className="mt-5 font-display text-xl font-extrabold">{item.question}</h2>
       <div className="mt-4 grid gap-3" role="radiogroup">
         {item.choices.map((choice, index) => (
           <button
@@ -162,7 +163,7 @@ export function ScenarioExercise({ item, value, onChange, revealed, glossary, re
             aria-checked={value === index}
             disabled={revealed || index === removed}
             onClick={() => onChange(index)}
-            className={`btn-3d flex items-center rounded-2xl border-2 px-4 py-4 text-left font-semibold transition ${choiceClass({
+            className={`btn-3d flex items-center rounded-2xl border-[1.5px] px-4 py-4 text-left font-semibold transition ${choiceClass({
               isSelected: value === index,
               revealed,
               correct: choice.correct,
@@ -182,30 +183,30 @@ export function ArrangeExercise({ item, value, onChange, revealed }) {
   const { t } = useI18n()
   const isBuild = item.type === 'build'
   const picked = value ?? []
-  const tile = `btn-3d rounded-xl border-2 px-3 py-2 font-semibold transition ${isBuild ? 'font-mono text-sm' : 'text-left text-sm'}`
+  const tile = `btn-3d rounded-xl border-[1.5px] px-3 py-2 font-semibold transition ${isBuild ? 'font-mono text-sm' : 'text-left text-sm'}`
 
   return (
     <div>
       <p className={instructionClass}>{t(isBuild ? 'exercise.build' : 'exercise.order')}</p>
-      <h2 className="mt-2 font-display text-2xl font-black leading-snug">{item.prompt}</h2>
+      <h2 className="mt-2 font-display text-2xl font-extrabold leading-snug">{item.prompt}</h2>
 
       {/* The answer area */}
       <div
-        className={`mt-6 min-h-20 rounded-2xl border-2 border-dashed p-3 ${
+        className={`mt-6 min-h-20 rounded-2xl border-[1.5px] border-dashed p-3 ${
           isBuild ? 'flex flex-wrap content-start gap-2' : 'flex flex-col gap-2'
-        } border-slate-300 dark:border-slate-600`}
+        } border-line-strong`}
         aria-label={t('exercise.yourAnswer')}
       >
-        {picked.length === 0 && <span className="self-center text-sm text-slate-400">{t('exercise.tapTiles')}</span>}
+        {picked.length === 0 && <span className="self-center text-sm text-locked">{t('exercise.tapTiles')}</span>}
         {picked.map((poolIndex, position) => (
           <button
             key={poolIndex}
             type="button"
             disabled={revealed}
             onClick={() => onChange(picked.filter((_, i) => i !== position))}
-            className={`${tile} border-brand bg-brand/10 text-brand-dark dark:text-brand`}
+            className={`${tile} border-brand bg-brand/10 text-brand-ink`}
           >
-            {!isBuild && <span className="mr-2 font-black">{position + 1}.</span>}
+            {!isBuild && <span className="mr-2 font-extrabold">{position + 1}.</span>}
             {item.pool[poolIndex].text}
           </button>
         ))}
@@ -243,7 +244,7 @@ export function InspectExercise({ item, value, onChange, revealed }) {
     if (revealed && part.bad) return isPicked ? 'bg-success/20 ring-2 ring-success' : 'bg-xp/20 ring-2 ring-xp'
     if (revealed && isPicked) return 'bg-alert/15 ring-2 ring-alert'
     if (isPicked) return 'bg-alert/15 ring-2 ring-alert'
-    return 'hover:bg-slate-100 dark:hover:bg-slate-800'
+    return 'hover:bg-hover'
   }
 
   const fieldLabel = { from: t('exercise.from'), to: t('exercise.to'), subject: t('exercise.subject') }
@@ -251,8 +252,8 @@ export function InspectExercise({ item, value, onChange, revealed }) {
   return (
     <div>
       <p className={instructionClass}>{t('exercise.inspect')}</p>
-      <h2 className="mt-2 font-display text-2xl font-black leading-snug">{item.prompt}</h2>
-      <div className="mt-5 overflow-hidden rounded-2xl border-2 border-slate-300 bg-white shadow-sm dark:border-slate-600 dark:bg-card-dark">
+      <h2 className="mt-2 font-display text-2xl font-extrabold leading-snug">{item.prompt}</h2>
+      <div className="mt-5 overflow-hidden rounded-2xl border-[1.5px] border-line-strong bg-card">
         <SimulationRibbon />
         <div className="space-y-1 p-3 text-sm">
           {item.parts.map((part, index) => {
@@ -268,7 +269,7 @@ export function InspectExercise({ item, value, onChange, revealed }) {
                   part.field === 'subject' ? 'font-bold' : ''
                 } ${part.field === 'link' ? 'text-sky-700 underline dark:text-sky-400' : ''}`}
               >
-                {label && <span className="mr-2 text-slate-500 dark:text-slate-400">{label}:</span>}
+                {label && <span className="mr-2 text-muted">{label}:</span>}
                 {part.field === 'attachment' && <Paperclip className="mr-1 inline h-4 w-4" aria-hidden="true" />}
                 {part.text}
               </button>
@@ -308,7 +309,7 @@ export function SpotExercise({ item, value, onChange, revealed }) {
   return (
     <div>
       <p className={instructionClass}>{t(item.kind === 'log' ? 'exercise.spotLog' : 'exercise.spotCode')}</p>
-      <h2 className="mt-2 font-display text-2xl font-black leading-snug">{item.prompt}</h2>
+      <h2 className="mt-2 font-display text-2xl font-extrabold leading-snug">{item.prompt}</h2>
       <div className="mt-5 overflow-x-auto rounded-2xl bg-midnight p-2 font-mono text-xs text-slate-100 sm:text-sm">
         {item.lines.map((line, index) => (
           <button
@@ -368,16 +369,16 @@ export function MatchExercise({ item, onWrong, onDone, onTap }) {
   function tileClass(isDone, isPicked) {
     if (isDone) return 'border-success/40 bg-success/10 text-success-dark opacity-60 dark:text-success'
     if (isPicked && wrong) return 'animate-shake border-alert bg-alert/10 text-alert'
-    if (isPicked) return 'border-brand bg-brand/10 text-brand-dark dark:text-brand'
+    if (isPicked) return 'border-brand bg-brand/10 text-brand-ink'
     return neutralTile
   }
 
-  const tile = 'btn-3d min-h-16 rounded-2xl border-2 px-3 py-3 text-sm font-semibold transition'
+  const tile = 'btn-3d min-h-16 rounded-2xl border-[1.5px] px-3 py-3 text-sm font-semibold transition'
 
   return (
     <div>
       <p className={instructionClass}>{t('lesson.matchPairs')}</p>
-      <h2 className="mt-2 font-display text-2xl font-black">{item.prompt}</h2>
+      <h2 className="mt-2 font-display text-2xl font-extrabold">{item.prompt}</h2>
       <div className="mt-6 grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-3">
           {item.pairs.map(([text]) => {

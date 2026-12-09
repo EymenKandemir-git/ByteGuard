@@ -36,24 +36,24 @@ function Role({ career, open, onToggle }) {
   return (
     <Card className="p-0">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-4 p-4 text-left">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/15 text-brand-dark dark:text-brand">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/15 text-brand-ink">
           <Icon className="h-6 w-6" aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg font-black">{career.title}</span>
+          <span className="block font-display text-lg font-extrabold">{career.title}</span>
           <span className="mt-1 block">
             <ProgressBar percent={percent} colorClass="bg-linear-to-r from-brand to-success" label={t('careers.readiness', { n: percent })} />
           </span>
-          <span className="mt-1 block text-xs font-bold text-slate-500 dark:text-slate-400">{t('careers.readiness', { n: percent })}</span>
+          <span className="mt-1 block text-xs font-bold text-muted">{t('careers.readiness', { n: percent })}</span>
         </span>
         <ChevronDown className={`h-5 w-5 shrink-0 transition ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
 
       {open && (
-        <div className="space-y-4 border-t border-slate-200 p-4 dark:border-slate-700">
+        <div className="space-y-4 border-t border-slate-200 p-4 dark:border-line">
           <p>{career.text}</p>
           <div>
-            <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">{t('careers.dayToDay')}</h3>
+            <h3 className="text-sm font-extrabold text-muted">{t('careers.dayToDay')}</h3>
             <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm">
               {career.day.map((line) => (
                 <li key={line}>{line}</li>
@@ -63,16 +63,16 @@ function Role({ career, open, onToggle }) {
 
           {/* The skill gap: each unit and lab with its status */}
           <div>
-            <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">{t('careers.skills')}</h3>
+            <h3 className="text-sm font-extrabold text-muted">{t('careers.skills')}</h3>
             <ul className="mt-2 space-y-2">
               {career.units.map((unitId) => {
                 const share = unitShare(unitId, completed)
                 const skill = skills[unitId]
                 return (
                   <li key={unitId} className="flex items-center gap-2 text-sm">
-                    {share === 1 ? <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" /> : <span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600" aria-hidden="true" />}
+                    {share === 1 ? <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" /> : <span className="h-4 w-4 shrink-0 rounded-full border-[1.5px] border-line-strong" aria-hidden="true" />}
                     <span className={`flex-1 ${share === 1 ? 'font-bold' : ''}`}>{t(`learn.units.${unitId}.title`)}</span>
-                    <span className="shrink-0 tabular-nums text-xs text-slate-500 dark:text-slate-400">
+                    <span className="shrink-0 tabular-nums text-xs text-muted">
                       {t('careers.unitDone', { n: Math.round(share * 100) })}
                       {skill?.answered ? ` • ${t('careers.accuracy', { n: Math.round((skill.correct / skill.answered) * 100) })}` : ''}
                     </span>
@@ -87,7 +87,7 @@ function Role({ career, open, onToggle }) {
                     <Link to={`/labs/extra/${id}`} className={`flex-1 underline-offset-2 hover:underline ${done ? 'font-bold' : ''}`}>
                       {t(`extraLabs.${id}.title`)}
                     </Link>
-                    <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{done ? t('learn.status.done') : t('careers.labTodo')}</span>
+                    <span className="shrink-0 text-xs text-muted">{done ? t('learn.status.done') : t('careers.labTodo')}</span>
                   </li>
                 )
               })}
@@ -95,7 +95,7 @@ function Role({ career, open, onToggle }) {
           </div>
 
           <div>
-            <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">{t('careers.certs')}</h3>
+            <h3 className="text-sm font-extrabold text-muted">{t('careers.certs')}</h3>
             <p className="mt-1 text-sm">{career.certs.join(' • ')}</p>
           </div>
 
@@ -128,13 +128,13 @@ function ResumeHelper() {
   const [copied, setCopied] = useState(false)
   return (
     <Card className="space-y-3 p-5">
-      <h2 className="flex items-center gap-2 font-display text-lg font-black">
+      <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
         <FileText className="h-5 w-5 text-brand" aria-hidden="true" /> {t('careers.resumeTitle')}
       </h2>
-      <p className="text-sm text-slate-600 dark:text-slate-400">{done.length ? t('careers.resumeText') : t('careers.resumeEmpty')}</p>
+      <p className="text-sm text-muted">{done.length ? t('careers.resumeText') : t('careers.resumeEmpty')}</p>
       {done.length > 0 && (
         <>
-          <textarea value={text} onChange={(e) => { setEdited(e.target.value); setCopied(false) }} rows={Math.min(10, done.length + 2)} className="w-full rounded-2xl border-2 border-slate-300 bg-white p-3 text-sm dark:border-slate-600 dark:bg-midnight" aria-label={t('careers.resumeTitle')} />
+          <textarea value={text} onChange={(e) => { setEdited(e.target.value); setCopied(false) }} rows={Math.min(10, done.length + 2)} className="w-full rounded-2xl border-[1.5px] border-slate-300 bg-white p-3 text-sm dark:border-line-strong dark:bg-midnight" aria-label={t('careers.resumeTitle')} />
           <button type="button" className={secondaryButton} onClick={() => navigator.clipboard?.writeText(text).then(() => setCopied(true))}>
             {copied ? t('careers.copied') : t('careers.copy')}
           </button>
@@ -163,15 +163,15 @@ export default function CareersPage() {
           <div className="flex items-center gap-3">
             <MessagesSquare className="h-8 w-8 text-brand" aria-hidden="true" />
             <div>
-              <h2 className="font-display text-lg font-black">{t('interview.title')}</h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400">{t('interview.short')}</p>
+              <h2 className="font-display text-lg font-extrabold">{t('interview.title')}</h2>
+              <p className="text-sm text-muted">{t('interview.short')}</p>
             </div>
           </div>
           <Link to="/careers/interview" className={primaryButton}>{t('interview.start')}</Link>
         </Card>
       )}
       {partOn('careers.resume') && <ResumeHelper />}
-      <p className="pb-4 text-xs text-slate-500 dark:text-slate-400">{t('careers.disclaimer')}</p>
+      <p className="pb-4 text-xs text-muted">{t('careers.disclaimer')}</p>
     </div>
   )
 }

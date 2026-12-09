@@ -51,8 +51,8 @@ function Stat({ icon: Icon, value, label, tone }) {
     <div className={`flex items-center gap-3 rounded-xl border p-3 ${tone}`}>
       <Icon className="h-6 w-6 shrink-0" aria-hidden="true" />
       <div>
-        <p className="font-display text-xl font-black leading-none">{value}</p>
-        <p className="mt-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">{label}</p>
+        <p className="font-display text-xl font-extrabold leading-none">{value}</p>
+        <p className="mt-0.5 text-xs font-semibold text-muted">{label}</p>
       </div>
     </div>
   )
@@ -106,7 +106,7 @@ function WeekChart({ history }) {
     <div className="mt-4 flex h-40 items-end gap-2" role="img" aria-label={days.map((d) => `${d.date.toLocaleDateString(language, { weekday: 'long' })} ${d.xp} XP`).join(', ')}>
       {days.map(({ date, xp }) => (
         <div key={dayKey(date)} className="flex h-full flex-1 flex-col items-center justify-end gap-1" title={t('profile.xpThatDay', { n: xp })}>
-          <span className="text-xs font-bold tabular-nums text-slate-600 dark:text-slate-400">{xp > 0 ? xp : ''}</span>
+          <span className="text-xs font-bold tabular-nums text-muted">{xp > 0 ? xp : ''}</span>
           {/* The bar area: bars grow from the bottom, 100% = the best day */}
           <div className="flex w-full flex-1 items-end justify-center">
             <div className="w-full max-w-10 rounded-t bg-brand-dark transition-all duration-700 dark:bg-brand" style={{ height: `${(xp / max) * 100}%`, minHeight: xp > 0 ? 4 : 0 }} />
@@ -136,10 +136,10 @@ function SkillChart({ progress }) {
               <span className="flex items-center gap-2 font-semibold">
                 {t(`learn.units.${unit.id}.title`)}
                 {mastery !== null && mastery >= MASTERED && (
-                  <span className="rounded-full bg-xp/20 px-2 py-0.5 text-[11px] font-black uppercase text-xp-dark dark:text-xp">{t('profile.mastered')}</span>
+                  <span className="rounded-full bg-xp/20 px-2 py-0.5 text-[11px] font-extrabold uppercase text-xp-dark dark:text-xp">{t('profile.mastered')}</span>
                 )}
               </span>
-              <span className="shrink-0 tabular-nums text-slate-600 dark:text-slate-400">
+              <span className="shrink-0 tabular-nums text-muted">
                 {percent === null ? t('profile.notStarted') : `${percent}% • ${t('profile.mastery', { n: Math.round(mastery * 100) })}`}
               </span>
             </div>
@@ -168,15 +168,15 @@ function ScoreCard({ progress }) {
     <Card className="p-5">
       <div className="flex flex-wrap items-center gap-5">
         <div className="text-center">
-          <p className="font-display text-5xl font-black tabular-nums text-brand-dark dark:text-brand">{score}</p>
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t('profile.score.outOf')}</p>
+          <p className="font-display text-5xl font-extrabold tabular-nums text-brand-ink">{score}</p>
+          <p className="text-xs font-bold text-muted">{t('profile.score.outOf')}</p>
         </div>
         <div className="min-w-0 flex-1">
-          <h2 className="flex items-center gap-2 font-display text-lg font-black">
+          <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
             <ShieldCheck className="h-5 w-5 text-brand" aria-hidden="true" /> {t('profile.score.title')}
           </h2>
-          <p className="mt-0.5 inline-block rounded-full bg-brand/15 px-2.5 py-0.5 text-sm font-bold text-brand-dark dark:text-brand">{t(`profile.score.levels.${level}`)}</p>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t('profile.score.text')}</p>
+          <p className="mt-0.5 inline-block rounded-full bg-brand/15 px-2.5 py-0.5 text-sm font-bold text-brand-ink">{t(`profile.score.levels.${level}`)}</p>
+          <p className="mt-1 text-sm text-muted">{t('profile.score.text')}</p>
         </div>
       </div>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -188,12 +188,12 @@ function ScoreCard({ progress }) {
                 <span className="font-semibold">
                   {t(`profile.score.parts.${id}`)} <span className="text-xs text-slate-500">({Math.round(weight * 100)}%)</span>
                 </span>
-                <span className="tabular-nums text-slate-600 dark:text-slate-400">{percent}%</span>
+                <span className="tabular-nums text-muted">{percent}%</span>
               </div>
               <div className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">
                 <div className="h-full rounded-full bg-brand-dark transition-all duration-700 dark:bg-brand" style={{ width: `${percent}%` }} />
               </div>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{details[id]}</p>
+              <p className="mt-0.5 text-xs text-muted">{details[id]}</p>
             </li>
           )
         })}
@@ -233,17 +233,17 @@ export default function ProfilePage() {
     <div className="mx-auto max-w-2xl space-y-6">
       {/* Header with Byte in the learner's outfit */}
       <header className="flex items-center gap-4">
-        <Mascot className="h-20 w-20 animate-float" mood="proud" />
+        <Mascot className="h-20 w-20" mood="proud" />
         <div>
-          <h1 className="font-display text-2xl font-black sm:text-3xl">{progress.name.trim() || t('nav.profile')}</h1>
-          <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-brand/15 px-3 py-1 text-sm font-bold text-brand-dark dark:text-brand">
+          <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{progress.name.trim() || t('nav.profile')}</h1>
+          <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-brand/15 px-3 py-1 text-sm font-bold text-brand-ink">
             <Trophy className="h-4 w-4" aria-hidden="true" /> {t(`ranks.${rank.current.id}`)}
           </p>
         </div>
         <button
           type="button"
           onClick={shareCard}
-          className="ml-auto flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-slate-200 px-3 py-2 text-sm font-bold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+          className="ml-auto flex shrink-0 items-center gap-1.5 rounded-xl border-[1.5px] border-slate-200 px-3 py-2 text-sm font-bold hover:bg-slate-100 dark:border-line dark:hover:bg-slate-800"
           aria-label={t('profile.share')}
         >
           <Share2 className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">{t('profile.share')}</span>
@@ -258,7 +258,7 @@ export default function ProfilePage() {
       <Part id="profile.stats">
       <Card className="p-5">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat icon={Zap} value={formatNumber(progress.xp)} label={t('stats.xp')} tone="border-brand/30 bg-brand/10 text-brand-dark dark:text-brand" />
+          <Stat icon={Zap} value={formatNumber(progress.xp)} label={t('stats.xp')} tone="border-brand/30 bg-brand/10 text-brand-ink" />
           <Stat icon={Flame} value={progress.streak} label={t('profile.bestStreak', { n: progress.bestStreak })} tone="border-xp/30 bg-xp/10 text-xp-dark dark:text-xp" />
           <Stat icon={BadgeCheck} value={progress.completed.length} label={t('profile.lessonsDone')} tone="border-success/30 bg-success/10 text-success-dark dark:text-success" />
           <Stat icon={Sparkles} value={progress.perfectCount} label={t('profile.perfectLessons')} tone="border-lab/30 bg-lab/10 text-lab dark:text-violet-300" />
@@ -269,13 +269,13 @@ export default function ProfilePage() {
       <div className="grid gap-6 sm:grid-cols-2">
         <Part id="profile.calendar">
         <Card className="p-5">
-          <h2 className="font-display text-lg font-black">{t('profile.calendarTitle')}</h2>
+          <h2 className="font-display text-lg font-extrabold">{t('profile.calendarTitle')}</h2>
           <ActivityCalendar history={progress.history} />
         </Card>
         </Part>
         <Part id="profile.week">
         <Card className="p-5">
-          <h2 className="font-display text-lg font-black">{t('profile.weekTitle')}</h2>
+          <h2 className="font-display text-lg font-extrabold">{t('profile.weekTitle')}</h2>
           <WeekChart history={progress.history} />
         </Card>
         </Part>
@@ -287,15 +287,15 @@ export default function ProfilePage() {
 
       <Part id="profile.skills">
       <Card className="p-5">
-        <h2 className="font-display text-lg font-black">{t('profile.skillsTitle')}</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">{t('profile.skillsText')}</p>
+        <h2 className="font-display text-lg font-extrabold">{t('profile.skillsTitle')}</h2>
+        <p className="text-sm text-muted">{t('profile.skillsText')}</p>
         <SkillChart progress={progress} />
       </Card>
       </Part>
 
       <Part id="profile.badges">
       <Card className="p-5">
-        <h2 className="font-display text-lg font-black">
+        <h2 className="font-display text-lg font-extrabold">
           {t('profile.badgesTitle')}{' '}
           <span className="text-sm font-semibold text-slate-500">
             {BADGES.filter((badge) => badge.earned(progress)).length}/{BADGES.length}
@@ -308,13 +308,13 @@ export default function ProfilePage() {
             return (
               <li
                 key={id}
-                className={`flex flex-col items-center rounded-2xl border-2 p-3 text-center ${
-                  has ? 'border-xp bg-xp/10' : 'border-dashed border-slate-300 opacity-60 grayscale dark:border-slate-700'
+                className={`flex flex-col items-center rounded-2xl border-[1.5px] p-3 text-center ${
+                  has ? 'border-xp bg-xp/10' : 'border-dashed border-slate-300 opacity-60 grayscale dark:border-line'
                 }`}
               >
                 <Icon className={`h-8 w-8 ${has ? 'text-xp-dark dark:text-xp' : 'text-slate-400'}`} aria-hidden="true" />
-                <p className="mt-2 font-display text-sm font-black">{t(`profile.badges.${id}.title`)}</p>
-                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{t(`profile.badges.${id}.text`)}</p>
+                <p className="mt-2 font-display text-sm font-extrabold">{t(`profile.badges.${id}.title`)}</p>
+                <p className="mt-0.5 text-xs text-muted">{t(`profile.badges.${id}.text`)}</p>
                 <span className="sr-only">{has ? t('learn.status.done') : t('learn.status.locked')}</span>
               </li>
             )
@@ -325,7 +325,7 @@ export default function ProfilePage() {
 
       <Part id="profile.certificates">
       <Card className="p-5">
-        <h2 className="font-display text-lg font-black">{t('profile.certificatesTitle')}</h2>
+        <h2 className="font-display text-lg font-extrabold">{t('profile.certificatesTitle')}</h2>
         <ul className="mt-4 space-y-4">
           {TRACKS.map((track) => {
             const keys = track.units.flatMap(unitSteps)
@@ -343,7 +343,7 @@ export default function ProfilePage() {
                       {t('profile.viewCertificate')}
                     </Link>
                   ) : (
-                    <span className="shrink-0 text-slate-500 dark:text-slate-400">{t('profile.certificateProgress', { done, total: keys.length })}</span>
+                    <span className="shrink-0 text-muted">{t('profile.certificateProgress', { done, total: keys.length })}</span>
                   )}
                 </div>
                 <ProgressBar percent={(done / keys.length) * 100} colorClass="bg-linear-to-r from-brand to-success" label={t(`learn.tracks.${track.id}.title`)} />
@@ -356,8 +356,8 @@ export default function ProfilePage() {
 
       {/* Hidden switch for testing and presentations */}
       <Part id="profile.demo">
-      <details className="rounded-2xl border border-dashed border-slate-300 p-4 dark:border-slate-700">
-        <summary className="cursor-pointer text-sm font-bold text-slate-500 dark:text-slate-400">{t('profile.demo.section')}</summary>
+      <details className="rounded-2xl border border-dashed border-slate-300 p-4 dark:border-line">
+        <summary className="cursor-pointer text-sm font-bold text-muted">{t('profile.demo.section')}</summary>
         <label className="mt-3 flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
@@ -367,7 +367,7 @@ export default function ProfilePage() {
           />
           <span>
             <span className="font-bold">{t('profile.demo.toggle')}</span>
-            <span className="mt-0.5 block text-sm text-slate-600 dark:text-slate-400">{t('profile.demo.text')}</span>
+            <span className="mt-0.5 block text-sm text-muted">{t('profile.demo.text')}</span>
           </span>
         </label>
       </details>
@@ -375,11 +375,11 @@ export default function ProfilePage() {
 
       <Part id="profile.reset">
       <div className="space-y-3 pb-4">
-        <p className="text-sm text-slate-500 dark:text-slate-400">{t('profile.localNote')}</p>
+        <p className="text-sm text-muted">{t('profile.localNote')}</p>
         <button
           type="button"
           onClick={reset}
-          className="btn-3d inline-flex items-center justify-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-alert dark:bg-card-dark"
+          className="btn-3d inline-flex items-center justify-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold text-alert dark:bg-card-dark"
         >
           {t('profile.reset')}
         </button>

@@ -35,7 +35,7 @@ function Switch({ on, onChange, label }) {
   )
 }
 
-const row = 'flex flex-wrap items-center gap-3 border-t border-slate-200 py-3 first:border-t-0 dark:border-slate-700'
+const row = 'flex flex-wrap items-center gap-3 border-t border-slate-200 py-3 first:border-t-0 dark:border-line'
 
 export default function CloudLab({ finish, exitTo }) {
   const { t } = useI18n()
@@ -89,14 +89,14 @@ export default function CloudLab({ finish, exitTo }) {
 
       <main id="main" className="mx-auto grid w-full max-w-5xl flex-1 gap-5 px-4 pb-32 pt-6 lg:grid-cols-[18rem_1fr]">
         <div className="space-y-4">
-          <section className="rounded-3xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
-            <p className="text-xs font-bold uppercase tracking-widest opacity-90">{t('cloudLab.title')}</p>
-            <h1 className="mt-1 font-display text-xl font-black">{t('cloudLab.mission')}</h1>
+          <section className="rounded-2xl border-b-4 border-lab-dark bg-linear-to-br from-lab-dark to-lab p-5 text-white shadow-md">
+            <p className="text-xs font-bold font-mono opacity-90">{t('cloudLab.title')}</p>
+            <h1 className="mt-1 font-display text-xl font-extrabold">{t('cloudLab.mission')}</h1>
             <p className="mt-2 text-sm leading-relaxed">{t('cloudLab.goal')}</p>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
-            <h2 className="font-display font-black">{t('terminal.objectives')}</h2>
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
+            <h2 className="font-display font-extrabold">{t('terminal.objectives')}</h2>
             <ul className="mt-3 space-y-2">
               {OBJECTIVES.map((objective, i) => (
                 <li key={objective.id} className={`flex items-start gap-2 text-sm ${done[i] ? 'text-success-dark dark:text-success' : ''}`}>
@@ -112,7 +112,7 @@ export default function CloudLab({ finish, exitTo }) {
 
           {/* Things that are broken right now */}
           {problems.length > 0 && (
-            <section className="animate-shake rounded-2xl border-2 border-alert/50 bg-alert/10 p-4" role="alert">
+            <section className="animate-shake rounded-2xl border-[1.5px] border-alert/50 bg-alert/10 p-4" role="alert">
               {problems.map((id) => (
                 <p key={id} className="flex items-start gap-2 text-sm font-semibold text-alert">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {t(`cloudLab.broken.${id.startsWith('role-') ? 'role' : id}`, { user: id.slice(5) })}
@@ -127,13 +127,13 @@ export default function CloudLab({ finish, exitTo }) {
         </div>
 
         {/* The console */}
-        <section className="overflow-hidden rounded-2xl border-2 border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-card-dark" aria-label={t('cloudLab.console')}>
+        <section className="overflow-hidden rounded-2xl border-[1.5px] border-slate-200 bg-white shadow-lg dark:border-line dark:bg-card-dark" aria-label={t('cloudLab.console')}>
           <div className="flex items-center gap-2 bg-slate-800 px-4 py-2 text-sm font-bold text-white">
             <Cloud className="h-5 w-5 text-brand" aria-hidden="true" /> {t('cloudLab.console')}
           </div>
-          <div className="flex gap-1 overflow-x-auto border-b border-slate-200 p-2 dark:border-slate-700" role="tablist">
+          <div className="flex gap-1 overflow-x-auto border-b border-slate-200 p-2 dark:border-line" role="tablist">
             {TABS.map(({ id, icon: Icon }) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold ${tab === id ? 'bg-brand/15 text-brand-dark dark:text-brand' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}>
+              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold ${tab === id ? 'bg-brand/15 text-brand-ink' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}>
                 <Icon className="h-4 w-4" aria-hidden="true" /> {t(`cloudLab.tabs.${id}`)}
               </button>
             ))}
@@ -142,15 +142,15 @@ export default function CloudLab({ finish, exitTo }) {
           <div className="p-4" role="tabpanel">
             {tab === 'storage' && (
               <>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{help('cloudLab.storageHelp')}</p>
+                <p className="text-sm text-muted">{help('cloudLab.storageHelp')}</p>
                 {cloud.buckets.map((bucket) => (
                   <div key={bucket.id} className={row}>
                     {bucket.public ? <Globe className="h-5 w-5 shrink-0 text-alert" aria-hidden="true" /> : <Lock className="h-5 w-5 shrink-0 text-success" aria-hidden="true" />}
                     <div className="min-w-0 flex-1">
                       <p className="font-mono font-bold">{bucket.id}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{bucket.files}</p>
+                      <p className="text-xs text-muted">{bucket.files}</p>
                     </div>
-                    <span className={`text-xs font-black uppercase ${bucket.public ? 'text-alert' : 'text-success-dark dark:text-success'}`}>{t(bucket.public ? 'cloudLab.public' : 'cloudLab.private')}</span>
+                    <span className={`text-xs font-extrabold uppercase ${bucket.public ? 'text-alert' : 'text-success-dark dark:text-success'}`}>{t(bucket.public ? 'cloudLab.public' : 'cloudLab.private')}</span>
                     <Switch on={bucket.public} onChange={(on) => setBucket(bucket.id, on)} label={t('cloudLab.publicSwitch', { name: bucket.id })} />
                   </div>
                 ))}
@@ -159,15 +159,15 @@ export default function CloudLab({ finish, exitTo }) {
 
             {tab === 'users' && (
               <>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{help('cloudLab.usersHelp')}</p>
+                <p className="text-sm text-muted">{help('cloudLab.usersHelp')}</p>
                 {cloud.users.map((user) => (
                   <div key={user.id} className={row}>
                     <div className="min-w-0 flex-1">
                       <p className="font-mono font-bold">{user.id}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{t(`cloudLab.jobs.${user.job}`)}</p>
+                      <p className="text-xs text-muted">{t(`cloudLab.jobs.${user.job}`)}</p>
                     </div>
                     <label className="sr-only" htmlFor={`role-${user.id}`}>{t('cloudLab.roleFor', { name: user.id })}</label>
-                    <select id={`role-${user.id}`} value={user.role} onChange={(e) => setRole(user.id, e.target.value)} className="rounded-lg border-2 border-slate-300 bg-white px-2 py-1.5 text-sm font-semibold dark:border-slate-600 dark:bg-midnight">
+                    <select id={`role-${user.id}`} value={user.role} onChange={(e) => setRole(user.id, e.target.value)} className="rounded-lg border-[1.5px] border-slate-300 bg-white px-2 py-1.5 text-sm font-semibold dark:border-line-strong dark:bg-midnight">
                       {ROLES.map((role) => (
                         <option key={role} value={role}>{t(`cloudLab.roles.${role}`)}</option>
                       ))}
@@ -179,14 +179,14 @@ export default function CloudLab({ finish, exitTo }) {
 
             {tab === 'keys' && (
               <>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{help('cloudLab.keysHelp')}</p>
+                <p className="text-sm text-muted">{help('cloudLab.keysHelp')}</p>
                 {cloud.keys.map((key) => (
                   <div key={key.id} className={row}>
                     <div className="min-w-0 flex-1">
                       <p className="font-mono font-bold">{key.id}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{t('cloudLab.keyInfo', { owner: key.owner, age: key.age, last: t(`cloudLab.lastUsed.${key.lastUsed}`) })}</p>
+                      <p className="text-xs text-muted">{t('cloudLab.keyInfo', { owner: key.owner, age: key.age, last: t(`cloudLab.lastUsed.${key.lastUsed}`) })}</p>
                     </div>
-                    <span className={`text-xs font-black uppercase ${key.active ? 'text-brand-dark dark:text-brand' : 'text-slate-500'}`}>{t(key.active ? 'cloudLab.active' : 'cloudLab.inactive')}</span>
+                    <span className={`text-xs font-extrabold uppercase ${key.active ? 'text-brand-ink' : 'text-slate-500'}`}>{t(key.active ? 'cloudLab.active' : 'cloudLab.inactive')}</span>
                     <Switch on={key.active} onChange={(on) => setKey(key.id, on)} label={t('cloudLab.keySwitch', { name: key.id })} />
                   </div>
                 ))}
@@ -198,14 +198,14 @@ export default function CloudLab({ finish, exitTo }) {
                 <div className={row}>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{t('cloudLab.mfa')}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{help('cloudLab.mfaHelp')}</p>
+                    <p className="text-xs text-muted">{help('cloudLab.mfaHelp')}</p>
                   </div>
                   <Switch on={cloud.rootMfa} onChange={(on) => change({ ...cloud, rootMfa: on })} label={t('cloudLab.mfa')} />
                 </div>
                 <div className={row}>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{t('cloudLab.logging')}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{help('cloudLab.loggingHelp')}</p>
+                    <p className="text-xs text-muted">{help('cloudLab.loggingHelp')}</p>
                   </div>
                   <Switch on={cloud.auditLog} onChange={(on) => change({ ...cloud, auditLog: on })} label={t('cloudLab.logging')} />
                 </div>
@@ -216,10 +216,10 @@ export default function CloudLab({ finish, exitTo }) {
       </main>
 
       {allDone && (
-        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-2 border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
+        <footer className="fixed inset-x-0 bottom-0 animate-slide-up border-t-[1.5px] border-success/40 bg-green-50 dark:bg-green-950" aria-live="polite">
           <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-success-dark dark:text-success">
-              <p className="font-display text-lg font-black">{t('cloudLab.doneTitle')}</p>
+              <p className="font-display text-lg font-extrabold">{t('cloudLab.doneTitle')}</p>
               <p className="text-sm text-slate-700 dark:text-slate-300">{t('cloudLab.doneText')}</p>
             </div>
             <button type="button" className={`${primaryButton} sm:w-56`} onClick={() => setSummary(progress.finishStep({ ...finish, perfect: mistakes === 0 }))} autoFocus>

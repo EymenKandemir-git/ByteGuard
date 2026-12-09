@@ -33,14 +33,14 @@ function Option({ selected, onClick, icon: Icon, title, text }) {
       role="radio"
       aria-checked={selected}
       onClick={onClick}
-      className={`btn-3d flex w-full items-center gap-4 rounded-2xl border-2 px-4 py-3 text-left transition ${
-        selected ? 'border-brand bg-brand/10' : 'border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-card-dark dark:hover:bg-slate-800'
+      className={`btn-3d flex w-full items-center gap-4 rounded-2xl border-[1.5px] px-4 py-3 text-left transition ${
+        selected ? 'border-brand bg-brand/10' : 'border-slate-300 bg-white hover:bg-slate-50 dark:border-line dark:bg-card-dark dark:hover:bg-slate-800'
       }`}
     >
-      {Icon && <Icon className={`h-7 w-7 shrink-0 ${selected ? 'text-brand-dark dark:text-brand' : 'text-slate-500'}`} aria-hidden="true" />}
+      {Icon && <Icon className={`h-7 w-7 shrink-0 ${selected ? 'text-brand-ink' : 'text-slate-500'}`} aria-hidden="true" />}
       <span>
-        <span className="block font-display font-black">{title}</span>
-        {text && <span className="block text-sm text-slate-600 dark:text-slate-400">{text}</span>}
+        <span className="block font-display font-extrabold">{title}</span>
+        {text && <span className="block text-sm text-muted">{text}</span>}
       </span>
     </button>
   )
@@ -94,13 +94,14 @@ export default function OnboardingPage() {
           type="button"
           onClick={() => setStep(Math.max(0, step - 1))}
           disabled={step === 0}
-          className="rounded-xl p-2 text-slate-500 hover:bg-slate-200 disabled:invisible dark:hover:bg-slate-800"
+          className="grid h-8 w-8 place-items-center rounded-[9px] border-[1.5px] border-line-strong bg-card text-ink hover:border-muted hover:bg-hover disabled:invisible"
           aria-label={t('onboarding.back')}
         >
-          <ArrowLeft className="h-6 w-6" />
+          <ArrowLeft className="h-4 w-4" />
         </button>
-        <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" role="progressbar" aria-valuemin={0} aria-valuemax={STEPS.length} aria-valuenow={step + 1}>
-          <div className="h-full rounded-full bg-success transition-all duration-500" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+        <span className="font-mono text-xs font-bold text-brand-ink" aria-hidden="true">{step + 1}/{STEPS.length}</span>
+        <div className="h-[7px] flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={STEPS.length} aria-valuenow={step + 1}>
+          <div className="h-full rounded-full bg-brand transition-all duration-500" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
         </div>
       </div>
 
@@ -108,13 +109,13 @@ export default function OnboardingPage() {
         <div key={step} className="animate-pop">
           {/* Byte asks the question in a speech bubble */}
           <div className="flex items-center gap-4">
-            <Mascot className="h-24 w-24 shrink-0 animate-float" mood={moods[current]} />
-            <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 font-display text-lg font-black shadow-sm dark:border-slate-700 dark:bg-card-dark">
+            <Mascot className="h-24 w-24 shrink-0" mood={moods[current]} />
+            <div className="rounded-r-xl border-l-[3px] border-brand bg-card px-4 py-3 text-lg font-extrabold shadow-[0_0_0_1.5px_var(--line)]">
               {t(`onboarding.${current}.title`, { app: APP_NAME })}
             </div>
           </div>
           {t(`onboarding.${current}.text`) !== `onboarding.${current}.text` && (
-            <p className="mt-4 text-slate-600 dark:text-slate-400">{t(`onboarding.${current}.text`)}</p>
+            <p className="mt-4 text-muted">{t(`onboarding.${current}.text`)}</p>
           )}
 
           <div className="mt-6 space-y-3" role="radiogroup">
@@ -158,7 +159,7 @@ export default function OnboardingPage() {
               ))}
             {current === 'pledge' && (
               <>
-                <ul className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-card-dark">
+                <ul className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-line dark:bg-card-dark">
                   {['r1', 'r3', 'r5'].map((id) => (
                     <li key={id} className="flex gap-2 text-sm">
                       <span className="text-brand" aria-hidden="true">✓</span>
@@ -168,7 +169,7 @@ export default function OnboardingPage() {
                     </li>
                   ))}
                 </ul>
-                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-brand/40 bg-brand/5 p-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-[1.5px] border-brand/40 bg-brand/5 p-4">
                   <input type="checkbox" checked={pledged} onChange={(e) => setPledged(e.target.checked)} className="mt-1 h-5 w-5 accent-teal-500" />
                   <span className="font-bold">{t('onboarding.pledge.agree')}</span>
                 </label>
@@ -178,7 +179,7 @@ export default function OnboardingPage() {
         </div>
       </main>
 
-      <footer className="fixed inset-x-0 bottom-0 border-t-2 border-slate-200 bg-cloud dark:border-slate-800 dark:bg-midnight">
+      <footer className="fixed inset-x-0 bottom-0 border-t-[1.5px] border-line bg-card">
         <div className="mx-auto max-w-xl px-4 py-4">
           <button type="button" onClick={next} disabled={!canContinue} className={`${primaryButton} w-full`}>
             {step + 1 >= STEPS.length ? t('onboarding.start') : t('lesson.continue')}

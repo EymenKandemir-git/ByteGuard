@@ -32,12 +32,12 @@ export default function CircuitTrack({ unitId, steps, selectedId, onSelect }) {
 
   return (
     <section
-      className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-midnight"
+      className="overflow-hidden rounded-2xl border-[1.5px] border-line bg-surface"
       aria-label={t('learn.circuit.boardLabel', { unit: t(`learn.units.${unitId}.title`) })}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-card-dark">
-        <div className="flex min-w-0 items-center gap-2.5 font-mono text-xs font-bold text-brand-dark dark:text-brand">
-          <span className="shrink-0 rounded-lg border border-brand/40 bg-brand/15 px-2.5 py-1 uppercase">
+      <div className="flex items-center justify-between gap-3 border-b-[1.5px] border-line bg-card px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2.5 font-mono text-xs font-bold text-brand-ink">
+          <span className="shrink-0 rounded-[7px] border-[1.5px] border-brand-border bg-brand-soft px-2.5 py-1">
             {t('learn.circuit.active', { n: pad(activeIndex + 1), total: pad(nodes.length) })}
           </span>
           {selected && <span className="hidden truncate sm:inline">{t(`learn.units.${unitId}.lessons.${selected.id}`)}</span>}
@@ -48,7 +48,7 @@ export default function CircuitTrack({ unitId, steps, selectedId, onSelect }) {
             onClick={() => scrollBy(-260)}
             aria-label={t('learn.circuit.scrollLeft')}
             title={t('learn.circuit.scrollLeft')}
-            className="rounded-lg border border-slate-300 bg-white p-1.5 text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-card-dark dark:text-slate-200 dark:hover:bg-slate-800"
+            className="grid h-8 w-8 place-items-center rounded-[9px] border-[1.5px] border-line-strong bg-card text-ink hover:border-muted hover:bg-hover"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -57,7 +57,7 @@ export default function CircuitTrack({ unitId, steps, selectedId, onSelect }) {
             onClick={() => scrollBy(260)}
             aria-label={t('learn.circuit.scrollRight')}
             title={t('learn.circuit.scrollRight')}
-            className="rounded-lg border border-slate-300 bg-white p-1.5 text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-card-dark dark:text-slate-200 dark:hover:bg-slate-800"
+            className="grid h-8 w-8 place-items-center rounded-[9px] border-[1.5px] border-line-strong bg-card text-ink hover:border-muted hover:bg-hover"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -70,12 +70,12 @@ export default function CircuitTrack({ unitId, steps, selectedId, onSelect }) {
             {nodes.slice(0, -1).map((a, i) => {
               const { d, pads } = tracePath(a, nodes[i + 1])
               const lit = a.status === 'done'
-              const stroke = lit ? 'stroke-brand' : 'stroke-slate-300 dark:stroke-slate-700'
+              const stroke = lit ? 'stroke-brand' : 'stroke-line-strong'
               return (
                 <g key={a.id}>
                   <path d={d} fill="none" strokeLinejoin="round" strokeWidth={lit ? 3.5 : 2.5} className={stroke} />
                   {pads.map(([cx, cy]) => (
-                    <circle key={cx} cx={cx} cy={cy} r="4" strokeWidth="2" className={`fill-slate-50 dark:fill-midnight ${stroke}`} />
+                    <circle key={cx} cx={cx} cy={cy} r="4" strokeWidth="2" className={`fill-surface ${stroke}`} />
                   ))}
                 </g>
               )

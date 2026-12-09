@@ -47,19 +47,19 @@ export default function CertificatePage() {
               value={progress.name}
               onChange={(e) => progress.update({ name: e.target.value })}
               maxLength={60}
-              className="mt-1 w-full rounded-xl border-2 border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-card-dark"
+              className="mt-1 w-full rounded-xl border-[1.5px] border-slate-300 bg-white px-3 py-2 dark:border-line-strong dark:bg-card-dark"
             />
           </label>
 
           {/* The certificate itself (this part is what gets printed) */}
-          <section className="rounded-3xl border-8 border-double border-brand bg-white p-8 text-center text-slate-900 shadow-lg sm:p-12">
+          <section className="rounded-2xl border-8 border-double border-brand bg-white p-8 text-center text-slate-900 shadow-lg sm:p-12">
             <Mascot className="mx-auto h-20 w-20" mood="proud" />
-            <p className="mt-3 font-display text-sm font-black uppercase tracking-[0.3em] text-brand-dark">{APP_NAME} Academy</p>
-            <h1 className="mt-4 font-display text-3xl font-black sm:text-4xl">{t('certificate.title')}</h1>
+            <p className="mt-3 font-display text-sm font-extrabold uppercase tracking-[0.3em] text-brand-dark">{APP_NAME} Academy</p>
+            <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl">{t('certificate.title')}</h1>
             <p className="mt-6 text-slate-600">{t('certificate.awardedTo')}</p>
-            <p className="mt-2 border-b-2 border-slate-300 pb-2 font-display text-3xl font-black">{name || '—'}</p>
+            <p className="mt-2 border-b-[1.5px] border-slate-300 pb-2 font-display text-3xl font-extrabold">{name || '—'}</p>
             <p className="mt-6 text-slate-600">{t('certificate.forCompleting')}</p>
-            <p className="mt-2 font-display text-2xl font-black text-brand-dark">{t(`learn.tracks.${track.id}.title`)}</p>
+            <p className="mt-2 font-display text-2xl font-extrabold text-brand-dark">{t(`learn.tracks.${track.id}.title`)}</p>
             <p className="mt-2 text-sm text-slate-600">{t(`learn.tracks.${track.id}.outcome`)}</p>
             <div className="mt-8 flex flex-wrap justify-between gap-4 text-left text-xs text-slate-500">
               <span>
@@ -76,9 +76,9 @@ export default function CertificatePage() {
             <Printer className="h-4 w-4" aria-hidden="true" /> {t('certificate.print')}
           </button>
           {/* Curriculum §10: an optional yearly refresher keeps the certificate current */}
-          <div className="mt-2 rounded-2xl border-2 border-dashed border-slate-300 p-4 text-sm print:hidden dark:border-slate-600">
+          <div className="mt-2 rounded-2xl border-[1.5px] border-dashed border-slate-300 p-4 text-sm print:hidden dark:border-line-strong">
             <p className="font-bold">{t('refresher.title')}</p>
-            <p className="mt-1 text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-muted">
               {progress.refreshers?.[trackId] ? t('refresher.last', { date: progress.refreshers[trackId] }) : t('refresher.never')} {refresherDue ? t('refresher.due') : ''}
             </p>
             <Link to={`/refresher/${trackId}`} className="mt-2 inline-block font-bold text-brand-dark underline dark:text-brand">{t('refresher.start')}</Link>
