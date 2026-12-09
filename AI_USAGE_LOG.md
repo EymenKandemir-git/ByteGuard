@@ -715,3 +715,38 @@ One entry per AI interaction. Each entry records:
   - This is roughly 160,000 characters of lessons per language, plus about 42,000 characters of interface text for each of German, Spanish and Russian.
 - **Checks:** 0 lint errors; the build succeeded.
 - **Tokens / Duration / Human review:** _fill in_ (a French speaker should read the interface).
+
+## Entry 027 — Accounts, the circuit Learn page and a Byte that follows you everywhere
+
+- **Date / time:** 2026-12-09 (UTC+03:00)
+- **Prompt (summary):** the team attached *ByteGuard Auth, Circuit Learn Page and Live Byte Sync Blueprint.pdf* (51 pages) and *son.html* (a new design for the Learn page). They asked to add the features in the blueprint and the new design without removing important parts, and to correct the blueprint where it was wrong. The AI first explained what it understood; the team said "Yes, go ahead please."
+- **Inputs given:** the blueprint PDF and son.html (both on the Desktop, not in the project).
+- **Done:**
+  - **Server (`server/`):** sign-up, log-in and log-out, plus saving progress and Byte's look to the account. Passwords are stored with scrypt. Log-ins are random cookies that page scripts cannot read. Requests from other websites are refused. It also makes the PNG app icons from the learner's Byte.
+  - **Website:** a log-in / sign-up page, and every page now needs a log-in when the server runs. Logging out (header, or *Settings → Account* on phones) wipes the progress from the browser.
+  - **Cloud sync:** progress is uploaded 1.5 s after each change; logging in on another device downloads it. A brand-new account adopts the progress already in the browser.
+  - **Live Byte:** one shared drawing (`app/src/shared/byte/render.js`) is used by the mascot, the browser-tab icon, the iPhone icon and the app icon. Buying a colour in the shop changes them all at once.
+  - **Circuit Learn page:** the lesson path from son.html as a circuit board of "chips". It uses the real lessons, locks and XP. The old path is one click away (*Path*), and the guidebook and test-out buttons are kept. Texts are in English, Turkish and French.
+- **Blueprint corrections:**
+  1. **Database:** the server uses Node's built-in SQLite instead of `better-sqlite3`. That library must be compiled on new Node versions (this computer has Node 26), which would break the double-click start.
+  2. **Privacy gap:** if a log-in ran out without logging out, the next person to log in on that browser would have received the previous learner's progress. The app now records which account the saved progress belongs to.
+  3. **Start files:** the blueprint did not change them. `start-windows.bat` and `start-mac.command` now also start the server, so a friend still needs only Node.js.
+  4. **First moment after log-in:** pages now wait until the account's progress is downloaded. Before, a returning learner was briefly sent to the welcome questions.
+  5. **Circuit chips:** the blueprint's design let the circuit lines show through the current chip.
+  6. **Header on phones:** at 360 px the header was too wide. The Install button is now hidden below 400 px, and large gem counts show as "4.8K".
+  7. **Netlify:** the build now uses `VITE_API=off`, because Netlify cannot run the server.
+- **Checks:**
+  - **Server:** 10 automatic tests pass (`npm test` in `server`).
+  - **Byte:** the new drawing matches the old one pixel for pixel in all 175 combinations of colour, accessory and mood.
+  - **Browser:** the blueprint's checklist was run on both the dev server and the production build (with the security headers); 26 of 26 checks pass, with 0 console errors.
+  - **Without the server:** the app keeps working offline.
+  - **App manifest:** Chrome reads the new manifest with no errors and reports the app as installable.
+  - **`VITE_API=off` build:** no log-in, as before.
+  - **Lint:** no new lint warnings.
+- **Known limits:**
+  - There is no "forgot password".
+  - The admin PIN still lives in the browser.
+  - Gems can still be edited by a determined user.
+  - An installed app's icon is refreshed by the device on its own schedule.
+  - German, Spanish and Russian show the new texts in English.
+- **Tokens / Duration / Human review:** _fill in_ (try signing up and logging in on two browsers before the competition).
