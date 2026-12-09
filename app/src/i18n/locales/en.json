@@ -324,7 +324,31 @@
     "lockedHint": "Finish the steps before this one to unlock it.",
     "testOut": "Test out",
     "testOutHint": "Already know this? Pass a test to skip ahead to this unit.",
-    "unitProgress": "{done} of {total} done"
+    "unitProgress": "{done} of {total} done",
+    "circuit": {
+      "boardLabel": "Circuit board: {unit}",
+      "active": "{n} / {total} active",
+      "node": "Node 0x{n}",
+      "passed": "Passed",
+      "start": "Start →",
+      "locked": "Encrypted",
+      "scrollLeft": "Scroll left",
+      "scrollRight": "Scroll right",
+      "viewLabel": "How the lessons are shown",
+      "viewCircuit": "Circuit",
+      "viewPath": "Path",
+      "byteSays": "Byte says",
+      "nextTip": "Next tip",
+      "tip0": "Read a web address from right to left to find who really owns it.",
+      "tip1": "A random 4-word passphrase beats an 8-character password with symbols.",
+      "tip2": "Text-message codes can be stolen. Prefer an authenticator app or a security key.",
+      "tip3": "Never approve a 2FA request you didn’t start: it means someone already has your password.",
+      "type": {
+        "lesson": "Lesson",
+        "lab": "Lab",
+        "checkpoint": "Checkpoint"
+      }
+    }
   },
   "comingSoon": {
     "title": "Coming soon",
@@ -504,7 +528,8 @@
       "title": "Streak repair",
       "text": "Your {n}-day streak ended. Repair it within 2 days and keep counting.",
       "status": "Available for a short time"
-    }
+    },
+    "iconNote": "Your browser tab shows the new Byte right away. An installed app icon updates the next time your device refreshes it."
   },
   "profile": {
     "intro": "Your progress, badges and certificates.",
@@ -2080,5 +2105,44 @@
     "failed": "{n}%: not passed yet",
     "failedText": "You need {pass}%. Review in the Practice Hub and try again.",
     "back": "Back to the certificate"
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "signupTitle": "Create your account",
+    "loginIntro": "Log in to continue where you left off, on any device.",
+    "signupIntro": "Your progress and your Byte are saved to your account, so they follow you to any device.",
+    "email": "E-mail",
+    "password": "Password",
+    "displayName": "Name shown in the app",
+    "passwordHint": "At least 10 characters. A few random words make a strong, easy password.",
+    "loginCta": "Log in",
+    "signupCta": "Create account",
+    "haveAccount": "Already have an account? Log in",
+    "noAccount": "New here? Create an account",
+    "logoutAs": "Log out ({name})",
+    "errors": {
+      "email": {
+        "invalid": "Enter a valid e-mail address.",
+        "taken": "An account with this e-mail already exists. Log in instead."
+      },
+      "name": {
+        "length": "Use 2 to 30 characters."
+      },
+      "password": {
+        "short": "Use at least 10 characters.",
+        "long": "Use at most 128 characters.",
+        "containsEmail": "Don’t put your e-mail name in your password.",
+        "required": "Enter your password."
+      },
+      "invalid": "Wrong e-mail or password.",
+      "network": "Can’t reach the ByteGuard server. Is it running?",
+      "rateLimited": "Too many tries. Wait 15 minutes and try again.",
+      "server": "Something went wrong on the server. Try again."
+    },
+    "account": "Account",
+    "logout": "Log out",
+    "loggedInAs": "{name} · {email}",
+    "accountText": "Your progress and your Byte are saved to this account.",
+    "offlineText": "The server can’t be reached right now: changes are kept in this browser for now."
   }
 }

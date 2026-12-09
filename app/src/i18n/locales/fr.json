@@ -324,7 +324,31 @@
     "lockedHint": "Termine les étapes précédentes pour débloquer celle-ci.",
     "testOut": "Passer le test",
     "testOutHint": "Tu connais déjà ? Réussis un test pour sauter jusqu'à cette unité.",
-    "unitProgress": "{done} sur {total} terminées"
+    "unitProgress": "{done} sur {total} terminées",
+    "circuit": {
+      "boardLabel": "Circuit imprimé : {unit}",
+      "active": "{n} / {total} actif",
+      "node": "Nœud 0x{n}",
+      "passed": "Validé",
+      "start": "Commencer →",
+      "locked": "Chiffré",
+      "scrollLeft": "Défiler à gauche",
+      "scrollRight": "Défiler à droite",
+      "viewLabel": "Affichage des leçons",
+      "viewCircuit": "Circuit",
+      "viewPath": "Chemin",
+      "byteSays": "Byte dit",
+      "nextTip": "Astuce suivante",
+      "tip0": "Lis une adresse web de droite à gauche pour savoir à qui elle appartient vraiment.",
+      "tip1": "Une phrase de passe de 4 mots au hasard bat un mot de passe de 8 caractères avec symboles.",
+      "tip2": "Les codes par SMS peuvent être volés. Préfère une appli d’authentification ou une clé de sécurité.",
+      "tip3": "N’approuve jamais une demande 2FA que tu n’as pas lancée : quelqu’un a déjà ton mot de passe.",
+      "type": {
+        "lesson": "Leçon",
+        "lab": "Labo",
+        "checkpoint": "Point de contrôle"
+      }
+    }
   },
   "comingSoon": {
     "title": "Bientôt disponible",
@@ -504,7 +528,8 @@
       "title": "Réparer la série",
       "text": "Ta série de {n} jours s'est arrêtée. Répare-la dans les 2 jours et continue à compter.",
       "status": "Disponible pour peu de temps"
-    }
+    },
+    "iconNote": "L’onglet du navigateur montre le nouveau Byte tout de suite. L’icône de l’appli installée change la prochaine fois que ton appareil l’actualise."
   },
   "profile": {
     "intro": "Ta progression, tes badges et tes certificats.",
@@ -2080,5 +2105,44 @@
     "failed": "{n} % : pas encore réussi",
     "failedText": "Il te faut {pass} %. Révise dans l'espace Entraînement et réessaie.",
     "back": "Retour au certificat"
+  },
+  "auth": {
+    "loginTitle": "Bon retour",
+    "signupTitle": "Crée ton compte",
+    "loginIntro": "Connecte-toi pour reprendre là où tu t’étais arrêté, sur n’importe quel appareil.",
+    "signupIntro": "Ta progression et ton Byte sont enregistrés dans ton compte : ils te suivent sur tous tes appareils.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "displayName": "Nom affiché dans l’appli",
+    "passwordHint": "Au moins 10 caractères. Quelques mots au hasard font un mot de passe solide et facile.",
+    "loginCta": "Se connecter",
+    "signupCta": "Créer le compte",
+    "haveAccount": "Déjà un compte ? Connecte-toi",
+    "noAccount": "Nouveau ? Crée un compte",
+    "logoutAs": "Se déconnecter ({name})",
+    "errors": {
+      "email": {
+        "invalid": "Saisis une adresse e-mail valide.",
+        "taken": "Un compte existe déjà avec cet e-mail. Connecte-toi."
+      },
+      "name": {
+        "length": "Utilise 2 à 30 caractères."
+      },
+      "password": {
+        "short": "Utilise au moins 10 caractères.",
+        "long": "Utilise au maximum 128 caractères.",
+        "containsEmail": "Ne mets pas le nom de ton e-mail dans ton mot de passe.",
+        "required": "Saisis ton mot de passe."
+      },
+      "invalid": "E-mail ou mot de passe incorrect.",
+      "network": "Impossible de joindre le serveur ByteGuard. Est-il lancé ?",
+      "rateLimited": "Trop d’essais. Attends 15 minutes et réessaie.",
+      "server": "Un problème est survenu sur le serveur. Réessaie."
+    },
+    "account": "Compte",
+    "logout": "Se déconnecter",
+    "loggedInAs": "{name} · {email}",
+    "accountText": "Ta progression et ton Byte sont enregistrés dans ce compte.",
+    "offlineText": "Le serveur est injoignable pour le moment : les changements restent dans ce navigateur."
   }
 }

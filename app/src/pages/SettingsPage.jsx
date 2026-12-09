@@ -1,8 +1,9 @@
 // /settings  learning, sound and motion, reading, and "your data"
 // (export, import and delete: the blueprint asks to make data control easy).
-import { Download, Settings, ShieldCheck, Sparkles, Trash2, Upload } from 'lucide-react'
+import { Download, LogOut, Settings, ShieldCheck, Sparkles, Trash2, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { useAuth } from '../auth/AuthProvider.jsx'
 import { WhatsNewDialog } from '../components/LearnExtras.jsx'
 import { Card, PageHeader, secondaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
@@ -58,6 +59,7 @@ export default function SettingsPage() {
   const { t } = useI18n()
   const settings = useSettings()
   const progress = useProgress()
+  const auth = useAuth()
   const fileInput = useRef(null)
   const [message, setMessage] = useState(null)
   const reports = loadReports()
@@ -113,6 +115,21 @@ export default function SettingsPage() {
         <p className="rounded-xl bg-brand/15 px-4 py-2 text-sm font-bold text-brand-dark dark:text-brand" role="status">
           {message}
         </p>
+      )}
+
+      {/* The account (only when the ByteGuard server runs and someone is logged in) */}
+      {auth?.user && (
+        <Card className="flex flex-wrap items-center justify-between gap-3 p-5">
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-black">{t('auth.account')}</h2>
+            <p className="truncate text-sm text-slate-600 dark:text-slate-400">{t('auth.loggedInAs', { name: auth.user.displayName, email: auth.user.email })}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{t(auth.offline ? 'auth.offlineText' : 'auth.accountText')}</p>
+          </div>
+          <button type="button" onClick={auth.logout} className={secondaryButton}>
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            {t('auth.logout')}
+          </button>
+        </Card>
       )}
 
       <Card className="divide-y divide-slate-200 p-5 dark:divide-slate-700">

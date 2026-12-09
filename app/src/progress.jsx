@@ -8,7 +8,8 @@
 //    page that shows it updates by itself.
 // 3. A new day resets the daily counters, refills shields and checks the streak.
 //
-// There is no server: progress lives only on this device and browser.
+// Progress lives in this browser. When the ByteGuard server runs and the
+// learner is logged in, sync/CloudSync.jsx also saves it to their account.
 
 import { createContext, useContext, useEffect, useState } from 'react'
 import { rule } from './admin/store.js'
@@ -347,6 +348,8 @@ export function ProgressProvider({ children }) {
   // Save after every change.
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    // Tells the cloud sync (sync/CloudSync.jsx) that there is something new to send.
+    window.dispatchEvent(new Event('progress-saved'))
   }, [state])
 
   // If the page stays open past midnight, catch up when the learner comes back.
@@ -358,6 +361,8 @@ export function ProgressProvider({ children }) {
 
   const actions = {
     update: (changes) => setState((s) => ({ ...s, ...changes })), // onboarding answers, name, daily goal
+    // Replaces everything with a saved copy (the learner's account, after logging in).
+    restore: (saved) => setState(() => refresh({ ...EMPTY, ...saved, shields: Math.min(saved?.shields ?? MAX_SHIELDS, MAX_SHIELDS) })),
     loseShield: () => setState((s) => ({ ...s, shields: Math.max(0, s.shields - 1) })),
     addMistake: (id) => setState((s) => (s.mistakes.includes(id) || id.startsWith('gen/') ? s : { ...s, mistakes: [...s.mistakes, id] })),
     removeMistake: (id) => setState((s) => ({ ...s, mistakes: s.mistakes.filter((m) => m !== id) })),

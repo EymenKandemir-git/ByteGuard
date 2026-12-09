@@ -1,7 +1,9 @@
-// The bar at the very top: logo, quick stats (phones only), language and theme.
+// The bar at the very top: logo, quick stats (phones only), language, theme
+// and (when logged in) the log-out button.
 import { Part } from '../../admin/Part.jsx'
-import { Download, Flame, Gem, Globe, Moon, Shield, Sun } from 'lucide-react'
+import { Download, Flame, Gem, Globe, LogOut, Moon, Shield, Sun } from 'lucide-react'
 import { Link } from 'react-router'
+import { useAuth } from '../../auth/AuthProvider.jsx'
 import { APP_NAME } from '../../config.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useInstallPrompt } from '../../install.js'
@@ -12,7 +14,7 @@ import Notifications from './Notifications.jsx'
 // A small rounded "pill" showing an icon and a number.
 function StatPill({ icon: Icon, value, label, colorClass }) {
   return (
-    <span className={`flex items-center gap-1 rounded-full px-2 py-1 ${colorClass}`} title={label}>
+    <span className={`flex items-center gap-1 rounded-full px-1.5 py-1 min-[400px]:px-2 ${colorClass}`} title={label}>
       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       <span>{value}</span>
       <span className="sr-only">{label}</span>
@@ -24,6 +26,7 @@ export default function Header({ theme, onToggleTheme }) {
   const { t, language, setLanguage, languages, formatNumber } = useI18n()
   const { streak, gems, shields } = useProgress()
   const { canInstall, install } = useInstallPrompt()
+  const auth = useAuth()
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-midnight/95">
@@ -43,12 +46,12 @@ export default function Header({ theme, onToggleTheme }) {
         <Part id="layout.headerStats">
         <div className="flex items-center gap-1.5 text-xs font-bold lg:hidden">
           <StatPill icon={Flame} value={streak} label={t('stats.streak')} colorClass="bg-xp/15 text-xp-dark dark:text-xp" />
-          <StatPill icon={Gem} value={formatNumber(gems)} label={t('stats.gems')} colorClass="bg-sky-500/15 text-sky-700 dark:text-sky-400" />
+          <StatPill icon={Gem} value={gems >= 1000 ? new Intl.NumberFormat(language, { notation: 'compact', maximumFractionDigits: 1 }).format(gems) : formatNumber(gems)} label={`${formatNumber(gems)} ${t('stats.gems')}`} colorClass="bg-sky-500/15 text-sky-700 dark:text-sky-400" />
           <StatPill icon={Shield} value={shields} label={t('stats.shields')} colorClass="bg-alert/15 text-alert" />
         </div>
         </Part>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 min-[400px]:gap-2">
           {/* Language picker */}
           <Part id="layout.language">
           <label className="relative flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-2 text-sm font-semibold text-slate-700 focus-within:ring-2 focus-within:ring-brand dark:bg-slate-800 dark:text-slate-200">
@@ -70,13 +73,14 @@ export default function Header({ theme, onToggleTheme }) {
           </label>
           </Part>
 
-          {/* Install button: only shown when the browser says the app can be installed */}
+          {/* Install button: only shown when the browser says the app can be installed
+              (not on very narrow phones, where the header has no room; the browser menu can install it there) */}
           <Part id="layout.install">
           {canInstall && (
             <button
               type="button"
               onClick={install}
-              className="flex items-center gap-1.5 rounded-xl bg-brand px-2.5 py-2 text-sm font-bold text-white transition hover:bg-brand-dark"
+              className="hidden items-center gap-1.5 rounded-xl bg-brand min-[400px]:flex px-2.5 py-2 text-sm font-bold text-white transition hover:bg-brand-dark"
               title={t('header.install')}
             >
               <Download className="h-4 w-4" aria-hidden="true" />
@@ -102,6 +106,21 @@ export default function Header({ theme, onToggleTheme }) {
             {theme === 'dark' ? <Sun className="h-4 w-4 text-xp" /> : <Moon className="h-4 w-4" />}
           </button>
           </Part>
+
+          {/* Logged-in learner: name and a log-out button (only with the server).
+              Phones have no room for it: there it is in Settings > Account. */}
+          {auth?.user && (
+            <button
+              type="button"
+              onClick={auth.logout}
+              className="hidden items-center gap-1.5 rounded-xl bg-slate-100 sm:flex p-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              title={t('auth.logoutAs', { name: auth.user.displayName })}
+            >
+              <span className="hidden max-w-28 truncate xl:inline">{auth.user.displayName}</span>
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">{t('auth.logoutAs', { name: auth.user.displayName })}</span>
+            </button>
+          )}
         </div>
       </div>
     </header>

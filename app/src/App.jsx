@@ -4,6 +4,7 @@
 import { Suspense, lazy } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router'
 import { PageGate } from './admin/Part.jsx'
+import RequireAuth from './auth/RequireAuth.jsx'
 import AppShell from './components/layout/AppShell.jsx'
 import LearnPage from './pages/LearnPage.jsx'
 
@@ -14,6 +15,7 @@ const PracticeSessionPage = lazy(() => import('./pages/LessonPage.jsx').then((m)
 const TestOutPage = lazy(() => import('./pages/LessonPage.jsx').then((m) => ({ default: m.TestOutPage })))
 const ExamPage = lazy(() => import('./pages/QuizPages.jsx').then((m) => ({ default: m.ExamPage })))
 const PlacementPage = lazy(() => import('./pages/QuizPages.jsx').then((m) => ({ default: m.PlacementPage })))
+const AuthPage = lazy(() => import('./pages/AuthPage.jsx'))
 const AdminPage = lazy(() => import('./admin/AdminPage.jsx'))
 const PuzzlesPage = lazy(() => import('./pages/PuzzlesPage.jsx'))
 const PuzzlePlayPage = lazy(() => import('./pages/PuzzlePlayPage.jsx').then((m) => ({ default: m.PuzzlePlayPage })))
@@ -45,6 +47,12 @@ export default function App() {
       {/* Shown for a moment while a page is loading */}
       <Suspense fallback={<div className="p-10 text-center text-slate-500" aria-busy="true">…</div>}>
       <Routes>
+        {/* Log in and sign up (only used when the ByteGuard server runs) */}
+        <Route path="/login" element={<AuthPage mode="login" />} />
+        <Route path="/signup" element={<AuthPage mode="signup" />} />
+
+        {/* Every page below needs a log-in (when the server runs) */}
+        <Route element={<RequireAuth />}>
         {/* Pages inside the frame (header, menu, right panel) */}
         <Route element={<AppShell />}>
           <Route path="/learn" element={<LearnPage />} />
@@ -80,6 +88,7 @@ export default function App() {
         <Route path="/labs/extra/:labId" element={<PageGate page="labs"><ExtraLabPage /></PageGate>} />
         <Route path="/puzzles/play/:topic" element={<PageGate page="puzzles"><PuzzlePlayPage /></PageGate>} />
         <Route path="/puzzles/rush" element={<PageGate page="puzzles"><RushPage /></PageGate>} />
+        </Route>
 
         {/* The admin panel (own layout, PIN protected) */}
         <Route path="/admin" element={<AdminPage />} />

@@ -6,3 +6,6 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Netlify only hosts files and cannot run the ByteGuard server, so the site
+  # is built without accounts (progress stays in the browser, as before).
+  VITE_API = "off"

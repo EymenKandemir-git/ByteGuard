@@ -13,3 +13,8 @@ export const LANGUAGES = [
 ]
 
 export const DEFAULT_LANGUAGE = 'en'
+
+// Accounts and cloud saving need the small server in ../server.
+// Build with VITE_API=off (static hosting such as Netlify) to run exactly like
+// before: no accounts, progress only in this browser.
+export const API_ENABLED = import.meta.env.VITE_API !== 'off'

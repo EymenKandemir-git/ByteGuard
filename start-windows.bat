@@ -1,7 +1,9 @@
 @echo off
 rem Double-click this file to start ByteGuard on Windows.
-rem The first start downloads the tools (a few minutes, needs internet).
-cd /d "%~dp0app"
+rem It starts two things: the ByteGuard server (accounts and saved progress,
+rem in its own window) and the website. The first start downloads the tools
+rem (a few minutes, needs internet).
+cd /d "%~dp0"
 
 where node >nul 2>nul
 if errorlevel 1 (
@@ -11,16 +13,36 @@ if errorlevel 1 (
   exit /b 1
 )
 
-if not exist node_modules (
-  echo First start: downloading the tools. This takes a few minutes...
+if not exist server\node_modules (
+  echo First start: downloading the server tools...
+  pushd server
   call npm install
   if errorlevel 1 (
+    popd
     echo Something went wrong while downloading. Check the internet connection and try again.
     pause
     exit /b 1
   )
+  popd
 )
 
+if not exist app\node_modules (
+  echo First start: downloading the website tools. This takes a few minutes...
+  pushd app
+  call npm install
+  if errorlevel 1 (
+    popd
+    echo Something went wrong while downloading. Check the internet connection and try again.
+    pause
+    exit /b 1
+  )
+  popd
+)
+
+echo Starting the ByteGuard server in a second window (close it to stop the server)...
+start "ByteGuard server" /d "%~dp0server" cmd /k npm start
+
 echo Starting ByteGuard at http://localhost:3001  (close this window to stop it)
+cd app
 call npm run dev -- --open
 pause

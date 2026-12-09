@@ -171,6 +171,8 @@ export default function ShopPage() {
             <OutfitTile key={item.id} kind="accessory" item={item} progress={progress} onBuy={buyOutfit} />
           ))}
         </ul>
+        {/* The tab icon changes at once; an installed app's icon is refreshed by the device itself */}
+        <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{t('shop.iconNote')}</p>
       </Card>
       </Part>
 

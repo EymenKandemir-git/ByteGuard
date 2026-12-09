@@ -324,7 +324,31 @@
     "lockedHint": "Açmak için önceki adımları bitir.",
     "testOut": "Sınavla geç",
     "testOutHint": "Bunu zaten biliyor musun? Bir sınavı geçerek bu üniteye atla.",
-    "unitProgress": "{total} adımdan {done} tamam"
+    "unitProgress": "{total} adımdan {done} tamam",
+    "circuit": {
+      "boardLabel": "Devre kartı: {unit}",
+      "active": "{n} / {total} aktif",
+      "node": "Düğüm 0x{n}",
+      "passed": "Geçildi",
+      "start": "Başla →",
+      "locked": "Şifreli",
+      "scrollLeft": "Sola kaydır",
+      "scrollRight": "Sağa kaydır",
+      "viewLabel": "Derslerin gösterimi",
+      "viewCircuit": "Devre",
+      "viewPath": "Yol",
+      "byteSays": "Byte diyor ki",
+      "nextTip": "Sonraki ipucu",
+      "tip0": "Bir web adresinin gerçek sahibini bulmak için onu sağdan sola oku.",
+      "tip1": "Rastgele 4 kelimelik bir parola cümlesi, sembollü 8 karakterlik bir şifreden güçlüdür.",
+      "tip2": "SMS kodları çalınabilir. Doğrulama uygulaması ya da güvenlik anahtarı tercih et.",
+      "tip3": "Senin başlatmadığın bir 2FA isteğini asla onaylama: biri şifreni zaten biliyor demektir.",
+      "type": {
+        "lesson": "Ders",
+        "lab": "Laboratuvar",
+        "checkpoint": "Kontrol noktası"
+      }
+    }
   },
   "comingSoon": {
     "title": "Yakında",
@@ -504,7 +528,8 @@
       "title": "Seri onarımı",
       "text": "{n} günlük serin bitti. 2 gün içinde onar ve saymaya devam et.",
       "status": "Kısa bir süre için mevcut"
-    }
+    },
+    "iconNote": "Tarayıcı sekmen yeni Byte’ı hemen gösterir. Yüklü uygulama simgesi, cihazın onu bir sonraki yenilemesinde güncellenir."
   },
   "profile": {
     "intro": "İlerlemen, rozetlerin ve sertifikaların.",
@@ -2080,5 +2105,44 @@
     "failed": "%{n}: henüz geçilmedi",
     "failedText": "%{pass} gerekiyor. Pratik Merkezi'nde tekrar et ve yeniden dene.",
     "back": "Sertifikaya dön"
+  },
+  "auth": {
+    "loginTitle": "Tekrar hoş geldin",
+    "signupTitle": "Hesabını oluştur",
+    "loginIntro": "Kaldığın yerden devam etmek için giriş yap, hangi cihazda olursan ol.",
+    "signupIntro": "İlerlemen ve Byte’ın hesabına kaydedilir, böylece her cihazda seninle olur.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "displayName": "Uygulamada görünen ad",
+    "passwordHint": "En az 10 karakter. Rastgele birkaç kelime güçlü ve kolay bir şifre olur.",
+    "loginCta": "Giriş yap",
+    "signupCta": "Hesap oluştur",
+    "haveAccount": "Zaten hesabın var mı? Giriş yap",
+    "noAccount": "Yeni misin? Hesap oluştur",
+    "logoutAs": "Çıkış yap ({name})",
+    "errors": {
+      "email": {
+        "invalid": "Geçerli bir e-posta adresi gir.",
+        "taken": "Bu e-postayla bir hesap zaten var. Giriş yap."
+      },
+      "name": {
+        "length": "2 ile 30 karakter arası kullan."
+      },
+      "password": {
+        "short": "En az 10 karakter kullan.",
+        "long": "En fazla 128 karakter kullan.",
+        "containsEmail": "E-posta adını şifrene koyma.",
+        "required": "Şifreni gir."
+      },
+      "invalid": "E-posta ya da şifre yanlış.",
+      "network": "ByteGuard sunucusuna ulaşılamıyor. Çalışıyor mu?",
+      "rateLimited": "Çok fazla deneme. 15 dakika bekleyip tekrar dene.",
+      "server": "Sunucuda bir sorun oldu. Tekrar dene."
+    },
+    "account": "Hesap",
+    "logout": "Çıkış yap",
+    "loggedInAs": "{name} · {email}",
+    "accountText": "İlerlemen ve Byte’ın bu hesaba kaydedilir.",
+    "offlineText": "Sunucuya şu an ulaşılamıyor: değişiklikler şimdilik bu tarayıcıda tutuluyor."
   }
 }
