@@ -1,0 +1,63 @@
+-- The ByteGuard database (SQLite, one file in server/data/).
+-- Runs on every start; "IF NOT EXISTS" means nothing changes when the tables are already there.
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+
+-- One row per account.
+CREATE TABLE IF NOT EXISTS users (
+  id            INTEGER PRIMARY KEY,
+  email         TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  display_name  TEXT NOT NULL,
+  password_hash TEXT NOT NULL,             -- scrypt, never the password itself
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Logged-in browsers. The id is a fingerprint (SHA-256) of the secret in the
+-- cookie, so someone who reads this file still cannot log in as anyone.
+CREATE TABLE IF NOT EXISTS sessions (
+  id         TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL,             -- milliseconds since 1970
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  user_agent TEXT
+);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+
+-- Learning progress. "data" holds the whole progress object of the website
+-- (it is the real copy); the other columns are a summary that is easy to search.
+CREATE TABLE IF NOT EXISTS learn_progress (
+  user_id         INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  xp              INTEGER NOT NULL DEFAULT 0,
+  gems            INTEGER NOT NULL DEFAULT 0,
+  streak          INTEGER NOT NULL DEFAULT 0,
+  best_streak     INTEGER NOT NULL DEFAULT 0,
+  last_active_day TEXT,
+  data            TEXT NOT NULL,
+  version         INTEGER NOT NULL DEFAULT 0, -- +1 on every save
+  updated_at      INTEGER NOT NULL
+);
+
+-- Finished steps ("accounts/reuse"), copied from data.completed on every save.
+CREATE TABLE IF NOT EXISTS completed_steps (
+  user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  step_key     TEXT NOT NULL,
+  completed_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, step_key)
+);
+
+-- What Byte is wearing.
+CREATE TABLE IF NOT EXISTS byte_profile (
+  user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  color      TEXT NOT NULL DEFAULT 'teal',
+  accessory  TEXT NOT NULL DEFAULT 'none',
+  updated_at INTEGER NOT NULL
+);
+
+-- Colours and accessories bought in the shop.
+CREATE TABLE IF NOT EXISTS byte_unlocks (
+  user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  item_id     TEXT NOT NULL,
+  kind        TEXT NOT NULL CHECK (kind IN ('color', 'accessory')),
+  unlocked_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, item_id)
+);
