@@ -1,6 +1,6 @@
 # ByteGuard Academy
 
-A Duolingo-style cybersecurity learning app for the InfoMatrix Belgium competition (software development category). It has two parts:
+A game-like cybersecurity learning app for the InfoMatrix Belgium competition, with its own "circuit board" design (software development category). It has two parts:
 
 - **`app/`** — the website (React). Everything you see.
 - **`server/`** — a small server for **accounts**: sign up, log in, and saving progress and Byte's look to the account, so they follow the learner to any device. It also makes the app icons in the learner's Byte colours. The data is kept in one file on this computer (`server/data/byteguard.db`).
@@ -54,15 +54,35 @@ Other commands:
 
 The server needs no settings. To change one (port, how long a log-in lasts…), copy `server/.env.example` to `server/.env` and edit it.
 
+## Accounts: forgotten passwords and admins
+
+- **Recovery code.** After signing up, the app shows a **recovery code** (like `AB3D-7KQP-9XYZ-M2TW`) once. Learners must write it down or download it. If they forget their password, *Log in → Forgot password?* asks for the e-mail, the recovery code and a new password. The server cannot send e-mails, so this code is the only way back in. Each code works once; a new one is shown right after.
+- **Lost the code too?** While logged in, *Settings → Account → Make a new recovery code* gives a new one (it needs the password). The same place lets learners change their password.
+- **Admins.** The **first account** made on a server is the admin. Only admins can open the admin panel (`/#/admin`), and their changes are saved **on the server for every learner**. To make someone else an admin, stop the server and run, in the `server` folder:
+
+  ```
+  npm run make-admin -- their@e-mail.com
+  npm run make-admin -- their@e-mail.com --remove
+  ```
+
+  Without the server (`VITE_API=off`), the admin panel still uses a PIN saved in the browser.
+
 ## Things that do NOT travel with the code
 
-Everything a person does in the app is saved **in their own browser** (localStorage), not in the project files:
+Some things are saved **in a browser** (localStorage) or in the server's database file, not in the project files:
 
-- learning progress, XP, streaks, settings (with an account, progress and Byte's look are also kept in `server/data/byteguard.db` on the computer that runs the server; that file is not in Git or the zip);
-- the **admin PIN** and every change made in the admin panel (`/#/admin`);
+- learning progress, XP, streaks, settings (with an account, progress, Byte's look and the admin settings are kept in `server/data/byteguard.db` on the computer that runs the server; that file is not in Git or the zip);
+- without the server: the **admin PIN** and every change made in the admin panel;
 - problem reports.
 
-To give admin changes to someone else (or to everyone), open *Admin → Backup and PIN → Download defaults.json* and put the file in `app/src/admin/defaults.json`. Progress can be moved with *Settings → Your data → Export / Import*.
+To put admin changes into the project itself (so a new computer starts with them), open *Admin → Backup → Download defaults.json* and put the file in `app/src/admin/defaults.json`. Progress can be moved with *Settings → Your data → Export / Import*.
+
+## Known limits
+
+- **Installed app icon.** The browser-tab icon follows Byte's look at once. An app installed on a phone or computer gets its new icon only when the device decides to check again (Android: usually within a day; iPhone and Windows: often only after reinstalling). Websites cannot force this.
+- **Lesson rewards are trusted.** The server checks gems: they can only grow by what quests and unit chests can really give in a day, and shop items must be paid for. But it does not re-mark every lesson answer, so someone who edits the browser's data can still give themselves XP and the gems those rewards allow.
+- **No e-mail.** A learner who loses both the password and the recovery code cannot get back in and has to make a new account.
+- **Russian letters** use the Inter font, because the main font (Plus Jakarta Sans) has no Russian letters.
 
 ## Where things are
 
@@ -74,8 +94,10 @@ To give admin changes to someone else (or to everyone), open *Admin → Backup a
 | `app/src/pages/`, `app/src/components/` | The screens |
 | `app/src/admin/` | The admin panel and question pool |
 | `app/src/learn/` | The circuit-board Learn page |
+| `app/src/components/layout/` | The frame of every page: top menu, left panel, footer |
+| `app/src/index.css` | The colours and fonts of the design (light and dark) |
 | `app/src/auth/`, `app/src/sync/`, `app/src/pages/AuthPage.jsx` | Log-in on the website, and saving progress to the account |
-| `app/src/shared/` | Code used by both the website and the server (Byte's drawing, the form rules) |
+| `app/src/shared/` | Code used by both the website and the server (Byte's drawing, the form rules, the course list, the gem prices) |
 | `server/` | The accounts server (`src/routes/` = what it answers, `src/schema.sql` = the database tables) |
 | `AI_USAGE_LOG.md` | Record of every AI interaction (Responsible AI) |
 | `CHANGES_2026-11-29.md` | Checklist of the changes made on 29 November |

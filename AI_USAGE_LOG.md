@@ -750,3 +750,32 @@ One entry per AI interaction. Each entry records:
   - An installed app's icon is refreshed by the device on its own schedule.
   - German, Spanish and Russian show the new texts in English.
 - **Tokens / Duration / Human review:** _fill in_ (try signing up and logging in on two browsers before the competition).
+
+## Entry 028 — The whole site in the son.html design, plus forgot password, server admins and checked gems
+
+- **Date / time:** 2026-12-10 (UTC+03:00)
+- **Prompt (summary):** "Could you please complete the 'still missing' and when I sent you the son.html file I meant completely redesign the whole website to be like that so that it is original and not too similar to Duolingo."
+- **Inputs given:** son.html (Desktop, not in the project) and the list of known limits from Entry 027.
+- **Done — the missing features:**
+  - **Forgot password:** there is no e-mail, so each account gets a one-time **recovery code** (shown after signing up, with copy / download and an "I saved it" tick). *Log in → Forgot password?* uses it to set a new password; a new code is then shown. Codes are stored only as scrypt hashes, like passwords.
+  - **Settings → Account:** change the password (other devices are logged out) and make a new recovery code. Both need the current password.
+  - **Real admins:** the first account on a server gets the admin role; `npm run make-admin` adds or removes others. The admin settings are now saved on the server for every learner, and only admins may change them (the server checks this on every save). The PIN is only used without the server.
+  - **Gems checked on the server:** gems can only grow by what quests and unit chests can really pay in a day; shop items must be paid for, and only owned items can be worn. If the browser sends more, the server corrects it and the app shows the corrected numbers.
+  - **Installed app icons:** this cannot be forced by a website. It is explained in the README under *Known limits*.
+- **Done — the redesign:**
+  - **Design tokens:** son.html's colours for light and dark, the Plus Jakarta Sans font (stored in the project), 1.5 px borders, one teal accent and small "code" labels in JetBrains Mono.
+  - **Frame of every page:** the top bar with *Section* and *Hide menu*, pill-shaped menu links, a left panel (stats, Byte's tip, quests, league) and a footer (language, notifications opening upwards, theme, install, log-out). The phone bottom bar and the right panel were replaced.
+  - **Less like Duolingo:** flat sentence-case buttons instead of chunky 3D capital-letter buttons; no extra-black rounded font; the round "Path" view was removed; lessons got a control-bar header, square progress markers, circuit-strip "New idea" cards and calmer feedback bars; the gradient banners became plain cards.
+  - Every page was updated through shared styles. A few colours specific to one page (for example green and red answer feedback in some labs) were kept.
+- **Checks:**
+  - **Server:** 15 automatic tests pass; the 5 new ones cover the first account being admin, the gem limit and paid shop items, admin rights, password change and the recovery reset.
+  - **Browser, new features:** 13 of 13 checks pass (recovery code screen, wrong / right current password, new code, old code refused, reset with a code typed in lower case, admin gating on the website and on the server), with 0 console errors.
+  - **Browser, Entry 027 checklist:** 26 of 26 pass again (the "Path" check was changed to "the path view is removed", and the log-out button is now looked for in the footer).
+  - **Screenshots:** 7 pages at 1280 px and 360 px, light and dark, plus log-in and forgot-password. No page scrolls sideways at 360 px.
+  - **Lint and build:** no new lint warnings; the build works.
+- **Known limits:**
+  - XP from lessons is still trusted (the server does not re-mark answers). Gems are limited, as described above.
+  - A learner who loses both the password and the recovery code must make a new account.
+  - Russian text uses the Inter font, because Plus Jakarta Sans has no Russian letters.
+  - The new texts are in English, Turkish and French. German, Spanish and Russian show them in English.
+- **Tokens / Duration / Human review:** _fill in_ (a person should click through the main pages in light and dark before the competition).
