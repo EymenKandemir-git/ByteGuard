@@ -9,9 +9,14 @@
 // 3. Every component reads the settings through the helpers below; useAdmin()
 //    re-draws a component when the settings change.
 //
-// There is no server, so the admin PIN only stops casual visitors. It is not
-// real security: anyone with access to this browser could change localStorage.
+// With the ByteGuard server (the normal case) the settings live on the server:
+// every visitor downloads them when the app opens, and only an account with the
+// admin role may save them (the server checks it). This browser keeps a copy
+// so the app also starts without the server.
+// Without the server (VITE_API=off) the settings are kept in this browser only
+// and a PIN stops casual visitors. That PIN is not real security.
 import { useSyncExternalStore } from 'react'
+import { API_ENABLED } from '../config.js'
 import DEFAULTS from './defaults.json'
 
 const STORAGE_KEY = 'admin-v1'
@@ -58,12 +63,72 @@ export function setConfig(update) {
   config = typeof update === 'function' ? update(config) : update
   localStorage.setItem(STORAGE_KEY, JSON.stringify(config))
   for (const listener of listeners) listener()
+  saveToServer()
 }
 
 export function resetConfig() {
   localStorage.removeItem(STORAGE_KEY)
   config = read()
   for (const listener of listeners) listener()
+  saveToServer()
+}
+
+// ---------- The server copy ----------
+// 'idle' | 'saving' | 'saved' | 'error' | 'notAdmin', shown in the admin panel.
+let serverStatus = 'idle'
+const statusListeners = new Set()
+function setStatus(next) {
+  serverStatus = next
+  for (const listener of statusListeners) listener()
+}
+export function useServerStatus() {
+  return useSyncExternalStore(
+    (listener) => (statusListeners.add(listener), () => statusListeners.delete(listener)),
+    () => serverStatus,
+  )
+}
+
+// Changes are sent half a second after the last edit (typing makes many).
+let saveTimer
+function saveToServer() {
+  if (!API_ENABLED) return
+  clearTimeout(saveTimer)
+  setStatus('saving')
+  saveTimer = setTimeout(async () => {
+    const { pinHash: _pin, ...rest } = config
+    try {
+      const res = await fetch('/api/admin/config', {
+        method: 'PUT',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ config: rest }),
+      })
+      setStatus(res.ok ? 'saved' : res.status === 401 || res.status === 403 ? 'notAdmin' : 'error')
+    } catch {
+      setStatus('error')
+    }
+  }, 500)
+}
+
+// When the app opens: download the settings every visitor should see.
+// The learning rules are read once when the app starts, so if they changed
+// the page restarts one time to use the new ones.
+if (API_ENABLED) {
+  fetch('/api/admin/config', { credentials: 'same-origin' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((answer) => {
+      if (!answer?.config) return
+      const before = JSON.stringify(config.rules ?? {})
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...answer.config, pinHash: config.pinHash ?? null }))
+      config = read()
+      for (const listener of listeners) listener()
+      const marker = String(answer.updatedAt)
+      if (JSON.stringify(config.rules ?? {}) !== before && sessionStorage.getItem('admin-rules-loaded') !== marker) {
+        sessionStorage.setItem('admin-rules-loaded', marker)
+        window.location.reload()
+      }
+    })
+    .catch(() => {}) // no server: keep the copy in this browser
 }
 
 // Another tab changed the settings: load them again.

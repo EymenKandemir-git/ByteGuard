@@ -33,7 +33,10 @@
     "language": "Langue",
     "switchToDark": "Passer au thème sombre",
     "switchToLight": "Passer au thème clair",
-    "install": "Installer l'appli"
+    "install": "Installer l'appli",
+    "section": "Section :",
+    "hideMenu": "Masquer le menu",
+    "showMenu": "Afficher le menu"
   },
   "stats": {
     "streak": "Jours d'affilée",
@@ -53,7 +56,9 @@
     "leagueSoon": "Les ligues hebdomadaires arrivent bientôt. Gagne de l'XP dès maintenant pour prendre de l'avance !",
     "you": "Toi",
     "tipTitle": "Byte te conseille",
-    "tip": "Lis une adresse web de droite à gauche pour savoir à qui elle appartient vraiment."
+    "tip": "Lis une adresse web de droite à gauche pour savoir à qui elle appartient vraiment.",
+    "label": "Ta progression",
+    "statsTitle": "Statistiques et rang"
   },
   "quests": {
     "earnXp": "Gagne {n} XP aujourd'hui",
@@ -1721,6 +1726,14 @@
         "needLines": "Ajoute des lignes et marque les mauvaises.",
         "badType": "Type de question inconnu."
       }
+    },
+    "notAdminTitle": "Réservé aux admins",
+    "notAdminText": "Ton compte ne peut pas modifier les réglages du site. Demande à la personne qui fait tourner le serveur ByteGuard de te rendre admin.",
+    "save": {
+      "saving": "Enregistrement…",
+      "saved": "Enregistré pour tout le monde",
+      "error": "Serveur injoignable. La modification reste seulement dans ce navigateur.",
+      "notAdmin": "Non enregistré : ce compte n’est pas admin."
     }
   },
   "streakRisk": {
@@ -2132,17 +2145,53 @@
         "short": "Utilise au moins 10 caractères.",
         "long": "Utilise au maximum 128 caractères.",
         "containsEmail": "Ne mets pas le nom de ton e-mail dans ton mot de passe.",
-        "required": "Saisis ton mot de passe."
+        "required": "Saisis ton mot de passe.",
+        "same": "Choisis un mot de passe différent de l’actuel.",
+        "wrong": "Ce mot de passe est faux."
       },
       "invalid": "E-mail ou mot de passe incorrect.",
       "network": "Impossible de joindre le serveur ByteGuard. Est-il lancé ?",
       "rateLimited": "Trop d’essais. Attends 15 minutes et réessaie.",
-      "server": "Un problème est survenu sur le serveur. Réessaie."
+      "server": "Un problème est survenu sur le serveur. Réessaie.",
+      "recovery": {
+        "invalid": "Un code de récupération a 16 lettres et chiffres."
+      },
+      "invalidRecovery": "L’e-mail ou le code de récupération est faux."
     },
     "account": "Compte",
     "logout": "Se déconnecter",
     "loggedInAs": "{name} · {email}",
     "accountText": "Ta progression et ton Byte sont enregistrés dans ce compte.",
-    "offlineText": "Le serveur est injoignable pour le moment : les changements restent dans ce navigateur."
+    "offlineText": "Le serveur est injoignable pour le moment : les changements restent dans ce navigateur.",
+    "forgotTitle": "Réinitialiser le mot de passe",
+    "forgotIntro": "Entre ton e-mail, le code de récupération enregistré à la création du compte et un nouveau mot de passe.",
+    "forgotCta": "Réinitialiser",
+    "forgotLink": "Mot de passe oublié ?",
+    "backToLogin": "Retour à la connexion",
+    "recoveryCode": "Code de récupération",
+    "newPassword": "Nouveau mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "changePassword": "Changer le mot de passe",
+    "savePassword": "Enregistrer le nouveau mot de passe",
+    "passwordChanged": "Mot de passe changé. Les autres appareils ont été déconnectés.",
+    "otherDevices": "Tes autres appareils seront déconnectés.",
+    "cancel": "Annuler",
+    "adminBadge": "ADMIN",
+    "recovery": {
+      "title": "Enregistre ton code de récupération",
+      "text": "Si tu oublies ton mot de passe, ce code est le seul moyen de retrouver ton compte. Note-le ou télécharge-le et garde-le en lieu sûr. Il n’est affiché que maintenant.",
+      "copy": "Copier",
+      "copied": "Copié",
+      "download": "Télécharger en fichier",
+      "confirm": "J’ai enregistré mon code de récupération en lieu sûr.",
+      "continue": "Continuer",
+      "fileTitle": "code de récupération",
+      "fileHelp": "Utilise ce code sur la page « Mot de passe oublié ? » pour choisir un nouveau mot de passe. Chaque code ne marche qu’une fois ; tu en reçois ensuite un nouveau.",
+      "missing": "Ce compte n’a pas encore de code de récupération. Crées-en un, sinon un mot de passe oublié ne pourra pas être réinitialisé.",
+      "create": "Créer un code de récupération",
+      "renew": "Créer un nouveau code de récupération",
+      "renewText": "L’ancien code ne marchera plus. Entre ton mot de passe pour continuer.",
+      "make": "Créer le code"
+    }
   }
 }

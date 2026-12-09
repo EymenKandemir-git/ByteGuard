@@ -3,6 +3,7 @@
 import { Download, LogOut, Settings, ShieldCheck, Sparkles, Trash2, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
+import AccountSecurity from '../auth/AccountSecurity.jsx'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import { WhatsNewDialog } from '../components/LearnExtras.jsx'
 import { Card, PageHeader, secondaryButton } from '../components/ui.jsx'
@@ -18,7 +19,7 @@ function Toggle({ checked, onChange, title, text }) {
     <label className="flex cursor-pointer items-start justify-between gap-4 py-3">
       <span>
         <span className="block font-bold">{title}</span>
-        {text && <span className="block text-sm text-slate-600 dark:text-slate-400">{text}</span>}
+        {text && <span className="block text-sm text-muted">{text}</span>}
       </span>
       <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
       <span
@@ -42,8 +43,8 @@ function Choice({ label, options, value, onChange }) {
             role="radio"
             aria-checked={value === option.value}
             onClick={() => onChange(option.value)}
-            className={`rounded-xl border-2 px-3 py-1.5 text-sm font-bold ${
-              value === option.value ? 'border-brand bg-brand/10 text-brand-dark dark:text-brand' : 'border-slate-300 dark:border-slate-600'
+            className={`rounded-xl border-[1.5px] px-3 py-1.5 text-sm font-bold ${
+              value === option.value ? 'border-brand bg-brand/10 text-brand-ink' : 'border-line-strong'
             }`}
           >
             {option.label}
@@ -112,28 +113,38 @@ export default function SettingsPage() {
       <PageHeader icon={Settings} title={t('nav.settings')} intro={t('settings.intro')} />
 
       {message && (
-        <p className="rounded-xl bg-brand/15 px-4 py-2 text-sm font-bold text-brand-dark dark:text-brand" role="status">
+        <p className="rounded-xl bg-brand/15 px-4 py-2 text-sm font-bold text-brand-ink" role="status">
           {message}
         </p>
       )}
 
       {/* The account (only when the ByteGuard server runs and someone is logged in) */}
       {auth?.user && (
-        <Card className="flex flex-wrap items-center justify-between gap-3 p-5">
-          <div className="min-w-0">
-            <h2 className="font-display text-lg font-black">{t('auth.account')}</h2>
-            <p className="truncate text-sm text-slate-600 dark:text-slate-400">{t('auth.loggedInAs', { name: auth.user.displayName, email: auth.user.email })}</p>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{t(auth.offline ? 'auth.offlineText' : 'auth.accountText')}</p>
+        <Card className="space-y-4 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
+                {t('auth.account')}
+                {auth.isAdmin && (
+                  <span className="rounded-md border-[1.5px] border-brand-border bg-brand-soft px-1.5 py-0.5 font-mono text-[11px] font-bold text-brand-ink">
+                    {t('auth.adminBadge')}
+                  </span>
+                )}
+              </h2>
+              <p className="truncate text-sm text-muted">{t('auth.loggedInAs', { name: auth.user.displayName, email: auth.user.email })}</p>
+              <p className="text-sm text-muted">{t(auth.offline ? 'auth.offlineText' : 'auth.accountText')}</p>
+            </div>
+            <button type="button" onClick={auth.logout} className={secondaryButton}>
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              {t('auth.logout')}
+            </button>
           </div>
-          <button type="button" onClick={auth.logout} className={secondaryButton}>
-            <LogOut className="h-4 w-4" aria-hidden="true" />
-            {t('auth.logout')}
-          </button>
+          <AccountSecurity />
         </Card>
       )}
 
-      <Card className="divide-y divide-slate-200 p-5 dark:divide-slate-700">
-        <h2 className="pb-2 font-display text-lg font-black">{t('settings.learning')}</h2>
+      <Card className="divide-y divide-slate-200 p-5 dark:divide-line">
+        <h2 className="pb-2 font-display text-lg font-extrabold">{t('settings.learning')}</h2>
         <Choice
           label={t('settings.dailyGoal')}
           value={progress.dailyGoal}
@@ -148,8 +159,8 @@ export default function SettingsPage() {
         />
       </Card>
 
-      <Card className="divide-y divide-slate-200 p-5 dark:divide-slate-700">
-        <h2 className="pb-2 font-display text-lg font-black">{t('settings.soundMotion')}</h2>
+      <Card className="divide-y divide-slate-200 p-5 dark:divide-line">
+        <h2 className="pb-2 font-display text-lg font-extrabold">{t('settings.soundMotion')}</h2>
         <Toggle
           checked={settings.sound}
           onChange={(sound) => {
@@ -167,8 +178,8 @@ export default function SettingsPage() {
         />
       </Card>
 
-      <Card className="divide-y divide-slate-200 p-5 dark:divide-slate-700">
-        <h2 className="pb-2 font-display text-lg font-black">{t('settings.reading')}</h2>
+      <Card className="divide-y divide-slate-200 p-5 dark:divide-line">
+        <h2 className="pb-2 font-display text-lg font-extrabold">{t('settings.reading')}</h2>
         <Choice
           label={t('settings.textSize')}
           value={settings.textSize}
@@ -196,8 +207,8 @@ export default function SettingsPage() {
       </Card>
 
       <Card className="space-y-3 p-5">
-        <h2 className="font-display text-lg font-black">{t('settings.data')}</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">{t('settings.dataText')}</p>
+        <h2 className="font-display text-lg font-extrabold">{t('settings.data')}</h2>
+        <p className="text-sm text-muted">{t('settings.dataText')}</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={exportData} className={secondaryButton}>
             <Download className="h-4 w-4" aria-hidden="true" /> {t('settings.export')}
@@ -218,7 +229,7 @@ export default function SettingsPage() {
         <button
           type="button"
           onClick={deleteEverything}
-          className="btn-3d inline-flex items-center gap-2 rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-alert dark:bg-card-dark"
+          className="btn-3d inline-flex items-center gap-2 rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold text-alert dark:bg-card-dark"
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" /> {t('settings.delete')}
         </button>

@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "node --experimental-sqlite --disable-warning=ExperimentalWarning --env-file-if-exists=.env --watch src/index.js",
     "start": "node --experimental-sqlite --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/index.js",
-    "test": "node --experimental-sqlite --disable-warning=ExperimentalWarning --test test/"
+    "test": "node --experimental-sqlite --disable-warning=ExperimentalWarning --test test/",
+    "make-admin": "node --experimental-sqlite --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/make-admin.js"
   },
   "engines": {
     "node": ">=22.12"

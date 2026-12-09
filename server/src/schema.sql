@@ -61,3 +61,18 @@ CREATE TABLE IF NOT EXISTS byte_unlocks (
   unlocked_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (user_id, item_id)
 );
+
+-- Gems earned from quests per day (the server's check against edited gems).
+CREATE TABLE IF NOT EXISTS gem_ledger (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day     TEXT NOT NULL,                  -- 'YYYY-MM-DD' (server time)
+  earned  INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day)
+);
+
+-- Site-wide settings made in the admin panel (key 'admin' = the whole admin config as JSON).
+CREATE TABLE IF NOT EXISTS site_settings (
+  key        TEXT PRIMARY KEY,
+  value      TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);

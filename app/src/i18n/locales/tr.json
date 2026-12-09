@@ -33,7 +33,10 @@
     "language": "Dil",
     "switchToDark": "Koyu temaya geç",
     "switchToLight": "Açık temaya geç",
-    "install": "Uygulamayı yükle"
+    "install": "Uygulamayı yükle",
+    "section": "Bölüm:",
+    "hideMenu": "Menüyü gizle",
+    "showMenu": "Menüyü göster"
   },
   "stats": {
     "streak": "Günlük seri",
@@ -53,7 +56,9 @@
     "leagueSoon": "Haftalık ligler yakında geliyor. Önde başlamak için şimdiden XP kazan!",
     "you": "Sen",
     "tipTitle": "Byte diyor ki",
-    "tip": "Bir web adresinin gerçek sahibini bulmak için adresi sağdan sola oku."
+    "tip": "Bir web adresinin gerçek sahibini bulmak için adresi sağdan sola oku.",
+    "label": "İlerlemen",
+    "statsTitle": "İstatistikler ve rütbe"
   },
   "quests": {
     "earnXp": "Bugün {n} XP kazan",
@@ -1721,6 +1726,14 @@
         "needLines": "Satırları ekle ve kötü olanları işaretle.",
         "badType": "Bilinmeyen soru türü."
       }
+    },
+    "notAdminTitle": "Yalnızca yöneticiler",
+    "notAdminText": "Hesabın site ayarlarını değiştiremez. ByteGuard sunucusunu çalıştıran kişiden seni yönetici yapmasını iste.",
+    "save": {
+      "saving": "Kaydediliyor…",
+      "saved": "Herkes için kaydedildi",
+      "error": "Sunucuya ulaşılamadı. Değişiklik yalnızca bu tarayıcıda tutuluyor.",
+      "notAdmin": "Kaydedilmedi: bu hesap yönetici değil."
     }
   },
   "streakRisk": {
@@ -2132,17 +2145,53 @@
         "short": "En az 10 karakter kullan.",
         "long": "En fazla 128 karakter kullan.",
         "containsEmail": "E-posta adını şifrene koyma.",
-        "required": "Şifreni gir."
+        "required": "Şifreni gir.",
+        "same": "Şu ankinden farklı bir şifre seç.",
+        "wrong": "Bu şifre yanlış."
       },
       "invalid": "E-posta ya da şifre yanlış.",
       "network": "ByteGuard sunucusuna ulaşılamıyor. Çalışıyor mu?",
       "rateLimited": "Çok fazla deneme. 15 dakika bekleyip tekrar dene.",
-      "server": "Sunucuda bir sorun oldu. Tekrar dene."
+      "server": "Sunucuda bir sorun oldu. Tekrar dene.",
+      "recovery": {
+        "invalid": "Kurtarma kodu 16 harf ve rakamdan oluşur."
+      },
+      "invalidRecovery": "E-posta ya da kurtarma kodu yanlış."
     },
     "account": "Hesap",
     "logout": "Çıkış yap",
     "loggedInAs": "{name} · {email}",
     "accountText": "İlerlemen ve Byte’ın bu hesaba kaydedilir.",
-    "offlineText": "Sunucuya şu an ulaşılamıyor: değişiklikler şimdilik bu tarayıcıda tutuluyor."
+    "offlineText": "Sunucuya şu an ulaşılamıyor: değişiklikler şimdilik bu tarayıcıda tutuluyor.",
+    "forgotTitle": "Şifreni sıfırla",
+    "forgotIntro": "E-postanı, hesabını açarken kaydettiğin kurtarma kodunu ve yeni bir şifre gir.",
+    "forgotCta": "Şifreyi sıfırla",
+    "forgotLink": "Şifreni mi unuttun?",
+    "backToLogin": "Girişe dön",
+    "recoveryCode": "Kurtarma kodu",
+    "newPassword": "Yeni şifre",
+    "currentPassword": "Şu anki şifre",
+    "changePassword": "Şifreyi değiştir",
+    "savePassword": "Yeni şifreyi kaydet",
+    "passwordChanged": "Şifre değişti. Diğer cihazlarda oturum kapatıldı.",
+    "otherDevices": "Diğer cihazlarındaki oturum kapanacak.",
+    "cancel": "Vazgeç",
+    "adminBadge": "YÖNETİCİ",
+    "recovery": {
+      "title": "Kurtarma kodunu kaydet",
+      "text": "Şifreni unutursan hesabına geri dönmenin tek yolu bu koddur. Bir yere yaz ya da indir ve güvenli bir yerde sakla. Yalnızca şimdi gösterilir.",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "download": "Dosya olarak indir",
+      "confirm": "Kurtarma kodumu güvenli bir yere kaydettim.",
+      "continue": "Devam",
+      "fileTitle": "kurtarma kodu",
+      "fileHelp": "Yeni bir şifre seçmek için bu kodu “Şifreni mi unuttun?” sayfasında kullan. Her kod bir kez çalışır; sonra yenisini alırsın.",
+      "missing": "Bu hesabın henüz kurtarma kodu yok. Bir tane oluştur, yoksa unutulan şifre sıfırlanamaz.",
+      "create": "Kurtarma kodu oluştur",
+      "renew": "Yeni kurtarma kodu oluştur",
+      "renewText": "Eski kodun artık çalışmaz. Devam etmek için şifreni gir.",
+      "make": "Kodu oluştur"
+    }
   }
 }

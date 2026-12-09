@@ -16,7 +16,7 @@ export default function RequireAuth() {
   if (status === 'loading' || (status === 'authenticated' && !ready)) {
     return (
       <div className="grid min-h-screen place-items-center" aria-busy="true">
-        <Mascot className="h-16 w-16 animate-float" mood="thinking" />
+        <Mascot className="h-16 w-16" mood="thinking" />
       </div>
     )
   }

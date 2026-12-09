@@ -16,6 +16,7 @@ import { rule } from './admin/store.js'
 import { BADGES } from './data/badges.js'
 import { EVENTS, eventXp } from './data/events.js'
 import { STEP_XP, TRACKS, findStep, isUnitComplete, stepKey } from './data/units.js'
+import { QUEST_REWARDS } from './shared/economy.js'
 
 export const DAILY_GOALS = [20, 50, 100, 150] // XP per day: casual, regular, serious, intense
 // Rules an admin can change (Admin > Rules; the page reloads to apply them).
@@ -162,19 +163,19 @@ export function canRepairStreak(progress) {
 export function getWeeklyQuests(progress) {
   const week = { ...EMPTY.week, ...progress.week }
   return [
-    { id: 'weekXp', done: week.xp, goal: 500, reward: 50 },
-    { id: 'weekLessons', done: week.lessons, goal: 7, reward: 40 },
-    { id: 'weekLabs', done: week.labs, goal: 2, reward: 40 },
-    { id: 'weekPuzzles', done: week.puzzles, goal: 15, reward: 30 },
+    { id: 'weekXp', done: week.xp, goal: 500, reward: QUEST_REWARDS.weekXp },
+    { id: 'weekLessons', done: week.lessons, goal: 7, reward: QUEST_REWARDS.weekLessons },
+    { id: 'weekLabs', done: week.labs, goal: 2, reward: QUEST_REWARDS.weekLabs },
+    { id: 'weekPuzzles', done: week.puzzles, goal: 15, reward: QUEST_REWARDS.weekPuzzles },
   ]
 }
 
 // The daily quests. "done" is how far the learner is; "goal" is the target.
 export function getDailyQuests(progress) {
   return [
-    { id: 'earnXp', done: progress.day.xp, goal: progress.dailyGoal, reward: 10 },
-    { id: 'finishLab', done: progress.day.labs, goal: 1, reward: 20 },
-    { id: 'perfectLesson', done: progress.day.perfect, goal: 1, reward: 30 },
+    { id: 'earnXp', done: progress.day.xp, goal: progress.dailyGoal, reward: QUEST_REWARDS.earnXp },
+    { id: 'finishLab', done: progress.day.labs, goal: 1, reward: QUEST_REWARDS.finishLab },
+    { id: 'perfectLesson', done: progress.day.perfect, goal: 1, reward: QUEST_REWARDS.perfectLesson },
   ]
 }
 

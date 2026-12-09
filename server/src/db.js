@@ -12,7 +12,19 @@ if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
 
 export const db = new DatabaseSync(file)
 
-export const migrate = () => db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
+// Columns added after the first version: added to older database files too.
+const NEW_COLUMNS = [
+  ['users', 'role', "TEXT NOT NULL DEFAULT 'learner'"], // 'learner' or 'admin'
+  ['users', 'recovery_hash', 'TEXT'], // scrypt hash of the account's recovery code
+]
+
+export function migrate() {
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
+  for (const [table, column, type] of NEW_COLUMNS) {
+    const has = db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === column)
+    if (!has) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`)
+  }
+}
 
 // Runs fn() as one transaction: either every change is saved, or none is.
 export function transaction(fn) {

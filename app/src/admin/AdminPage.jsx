@@ -27,7 +27,7 @@ import {
   Type,
 } from 'lucide-react'
 import { lazy, Suspense, useMemo, useState } from 'react'
-import { Link, NavLink, Navigate, useParams } from 'react-router'
+import { Link, NavLink, Navigate, useLocation, useParams } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
 import { Card, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { TRACKS } from '../data/units.js'
@@ -37,7 +37,9 @@ import { useProgress } from '../progress.jsx'
 import { deleteReport, loadReports, setReportResolved } from '../reports.js'
 import { Announcement } from './Part.jsx'
 import { ADMIN_PAGES } from './registry.js'
-import { RULE_DEFAULTS, getConfig, isPageOn, isPartOn, isUnitOn, resetConfig, rule, setConfig, sha256, useAdmin } from './store.js'
+import { RULE_DEFAULTS, getConfig, isPageOn, isPartOn, isUnitOn, resetConfig, rule, setConfig, sha256, useAdmin, useServerStatus } from './store.js'
+import { useAuth } from '../auth/AuthProvider.jsx'
+import { API_ENABLED } from '../config.js'
 
 const AdminPool = lazy(() => import('./AdminPool.jsx'))
 
@@ -72,7 +74,7 @@ export function Toggle({ on, onChange, label, disabled }) {
   )
 }
 
-const input = 'w-full rounded-xl border-2 border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-midnight'
+const input = 'w-full rounded-xl border-[1.5px] border-slate-300 bg-white px-3 py-2 text-sm dark:border-line-strong dark:bg-midnight'
 
 // ---------- PIN ----------
 function PinGate({ onUnlock }) {
@@ -103,8 +105,8 @@ function PinGate({ onUnlock }) {
   return (
     <main id="main" className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 px-6">
       <Mascot className="mx-auto h-20 w-20" mood="thinking" />
-      <h1 className="text-center font-display text-2xl font-black">{t(creating ? 'admin.pin.createTitle' : 'admin.pin.title')}</h1>
-      <p className="text-center text-sm text-slate-600 dark:text-slate-400">{t(creating ? 'admin.pin.createText' : 'admin.pin.text')}</p>
+      <h1 className="text-center font-display text-2xl font-extrabold">{t(creating ? 'admin.pin.createTitle' : 'admin.pin.title')}</h1>
+      <p className="text-center text-sm text-muted">{t(creating ? 'admin.pin.createText' : 'admin.pin.text')}</p>
       <form onSubmit={submit} className="space-y-3">
         <label className="block text-sm font-bold">
           {t('admin.pin.label')}
@@ -148,14 +150,14 @@ function Overview() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {tiles.map(([label, value, sub]) => (
           <Card key={label} className="p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</p>
-            <p className="font-display text-3xl font-black tabular-nums">{value}</p>
+            <p className="text-xs font-bold text-muted">{label}</p>
+            <p className="font-display text-3xl font-extrabold tabular-nums">{value}</p>
             {sub && <p className="text-xs text-slate-500">{sub}</p>}
           </Card>
         ))}
       </div>
       <Card className="p-5 text-sm leading-relaxed">
-        <h2 className="font-display text-lg font-black">{t('admin.overview.howTitle')}</h2>
+        <h2 className="font-display text-lg font-extrabold">{t('admin.overview.howTitle')}</h2>
         <p className="mt-2">{t('admin.overview.how1')}</p>
         <p className="mt-2">{t('admin.overview.how2')}</p>
       </Card>
@@ -170,7 +172,7 @@ function PagesSection() {
   const setPart = (id, on) => setConfig((c) => ({ ...c, parts: { ...c.parts, [id]: on } }))
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t('admin.pages.intro')}</p>
+      <p className="text-sm text-muted">{t('admin.pages.intro')}</p>
       <button type="button" className={secondaryButton} onClick={() => setConfig((c) => ({ ...c, pages: {}, parts: {} }))}>
         {t('admin.pages.allOn')}
       </button>
@@ -179,7 +181,7 @@ function PagesSection() {
         return (
           <Card key={page.id} className="p-4">
             <div className="flex items-center gap-3">
-              <h2 className="flex-1 font-display text-lg font-black">{t(`admin.pages.names.${page.id}`)}</h2>
+              <h2 className="flex-1 font-display text-lg font-extrabold">{t(`admin.pages.names.${page.id}`)}</h2>
               {page.path && (
                 <Link to={page.path} className="text-xs font-bold text-brand-dark underline dark:text-brand">
                   {t('admin.open')}
@@ -218,10 +220,10 @@ function UnitsSection() {
   const setUnit = (id, on) => setConfig((c) => ({ ...c, units: { ...c.units, [id]: on } }))
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t('admin.units.intro')}</p>
+      <p className="text-sm text-muted">{t('admin.units.intro')}</p>
       {TRACKS.map((track) => (
         <Card key={track.id} className="p-4">
-          <h2 className="font-display text-lg font-black">{t(`learn.tracks.${track.id}.title`)}</h2>
+          <h2 className="font-display text-lg font-extrabold">{t(`learn.tracks.${track.id}.title`)}</h2>
           <ul className="mt-3 space-y-2">
             {track.units.map((unit) => (
               <li key={unit.id} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2 dark:bg-midnight">
@@ -269,7 +271,7 @@ function TextsSection() {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t('admin.texts.intro')}</p>
+      <p className="text-sm text-muted">{t('admin.texts.intro')}</p>
       <div className="flex flex-wrap gap-2">
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('admin.texts.search')} className={`${input} min-w-48 flex-1`} aria-label={t('admin.texts.search')} />
         <select value={lang} onChange={(e) => setLang(e.target.value)} className={`${input} w-auto`} aria-label={t('admin.texts.language')}>
@@ -284,9 +286,9 @@ function TextsSection() {
       </div>
       <ul className="space-y-2">
         {rows.map(([key, value]) => (
-          <li key={`${lang}-${key}`} className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-card-dark">
+          <li key={`${lang}-${key}`} className="rounded-xl border border-slate-200 bg-white p-3 dark:border-line dark:bg-card-dark">
             <p className="font-mono text-xs text-slate-500">{key}</p>
-            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{value}</p>
+            <p className="mt-0.5 text-sm text-muted">{value}</p>
             <div className="mt-2 flex gap-2">
               <input
                 defaultValue={changed[key] ?? ''}
@@ -324,7 +326,7 @@ function RulesSection() {
   }
   return (
     <form onSubmit={save} className="space-y-4">
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t('admin.rules.intro')}</p>
+      <p className="text-sm text-muted">{t('admin.rules.intro')}</p>
       <Card className="grid gap-4 p-5 sm:grid-cols-2">
         {Object.keys(RULE_DEFAULTS).map((name) => (
           <label key={name} className="block text-sm font-bold">
@@ -359,11 +361,11 @@ function AnnounceSection() {
   }
   return (
     <form onSubmit={save} className="space-y-4">
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t('admin.announce.intro')}</p>
+      <p className="text-sm text-muted">{t('admin.announce.intro')}</p>
       <textarea value={text} onChange={(e) => { setText(e.target.value); setSaved(false) }} rows={3} maxLength={300} className={input} aria-label={t('admin.announce.text')} placeholder={t('admin.announce.placeholder')} />
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('admin.announce.tone')}>
         {['info', 'success', 'warning'].map((id) => (
-          <button key={id} type="button" role="radio" aria-checked={tone === id} onClick={() => setTone(id)} className={`rounded-full border-2 px-3 py-1 text-sm font-bold ${tone === id ? 'border-brand bg-brand text-white' : 'border-slate-300 dark:border-slate-600'}`}>
+          <button key={id} type="button" role="radio" aria-checked={tone === id} onClick={() => setTone(id)} className={`rounded-full border-[1.5px] px-3 py-1 text-sm font-bold ${tone === id ? 'border-brand bg-brand text-on-brand' : 'border-line-strong'}`}>
             {t(`admin.announce.tones.${id}`)}
           </button>
         ))}
@@ -381,13 +383,13 @@ function ReportsSection() {
   const { t } = useI18n()
   const [reports, setReports] = useState(loadReports)
   const refresh = () => setReports(loadReports())
-  if (reports.length === 0) return <p className="text-slate-600 dark:text-slate-400">{t('admin.reports.none')}</p>
+  if (reports.length === 0) return <p className="text-muted">{t('admin.reports.none')}</p>
   return (
     <ul className="space-y-3">
       {reports.map((report, index) => (
-        <li key={`${report.date}-${index}`} className={`rounded-2xl border-2 p-4 ${report.resolved ? 'border-slate-200 opacity-60 dark:border-slate-700' : 'border-alert/40 bg-white dark:bg-card-dark'}`}>
+        <li key={`${report.date}-${index}`} className={`rounded-2xl border-[1.5px] p-4 ${report.resolved ? 'border-slate-200 opacity-60 dark:border-line' : 'border-alert/40 bg-card'}`}>
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="rounded-full bg-alert/10 px-2 py-0.5 text-xs font-black text-alert">{t(`report.reasons.${report.reason}`)}</span>
+            <span className="rounded-full bg-alert/10 px-2 py-0.5 text-xs font-extrabold text-alert">{t(`report.reasons.${report.reason}`)}</span>
             <span className="font-mono text-xs">{report.itemId}</span>
             <span className="ml-auto text-xs text-slate-500">{new Date(report.date).toLocaleString()}</span>
           </div>
@@ -414,9 +416,9 @@ function StatsSection() {
     .slice(0, 8)
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t('admin.stats.intro')}</p>
+      <p className="text-sm text-muted">{t('admin.stats.intro')}</p>
       <Card className="p-5">
-        <h2 className="font-display text-lg font-black">{t('admin.stats.perUnit')}</h2>
+        <h2 className="font-display text-lg font-extrabold">{t('admin.stats.perUnit')}</h2>
         <ul className="mt-3 space-y-2">
           {units.map((unit) => {
             const skill = progress.skills[unit.id]
@@ -436,7 +438,7 @@ function StatsSection() {
         </ul>
       </Card>
       <Card className="p-5">
-        <h2 className="font-display text-lg font-black">{t('admin.stats.hardest')}</h2>
+        <h2 className="font-display text-lg font-extrabold">{t('admin.stats.hardest')}</h2>
         {hardest.length === 0 ? (
           <p className="mt-2 text-sm text-slate-500">{t('admin.stats.noData')}</p>
         ) : (
@@ -487,26 +489,28 @@ function BackupSection() {
   return (
     <div className="space-y-4">
       <Card className="space-y-3 p-5">
-        <h2 className="font-display text-lg font-black">{t('admin.backup.exportTitle')}</h2>
+        <h2 className="font-display text-lg font-extrabold">{t('admin.backup.exportTitle')}</h2>
         <p className="text-sm">{t('admin.backup.exportText')}</p>
         <button type="button" className={primaryButton} onClick={download}>
           <FileText className="h-4 w-4" aria-hidden="true" /> {t('admin.backup.export')}
         </button>
       </Card>
       <Card className="space-y-3 p-5">
-        <h2 className="font-display text-lg font-black">{t('admin.backup.importTitle')}</h2>
+        <h2 className="font-display text-lg font-extrabold">{t('admin.backup.importTitle')}</h2>
         <input type="file" accept="application/json,.json" onChange={importFile} className="text-sm" aria-label={t('admin.backup.importTitle')} />
         {message && <p className="text-sm font-bold" role="status">{message}</p>}
       </Card>
       <Card className="space-y-3 p-5">
-        <h2 className="font-display text-lg font-black">{t('admin.backup.dangerTitle')}</h2>
+        <h2 className="font-display text-lg font-extrabold">{t('admin.backup.dangerTitle')}</h2>
         <div className="flex flex-wrap gap-3">
-          <button type="button" className={secondaryButton} onClick={() => { setConfig((c) => ({ ...c, pinHash: null })); sessionStorage.removeItem(UNLOCK_KEY); window.location.reload() }}>
-            {t('admin.backup.changePin')}
-          </button>
+          {!API_ENABLED && (
+            <button type="button" className={secondaryButton} onClick={() => { setConfig((c) => ({ ...c, pinHash: null })); sessionStorage.removeItem(UNLOCK_KEY); window.location.reload() }}>
+              {t('admin.backup.changePin')}
+            </button>
+          )}
           <button
             type="button"
-            className="btn-3d inline-flex items-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-alert dark:bg-card-dark"
+            className="btn-3d inline-flex items-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold text-alert dark:bg-card-dark"
             onClick={() => window.confirm(t('admin.backup.resetConfirm')) && (resetConfig(), sessionStorage.removeItem(UNLOCK_KEY), window.location.reload())}
           >
             {t('admin.backup.reset')}
@@ -517,12 +521,57 @@ function BackupSection() {
   )
 }
 
+// With the server: only an account with the admin role may enter (the server
+// checks it again on every save). The first account made on a server is the
+// admin; more can be added with "npm run make-admin -- e-mail" in server/.
+function AccountGate({ children }) {
+  const { t } = useI18n()
+  const auth = useAuth()
+  const location = useLocation()
+  if (auth.status === 'loading') return <p className="p-10 text-center text-muted" aria-busy="true">…</p>
+  if (auth.status !== 'authenticated') return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  if (auth.isAdmin) return children
+  return (
+    <main className="mx-auto mt-16 max-w-sm space-y-4 rounded-2xl border-[1.5px] border-line bg-card p-6 text-center">
+      <Lock className="mx-auto h-8 w-8 text-muted" aria-hidden="true" />
+      <h1 className="text-xl font-extrabold">{t('admin.notAdminTitle')}</h1>
+      <p className="text-sm text-muted">{t('admin.notAdminText')}</p>
+      <Link to="/learn" className={primaryButton}>{t('admin.backToSite')}</Link>
+    </main>
+  )
+}
+
+// Shows whether the last change reached the server.
+function SaveStatus() {
+  const { t } = useI18n()
+  const status = useServerStatus()
+  if (!API_ENABLED || status === 'idle') return null
+  const tone = status === 'saved' ? 'text-brand-ink' : status === 'saving' ? 'text-muted' : 'text-alert'
+  return (
+    <p role="status" className={`text-xs font-semibold ${tone}`}>
+      {t(`admin.save.${status}`)}
+    </p>
+  )
+}
+
 // ---------- Layout ----------
 export default function AdminPage() {
+  return API_ENABLED ? (
+    <AccountGate>
+      <AdminPanel />
+    </AccountGate>
+  ) : (
+    <AdminPanel />
+  )
+}
+
+function AdminPanel() {
   const { t } = useI18n()
   const { section = 'overview' } = useParams()
   const config = useAdmin()
-  const [unlocked, setUnlocked] = useState(() => Boolean(config.pinHash) && sessionStorage.getItem(UNLOCK_KEY) === config.pinHash)
+  const [unlocked, setUnlocked] = useState(
+    () => API_ENABLED || (Boolean(config.pinHash) && sessionStorage.getItem(UNLOCK_KEY) === config.pinHash),
+  )
 
   if (!unlocked) return <PinGate onUnlock={() => setUnlocked(true)} />
   if (!SECTIONS.some((s) => s.id === section)) return <Navigate to="/admin" replace />
@@ -546,10 +595,10 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen md:flex">
-      <aside className="border-b border-slate-200 bg-white p-3 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:border-b-0 md:border-r dark:border-slate-800 dark:bg-card-dark">
+      <aside className="border-b border-slate-200 bg-white p-3 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:border-b-0 md:border-r dark:border-line dark:bg-card-dark">
         <div className="flex items-center gap-2 px-2 py-2">
           <ShieldCheck className="h-6 w-6 text-brand" aria-hidden="true" />
-          <span className="font-display text-lg font-black">{t('admin.title')}</span>
+          <span className="font-display text-lg font-extrabold">{t('admin.title')}</span>
         </div>
         <nav aria-label={t('admin.title')} className="mt-2 flex gap-1 overflow-x-auto md:flex-col">
           {SECTIONS.map(({ id, icon: Icon }) => (
@@ -558,7 +607,7 @@ export default function AdminPage() {
               to={id === 'overview' ? '/admin' : `/admin/${id}`}
               end
               className={({ isActive }) =>
-                `flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold ${isActive ? 'bg-brand/15 text-brand-dark dark:text-brand' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`
+                `flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold ${isActive ? 'bg-brand/15 text-brand-ink' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`
               }
             >
               <Icon className="h-4 w-4" aria-hidden="true" /> {t(`admin.sections.${id}`)}
@@ -567,13 +616,16 @@ export default function AdminPage() {
         </nav>
         <div className="mt-4 hidden flex-col gap-2 px-2 md:flex">
           <Link to="/learn" className="text-sm font-bold text-brand-dark underline dark:text-brand">{t('admin.backToSite')}</Link>
-          <button type="button" className="text-left text-sm font-bold text-slate-500" onClick={() => { sessionStorage.removeItem(UNLOCK_KEY); setUnlocked(false) }}>
-            {t('admin.lock')}
-          </button>
+          {!API_ENABLED && (
+            <button type="button" className="text-left text-sm font-bold text-slate-500" onClick={() => { sessionStorage.removeItem(UNLOCK_KEY); setUnlocked(false) }}>
+              {t('admin.lock')}
+            </button>
+          )}
+          <SaveStatus />
         </div>
       </aside>
       <main id="main" className="mx-auto w-full max-w-4xl flex-1 p-4 sm:p-6">
-        <h1 className="mb-4 font-display text-2xl font-black">{t(`admin.sections.${section}`)}</h1>
+        <h1 className="mb-4 font-display text-2xl font-extrabold">{t(`admin.sections.${section}`)}</h1>
         {body}
       </main>
     </div>

@@ -2,6 +2,7 @@
 import { Router } from 'express'
 import { BYTE_ACCESSORIES, BYTE_COLORS } from '../../../app/src/shared/byte/render.js'
 import { db, transaction } from '../db.js'
+import { checkEconomy } from '../lib/economy.js'
 import { requireUser } from '../middleware/auth.js'
 
 const r = Router()
@@ -20,12 +21,18 @@ r.get('/me/state', (req, res) => {
 // the ones in EMPTY in app/src/progress.jsx. The JSON copy is the real one;
 // these columns are only a summary.
 r.put('/me/state', (req, res) => {
-  const s = req.body?.state
-  if (!s || typeof s !== 'object' || Array.isArray(s)) return res.status(400).json({ error: 'validation' })
-  const raw = Array.isArray(s.completed) ? s.completed : []
+  const sent = req.body?.state
+  if (!sent || typeof sent !== 'object' || Array.isArray(sent)) return res.status(400).json({ error: 'validation' })
+  const raw = Array.isArray(sent.completed) ? sent.completed : []
   const keys = raw.filter((k) => typeof k === 'string' && k.length < 100).slice(0, 5000)
+  let corrected = false
+  let s = sent
   const version = transaction(() => {
-    const prev = db.prepare('SELECT version FROM learn_progress WHERE user_id = ?').get(req.user.id)
+    const prev = db.prepare('SELECT version, data FROM learn_progress WHERE user_id = ?').get(req.user.id)
+    // Gems and shop items are checked against the last save (lib/economy.js).
+    const checked = checkEconomy(req.user.id, prev ? JSON.parse(prev.data) : null, sent)
+    s = checked.state
+    corrected = checked.corrected
     const next = (prev?.version ?? 0) + 1
     db.prepare(
       `INSERT INTO learn_progress (user_id, xp, gems, streak, best_streak, last_active_day, data, version, updated_at)
@@ -46,9 +53,17 @@ r.put('/me/state', (req, res) => {
     )
     const insert = db.prepare('INSERT OR IGNORE INTO completed_steps (user_id, step_key) VALUES (?, ?)')
     for (const key of keys) insert.run(req.user.id, key)
+    // The checked shop items and look also go to the Byte tables.
+    const unlock = db.prepare('INSERT OR IGNORE INTO byte_unlocks (user_id, item_id, kind) VALUES (?, ?, ?)')
+    for (const id of s.owned) unlock.run(req.user.id, id, kindOf(id))
+    db.prepare(
+      `INSERT INTO byte_profile (user_id, color, accessory, updated_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT(user_id) DO UPDATE SET color = excluded.color, accessory = excluded.accessory, updated_at = excluded.updated_at`,
+    ).run(req.user.id, s.equipped.color, s.equipped.accessory, Date.now())
     return next
   })
-  res.json({ version })
+  // When something had to be corrected, the website gets the right values back.
+  res.json(corrected ? { version, corrected: { gems: s.gems, owned: s.owned, equipped: s.equipped } } : { version })
 })
 
 function readByte(userId) {
@@ -62,13 +77,11 @@ function readByte(userId) {
 
 r.get('/byte', (req, res) => res.json(readByte(req.user.id)))
 
-// Saves what Byte wears. Only names on the fixed list are accepted, and Byte
-// can only wear things that are owned.
+// Saves what Byte wears. Only items the account owns (bought in a checked
+// progress save) can be worn; buying itself goes through PUT /me/state.
 r.put('/byte', (req, res) => {
-  const { equipped, owned } = req.body ?? {}
-  const have = new Set((Array.isArray(owned) ? owned : []).filter((id) => typeof id === 'string' && kindOf(id)))
-  have.add('teal')
-  have.add('none')
+  const { equipped } = req.body ?? {}
+  const have = new Set(readByte(req.user.id).owned)
   const valid =
     equipped &&
     kindOf(equipped.color) === 'color' &&
@@ -76,14 +89,10 @@ r.put('/byte', (req, res) => {
     have.has(equipped.color) &&
     have.has(equipped.accessory)
   if (!valid) return res.status(400).json({ error: 'validation' })
-  transaction(() => {
-    db.prepare(
-      `INSERT INTO byte_profile (user_id, color, accessory, updated_at) VALUES (?, ?, ?, ?)
-       ON CONFLICT(user_id) DO UPDATE SET color = excluded.color, accessory = excluded.accessory, updated_at = excluded.updated_at`,
-    ).run(req.user.id, equipped.color, equipped.accessory, Date.now())
-    const insert = db.prepare('INSERT OR IGNORE INTO byte_unlocks (user_id, item_id, kind) VALUES (?, ?, ?)')
-    for (const id of have) insert.run(req.user.id, id, kindOf(id))
-  })
+  db.prepare(
+    `INSERT INTO byte_profile (user_id, color, accessory, updated_at) VALUES (?, ?, ?, ?)
+     ON CONFLICT(user_id) DO UPDATE SET color = excluded.color, accessory = excluded.accessory, updated_at = excluded.updated_at`,
+  ).run(req.user.id, equipped.color, equipped.accessory, Date.now())
   res.json(readByte(req.user.id))
 })
 

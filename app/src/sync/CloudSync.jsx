@@ -7,6 +7,8 @@
 //    1.5 seconds later (several quick changes become one upload), and also
 //    when the tab is hidden or closed.
 // 3. A new Byte colour or accessory is sent almost at once.
+// The server checks gems and shop items in every save and may send back
+// corrected values (it does not trust a browser that edited its gems).
 // Nothing is ever sent before step 1 worked, so an empty browser can't
 // overwrite a full account. If the server can't be reached, the app keeps
 // working with the copy in this browser.
@@ -44,8 +46,11 @@ export function CloudSyncProvider({ children }) {
   async function pushState(closing = false) {
     const raw = localStorage.getItem(KEY)
     if (!raw || raw === lastSent.current) return
-    await api('/me/state', { method: 'PUT', body: { state: JSON.parse(raw) }, keepalive: closing && raw.length < KEEPALIVE_LIMIT })
+    const answer = await api('/me/state', { method: 'PUT', body: { state: JSON.parse(raw) }, keepalive: closing && raw.length < KEEPALIVE_LIMIT })
     lastSent.current = raw
+    // The server checks gems and shop items (server/src/lib/economy.js). If it
+    // had to correct them, this browser takes the corrected values.
+    if (answer?.corrected) latest.current.update(answer.corrected)
   }
 
   // 1. Download once per login.
@@ -64,7 +69,7 @@ export function CloudSyncProvider({ children }) {
           byteSent.current = byteSig(byte.equipped.color, byte.equipped.accessory, [...new Set([...(state.owned ?? []), ...byte.owned])].join(','))
         } else {
           await pushState()
-          await api('/byte', { method: 'PUT', body: { equipped: p.equipped, owned: p.owned } })
+          await api('/byte', { method: 'PUT', body: { equipped: p.equipped } })
             .then(() => {
               byteSent.current = byteSig(p.equipped.color, p.equipped.accessory, p.owned.join(','))
             })
@@ -123,7 +128,10 @@ export function CloudSyncProvider({ children }) {
     const sig = byteSig(color, accessory, owned)
     if (sig === byteSent.current) return
     const id = setTimeout(() => {
-      api('/byte', { method: 'PUT', body: { equipped: { color, accessory }, owned: owned.split(',') } })
+      // Progress first: a newly bought item is only "owned" on the server after the save that paid for it.
+      clearTimeout(timer.current)
+      pushState()
+        .then(() => api('/byte', { method: 'PUT', body: { equipped: latest.current.equipped } }))
         .then(() => {
           byteSent.current = sig
         })

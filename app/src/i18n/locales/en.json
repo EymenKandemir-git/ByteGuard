@@ -33,7 +33,10 @@
     "language": "Language",
     "switchToDark": "Switch to dark theme",
     "switchToLight": "Switch to light theme",
-    "install": "Install app"
+    "install": "Install app",
+    "section": "Section:",
+    "hideMenu": "Hide menu",
+    "showMenu": "Show menu"
   },
   "stats": {
     "streak": "Day streak",
@@ -53,7 +56,9 @@
     "leagueSoon": "Weekly leagues are coming soon. Earn XP now to get a head start!",
     "you": "You",
     "tipTitle": "Byte says",
-    "tip": "Read a web address from right to left to find who really owns it."
+    "tip": "Read a web address from right to left to find who really owns it.",
+    "label": "Your progress",
+    "statsTitle": "Stats and rank"
   },
   "quests": {
     "earnXp": "Earn {n} XP today",
@@ -1721,6 +1726,14 @@
         "needLines": "Add lines and mark the bad ones.",
         "badType": "Unknown question type."
       }
+    },
+    "notAdminTitle": "Admins only",
+    "notAdminText": "Your account cannot change the site settings. Ask the person who runs the ByteGuard server to make you an admin.",
+    "save": {
+      "saving": "Saving…",
+      "saved": "Saved for everyone",
+      "error": "Could not reach the server. The change is kept in this browser only.",
+      "notAdmin": "Not saved: this account is not an admin."
     }
   },
   "streakRisk": {
@@ -2132,17 +2145,53 @@
         "short": "Use at least 10 characters.",
         "long": "Use at most 128 characters.",
         "containsEmail": "Don’t put your e-mail name in your password.",
-        "required": "Enter your password."
+        "required": "Enter your password.",
+        "same": "Choose a password different from the current one.",
+        "wrong": "This password is wrong."
       },
       "invalid": "Wrong e-mail or password.",
       "network": "Can’t reach the ByteGuard server. Is it running?",
       "rateLimited": "Too many tries. Wait 15 minutes and try again.",
-      "server": "Something went wrong on the server. Try again."
+      "server": "Something went wrong on the server. Try again.",
+      "recovery": {
+        "invalid": "A recovery code has 16 letters and numbers."
+      },
+      "invalidRecovery": "The e-mail or the recovery code is wrong."
     },
     "account": "Account",
     "logout": "Log out",
     "loggedInAs": "{name} · {email}",
     "accountText": "Your progress and your Byte are saved to this account.",
-    "offlineText": "The server can’t be reached right now: changes are kept in this browser for now."
+    "offlineText": "The server can’t be reached right now: changes are kept in this browser for now.",
+    "forgotTitle": "Reset your password",
+    "forgotIntro": "Enter your e-mail, the recovery code you saved when you made your account, and a new password.",
+    "forgotCta": "Reset password",
+    "forgotLink": "Forgot password?",
+    "backToLogin": "Back to log in",
+    "recoveryCode": "Recovery code",
+    "newPassword": "New password",
+    "currentPassword": "Current password",
+    "changePassword": "Change password",
+    "savePassword": "Save new password",
+    "passwordChanged": "Password changed. Other devices were logged out.",
+    "otherDevices": "Your other devices will be logged out.",
+    "cancel": "Cancel",
+    "adminBadge": "ADMIN",
+    "recovery": {
+      "title": "Save your recovery code",
+      "text": "If you forget your password, this code is the only way back into your account. Write it down or download it, and keep it somewhere safe. It is shown only now.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "download": "Download as a file",
+      "confirm": "I have saved my recovery code somewhere safe.",
+      "continue": "Continue",
+      "fileTitle": "recovery code",
+      "fileHelp": "Use this code on the “Forgot password?” page to choose a new password. Each code works once; you then get a new one.",
+      "missing": "This account has no recovery code yet. Make one, or a forgotten password cannot be reset.",
+      "create": "Create a recovery code",
+      "renew": "Make a new recovery code",
+      "renewText": "Your old code stops working. Enter your password to continue.",
+      "make": "Make code"
+    }
   }
 }

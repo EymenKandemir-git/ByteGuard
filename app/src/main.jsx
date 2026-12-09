@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { AuthProvider } from './auth/AuthProvider.jsx'
+import { PendingRecoveryCode } from './auth/RecoveryCode.jsx'
 import ByteIconSync from './byte/ByteIconSync.jsx'
 import { CloudSyncProvider } from './sync/CloudSync.jsx'
 import { I18nProvider } from './i18n/I18nProvider.jsx'
@@ -27,6 +28,7 @@ createRoot(document.getElementById('root')).render(
               <App />
             </CloudSyncProvider>
             <ByteIconSync />
+            <PendingRecoveryCode />
           </ProgressProvider>
         </AuthProvider>
       </SettingsProvider>

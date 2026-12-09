@@ -3,6 +3,7 @@ import { Part, usePartOn } from '../admin/Part.jsx'
 import { Check, Gem, Shield, Snowflake, Wrench } from 'lucide-react'
 import { useState } from 'react'
 import Mascot, { MASCOT_COLORS } from '../components/Mascot.jsx'
+import { ACCESSORY_ITEMS, COLOR_ITEMS } from '../shared/economy.js'
 import { Card, PageHeader, primaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { MAX_FREEZES, MAX_SHIELDS, PRICES, canRepairStreak, useProgress } from '../progress.jsx'
@@ -10,20 +11,9 @@ import { useSettings } from '../settings.jsx'
 import { play } from '../sound.js'
 
 // Outfits for Byte. "teal" and "none" are free and owned from the start.
-const COLORS = [
-  { id: 'teal', price: 0 },
-  { id: 'violet', price: 40 },
-  { id: 'amber', price: 40 },
-  { id: 'rose', price: 40 },
-  { id: 'sky', price: 40 },
-]
-const ACCESSORIES = [
-  { id: 'none', price: 0 },
-  { id: 'glasses', price: 30 },
-  { id: 'cap', price: 60 },
-  { id: 'headphones', price: 80 },
-  { id: 'crown', price: 150 },
-]
+// Prices live in shared/economy.js (the server checks purchases with them).
+const COLORS = COLOR_ITEMS
+const ACCESSORIES = ACCESSORY_ITEMS
 
 function OutfitTile({ kind, item, progress, onBuy }) {
   const { t } = useI18n()
@@ -33,14 +23,14 @@ function OutfitTile({ kind, item, progress, onBuy }) {
 
   return (
     <li
-      className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-3 text-center ${
-        wearing ? 'border-brand bg-brand/10' : 'border-slate-200 dark:border-slate-700'
+      className={`flex flex-col items-center gap-2 rounded-2xl border-[1.5px] p-3 text-center ${
+        wearing ? 'border-brand bg-brand/10' : 'border-line'
       }`}
     >
       <Mascot className="h-14 w-14" {...preview} />
       <span className="text-sm font-bold">{t(`shop.outfits.${item.id}`)}</span>
       {wearing ? (
-        <span className="flex items-center gap-1 text-xs font-bold text-brand-dark dark:text-brand">
+        <span className="flex items-center gap-1 text-xs font-bold text-brand-ink">
           <Check className="h-3.5 w-3.5" aria-hidden="true" /> {t('shop.wearing')}
         </span>
       ) : owned ? (
@@ -114,13 +104,13 @@ export default function ShopPage() {
 
       <Card className="flex items-center justify-between p-5">
         <span className="font-bold">{t('shop.balance')}</span>
-        <span className="flex items-center gap-2 font-display text-2xl font-black text-sky-700 dark:text-sky-400">
+        <span className="flex items-center gap-2 font-display text-2xl font-extrabold text-sky-700 dark:text-sky-400">
           <Gem className="h-6 w-6" aria-hidden="true" /> {formatNumber(progress.gems)}
         </span>
       </Card>
 
       {message && (
-        <p className="animate-pop rounded-xl bg-brand/15 px-4 py-2 text-sm font-bold text-brand-dark dark:text-brand" role="status">
+        <p className="animate-pop rounded-xl bg-brand/15 px-4 py-2 text-sm font-bold text-brand-ink" role="status">
           {message}
         </p>
       )}
@@ -131,9 +121,9 @@ export default function ShopPage() {
             <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone}`}>
               <Icon className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="mt-3 font-display text-lg font-black">{t(`shop.${id}.title`)}</h2>
-            <p className="mt-1 flex-1 text-sm text-slate-600 dark:text-slate-400">{text}</p>
-            <p className="mt-2 text-xs font-bold uppercase tracking-wider text-slate-500">{status}</p>
+            <h2 className="mt-3 font-display text-lg font-extrabold">{t(`shop.${id}.title`)}</h2>
+            <p className="mt-1 flex-1 text-sm text-muted">{text}</p>
+            <p className="mt-2 text-xs font-bold text-slate-500">{status}</p>
             <button
               type="button"
               className={`${primaryButton} mt-4`}
@@ -153,30 +143,30 @@ export default function ShopPage() {
       <Part id="shop.wardrobe">
       <Card className="p-5">
         <div className="flex items-center gap-4">
-          <Mascot className="h-20 w-20 animate-float" mood="cheer" />
+          <Mascot className="h-20 w-20" mood="cheer" />
           <div>
-            <h2 className="font-display text-lg font-black">{t('shop.wardrobe')}</h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">{t('shop.wardrobeText')}</p>
+            <h2 className="font-display text-lg font-extrabold">{t('shop.wardrobe')}</h2>
+            <p className="text-sm text-muted">{t('shop.wardrobeText')}</p>
           </div>
         </div>
-        <h3 className="mt-5 text-sm font-bold uppercase tracking-wider text-slate-500">{t('shop.colors')}</h3>
+        <h3 className="mt-5 text-sm font-bold text-slate-500">{t('shop.colors')}</h3>
         <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
           {COLORS.filter((item) => MASCOT_COLORS[item.id]).map((item) => (
             <OutfitTile key={item.id} kind="color" item={item} progress={progress} onBuy={buyOutfit} />
           ))}
         </ul>
-        <h3 className="mt-5 text-sm font-bold uppercase tracking-wider text-slate-500">{t('shop.accessories')}</h3>
+        <h3 className="mt-5 text-sm font-bold text-slate-500">{t('shop.accessories')}</h3>
         <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
           {ACCESSORIES.map((item) => (
             <OutfitTile key={item.id} kind="accessory" item={item} progress={progress} onBuy={buyOutfit} />
           ))}
         </ul>
         {/* The tab icon changes at once; an installed app's icon is refreshed by the device itself */}
-        <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{t('shop.iconNote')}</p>
+        <p className="mt-4 text-xs text-muted">{t('shop.iconNote')}</p>
       </Card>
       </Part>
 
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t('shop.earnTip')}</p>
+      <p className="text-sm text-muted">{t('shop.earnTip')}</p>
     </div>
   )
 }

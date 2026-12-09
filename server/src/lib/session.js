@@ -33,7 +33,7 @@ export const destroySession = (token) => db.prepare('DELETE FROM sessions WHERE 
 export function findSession(token) {
   const row = db
     .prepare(
-      `SELECT s.id AS sid, s.expires_at AS exp, u.id, u.email, u.display_name AS displayName
+      `SELECT s.id AS sid, s.expires_at AS exp, u.id, u.email, u.display_name AS displayName, u.role, u.recovery_hash IS NOT NULL AS hasRecovery
        FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?`,
     )
     .get(fingerprint(token))
@@ -48,8 +48,15 @@ export function findSession(token) {
     db.prepare('UPDATE sessions SET expires_at = ? WHERE id = ?').run(Date.now() + days * DAY, row.sid)
     renewed = true
   }
-  return { user: { id: row.id, email: row.email, displayName: row.displayName }, renewed }
+  return { user: { id: row.id, email: row.email, displayName: row.displayName, role: row.role, hasRecovery: Boolean(row.hasRecovery) }, renewed }
 }
 
 // Old sessions are removed now and then, so the table does not grow forever.
 export const pruneSessions = () => db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(Date.now())
+
+// Logs the user out everywhere (after a password change or reset), except the
+// session given in keepToken.
+export function destroyUserSessions(userId, keepToken = null) {
+  if (keepToken) db.prepare('DELETE FROM sessions WHERE user_id = ? AND id != ?').run(userId, fingerprint(keepToken))
+  else db.prepare('DELETE FROM sessions WHERE user_id = ?').run(userId)
+}

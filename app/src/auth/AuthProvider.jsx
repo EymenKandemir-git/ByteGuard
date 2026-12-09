@@ -14,6 +14,9 @@ const PROGRESS_KEY = 'progress-v1'
 // Which account the progress saved in this browser belongs to (none = made
 // before logging in, which the first account to log in adopts).
 const OWNER_KEY = 'progress-owner'
+// A new recovery code waits here until the learner confirms they saved it
+// (it survives the page restarting, which can happen right after logging in).
+export const PENDING_RECOVERY_KEY = 'bg-recovery-pending'
 const AuthContext = createContext(null)
 
 // Remembers the logged-in user. Returns false when this browser still holds
@@ -67,14 +70,35 @@ export function AuthProvider({ children }) {
   }, [])
 
   const value = useMemo(() => {
-    const finish = ({ user }) => {
+    const finish = ({ user, recoveryCode }) => {
+      if (recoveryCode) {
+        sessionStorage.setItem(PENDING_RECOVERY_KEY, recoveryCode)
+        window.dispatchEvent(new Event('bg-recovery'))
+      }
       if (claimProgress(user)) setState({ status: 'authenticated', user, offline: false })
       return user
     }
+    // Reads the account again (for example after making a recovery code).
+    const refresh = () =>
+      api('/auth/me').then(({ user }) => {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(user))
+        setState((current) => ({ ...current, user }))
+        return user
+      })
     return {
       ...state,
       signup: (body) => api('/auth/signup', { method: 'POST', body }).then(finish),
       login: (body) => api('/auth/login', { method: 'POST', body }).then(finish),
+      // Forgot password: e-mail + recovery code + new password. Logs in.
+      recover: (body) => api('/auth/recover', { method: 'POST', body }).then(finish),
+      changePassword: (body) => api('/auth/password', { method: 'POST', body }),
+      // A new recovery code (needs the password); the caller shows it.
+      newRecoveryCode: (password) =>
+        api('/auth/recovery-code', { method: 'POST', body: { password } }).then(async ({ recoveryCode }) => {
+          await refresh().catch(() => {})
+          return recoveryCode
+        }),
+      isAdmin: state.user?.role === 'admin',
       async logout() {
         await flush().catch(() => {}) // send unsaved progress first
         await api('/auth/logout', { method: 'POST' }).catch(() => {})

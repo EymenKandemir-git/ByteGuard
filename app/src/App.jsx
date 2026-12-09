@@ -50,6 +50,7 @@ export default function App() {
         {/* Log in and sign up (only used when the ByteGuard server runs) */}
         <Route path="/login" element={<AuthPage mode="login" />} />
         <Route path="/signup" element={<AuthPage mode="signup" />} />
+        <Route path="/forgot" element={<AuthPage mode="forgot" />} />
 
         {/* Every page below needs a log-in (when the server runs) */}
         <Route element={<RequireAuth />}>

@@ -37,6 +37,7 @@ const cookieOf = (res) => res.headers.get('set-cookie')?.split(';')[0]
 
 const ADA = { email: 'ada@example.com', password: 'correct horse 99', displayName: 'Ada' }
 let adaCookie
+let adaRecovery
 
 test('sign-up rejects bad input with field codes', async () => {
   const { status, data } = await call('/auth/signup', { method: 'POST', body: { email: 'nope', password: 'short', displayName: 'A' } })
@@ -53,6 +54,7 @@ test('sign-up works and sets an HttpOnly cookie', async () => {
   assert.match(header, /HttpOnly/i)
   assert.match(header, /SameSite=Lax/i)
   adaCookie = cookieOf(res)
+  adaRecovery = data.recoveryCode
 })
 
 test('the same e-mail cannot sign up twice (any capitals)', async () => {
@@ -70,6 +72,13 @@ test('log-in: wrong password and unknown e-mail give the same answer', async () 
   assert.equal(ok.status, 200)
 })
 
+test('the first account is the admin; sign-up returns a recovery code', async () => {
+  const me = await call('/auth/me', { cookie: adaCookie })
+  assert.equal(me.data.user.role, 'admin')
+  assert.equal(me.data.user.hasRecovery, true)
+  assert.match(adaRecovery, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/)
+})
+
 test('/auth/me needs a session', async () => {
   assert.equal((await call('/auth/me')).status, 401)
   const { status, data } = await call('/auth/me', { cookie: adaCookie })
@@ -84,20 +93,40 @@ test('progress is saved and read back', async () => {
   const put = await call('/me/state', { method: 'PUT', body: { state }, cookie: adaCookie })
   assert.equal(put.data.version, 1)
   const got = await call('/me/state', { cookie: adaCookie })
-  assert.deepEqual(got.data.state, state)
+  assert.deepEqual(got.data.state, { ...state, owned: ['teal', 'none'], equipped: { color: 'teal', accessory: 'none' } }) // the server adds the checked shop items
   assert.equal(got.data.version, 1)
 })
 
 test('Byte: only owned, known items can be worn', async () => {
   const start = await call('/byte', { cookie: adaCookie })
   assert.deepEqual(start.data, { equipped: { color: 'teal', accessory: 'none' }, owned: ['teal', 'none'] })
-  const notOwned = await call('/byte', { method: 'PUT', body: { equipped: { color: 'violet', accessory: 'none' }, owned: [] }, cookie: adaCookie })
+  const notOwned = await call('/byte', { method: 'PUT', body: { equipped: { color: 'violet', accessory: 'none' } }, cookie: adaCookie })
   assert.equal(notOwned.status, 400)
-  const fake = await call('/byte', { method: 'PUT', body: { equipped: { color: '<script>', accessory: 'none' }, owned: ['<script>'] }, cookie: adaCookie })
+  const fake = await call('/byte', { method: 'PUT', body: { equipped: { color: '<script>', accessory: 'none' } }, cookie: adaCookie })
   assert.equal(fake.status, 400)
-  const ok = await call('/byte', { method: 'PUT', body: { equipped: { color: 'violet', accessory: 'crown' }, owned: ['teal', 'none', 'violet', 'crown'] }, cookie: adaCookie })
-  assert.equal(ok.status, 200)
-  assert.deepEqual(ok.data.equipped, { color: 'violet', accessory: 'crown' })
+})
+
+test('gems: edited gems are corrected, shop items must be paid', async () => {
+  const base = (await call('/me/state', { cookie: adaCookie })).data.state
+  // Claim 99,999 gems out of nowhere: only what quests can pay today is kept.
+  const cheat = await call('/me/state', { method: 'PUT', body: { state: { ...base, gems: 99999 } }, cookie: adaCookie })
+  assert.ok(cheat.data.corrected, 'the save should be corrected')
+  assert.ok(cheat.data.corrected.gems <= base.gems + 220, `got ${cheat.data.corrected.gems}`)
+  const rich = cheat.data.corrected.gems
+  // Buy violet (40) and crown (150) honestly: allowed, price taken off.
+  const honest = { ...base, gems: rich - 190, owned: ['teal', 'none', 'violet', 'crown'], equipped: { color: 'violet', accessory: 'crown' } }
+  const buy = await call('/me/state', { method: 'PUT', body: { state: honest }, cookie: adaCookie })
+  assert.equal(buy.data.corrected, undefined)
+  // Take headphones (80) without paying, after today's quest gems are used up: refused.
+  const free = { ...honest, owned: [...honest.owned, 'headphones'], equipped: { color: 'violet', accessory: 'headphones' } }
+  const sneaky = await call('/me/state', { method: 'PUT', body: { state: free }, cookie: adaCookie })
+  assert.ok(sneaky.data.corrected)
+  assert.ok(sneaky.data.corrected.gems >= 0)
+  const after = await call('/byte', { cookie: adaCookie })
+  assert.equal(after.data.equipped.color, 'violet')
+  // Wearing an owned item through /byte works.
+  const wear = await call('/byte', { method: 'PUT', body: { equipped: { color: 'teal', accessory: 'crown' } }, cookie: adaCookie })
+  assert.equal(wear.status, 200)
 })
 
 test('changes from another website or without JSON are refused', async () => {
@@ -123,6 +152,50 @@ test('app icons are PNGs and the manifest uses absolute paths', async () => {
   assert.match(data.icons[0].src, /^\/api\/pwa\/icon\/192\.png\?c=violet&a=crown&v=/)
   const bad = await call('/pwa/manifest.webmanifest?c=%3Cscript%3E')
   assert.match(bad.data.icons[0].src, /c=teal&a=none/)
+})
+
+test('admin settings: everyone can read, only admins can change', async () => {
+  assert.deepEqual((await call('/admin/config')).data, { config: null, updatedAt: 0 })
+  const bob = await call('/auth/signup', { method: 'POST', body: { email: 'bob@example.com', password: 'battery staple 42', displayName: 'Bob' } })
+  assert.equal(bob.data.user.role, 'learner')
+  const bobCookie = cookieOf(bob.res)
+  const denied = await call('/admin/config', { method: 'PUT', body: { config: { rules: { unitChestGems: 999 } } }, cookie: bobCookie })
+  assert.equal(denied.status, 403)
+  const ok = await call('/admin/config', { method: 'PUT', body: { config: { rules: { maxShields: 3 }, pinHash: 'x' } }, cookie: adaCookie })
+  assert.equal(ok.status, 200)
+  const read = await call('/admin/config')
+  assert.deepEqual(read.data.config, { rules: { maxShields: 3 } }) // the PIN is dropped
+})
+
+test('change password: needs the old one, logs out other devices', async () => {
+  const second = await call('/auth/login', { method: 'POST', body: { email: ADA.email, password: ADA.password } })
+  const otherDevice = cookieOf(second.res)
+  const wrong = await call('/auth/password', { method: 'POST', body: { currentPassword: 'nope nope nope', newPassword: 'a brand new pass 7' }, cookie: adaCookie })
+  assert.equal(wrong.data.fields.currentPassword, 'password.wrong')
+  const ok = await call('/auth/password', { method: 'POST', body: { currentPassword: ADA.password, newPassword: 'a brand new pass 7' }, cookie: adaCookie })
+  assert.equal(ok.status, 200)
+  assert.equal((await call('/auth/me', { cookie: otherDevice })).status, 401)
+  assert.equal((await call('/auth/me', { cookie: adaCookie })).status, 200)
+  ADA.password = 'a brand new pass 7'
+})
+
+test('forgot password: the recovery code resets it once', async () => {
+  const bad = await call('/auth/recover', { method: 'POST', body: { email: ADA.email, recoveryCode: 'AAAA-BBBB-CCCC-DDDD', newPassword: 'reset pass number 1' } })
+  assert.equal(bad.status, 401)
+  const good = await call('/auth/recover', {
+    method: 'POST',
+    body: { email: ADA.email, recoveryCode: adaRecovery.toLowerCase().replaceAll('-', ' '), newPassword: 'reset pass number 1' },
+  })
+  assert.equal(good.status, 200)
+  assert.notEqual(good.data.recoveryCode, adaRecovery)
+  assert.equal((await call('/auth/me', { cookie: adaCookie })).status, 401) // old sessions ended
+  const again = await call('/auth/recover', { method: 'POST', body: { email: ADA.email, recoveryCode: adaRecovery, newPassword: 'reset pass number 2' } })
+  assert.equal(again.status, 401) // a used code no longer works
+  const login = await call('/auth/login', { method: 'POST', body: { email: ADA.email, password: 'reset pass number 1' } })
+  assert.equal(login.status, 200)
+  adaCookie = cookieOf(login.res)
+  const code = await call('/auth/recovery-code', { method: 'POST', body: { password: 'reset pass number 1' }, cookie: adaCookie })
+  assert.match(code.data.recoveryCode, /^[A-Z2-9-]{19}$/)
 })
 
 test('log-out ends the session', async () => {
