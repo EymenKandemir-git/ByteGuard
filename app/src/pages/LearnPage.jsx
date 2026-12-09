@@ -1,5 +1,6 @@
-// The home page: a track picker, then for each unit a banner and the winding
-// path of lesson "nodes". Tapping a node opens a small card with a Start button.
+// The home page: a track picker, then each unit as a circuit board of lesson
+// "chips" (learn/CircuitUnit.jsx). The older winding path of round nodes is
+// still here: the "Path" button switches to it (the choice is remembered).
 import { AnnouncementBanner, Part } from '../admin/Part.jsx'
 import { BookOpen, CalendarCheck, Check, FastForward, FlaskConical, Lock, ShieldCheck, Sparkles, Star, TrendingDown, Trophy, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -10,9 +11,12 @@ import { useI18n } from '../i18n/I18nProvider.jsx'
 import { EventCard, StreakRisk, WhatsNewDialog } from '../components/LearnExtras.jsx'
 import { themeOf } from '../data/unitThemes.js'
 import { nextStep, weakestUnit } from '../insights.js'
+import CircuitUnit from '../learn/CircuitUnit.jsx'
 import { REPLAY_XP, useProgress } from '../progress.jsx'
 
 const TRACK_STORAGE_KEY = 'track'
+const VIEW_STORAGE_KEY = 'learnView' // 'circuit' (default) or 'path'
+const VIEWS = ['circuit', 'path']
 
 // Sideways shift (in pixels) for each node, so the path snakes left and right.
 const OFFSETS = [0, -45, -70, -45, 0, 45, 70, 45]
@@ -326,14 +330,20 @@ export default function LearnPage() {
   })
   const track = TRACKS.find((item) => item.id === trackId)
   const { unlockAll } = useProgress()
+  const [view, setView] = useState(() => (localStorage.getItem(VIEW_STORAGE_KEY) === 'path' ? 'path' : 'circuit'))
 
   function selectTrack(id) {
     localStorage.setItem(TRACK_STORAGE_KEY, id)
     setTrackId(id)
   }
 
+  function pickView(next) {
+    localStorage.setItem(VIEW_STORAGE_KEY, next)
+    setView(next)
+  }
+
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className={`mx-auto space-y-6 ${view === 'circuit' ? 'max-w-4xl' : 'max-w-2xl'}`}>
       {/* Reminder so demo mode is never left on by accident */}
       {unlockAll && (
         <p className="rounded-xl bg-xp/15 px-4 py-2 text-sm font-semibold text-xp-dark dark:text-xp">
@@ -359,9 +369,25 @@ export default function LearnPage() {
       <Part id="learn.trackCard">
       <TrackCard track={track} selectedId={trackId} onSelect={selectTrack} />
       </Part>
-      {visibleUnits(track).map((unit) => (
-        <UnitSection key={unit.id} unit={unit} />
-      ))}
+      {/* Circuit board or the classic path */}
+      <div className="flex justify-end">
+        <div role="group" aria-label={t('learn.circuit.viewLabel')} className="flex gap-1 rounded-full bg-slate-100 p-1 text-xs font-bold dark:bg-card-dark">
+          {VIEWS.map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              onClick={() => pickView(v)}
+              className={`rounded-full px-3 py-1.5 transition ${view === v ? 'bg-brand text-white shadow' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'}`}
+            >
+              {t(v === 'circuit' ? 'learn.circuit.viewCircuit' : 'learn.circuit.viewPath')}
+            </button>
+          ))}
+        </div>
+      </div>
+      {visibleUnits(track).map((unit) =>
+        view === 'circuit' ? <CircuitUnit key={unit.id} unit={unit} /> : <UnitSection key={unit.id} unit={unit} />,
+      )}
     </div>
   )
 }
