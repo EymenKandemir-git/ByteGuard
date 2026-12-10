@@ -18,7 +18,9 @@
     "careers": "Career Roadmaps",
     "cheatsheets": "Cheat Sheets",
     "puzzles": "Puzzles",
-    "portfolio": "Portfolio"
+    "portfolio": "Portfolio",
+    "duels": "Ghost Duels",
+    "crisis": "Daily Crisis"
   },
   "navShort": {
     "learn": "Learn",
@@ -1470,7 +1472,9 @@
         "settings": "Settings",
         "layout": "Menus and side panels (every page)",
         "lesson": "Lesson screen",
-        "portfolio": "Portfolio"
+        "portfolio": "Portfolio",
+        "duels": "Ghost Duels",
+        "crisis": "Daily Crisis"
       }
     },
     "parts": {
@@ -1492,7 +1496,8 @@
         "exam": "Practice exam",
         "phishGame": "Phish or Legit game",
         "shieldTip": "Shield tip",
-        "generated": "Fresh drills"
+        "generated": "Fresh drills",
+        "arena": "Ghost duel and daily crisis cards"
       },
       "puzzles": {
         "rated": "Rated puzzles",
@@ -1534,7 +1539,8 @@
       "leagues": {
         "league": "This week's league",
         "quests": "Daily quests",
-        "weekly": "Weekly quests"
+        "weekly": "Weekly quests",
+        "teams": "Red Team vs Blue Team"
       },
       "shop": {
         "refill": "Shield refill",
@@ -2205,5 +2211,100 @@
     "resetTitle": "Choose a new password",
     "resetIntro": "Your other devices will be logged out. Your recovery code keeps working.",
     "resetCta": "Save and log in"
+  },
+  "duels": {
+    "title": "Ghost Duel",
+    "short": "Race the recorded run of another player through 8 messages.",
+    "play": "Start a duel",
+    "loading": "Looking for an opponent…",
+    "missing": "This duel link does not work any more (old runs are deleted). Try a new duel instead.",
+    "findGhost": "Find an opponent",
+    "intro": "Phish or Legit, against the clock: {n} messages. You race the \"ghost\" of another player, who answered the very same messages.",
+    "kind": {
+      "bot": "Byte's ghost",
+      "ghost": "Random ghost",
+      "friend": "Challenge",
+      "mine": "Your own run"
+    },
+    "byte": "Byte",
+    "ghost": "a ghost player",
+    "versus": "You vs {name}",
+    "toBeat": "Score to beat: {score}/{total} in {s} s",
+    "ownRun": "This is your own run. Send the link to a friend so they can try to beat it!",
+    "noGhosts": "Nobody else has recorded a run yet, so Byte plays against you.",
+    "offline": "Without the server, you play against Byte.",
+    "rule1": "More right answers wins.",
+    "rule2": "With the same number right, the faster player wins.",
+    "rule3": "Every duel gives you {xp} XP, win or lose.",
+    "start": "Start the duel",
+    "you": "You",
+    "win": "You won the duel!",
+    "lose": "The ghost won this time",
+    "draw": "It's a draw!",
+    "challengeTitle": "Challenge a friend",
+    "challengeText": "Send this link: your friend plays the same 8 messages against your run. Your display name is shown to them.",
+    "saving": "Saving your run…",
+    "share": "Share the link",
+    "copied": "Link copied",
+    "shareText": "I scored {score}/{total} in a ByteGuard Ghost Duel. Can you beat me?",
+    "review": "The messages",
+    "rematch": "Try again",
+    "next": "Next opponent"
+  },
+  "crisis": {
+    "title": "Daily Zero-Day Crisis",
+    "short": "A new incident every day: three decisions. How well can you contain it?",
+    "doneShort": "You handled today's crisis. A new one comes at midnight.",
+    "see": "See your result",
+    "intro": "A new incident story every day. Make three decisions; the better they are, the more of the damage you contain. Only your first try counts.",
+    "today": "Crisis of {date}",
+    "next": "Next crisis in {h} h {m} min",
+    "how": "{n} decisions, one try. Finishing gives you {xp} XP.",
+    "start": "Start the crisis",
+    "stage": "Decision {n} of {total}",
+    "finish": "See the result",
+    "points": {
+      "0": "That makes things worse.",
+      "1": "It helps a little, but there was a better move.",
+      "3": "Best move!"
+    },
+    "yourScore": "Containment score",
+    "verdict": {
+      "contained": "Contained! You stopped the incident quickly and kept the damage small.",
+      "partly": "Partly contained: some damage was done. Read the explanations and try again tomorrow.",
+      "spread": "The incident spread. Tomorrow is a new chance!"
+    },
+    "players": "players today",
+    "average": "average score",
+    "beat": "of players beaten",
+    "offline": "With the server, you would see how everyone else did today.",
+    "comeBack": "Come back tomorrow for a new crisis."
+  },
+  "teams": {
+    "title": "Red Team vs Blue Team",
+    "intro": "Every week you join a team. All the XP you earn this week pulls the rope. The team with the higher average XP per member wins.",
+    "loading": "Loading the teams…",
+    "offline": "The weekly team game needs the ByteGuard server.",
+    "endsOn": "ends {date}",
+    "yourTeam": {
+      "red": "You are on the Red Team (attackers)",
+      "blue": "You are on the Blue Team (defenders)"
+    },
+    "yourXp": "Your XP for the team this week: {xp}",
+    "red": "Red Team",
+    "blue": "Blue Team",
+    "ropeLabel": "Tug of war: Red Team average {red} XP, Blue Team average {blue} XP",
+    "average": "{xp} XP avg.",
+    "members": "{n} members · {xp} XP in total",
+    "leading": {
+      "red": "The Red Team is pulling ahead!",
+      "blue": "The Blue Team is pulling ahead!"
+    },
+    "tied": "The rope is in the middle: it is a tie for now.",
+    "lastWinner": {
+      "red": "Last week the Red Team won ({red} vs {blue} XP average).",
+      "blue": "Last week the Blue Team won ({blue} vs {red} XP average)."
+    },
+    "lastDraw": "Last week ended in a draw."
   }
 }

@@ -46,9 +46,10 @@ export default function PhishOrLegitPage() {
 
   function end(finalScore, answered) {
     const best = progress.bestPhish ?? 0
+    // finishStep first: it saves a whole new copy of the progress, so an update() made before it would be lost.
+    setSummary(progress.finishStep({ key: null, type: 'practice', practice: true, perfect: finalScore === answered }))
     if (finalScore > best) progress.update({ bestPhish: finalScore })
     setResult({ score: finalScore, answered, best: Math.max(best, finalScore), newBest: finalScore > best })
-    setSummary(progress.finishStep({ key: null, type: 'practice', practice: true, perfect: finalScore === answered }))
   }
 
   function answer(saysPhish) {

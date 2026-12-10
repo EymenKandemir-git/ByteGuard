@@ -85,3 +85,33 @@ CREATE TABLE IF NOT EXISTS password_resets (
   expires_at INTEGER NOT NULL,
   used_at    INTEGER
 );
+
+-- Ghost duels: each finished "Phish or Legit?" duel, so others can race it.
+-- id is a random text (used in "challenge a friend" links).
+CREATE TABLE IF NOT EXISTS duel_runs (
+  id         TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  seed       INTEGER NOT NULL,
+  choices    TEXT NOT NULL,                -- JSON [{ phish, ms }]
+  score      INTEGER NOT NULL,
+  total_ms   INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS duel_runs_recent ON duel_runs (created_at);
+
+-- The daily Zero-Day crisis: one result per learner per day.
+CREATE TABLE IF NOT EXISTS crisis_results (
+  user_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day       TEXT NOT NULL,
+  crisis_id TEXT NOT NULL,
+  score     INTEGER NOT NULL,
+  PRIMARY KEY (user_id, day)
+);
+
+-- Red Team vs Blue Team: which team each learner is on, per week (Monday's date).
+CREATE TABLE IF NOT EXISTS team_members (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  week    TEXT NOT NULL,
+  team    TEXT NOT NULL CHECK (team IN ('red', 'blue')),
+  PRIMARY KEY (user_id, week)
+);

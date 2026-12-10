@@ -1,12 +1,12 @@
 // /practice  the Practice Hub: redo wrong answers, or review finished lessons.
-import { BrainCircuit, ClipboardCheck, Dumbbell, Fish, Puzzle, RotateCcw, Shield, Shuffle, Target, TrendingDown } from 'lucide-react'
+import { BrainCircuit, ClipboardCheck, Dumbbell, Fish, Puzzle, RotateCcw, Shield, Shuffle, Siren, Swords, Target, TrendingDown } from 'lucide-react'
 import { Part } from '../admin/Part.jsx'
 import { rule } from '../admin/store.js'
 import { Link } from 'react-router'
 import { Card, PageHeader, primaryButton, secondaryButton } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { weakestUnit } from '../insights.js'
-import { PRACTICE_XP, useProgress } from '../progress.jsx'
+import { PRACTICE_XP, dayKey, useProgress } from '../progress.jsx'
 
 // A <Link> that looks disabled (and can't be clicked) when "enabled" is false.
 function ActionLink({ to, enabled, className, children }) {
@@ -26,7 +26,7 @@ function ActionLink({ to, enabled, className, children }) {
 
 export default function PracticePage() {
   const { t } = useI18n()
-  const { mistakes, completed, dueCards, bestPhish, bestExam, skills, puzzles } = useProgress()
+  const { mistakes, completed, dueCards, bestPhish, bestExam, skills, puzzles, crisisDay } = useProgress()
   const weak = weakestUnit(skills)
 
   return (
@@ -165,6 +165,32 @@ export default function PracticePage() {
           {t('phishGame.play')}
         </Link>
       </Card>
+      </Part>
+
+      {/* Challenges against other players: ghost duels and the daily crisis */}
+      <Part id="practice.arena">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Card className="flex flex-col gap-3 p-5">
+          <div className="flex items-center gap-3">
+            <Swords className="h-7 w-7 text-brand-ink" aria-hidden="true" />
+            <h2 className="font-display text-lg font-extrabold">{t('duels.title')}</h2>
+          </div>
+          <p className="flex-1 text-sm text-muted">{t('duels.short')}</p>
+          <Link to="/duels" className={primaryButton}>
+            {t('duels.play')}
+          </Link>
+        </Card>
+        <Card className="flex flex-col gap-3 p-5">
+          <div className="flex items-center gap-3">
+            <Siren className="h-7 w-7 text-alert" aria-hidden="true" />
+            <h2 className="font-display text-lg font-extrabold">{t('crisis.title')}</h2>
+          </div>
+          <p className="flex-1 text-sm text-muted">{t(crisisDay === dayKey() ? 'crisis.doneShort' : 'crisis.short')}</p>
+          <Link to="/crisis" className={crisisDay === dayKey() ? secondaryButton : primaryButton}>
+            {t(crisisDay === dayKey() ? 'crisis.see' : 'crisis.start')}
+          </Link>
+        </Card>
+      </div>
       </Part>
 
       <Part id="practice.shieldTip">

@@ -1,6 +1,7 @@
 // /leagues  this week's league (only the learner for now) and today's quests.
 import { Check, Gem, Trophy } from 'lucide-react'
 import { Part } from '../admin/Part.jsx'
+import TeamsCard from '../components/TeamsCard.jsx'
 import { Card, PageHeader, ProgressBar } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { getDailyQuests, getWeeklyQuests, useProgress } from '../progress.jsx'
@@ -29,6 +30,10 @@ export default function LeaguesPage() {
         </div>
         <p className="mt-3 text-sm text-muted">{t('leagues.serverNote')}</p>
       </Card>
+      </Part>
+
+      <Part id="leagues.teams">
+        <TeamsCard />
       </Part>
 
       <Part id="leagues.quests">

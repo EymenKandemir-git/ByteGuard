@@ -795,3 +795,45 @@ One entry per AI interaction. Each entry records:
   - **Browser, Entry 028 account checks:** 13 of 13 pass. **Entry 027 checklist:** 26 of 26 pass. 0 console errors.
   - **Not yet tested:** a real e-mail through Gmail. That needs the team's app password in `server/.env`.
 - **Tokens / Duration / Human review:** _fill in_ (send yourself a real reset e-mail once the app password is in place).
+
+## Entry 030 — Ghost Duels, the Daily Zero-Day Crisis and Red Team vs Blue Team
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt (summary):** the team sent eight ideas (in Turkish) to make the site more social. They asked the AI to sum them up, judge which ones really improve the site, and build those.
+- **Assessment of the eight ideas:**
+  - **Built:**
+    - #4 *Async "ghost" duels* together with #7 *Challenge-a-friend link*. One feature: a friend link is a ghost duel against one chosen run. It works with only a few learners, needs no one to be online at the same time, and reuses the Phish or Legit game.
+    - #6 *Daily Zero-Day crisis*. A strong reason to come back every day; story-based decisions teach incident response, which the lessons only touch on.
+    - #2 *Red Team vs Blue Team* on the Leagues page. The league table was still "just you"; a team tug-of-war gives every XP a shared purpose with no names on show.
+  - **Later:**
+    - #1 *Real-time 1v1*. Needs live connections (WebSockets) and enough players online at once; ghost duels give most of the fun now.
+    - #5 *SOC clans*. Needs groups, invitations, leaving and kicking, and moderation of clan names; better once there are many learners.
+  - **Not recommended:**
+    - #3 *Community scenario studio*. Learner-written content shown to children needs moderation, and wrong security advice would be published under our name.
+    - #8 *Bug bounty and live threat feed*. Depends on #3; a live public feed of learners' findings raises privacy problems for minors.
+- **Done:**
+  - **Shared files** (`app/src/shared/duel.js`, `crisis.js`), used by both the website and the server:
+    - the same "seed" number always gives the same 8 messages, so both players get the same duel;
+    - they score duels and crises;
+    - answers less than 0.3 s apart are refused as impossible.
+  - **Server** (`server/src/routes/arena.js`, three new tables):
+    - saves duel runs and gives a random nameless ghost, or the run behind a friend link (with the sharer's name);
+    - keeps only the first crisis try per day and gives today's numbers (players, average, % of players beaten);
+    - puts each learner in the smaller team every week and compares teams by average XP.
+    - The server re-scores everything itself, and none of this gives gems.
+  - **Website:**
+    - new pages *Ghost Duels* (`/duels`, `/duels/<link>`) and *Daily Crisis* (`/crisis`);
+    - a *Red Team vs Blue Team* card with a rope on *Leagues & Quests*;
+    - two cards in the Practice Hub, and admin switches for all of them;
+    - five crisis stories (ransomware, phishing wave, data leak, fake Wi-Fi, voice scam), each with 3 decisions, in English, Turkish and French;
+    - the other texts in English, Turkish and French; menu names in all six languages.
+    - Without the server, duels are against Byte and the crisis works alone.
+- **Bugs found by the tests and fixed:**
+  - Opening a duel link while a result was on screen kept the old result.
+  - The crisis forgot it had been played. Saving XP wrote a whole copy of the progress over the "played today" mark. The same mistake sometimes lost a new best score in *Phish or Legit?*; both are fixed.
+  - An old copy of the server kept running in the background and hid the new routes; it was stopped and the server restarted.
+- **Checks:**
+  - **Server:** 19 of 19 automatic tests pass (3 new: duels, crisis, teams).
+  - **Browser:** 16 of 16 new checks pass (duel, friend link, broken link, crisis once a day, teams, dark mode, no sideways scrolling at 360 px), with 0 console errors.
+  - Lint shows no errors, and the build works.
+- **Tokens / Duration / Human review:** _fill in_ (play a duel against a teammate with the friend link, and read the five crisis stories in Turkish).

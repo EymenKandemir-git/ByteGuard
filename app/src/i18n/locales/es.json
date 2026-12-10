@@ -11,7 +11,9 @@
     "threat": "Amenaza de la semana",
     "leagues": "Ligas y misiones",
     "shop": "Tienda de gemas",
-    "profile": "Perfil y certificados"
+    "profile": "Perfil y certificados",
+    "duels": "Duelos fantasma",
+    "crisis": "Crisis del día"
   },
   "navShort": {
     "learn": "Aprender",

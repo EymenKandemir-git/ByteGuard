@@ -18,7 +18,9 @@
     "careers": "Kariyer Yol Haritaları",
     "cheatsheets": "Kopya Kâğıtları",
     "puzzles": "Bulmacalar",
-    "portfolio": "Portfolyo"
+    "portfolio": "Portfolyo",
+    "duels": "Hayalet Düellolar",
+    "crisis": "Günün Krizi"
   },
   "navShort": {
     "learn": "Öğren",
@@ -1470,7 +1472,9 @@
         "settings": "Ayarlar",
         "layout": "Menüler ve yan paneller (her sayfa)",
         "lesson": "Ders ekranı",
-        "portfolio": "Portfolyo"
+        "portfolio": "Portfolyo",
+        "duels": "Hayalet Düellolar",
+        "crisis": "Günün Krizi"
       }
     },
     "parts": {
@@ -1492,7 +1496,8 @@
         "exam": "Deneme sınavı",
         "phishGame": "Oltalama mı, Gerçek mi oyunu",
         "shieldTip": "Kalkan ipucu",
-        "generated": "Taze alıştırmalar"
+        "generated": "Taze alıştırmalar",
+        "arena": "Hayalet düello ve günün krizi kartları"
       },
       "puzzles": {
         "rated": "Puanlı bulmacalar",
@@ -1534,7 +1539,8 @@
       "leagues": {
         "league": "Bu haftanın ligi",
         "quests": "Günlük görevler",
-        "weekly": "Haftalık görevler"
+        "weekly": "Haftalık görevler",
+        "teams": "Kırmızı Takım - Mavi Takım"
       },
       "shop": {
         "refill": "Kalkan yenileme",
@@ -2205,5 +2211,100 @@
     "resetTitle": "Yeni bir şifre seç",
     "resetIntro": "Diğer cihazlarındaki oturum kapanacak. Kurtarma kodun çalışmaya devam eder.",
     "resetCta": "Kaydet ve giriş yap"
+  },
+  "duels": {
+    "title": "Hayalet Düello",
+    "short": "Başka bir oyuncunun kayıtlı turuna karşı 8 mesajda yarış.",
+    "play": "Düello başlat",
+    "loading": "Rakip aranıyor…",
+    "missing": "Bu düello bağlantısı artık çalışmıyor (eski turlar silinir). Yeni bir düello dene.",
+    "findGhost": "Rakip bul",
+    "intro": "Zamana karşı Oltalama mı, Gerçek mi: {n} mesaj. Aynı mesajları yanıtlamış başka bir oyuncunun \"hayaletiyle\" yarışırsın.",
+    "kind": {
+      "bot": "Byte'ın hayaleti",
+      "ghost": "Rastgele hayalet",
+      "friend": "Meydan okuma",
+      "mine": "Kendi turun"
+    },
+    "byte": "Byte",
+    "ghost": "bir hayalet oyuncu",
+    "versus": "Sen - {name}",
+    "toBeat": "Geçilecek skor: {score}/{total}, {s} sn",
+    "ownRun": "Bu senin kendi turun. Bağlantıyı bir arkadaşına gönder, seni geçmeyi denesin!",
+    "noGhosts": "Henüz başka kimse tur kaydetmedi, bu yüzden Byte sana karşı oynuyor.",
+    "offline": "Sunucu olmadan Byte’a karşı oynarsın.",
+    "rule1": "Daha çok doğru cevap veren kazanır.",
+    "rule2": "Doğru sayısı eşitse daha hızlı olan kazanır.",
+    "rule3": "Her düello, kazan ya da kaybet, {xp} XP verir.",
+    "start": "Düelloyu başlat",
+    "you": "Sen",
+    "win": "Düelloyu kazandın!",
+    "lose": "Bu sefer hayalet kazandı",
+    "draw": "Berabere!",
+    "challengeTitle": "Bir arkadaşına meydan oku",
+    "challengeText": "Bu bağlantıyı gönder: arkadaşın aynı 8 mesajı senin turuna karşı oynar. Görünen adın ona gösterilir.",
+    "saving": "Turun kaydediliyor…",
+    "share": "Bağlantıyı paylaş",
+    "copied": "Bağlantı kopyalandı",
+    "shareText": "ByteGuard Hayalet Düellosunda {score}/{total} yaptım. Beni geçebilir misin?",
+    "review": "Mesajlar",
+    "rematch": "Tekrar dene",
+    "next": "Sonraki rakip"
+  },
+  "crisis": {
+    "title": "Günün Zero-Day Krizi",
+    "short": "Her gün yeni bir olay: üç karar. Ne kadar iyi kontrol altına alabilirsin?",
+    "doneShort": "Bugünün krizini tamamladın. Yenisi gece yarısı geliyor.",
+    "see": "Sonucunu gör",
+    "intro": "Her gün yeni bir olay hikâyesi. Üç karar ver; kararların ne kadar iyiyse hasarı o kadar sınırlarsın. Sadece ilk denemen sayılır.",
+    "today": "{date} krizi",
+    "next": "Sonraki krize {h} sa {m} dk",
+    "how": "{n} karar, tek deneme. Bitirince {xp} XP kazanırsın.",
+    "start": "Krizi başlat",
+    "stage": "Karar {n} / {total}",
+    "finish": "Sonucu gör",
+    "points": {
+      "0": "Bu durumu daha da kötüleştirir.",
+      "1": "Biraz işe yarar ama daha iyi bir hamle vardı.",
+      "3": "En iyi hamle!"
+    },
+    "yourScore": "Kontrol puanı",
+    "verdict": {
+      "contained": "Kontrol altında! Olayı hızla durdurdun ve hasarı küçük tuttun.",
+      "partly": "Kısmen kontrol altında: biraz hasar oldu. Açıklamaları oku ve yarın tekrar dene.",
+      "spread": "Olay yayıldı. Yarın yeni bir şans!"
+    },
+    "players": "bugünkü oyuncu",
+    "average": "ortalama puan",
+    "beat": "geçtiğin oyuncular",
+    "offline": "Sunucuyla, bugün diğer herkesin nasıl yaptığını görürdün.",
+    "comeBack": "Yeni bir kriz için yarın tekrar gel."
+  },
+  "teams": {
+    "title": "Kırmızı Takım - Mavi Takım",
+    "intro": "Her hafta bir takıma katılırsın. Bu hafta kazandığın tüm XP halatı çeker. Üye başına ortalama XP’si yüksek olan takım kazanır.",
+    "loading": "Takımlar yükleniyor…",
+    "offline": "Haftalık takım oyunu ByteGuard sunucusunu gerektirir.",
+    "endsOn": "bitiş {date}",
+    "yourTeam": {
+      "red": "Kırmızı Takımdasın (saldırganlar)",
+      "blue": "Mavi Takımdasın (savunanlar)"
+    },
+    "yourXp": "Bu hafta takımın için XP’in: {xp}",
+    "red": "Kırmızı Takım",
+    "blue": "Mavi Takım",
+    "ropeLabel": "Halat çekme: Kırmızı Takım ortalaması {red} XP, Mavi Takım ortalaması {blue} XP",
+    "average": "ort. {xp} XP",
+    "members": "{n} üye · toplam {xp} XP",
+    "leading": {
+      "red": "Kırmızı Takım öne geçiyor!",
+      "blue": "Mavi Takım öne geçiyor!"
+    },
+    "tied": "Halat ortada: şimdilik berabere.",
+    "lastWinner": {
+      "red": "Geçen hafta Kırmızı Takım kazandı (ortalama {red} - {blue} XP).",
+      "blue": "Geçen hafta Mavi Takım kazandı (ortalama {blue} - {red} XP)."
+    },
+    "lastDraw": "Geçen hafta berabere bitti."
   }
 }

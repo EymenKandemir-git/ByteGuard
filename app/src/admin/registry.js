@@ -8,7 +8,9 @@ import { CTF_IDS, EXTRA_LABS } from '../data/extras.js'
 
 export const ADMIN_PAGES = [
   { id: 'learn', path: '/learn', locked: true, parts: ['announcement', 'whatsNew', 'streakRisk', 'todayPlan', 'event', 'trackCard', 'pathMascot'] },
-  { id: 'practice', path: '/practice', parts: ['due', 'mistakes', 'review', 'weak', 'generated', 'puzzles', 'exam', 'phishGame', 'shieldTip'] },
+  { id: 'practice', path: '/practice', parts: ['due', 'mistakes', 'review', 'weak', 'generated', 'puzzles', 'exam', 'phishGame', 'arena', 'shieldTip'] },
+  { id: 'crisis', path: '/crisis', parts: [] },
+  { id: 'duels', path: '/duels', parts: [] },
   { id: 'puzzles', path: '/puzzles', parts: ['rated', 'rush', 'topics'] },
   { id: 'labs', path: '/labs', parts: ['pathLabs', ...EXTRA_LABS.map((lab) => `extra_${lab.id}`)] },
   { id: 'threat', path: '/threat', parts: [] },
@@ -16,7 +18,7 @@ export const ADMIN_PAGES = [
   { id: 'careers', path: '/careers', parts: ['soc', 'pentester', 'cloud', 'appsec', 'grc', 'forensics', 'interview', 'resume'] },
   { id: 'portfolio', path: '/portfolio', parts: [] },
   { id: 'cheatsheets', path: '/cheatsheets', parts: ['everyday', 'linux', 'ports', 'owasp', 'incident'] },
-  { id: 'leagues', path: '/leagues', parts: ['league', 'quests', 'weekly'] },
+  { id: 'leagues', path: '/leagues', parts: ['league', 'teams', 'quests', 'weekly'] },
   { id: 'shop', path: '/shop', parts: ['refill', 'freeze', 'repair', 'wardrobe'] },
   { id: 'profile', path: '/profile', parts: ['stats', 'calendar', 'week', 'score', 'skills', 'badges', 'certificates', 'demo', 'reset'] },
   { id: 'glossary', path: '/glossary', parts: [] },

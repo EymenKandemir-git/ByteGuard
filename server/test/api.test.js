@@ -236,3 +236,72 @@ test('forgot password by e-mail: a link that works once', async () => {
   assert.equal((await call('/auth/login', { method: 'POST', body: { email: user.email, password: 'second mail pass 2' } })).status, 200)
   assert.equal((await call('/auth/login', { method: 'POST', body: { email: user.email, password: user.password } })).status, 401)
 })
+
+// ---------- Duels, crisis, teams ----------
+const { duelDeck, botRun } = await import('../../app/src/shared/duel.js')
+const { MESSAGES } = await import('../../app/src/data/phishOrLegit.js')
+const { crisisFor } = await import('../../app/src/shared/crisis.js')
+
+async function newLearner(name) {
+  const { res } = await call('/auth/signup', { method: 'POST', body: { email: `${name}@example.org`, password: "strong quiet river 42", displayName: name } })
+  return cookieOf(res)
+}
+
+test('ghost duels: the server re-scores runs and shares them by link', async () => {
+  const one = await newLearner('duelone')
+  const two = await newLearner('dueltwo')
+  const seed = 12345
+  const perfect = duelDeck(seed).map((i, n) => ({ phish: MESSAGES[i].phish, ms: 2000 * (n + 1) }))
+  const saved = await call('/arena/duels/runs', { method: 'POST', cookie: one, body: { seed, choices: perfect } })
+  assert.equal(saved.status, 201)
+  assert.equal(saved.data.score, 8)
+
+  // Answering faster than a person can read is refused
+  const robot = perfect.map((c, n) => ({ ...c, ms: 10 * (n + 1) }))
+  assert.equal((await call('/arena/duels/runs', { method: 'POST', cookie: one, body: { seed, choices: robot } })).status, 400)
+
+  // The other learner gets it as a nameless ghost; the link shows the name
+  const ghost = await call('/arena/duels/ghost', { cookie: two })
+  assert.equal(ghost.data.ghost.seed, seed)
+  assert.equal(ghost.data.ghost.name, null)
+  const link = await call(`/arena/duels/runs/${saved.data.id}`, { cookie: two })
+  assert.equal(link.data.run.name, 'duelone')
+  assert.equal(link.data.run.mine, false)
+  assert.equal(botRun(seed).score, 6)
+})
+
+test('daily crisis: scored on the server, only the first try counts', async () => {
+  const a = await newLearner('crisisa')
+  const b = await newLearner('crisisb')
+  const now = new Date()
+  const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+  const crisis = crisisFor(day)
+  const best = crisis.stages.map((s) => s.options.findIndex((o) => o.points === 3))
+  const worst = crisis.stages.map((s) => s.options.findIndex((o) => o.points === 0))
+  const ra = await call('/arena/crisis/results', { method: 'POST', cookie: a, body: { day, choices: best } })
+  assert.equal(ra.data.myScore, 100)
+  const again = await call('/arena/crisis/results', { method: 'POST', cookie: a, body: { day, choices: worst } })
+  assert.equal(again.data.myScore, 100) // the second try is ignored
+  const rb = await call('/arena/crisis/results', { method: 'POST', cookie: b, body: { day, choices: worst } })
+  assert.equal(rb.data.myScore, 0)
+  assert.equal(rb.data.players, 2)
+  assert.equal(rb.data.average, 50)
+  assert.equal((await call('/arena/crisis/stats', { cookie: a })).status, 400)
+  assert.equal((await call(`/arena/crisis/stats?day=${day}`, { cookie: a })).data.beat, 100)
+  assert.equal((await call('/arena/crisis/results', { method: 'POST', cookie: a, body: { day: '2020-01-01', choices: best } })).status, 400)
+})
+
+test('red vs blue: learners are spread over both teams and XP counts', async () => {
+  const cookies = [await newLearner('teamone'), await newLearner('teamtwo')]
+  const answers = []
+  for (const cookie of cookies) answers.push((await call('/arena/teams', { cookie })).data)
+  assert.notEqual(answers[0].team, answers[1].team)
+  // XP earned today (saved in the progress history) counts for the learner's team
+  const now = new Date()
+  const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+  await call('/me/state', { method: 'PUT', cookie: cookies[0], body: { state: { xp: 40, history: { [day]: 40 } } } })
+  const after = (await call('/arena/teams', { cookie: cookies[0] })).data
+  assert.equal(after.myXp, 40)
+  assert.ok(after[after.team].xp >= 40)
+  assert.equal(after.team, answers[0].team) // the team stays the same all week
+})

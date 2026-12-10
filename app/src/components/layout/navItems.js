@@ -1,11 +1,13 @@
 // The menu items, shown as pill links in the top menu (Header.jsx).
-import { Award, BookA, Compass, Dumbbell, FileText, Flag, Gem, Map, NotebookPen, Puzzle, Radar, Settings, Terminal, Trophy } from 'lucide-react'
+import { Award, BookA, Compass, Dumbbell, FileText, Flag, Gem, Map, NotebookPen, Puzzle, Radar, Settings, Siren, Swords, Terminal, Trophy } from 'lucide-react'
 
 export const NAV_ITEMS = [
   { id: 'learn', path: '/learn', icon: Compass },
   { id: 'practice', path: '/practice', icon: Dumbbell },
   { id: 'labs', path: '/labs', icon: Terminal },
   { id: 'threat', path: '/threat', icon: Radar },
+  { id: 'crisis', path: '/crisis', icon: Siren },
+  { id: 'duels', path: '/duels', icon: Swords },
   { id: 'puzzles', path: '/puzzles', icon: Puzzle },
   { id: 'ctf', path: '/ctf', icon: Flag },
   { id: 'careers', path: '/careers', icon: Map },

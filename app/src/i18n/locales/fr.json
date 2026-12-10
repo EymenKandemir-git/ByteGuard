@@ -18,7 +18,9 @@
     "careers": "Parcours métiers",
     "cheatsheets": "Fiches mémo",
     "puzzles": "Énigmes",
-    "portfolio": "Portfolio"
+    "portfolio": "Portfolio",
+    "duels": "Duels fantômes",
+    "crisis": "Crise du jour"
   },
   "navShort": {
     "learn": "Apprendre",
@@ -1470,7 +1472,9 @@
         "settings": "Paramètres",
         "layout": "Menus et panneaux latéraux (toutes les pages)",
         "lesson": "Écran de leçon",
-        "portfolio": "Portfolio"
+        "portfolio": "Portfolio",
+        "duels": "Duels fantômes",
+        "crisis": "Crise du jour"
       }
     },
     "parts": {
@@ -1492,7 +1496,8 @@
         "exam": "Examen blanc",
         "phishGame": "Jeu Phishing ou légitime",
         "shieldTip": "Astuce boucliers",
-        "generated": "Exercices inédits"
+        "generated": "Exercices inédits",
+        "arena": "Cartes duel fantôme et crise du jour"
       },
       "puzzles": {
         "rated": "Énigmes classées",
@@ -1534,7 +1539,8 @@
       "leagues": {
         "league": "La ligue de la semaine",
         "quests": "Quêtes du jour",
-        "weekly": "Quêtes de la semaine"
+        "weekly": "Quêtes de la semaine",
+        "teams": "Équipe rouge contre équipe bleue"
       },
       "shop": {
         "refill": "Recharge de boucliers",
@@ -2205,5 +2211,100 @@
     "resetTitle": "Choisis un nouveau mot de passe",
     "resetIntro": "Tes autres appareils seront déconnectés. Ton code de récupération continue de fonctionner.",
     "resetCta": "Enregistrer et se connecter"
+  },
+  "duels": {
+    "title": "Duel fantôme",
+    "short": "Affronte la partie enregistrée d’un autre joueur sur 8 messages.",
+    "play": "Lancer un duel",
+    "loading": "Recherche d’un adversaire…",
+    "missing": "Ce lien de duel ne fonctionne plus (les anciennes parties sont supprimées). Essaie un nouveau duel.",
+    "findGhost": "Trouver un adversaire",
+    "intro": "Hameçonnage ou légitime, contre la montre : {n} messages. Tu affrontes le « fantôme » d’un autre joueur qui a répondu aux mêmes messages.",
+    "kind": {
+      "bot": "Le fantôme de Byte",
+      "ghost": "Fantôme au hasard",
+      "friend": "Défi",
+      "mine": "Ta propre partie"
+    },
+    "byte": "Byte",
+    "ghost": "un joueur fantôme",
+    "versus": "Toi contre {name}",
+    "toBeat": "Score à battre : {score}/{total} en {s} s",
+    "ownRun": "C’est ta propre partie. Envoie le lien à un ami pour qu’il essaie de te battre !",
+    "noGhosts": "Personne d’autre n’a encore enregistré de partie, alors Byte joue contre toi.",
+    "offline": "Sans le serveur, tu joues contre Byte.",
+    "rule1": "Le plus de bonnes réponses gagne.",
+    "rule2": "À égalité de bonnes réponses, le plus rapide gagne.",
+    "rule3": "Chaque duel rapporte {xp} XP, gagné ou perdu.",
+    "start": "Commencer le duel",
+    "you": "Toi",
+    "win": "Tu as gagné le duel !",
+    "lose": "Le fantôme a gagné cette fois",
+    "draw": "Égalité !",
+    "challengeTitle": "Défier un ami",
+    "challengeText": "Envoie ce lien : ton ami joue les mêmes 8 messages contre ta partie. Ton nom affiché lui est montré.",
+    "saving": "Enregistrement de ta partie…",
+    "share": "Partager le lien",
+    "copied": "Lien copié",
+    "shareText": "J’ai fait {score}/{total} dans un duel fantôme ByteGuard. Tu peux me battre ?",
+    "review": "Les messages",
+    "rematch": "Réessayer",
+    "next": "Adversaire suivant"
+  },
+  "crisis": {
+    "title": "Crise Zero-Day du jour",
+    "short": "Un nouvel incident chaque jour : trois décisions. Sauras-tu le contenir ?",
+    "doneShort": "Tu as géré la crise du jour. La suivante arrive à minuit.",
+    "see": "Voir ton résultat",
+    "intro": "Une nouvelle histoire d’incident chaque jour. Prends trois décisions : meilleures elles sont, plus tu limites les dégâts. Seul ton premier essai compte.",
+    "today": "Crise du {date}",
+    "next": "Prochaine crise dans {h} h {m} min",
+    "how": "{n} décisions, un seul essai. Terminer rapporte {xp} XP.",
+    "start": "Commencer la crise",
+    "stage": "Décision {n} sur {total}",
+    "finish": "Voir le résultat",
+    "points": {
+      "0": "Cela aggrave la situation.",
+      "1": "Ça aide un peu, mais il y avait mieux.",
+      "3": "Le meilleur choix !"
+    },
+    "yourScore": "Score de confinement",
+    "verdict": {
+      "contained": "Contenu ! Tu as vite arrêté l’incident et limité les dégâts.",
+      "partly": "Partiellement contenu : il y a eu des dégâts. Lis les explications et réessaie demain.",
+      "spread": "L’incident s’est propagé. Demain, nouvelle chance !"
+    },
+    "players": "joueurs aujourd’hui",
+    "average": "score moyen",
+    "beat": "des joueurs battus",
+    "offline": "Avec le serveur, tu verrais comment les autres ont fait aujourd’hui.",
+    "comeBack": "Reviens demain pour une nouvelle crise."
+  },
+  "teams": {
+    "title": "Équipe rouge contre équipe bleue",
+    "intro": "Chaque semaine, tu rejoins une équipe. Tout l’XP gagné cette semaine tire la corde. L’équipe avec la meilleure moyenne d’XP par membre gagne.",
+    "loading": "Chargement des équipes…",
+    "offline": "Le jeu d’équipes de la semaine a besoin du serveur ByteGuard.",
+    "endsOn": "fin le {date}",
+    "yourTeam": {
+      "red": "Tu es dans l’équipe rouge (attaquants)",
+      "blue": "Tu es dans l’équipe bleue (défenseurs)"
+    },
+    "yourXp": "Ton XP pour l’équipe cette semaine : {xp}",
+    "red": "Équipe rouge",
+    "blue": "Équipe bleue",
+    "ropeLabel": "Tir à la corde : moyenne équipe rouge {red} XP, équipe bleue {blue} XP",
+    "average": "{xp} XP en moy.",
+    "members": "{n} membres · {xp} XP au total",
+    "leading": {
+      "red": "L’équipe rouge prend l’avantage !",
+      "blue": "L’équipe bleue prend l’avantage !"
+    },
+    "tied": "La corde est au milieu : égalité pour l’instant.",
+    "lastWinner": {
+      "red": "La semaine dernière, l’équipe rouge a gagné ({red} contre {blue} XP de moyenne).",
+      "blue": "La semaine dernière, l’équipe bleue a gagné ({blue} contre {red} XP de moyenne)."
+    },
+    "lastDraw": "La semaine dernière s’est terminée par une égalité."
   }
 }

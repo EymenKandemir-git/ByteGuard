@@ -75,6 +75,16 @@ The server needs no settings. To change one (port, how long a log-in lasts…), 
 
   Without the server (`VITE_API=off`), the admin panel still uses a PIN saved in the browser.
 
+## Playing against other learners
+
+These three need the server. Without it (`VITE_API=off`), duels are played against Byte and the crisis works alone, without everyone's numbers.
+
+- **Ghost Duels** (`/#/duels`). A *Phish or Legit?* race of 8 messages against the recorded run of another learner (their "ghost", shown as a second progress bar). More right answers wins; with the same number right, the faster run wins. After a duel, *Challenge a friend* gives a link: the friend plays the same 8 messages against that run. Random ghosts have no name; a shared link shows the sharer's display name. The server keeps the newest 2000 runs.
+- **Daily Zero-Day Crisis** (`/#/crisis`). A short incident story with three decisions; everyone gets the same story on the same day. Only the first try counts, and the result is compared with everyone who played that day. The stories are in `app/src/data/crises.js` (English, Turkish and French).
+- **Red Team vs Blue Team** (on *Leagues & Quests*). Each week every learner who opens the page joins the smaller team. The XP earned that week pulls a rope; the team with the higher **average** XP per member wins, so a smaller team can still win. Only counts and averages are shown, never names.
+
+Every score is worked out again by the server from the answers (with the same files the website uses, in `app/src/shared/`), so a changed browser cannot fake a duel or crisis score. None of these give gems; each finished duel or crisis gives the normal practice XP.
+
 ## Things that do NOT travel with the code
 
 Some things are saved **in a browser** (localStorage) or in the server's database file, not in the project files:
@@ -89,6 +99,7 @@ To put admin changes into the project itself (so a new computer starts with them
 
 - **Installed app icon.** The browser-tab icon follows Byte's look at once. An app installed on a phone or computer gets its new icon only when the device decides to check again (Android: usually within a day; iPhone and Windows: often only after reinstalling). Websites cannot force this.
 - **Lesson rewards are trusted.** The server checks gems: they can only grow by what quests and unit chests can really give in a day, and shop items must be paid for. But it does not re-mark every lesson answer, so someone who edits the browser's data can still give themselves XP and the gems those rewards allow.
+- **Team XP is trusted.** Red vs Blue adds up the XP each browser reports, so the same limit as above applies to it.
 - **Without e-mail set up** (for example on a friend's copy), a learner who loses both the password and the recovery code cannot get back in and has to make a new account.
 - **E-mailed links** point to the address the learner used (for example `http://localhost:3001`), so they only open on a device that can reach the website. Set `APP_URL` in `server/.env` once the site is online.
 - **Russian letters** use the Inter font, because the main font (Plus Jakarta Sans) has no Russian letters.
