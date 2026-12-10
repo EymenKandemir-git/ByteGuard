@@ -13,20 +13,32 @@
     "shop": "Tienda de gemas",
     "profile": "Perfil y certificados",
     "duels": "Duelos fantasma",
-    "crisis": "Crisis del día"
+    "crisis": "Crisis del día",
+    "glossary": "Glosario",
+    "settings": "Ajustes",
+    "ctf": "Mini-CTF",
+    "careers": "Rutas profesionales",
+    "cheatsheets": "Chuletas",
+    "puzzles": "Retos",
+    "portfolio": "Portafolio"
   },
   "navShort": {
     "learn": "Aprender",
     "practice": "Practicar",
     "labs": "Labs",
     "threat": "Amenaza",
-    "more": "Más"
+    "more": "Más",
+    "puzzles": "Retos"
   },
   "header": {
     "academy": "Academia",
     "language": "Idioma",
     "switchToDark": "Cambiar al tema oscuro",
-    "switchToLight": "Cambiar al tema claro"
+    "switchToLight": "Cambiar al tema claro",
+    "install": "Instalar la app",
+    "section": "Sección:",
+    "hideMenu": "Ocultar menú",
+    "showMenu": "Mostrar menú"
   },
   "stats": {
     "streak": "Días seguidos",
@@ -46,12 +58,18 @@
     "leagueSoon": "Las ligas semanales llegarán pronto. ¡Gana XP ahora para empezar con ventaja!",
     "you": "Tú",
     "tipTitle": "Byte dice",
-    "tip": "Lee una dirección web de derecha a izquierda para saber a quién pertenece realmente."
+    "tip": "Lee una dirección web de derecha a izquierda para saber a quién pertenece realmente.",
+    "label": "Tu progreso",
+    "statsTitle": "Estadísticas y rango"
   },
   "quests": {
     "earnXp": "Gana {n} XP hoy",
     "finishLab": "Completa 1 laboratorio práctico",
-    "perfectLesson": "Termina una lección sin perder ningún escudo"
+    "perfectLesson": "Termina una lección sin perder ningún escudo",
+    "weekXp": "Gana {n} XP esta semana",
+    "weekLessons": "Termina {n} lecciones esta semana",
+    "weekLabs": "Completa {n} laboratorios esta semana",
+    "weekPuzzles": "Resuelve {n} retos esta semana"
   },
   "ranks": {
     "recruit": "Recluta",
@@ -78,7 +96,8 @@
     "status": {
       "current": "Siguiente",
       "locked": "Bloqueado",
-      "done": "Completado"
+      "done": "Completado",
+      "open": "Desbloqueado"
     },
     "tracks": {
       "track0": {
@@ -102,7 +121,8 @@
           "managers": "Gestores de contraseñas",
           "mfa": "MFA y llaves de acceso",
           "lab": "Laboratorio: revisar una cuenta",
-          "checkpoint": "Prueba de la unidad"
+          "checkpoint": "Prueba de la unidad",
+          "recovery": "Opciones de recuperación"
         }
       },
       "mindset": {
@@ -118,6 +138,222 @@
           "ethics": "Ética y reglas de actuación",
           "checkpoint": "Prueba de la unidad"
         }
+      },
+      "scams": {
+        "title": "Detecta la estafa",
+        "description": "Phishing, enlaces falsos, trucos de presión, llamadas de falso soporte y qué hacer si has hecho clic.",
+        "lessons": {
+          "phishing": "¿Qué es el phishing?",
+          "links": "Leer enlaces",
+          "pressure": "Trucos de presión",
+          "calls": "Llamadas falsas",
+          "clicked": "Vaya, he hecho clic",
+          "lab": "Laboratorio: La bandeja de phishing",
+          "checkpoint": "Punto de control de la unidad"
+        }
+      },
+      "devices": {
+        "title": "Dispositivos seguros",
+        "description": "Actualizaciones, bloqueo de pantalla, wifi pública, copias de seguridad y permisos de apps.",
+        "lessons": {
+          "updates": "Por qué importan las actualizaciones",
+          "locks": "Bloqueo de pantalla",
+          "wifi": "Wifi pública",
+          "backups": "Copias de seguridad",
+          "apps": "Apps y permisos",
+          "checkpoint": "Punto de control de la unidad",
+          "lost": "Si pierdes el móvil"
+        }
+      },
+      "network": {
+        "title": "Redes y cortafuegos",
+        "description": "Cómo viajan los datos, direcciones IP, puertos y cómo decide un cortafuegos qué entra.",
+        "lessons": {
+          "internet": "Cómo viajan los datos",
+          "ports": "Puertos y servicios",
+          "firewalls": "Qué hace un cortafuegos",
+          "lab": "Laboratorio: Reglas del cortafuegos",
+          "checkpoint": "Punto de control de la unidad",
+          "segmentation": "Segmentación y DMZ",
+          "ids": "IDS e IPS",
+          "wifisec": "Seguridad wifi",
+          "attacks": "Ataques de red y defensas"
+        }
+      },
+      "webapps": {
+        "title": "Apps web y SQL",
+        "description": "Clientes y servidores, bases de datos, nociones de SQL, inyección SQL y cómo frenarla.",
+        "lessons": {
+          "web": "Cómo funciona la web",
+          "databases": "Bases de datos",
+          "sql": "Nociones de SQL",
+          "injection": "Inyección SQL",
+          "defences": "Frenar la inyección SQL",
+          "checkpoint": "Punto de control de la unidad",
+          "lab": "Laboratorio: Rompe y arregla un inicio de sesión",
+          "xss": "Cross-site scripting (XSS)",
+          "auth": "Inicios de sesión y sesiones",
+          "access": "Control de acceso roto e IDOR",
+          "headers": "Cabeceras de seguridad y ajustes seguros"
+        }
+      },
+      "homenet": {
+        "title": "Redes seguras",
+        "description": "Tu router de casa, las VPN explicadas con sencillez, dispositivos del hogar inteligente y ajustes de compartir.",
+        "lessons": {
+          "router": "Tu router de casa",
+          "vpn": "Las VPN, con sencillez",
+          "smarthome": "Dispositivos del hogar inteligente",
+          "sharing": "Ajustes de compartir",
+          "checkpoint": "Punto de control de la unidad"
+        }
+      },
+      "money": {
+        "title": "Dinero e identidad",
+        "description": "Compras seguras en internet, seguridad de las tarjetas, qué hacer tras una filtración de datos y robo de identidad.",
+        "lessons": {
+          "shopping": "Compras seguras en internet",
+          "cards": "Seguridad de las tarjetas",
+          "breach": "Tras una filtración de datos",
+          "identity": "Robo de identidad",
+          "checkpoint": "Punto de control de la unidad",
+          "freeze": "Bloqueos de crédito y alertas"
+        }
+      },
+      "family": {
+        "title": "Familia y niños",
+        "description": "Ajustes de privacidad, compartir de más, estafas dirigidas a familiares mayores y hablar con los niños.",
+        "lessons": {
+          "privacy": "Ajustes de privacidad",
+          "oversharing": "Piensa antes de publicar",
+          "seniors": "Proteger a los familiares mayores",
+          "kids": "Hablar con los niños",
+          "checkpoint": "Punto de control de la unidad"
+        }
+      },
+      "linux": {
+        "title": "Nociones de Linux",
+        "description": "La terminal, archivos y carpetas, permisos, procesos y registros: la caja de herramientas del defensor.",
+        "lessons": {
+          "whylinux": "Por qué los defensores usan Linux",
+          "files": "Archivos y carpetas",
+          "permissions": "Usuarios y permisos",
+          "processes": "Procesos y servicios",
+          "logs": "Dónde están los registros",
+          "lab": "Laboratorio: Arregla los permisos",
+          "checkpoint": "Punto de control de la unidad",
+          "hardening": "Actualizar y bastionar",
+          "windows": "Nociones de Windows para defensores"
+        }
+      },
+      "crypto": {
+        "title": "Nociones de criptografía",
+        "description": "Hashing, almacenar contraseñas, cifrado simétrico y de clave pública, firmas y certificados.",
+        "lessons": {
+          "hashing": "Hashing e integridad",
+          "storing": "Almacenar contraseñas",
+          "symmetric": "Cifrado simétrico",
+          "publickey": "Cifrado de clave pública",
+          "certificates": "Firmas y certificados",
+          "lab": "Laboratorio: Comprobador de hashes y certificados",
+          "checkpoint": "Punto de control de la unidad",
+          "whycrypto": "¿Por qué la criptografía?",
+          "mistakes": "Errores criptográficos comunes"
+        }
+      },
+      "incident": {
+        "title": "Respuesta a incidentes",
+        "description": "Qué cuenta como incidente, el ciclo de respuesta, el triaje, leer registros y la contención.",
+        "lessons": {
+          "what": "¿Qué es un incidente?",
+          "lifecycle": "El ciclo de respuesta",
+          "triage": "Triaje y gravedad",
+          "readlogs": "Leer registros para encontrar la historia",
+          "contain": "Decisiones de contención",
+          "lab": "Laboratorio: Detective de registros",
+          "checkpoint": "Punto de control de la unidad",
+          "communication": "Comunicación e informes",
+          "review": "Revisión posterior al incidente"
+        }
+      },
+      "internet": {
+        "title": "Cómo funciona internet",
+        "description": "DNS, HTTP, HTTPS y TLS, leer direcciones web y una captura de paquetes para investigar.",
+        "lessons": {
+          "dns": "DNS: la guía telefónica de internet",
+          "http": "Peticiones y respuestas HTTP",
+          "tls": "HTTPS y el candado",
+          "urls": "Anatomía de una URL",
+          "lab": "Laboratorio: Detective de paquetes",
+          "checkpoint": "Punto de control de la unidad"
+        }
+      },
+      "malware": {
+        "title": "Malware y amenazas",
+        "description": "Familias de malware, cómo ocurren las infecciones, ransomware, botnets, inteligencia de amenazas y avisos de seguridad.",
+        "lessons": {
+          "families": "Familias de malware",
+          "infection": "Cómo ocurren las infecciones",
+          "ransomware": "Ransomware",
+          "botnets": "Botnets y DDoS",
+          "intel": "Indicadores, CVE y CVSS",
+          "advisory": "Leer un aviso de seguridad",
+          "lab": "Laboratorio: Triaje de malware",
+          "checkpoint": "Punto de control de la unidad"
+        }
+      },
+      "iam": {
+        "title": "Identidad y acceso",
+        "description": "Autenticación y autorización, mínimo privilegio, inicio de sesión único, cuentas de administrador y secretos, y confianza cero.",
+        "lessons": {
+          "aaa": "Autenticación, autorización y registro",
+          "leastpriv": "Mínimo privilegio y roles",
+          "sso": "Inicio de sesión único, OAuth y OIDC",
+          "privileged": "Cuentas de administrador y secretos",
+          "jml": "Altas, cambios y bajas",
+          "zerotrust": "Confianza cero",
+          "lab": "Proyecto: Diseña los roles",
+          "checkpoint": "Punto de control de la unidad"
+        }
+      },
+      "capstone": {
+        "title": "Proyecto final: El incidente de Brightleaf",
+        "description": "Júntalo todo: investiga un compromiso de correo empresarial realista, contenlo y redacta el informe.",
+        "lessons": {
+          "briefing": "La sesión informativa",
+          "investigation": "La investigación",
+          "containment": "Contención y correcciones",
+          "lab": "El informe del incidente"
+        }
+      }
+    },
+    "review": "Repasar",
+    "lockedHint": "Termina los pasos anteriores para desbloquear este.",
+    "testOut": "Prueba para saltar",
+    "testOutHint": "¿Ya lo sabes? Aprueba una prueba para saltar hasta esta unidad.",
+    "unitProgress": "{done} de {total} hechos",
+    "circuit": {
+      "boardLabel": "Placa de circuito: {unit}",
+      "active": "{n} / {total} activos",
+      "node": "Nodo 0x{n}",
+      "passed": "Superado",
+      "start": "Empezar →",
+      "locked": "Cifrado",
+      "scrollLeft": "Desplazar a la izquierda",
+      "scrollRight": "Desplazar a la derecha",
+      "viewLabel": "Cómo se muestran las lecciones",
+      "viewCircuit": "Circuito",
+      "viewPath": "Camino",
+      "byteSays": "Byte dice",
+      "nextTip": "Siguiente consejo",
+      "tip0": "Lee una dirección web de derecha a izquierda para saber quién es su verdadero dueño.",
+      "tip1": "Una frase de 4 palabras al azar supera a una contraseña de 8 caracteres con símbolos.",
+      "tip2": "Los códigos por SMS se pueden robar. Mejor una app de autenticación o una llave de seguridad.",
+      "tip3": "Nunca apruebes una solicitud de 2FA que no hayas iniciado tú: significa que alguien ya tiene tu contraseña.",
+      "type": {
+        "lesson": "Lección",
+        "lab": "Laboratorio",
+        "checkpoint": "Punto de control"
       }
     }
   },
@@ -155,7 +391,25 @@
     "xpEarned": "XP",
     "accuracy": "Precisión",
     "questDone": "Misión cumplida: {quest}",
-    "shieldEarned": "+1 escudo recuperado"
+    "shieldEarned": "+1 escudo recuperado",
+    "combo": "¡{n} seguidas!",
+    "time": "Tiempo",
+    "dailyGoal": "Meta diaria",
+    "goalReached": "¡Meta diaria alcanzada!",
+    "goalProgress": "{xp} / {goal} XP hoy",
+    "streakUp": "¡Racha de {n} días!",
+    "perfectBonus": "+{n} XP extra por una lección perfecta",
+    "badgeUnlocked": "Nueva insignia: {badge}",
+    "share": "Compartir",
+    "shareText": "Acabo de terminar una lección de ciberseguridad en ByteGuard. ¡Racha: {streak} días!",
+    "unitChest": "¡Unidad completada: {unit}! Cofre extra: +{n} gemas",
+    "checkpointFailed": "Todavía no",
+    "checkpointFailedText": "Acertaste un {score} % a la primera. Necesitas un {pass} % para superar este punto de control. Repasa tus errores y vuelve a intentarlo.",
+    "tryAgain": "Intentar de nuevo",
+    "goPracticeFirst": "Practicar primero mis errores",
+    "hint": "Pista",
+    "hintRemoved": "Se ha tachado una respuesta incorrecta.",
+    "remediation": "Primero una lección de refuerzo"
   },
   "guidebook": {
     "title": "Guía: {unit}",
@@ -195,19 +449,39 @@
     "reviewText": "Preguntas al azar de las lecciones que has terminado.",
     "startReview": "Empezar repaso",
     "needLesson": "Termina una lección para desbloquear los repasos.",
-    "shieldTip": "Cada práctica terminada te devuelve 1 escudo y da {xp} XP."
+    "shieldTip": "Cada práctica terminada te devuelve 1 escudo y da {xp} XP.",
+    "dueTitle": "Para repasar",
+    "dueCount": "{n} preguntas listas para repasar",
+    "noneDue": "Hoy no hay nada pendiente. ¡Vuelve mañana!",
+    "dueExplain": "Las preguntas vuelven justo antes de que las olvides (repetición espaciada): primero al cabo de 1 día, luego de 6 días y después cada vez más tarde.",
+    "startDue": "Repasar ahora",
+    "weakTitle": "Tu punto débil",
+    "weakText": "{unit}: el {n} % de tus primeras respuestas fueron correctas. Practica preguntas de esta unidad para fijarlas.",
+    "startWeak": "Practicar esta unidad",
+    "readGuidebook": "Leer la guía"
   },
   "labs": {
     "intro": "Practica tareas reales de seguridad en situaciones inventadas y seguras.",
     "open": "Empezar laboratorio",
     "replay": "Hacerlo otra vez",
-    "locked": "Termina las lecciones anteriores de esta unidad para desbloquear este laboratorio."
+    "locked": "Termina las lecciones anteriores de esta unidad para desbloquear este laboratorio.",
+    "extraTitle": "Laboratorios extra",
+    "extraText": "Abiertos a todos, fuera del itinerario. Cada uno practica una habilidad profesional real.",
+    "challenge": "Desafío (+{n} XP)",
+    "challengeHint": "Modo desafío: solo los objetivos, sin pistas ni consejos. XP extra la primera vez.",
+    "challengeChip": "Modo desafío"
   },
   "threat": {
     "label": "Esta semana",
     "start": "Hacer el test rápido",
     "again": "Hacerlo otra vez",
-    "done": "Has completado el test de esta semana."
+    "done": "Has completado el test de esta semana.",
+    "archiveLabel": "Del archivo",
+    "week": "Semana del {date}",
+    "archiveTitle": "Amenazas anteriores",
+    "search": "Busca en el archivo, p. ej. QR o MFA",
+    "noResults": "Ninguna amenaza coincide con tu búsqueda.",
+    "skillLink": "Aprende la defensa: {lesson}"
   },
   "leagues": {
     "intro": "Gana XP para subir en la liga. Las misiones diarias dan gemas.",
@@ -216,7 +490,9 @@
     "serverNote": "Aparecerán otros jugadores cuando la liga en línea esté lista. Por ahora solo estás tú.",
     "questsTitle": "Misiones de hoy",
     "claimed": "Recompensa recibida",
-    "resetNote": "Las misiones se renuevan cada día a medianoche."
+    "resetNote": "Las misiones se renuevan cada día a medianoche.",
+    "weeklyTitle": "Misiones semanales",
+    "weeklyNote": "Las misiones semanales empiezan de nuevo cada lunes."
   },
   "shop": {
     "intro": "Gasta las gemas que ganas con las misiones diarias.",
@@ -236,7 +512,31 @@
     "maxed": "Máximo alcanzado",
     "notEnough": "No tienes suficientes gemas",
     "bought": "¡Compra realizada!",
-    "earnTip": "Gana gemas completando las misiones diarias."
+    "earnTip": "Gana gemas completando las misiones diarias.",
+    "wardrobe": "El armario de Byte",
+    "wardrobeText": "Gasta gemas en colores y accesorios para Byte.",
+    "colors": "Colores",
+    "accessories": "Accesorios",
+    "wear": "Ponerse",
+    "wearing": "Puesto",
+    "outfits": {
+      "teal": "Verde azulado",
+      "violet": "Violeta",
+      "amber": "Ámbar",
+      "rose": "Rosa",
+      "sky": "Celeste",
+      "none": "Nada",
+      "glasses": "Gafas",
+      "cap": "Gorra",
+      "headphones": "Auriculares",
+      "crown": "Corona"
+    },
+    "repair": {
+      "title": "Reparar racha",
+      "text": "Tu racha de {n} días se ha roto. Repárala en un plazo de 2 días y sigue contando.",
+      "status": "Disponible por poco tiempo"
+    },
+    "iconNote": "La pestaña del navegador muestra el nuevo Byte al instante. El icono de una app instalada cambia la próxima vez que tu dispositivo lo actualice."
   },
   "profile": {
     "intro": "Tu progreso, tus insignias y tus certificados.",
@@ -264,12 +564,1798 @@
       "scout": {
         "title": "Explorador",
         "text": "Llega a 500 XP."
+      },
+      "perfectionist": {
+        "title": "Perfeccionista",
+        "text": "Termina 5 lecciones sin ningún error."
+      },
+      "streak7": {
+        "title": "Guerrero de la semana",
+        "text": "Consigue una racha de 7 días."
+      },
+      "phishHunter": {
+        "title": "Cazador de phishing",
+        "text": "Termina la unidad «Detecta la estafa»."
+      },
+      "firewallBuilder": {
+        "title": "Constructor de cortafuegos",
+        "text": "Completa el laboratorio del cortafuegos."
+      },
+      "sqlDefender": {
+        "title": "Defensor SQL",
+        "text": "Completa el laboratorio de inyección SQL."
+      },
+      "labRat": {
+        "title": "Rata de laboratorio",
+        "text": "Completa todos los laboratorios."
+      },
+      "nightOwl": {
+        "title": "Búho nocturno",
+        "text": "Termina una lección después de medianoche."
+      },
+      "analyst": {
+        "title": "Analista",
+        "text": "Llega a 2.000 XP."
+      },
+      "firstBlood": {
+        "title": "Primera bandera",
+        "text": "Captura tu primera bandera CTF"
+      },
+      "ctfChampion": {
+        "title": "Campeón CTF",
+        "text": "Captura todas las banderas CTF"
+      },
+      "examReady": {
+        "title": "Listo para el examen",
+        "text": "Saca un 80 % o más en el examen de práctica"
+      },
+      "puzzler": {
+        "title": "Resolvedor",
+        "text": "Resuelve 25 retos"
+      },
+      "rating1000": {
+        "title": "Puntuación 1000",
+        "text": "Alcanza una puntuación de retos de 1000"
+      },
+      "eventScamSeason": {
+        "title": "Guardián navideño 2026",
+        "text": "Limitada: gana el evento «Temporada de estafas navideñas»"
+      },
+      "eventPasswordMonth": {
+        "title": "Mes de las contraseñas 2027",
+        "text": "Limitada: gana el evento «Mes de las contraseñas»"
+      },
+      "eventPhishingMonth": {
+        "title": "Febrero del phishing 2027",
+        "text": "Limitada: gana el evento «Febrero del phishing»"
       }
     },
     "certificatesTitle": "Certificados",
     "certificateProgress": "{done} de {total} pasos",
     "certificateEarned": "¡Certificado conseguido!",
     "reset": "Reiniciar progreso",
-    "resetConfirm": "¿Borrar todo tu progreso en este dispositivo? No se puede deshacer."
+    "resetConfirm": "¿Borrar todo tu progreso en este dispositivo? No se puede deshacer.",
+    "demo": {
+      "section": "Opciones de desarrollo",
+      "toggle": "Modo demo: desbloquear todas las lecciones y laboratorios",
+      "text": "Para pruebas y presentaciones. Todo se puede abrir en cualquier orden. La XP y el progreso cuentan igual.",
+      "banner": "El modo demo está activado: todas las lecciones están desbloqueadas.",
+      "turnOff": "Desactívalo en el perfil"
+    },
+    "bestStreak": "Días de racha (récord {n})",
+    "skillsTitle": "Tus habilidades",
+    "skillsText": "Con qué frecuencia acertaste a la primera, por unidad.",
+    "skillTooltip": "{correct} de {answered} primeras respuestas correctas",
+    "notStarted": "Sin empezar",
+    "viewCertificate": "Ver certificado",
+    "calendarTitle": "Calendario de racha",
+    "weekTitle": "XP esta semana",
+    "xpThatDay": "{n} XP",
+    "noActivity": "sin lecciones",
+    "score": {
+      "title": "Puntuación de seguridad",
+      "outOf": "de 1000",
+      "text": "Un número para tu conocimiento, precisión, constancia y trabajo práctico.",
+      "parts": {
+        "knowledge": "Conocimiento",
+        "accuracy": "Precisión",
+        "consistency": "Constancia",
+        "handsOn": "Práctica"
+      },
+      "knowledgeText": "{n} % del itinerario terminado",
+      "accuracyText": "Primeras respuestas correctas (peso completo a partir de 40 respuestas)",
+      "consistencyText": "{n} días activos en las últimas 4 semanas (20 = nota máxima)",
+      "handsOnText": "Laboratorios y banderas CTF completados",
+      "levels": {
+        "starter": "Principiante",
+        "developing": "En progreso",
+        "capable": "Capaz",
+        "strong": "Fuerte",
+        "expert": "Experto"
+      }
+    },
+    "mastered": "Dominada",
+    "mastery": "dominio {n} %",
+    "share": "Compartir",
+    "shareName": "Un estudiante de ByteGuard",
+    "shareFooter": "Aprendiendo a estar seguro en internet, una lección al día.",
+    "shareText": "¡He ganado {xp} XP aprendiendo ciberseguridad!",
+    "shareStatus": {
+      "shared": "¡Compartido!",
+      "downloaded": "Se ha descargado la imagen de tu progreso.",
+      "cancelled": "Se canceló el envío."
+    }
+  },
+  "glossary": {
+    "intro": "{n} términos de seguridad explicados con palabras sencillas. En las lecciones, toca cualquier palabra subrayada para ver su significado.",
+    "search": "Buscar en el glosario",
+    "none": "Ninguna palabra coincide con tu búsqueda."
+  },
+  "quiz": {
+    "next": "Siguiente",
+    "timeLeft": "Tiempo restante: {time}"
+  },
+  "streakRisk": {
+    "early": "Tu racha de {n} días espera la lección de hoy.",
+    "late": "¡Tu racha de {n} días termina a medianoche! Una lección rápida la salva.",
+    "freeze": "({n} protector de racha listo, por si acaso.)"
+  },
+  "cheatsheets": {
+    "intro": "Referencias rápidas para tener a mano. Elige una e imprímela.",
+    "print": "Imprimir",
+    "footer": "Chuleta de ByteGuard Academy. Usa estas habilidades solo en sistemas que sean tuyos o que tengas permiso para probar."
+  },
+  "extraLabs": {
+    "packets": {
+      "title": "Detective de paquetes",
+      "text": "Filtra tráfico de red capturado para descubrir suplantación ARP y datos escondidos en DNS."
+    },
+    "cloud": {
+      "title": "Mala configuración en la nube",
+      "text": "Corrige un almacenamiento público, demasiados permisos y una clave filtrada en una consola de nube simulada."
+    },
+    "code": {
+      "title": "Revisión de código",
+      "text": "Encuentra la línea peligrosa en cinco fragmentos de código y elige la corrección adecuada."
+    }
+  },
+  "certificate": {
+    "notYet": "Termina todos los pasos de este itinerario para obtener su certificado.",
+    "nameLabel": "Tu nombre, tal como debe aparecer en el certificado",
+    "title": "Certificado de finalización",
+    "awardedTo": "Se certifica que",
+    "forCompleting": "ha completado el itinerario",
+    "date": "Fecha",
+    "id": "ID del certificado",
+    "note": "Emitido por ByteGuard Academy, un proyecto estudiantil para InfoMatrix. La verificación en línea llegará con las cuentas de usuario.",
+    "print": "Imprimir o guardar como PDF"
+  },
+  "notify": {
+    "title": "Notificaciones ({n} nuevas)",
+    "heading": "Notificaciones",
+    "empty": "Nada todavía. Aquí aparecerán insignias, misiones y cofres.",
+    "clear": "Borrar todo",
+    "badge": "Nueva insignia: {badge}",
+    "quest": "Misión cumplida: {quest} (+{n} gemas)",
+    "chest": "Unidad completada: {unit}. Cofre extra: +{n} gemas",
+    "event": "¡Evento ganado: {event}!",
+    "streak": "¡Racha de {n} días! Sigue así.",
+    "repair": "Racha reparada: {n} días."
+  },
+  "refresher": {
+    "title": "Repaso anual",
+    "never": "Aún no has hecho ningún repaso.",
+    "last": "Último repaso aprobado el {date}.",
+    "due": "Toca hacer un repaso: mantiene tu certificado al día.",
+    "start": "Hacer el repaso de 10 preguntas",
+    "passed": "Repaso aprobado: {n} %",
+    "passedText": "Tu certificado sigue vigente un año más.",
+    "failed": "{n} %: aún no aprobado",
+    "failedText": "Necesitas un {pass} %. Repasa en la zona de práctica y vuelve a intentarlo.",
+    "back": "Volver al certificado"
+  },
+  "report": {
+    "link": "Informar de un problema",
+    "title": "Informar de un problema",
+    "reasons": {
+      "wrong": "La respuesta es incorrecta",
+      "unclear": "La pregunta no está clara",
+      "typo": "Hay una errata",
+      "other": "Otra cosa"
+    },
+    "note": "Cuéntanos más (opcional)",
+    "cancel": "Cancelar",
+    "send": "Enviar",
+    "thanks": "¡Gracias! Esto nos ayuda a corregirlo."
+  },
+  "exercise": {
+    "simulation": "Simulación: no es un mensaje real",
+    "scenario": "¿Qué harías?",
+    "build": "Construye la respuesta",
+    "order": "Ponlos en orden",
+    "inspect": "Encuentra las señales de alarma",
+    "spotCode": "Encuentra el fallo",
+    "spotLog": "Lee el registro",
+    "yourAnswer": "Tu respuesta",
+    "tapTiles": "Toca las fichas de abajo",
+    "from": "De",
+    "to": "Para",
+    "subject": "Asunto",
+    "lines": "Línea(s) {lines}"
+  },
+  "today": {
+    "title": "Plan de hoy",
+    "session": "Sesión de hoy",
+    "sessionText": "Repasos, errores y un reto práctico ({n} pendientes)",
+    "start": "Empezar",
+    "next": "Siguiente lección: {lesson}",
+    "go": "Ir",
+    "trackDone": "¡Has terminado este itinerario!",
+    "weak": "Punto débil: {unit}",
+    "weakText": "El {n} % de tus primeras respuestas fueron correctas. Una práctica corta te ayudará.",
+    "practise": "Practicar",
+    "goal": "Meta diaria: {xp}/{goal} XP",
+    "placement": "¿Ya sabes algo de esto?",
+    "placementLink": "Haz la prueba de nivel"
+  },
+  "whatsNew": {
+    "title": "Novedades",
+    "version": "Actualización del {version}",
+    "close": "Cerrar",
+    "ok": "¡Entendido!",
+    "tryPuzzles": "Prueba los nuevos retos",
+    "items": {
+      "lessons": {
+        "title": "Lecciones más vivas:",
+        "text": "tarjetas con imágenes, palabras clave, Byte como entrenador y puntos que muestran cuánto llevas."
+      },
+      "look": {
+        "title": "Nuevo aspecto:",
+        "text": "cada unidad tiene su propio color e icono, y el camino es más claro."
+      },
+      "puzzles": {
+        "title": "Retos:",
+        "text": "preguntas a tu nivel con una puntuación, como los problemas de ajedrez, y además Reto Rush."
+      },
+      "weekly": {
+        "title": "Misiones semanales:",
+        "text": "metas más grandes con más gemas de recompensa, cada semana."
+      },
+      "repair": {
+        "title": "Reparar racha:",
+        "text": "¿Te saltaste un día? Recupera tu racha en la tienda en un plazo de 2 días."
+      },
+      "event": {
+        "title": "Eventos mensuales:",
+        "text": "gana XP durante el evento para conseguir una insignia por tiempo limitado."
+      },
+      "labsMode": {
+        "title": "Modo desafío en los laboratorios:",
+        "text": "sin pistas, XP extra."
+      },
+      "careers": {
+        "title": "Herramientas profesionales:",
+        "text": "práctica de entrevistas y un ayudante para el currículum."
+      },
+      "mastery": {
+        "title": "Dominio:",
+        "text": "tu perfil muestra ahora qué unidades dominas."
+      },
+      "admin": {
+        "title": "Para profesores y el equipo:",
+        "text": "un panel de administración para gestionar páginas, textos y el banco de preguntas."
+      }
+    }
+  },
+  "events": {
+    "label": "Evento del mes",
+    "daysLeft": "Quedan {n} días",
+    "progress": "{xp} / {goal} XP",
+    "won": "¡Insignia del evento ganada: {badge}!",
+    "scamSeason2026": {
+      "title": "Temporada de estafas navideñas",
+      "text": "Las estafas se disparan antes de las fiestas: paquetes falsos, tiendas falsas, falsas ONG. Gana {goal} XP antes del 31 de diciembre para conseguir una insignia por tiempo limitado."
+    },
+    "passwordMonth2027": {
+      "title": "Mes de las contraseñas",
+      "text": "Empieza el año con cuentas seguras. Gana {goal} XP en enero para conseguir la insignia del Mes de las contraseñas."
+    },
+    "phishingFeb2027": {
+      "title": "Febrero del phishing",
+      "text": "Afina tu radar de estafas. Gana {goal} XP en febrero para conseguir la insignia del Febrero del phishing."
+    }
+  },
+  "gen": {
+    "title": "Ejercicios nuevos",
+    "short": "Preguntas nuevas cada vez, creadas a partir de plantillas: direcciones, contraseñas, puertos y mensajes.",
+    "start": "Empezar un ejercicio",
+    "domain": {
+      "q": "¿Quién controla realmente {url}?",
+      "explain": "El dominio registrado es {owner}: lee la dirección hacia atrás desde la primera barra simple."
+    },
+    "strongest": {
+      "q": "¿Qué contraseña es la más fuerte?",
+      "explain": "{pass} es una frase de contraseña: palabras largas y aleatorias. Los nombres, años y palabras comunes se adivinan primero."
+    },
+    "port": {
+      "q": "¿Qué servicio usa normalmente el puerto {port}?",
+      "explain": "El puerto {port} es {service}."
+    },
+    "message": {
+      "statement": "Este mensaje es phishing: «{text}»",
+      "phish": "{brand}: tu cuenta está bloqueada. Confirma tus datos en {hours} horas en {link}",
+      "legit": "{brand}: tu extracto mensual está listo. Abre la app de {brand} para verlo. Nunca te pediremos tu contraseña.",
+      "whyPhish": "Un plazo más un enlace a un dominio que imita al real: phishing clásico.",
+      "whyLegit": "Sin enlace, sin plazo, y te remite a la app oficial."
+    }
+  },
+  "settings": {
+    "intro": "Haz que la app funcione como a ti te guste.",
+    "learning": "Aprendizaje",
+    "dailyGoal": "Meta diaria",
+    "unlimitedShields": "Escudos ilimitados",
+    "unlimitedShieldsText": "Los errores nunca detienen una lección. Útil si la presión del tiempo o perder te dificultan aprender.",
+    "soundMotion": "Sonido y movimiento",
+    "sound": "Efectos de sonido",
+    "soundText": "Sonidos cortos para respuestas correctas e incorrectas y para celebraciones.",
+    "motionOff": "Desactivar animaciones",
+    "motionText": "Detiene el movimiento y el confeti. El ajuste «reducir movimiento» de tu dispositivo también se respeta siempre.",
+    "reading": "Lectura",
+    "textSize": "Tamaño del texto",
+    "sizes": {
+      "normal": "Normal",
+      "large": "Grande",
+      "xlarge": "Muy grande"
+    },
+    "readableFont": "Fuente adaptada a la dislexia",
+    "readableFontText": "Usa OpenDyslexic, una fuente diseñada para que las personas con dislexia lean con más facilidad.",
+    "data": "Tus datos",
+    "dataText": "Tu progreso solo se guarda en este navegador. Puedes descargarlo, pasarlo a otro dispositivo o borrarlo por completo.",
+    "export": "Descargar mis datos",
+    "import": "Cargar desde un archivo",
+    "imported": "Tus datos se han cargado.",
+    "importFailed": "Ese archivo no es un archivo de datos de ByteGuard.",
+    "delete": "Borrar todo",
+    "deleteConfirm": "¿Borrar todo tu progreso, respuestas y ajustes de este dispositivo? No se puede deshacer.",
+    "deleted": "Se ha borrado todo.",
+    "reports": "Informes de problemas guardados en este dispositivo: {n}",
+    "copyReports": "Copiarlos",
+    "reportsCopied": "Informes copiados. Pégalos en un mensaje para el equipo.",
+    "adminLink": "Panel de administración (para el equipo)",
+    "lineSpacing": "Interlineado",
+    "spacings": {
+      "normal": "Normal",
+      "relaxed": "Más amplio",
+      "loose": "El más amplio"
+    },
+    "dataSaver": "Ahorro de datos",
+    "dataSaverText": "Sin animaciones, confeti ni sonidos. Ideal para una conexión lenta o limitada."
+  },
+  "onboarding": {
+    "back": "Atrás",
+    "start": "Empezar mi primera lección",
+    "hello": {
+      "title": "¡Hola! Soy Byte. ¡Te damos la bienvenida a {app}!",
+      "text": "Con 5 minutos al día aprenderás a detectar estafas, proteger tus cuentas y entender cómo funcionan de verdad los ataques y las defensas."
+    },
+    "goal": {
+      "title": "¿Por qué quieres aprender ciberseguridad?",
+      "options": {
+        "protect": "Protegerme a mí y a mi familia en internet",
+        "career": "Empezar una carrera en ciberseguridad",
+        "school": "Para el instituto o una competición",
+        "it": "Trabajo en informática y quiero mejorar"
+      }
+    },
+    "experience": {
+      "title": "¿Cuánto sabes ya?",
+      "options": {
+        "new": {
+          "title": "Soy totalmente nuevo",
+          "text": "Empezar desde el principio."
+        },
+        "some": {
+          "title": "Sé un poco",
+          "text": "Contraseñas, phishing, ese tipo de cosas."
+        },
+        "experienced": {
+          "title": "Sé bastante",
+          "text": "Puedes saltarte las unidades que ya conoces."
+        }
+      }
+    },
+    "daily": {
+      "title": "Elige una meta diaria",
+      "levels": {
+        "0": "Relajada",
+        "1": "Normal",
+        "2": "Seria",
+        "3": "Intensa"
+      },
+      "xp": "{xp} XP al día (unos {minutes} min)"
+    },
+    "sound": {
+      "title": "¿Activamos los efectos de sonido?",
+      "text": "Puedes cambiarlo cuando quieras en Ajustes.",
+      "on": "Sí, con sonido",
+      "off": "No, mejor en silencio"
+    },
+    "pledge": {
+      "title": "Una promesa antes de empezar",
+      "text": "Los hackers éticos siguen unas reglas de actuación. Nosotros también.",
+      "agree": "Prometo probar solo sistemas que sean míos o para los que tenga permiso por escrito."
+    }
+  },
+  "phishGame": {
+    "title": "¿Phishing o legítimo?",
+    "intro": "{n} mensajes. Decide en cada uno: ¿es phishing o es legítimo? Cada respuesta se explica.",
+    "short": "10 mensajes rápidos: ¿detectas todos los phishing?",
+    "play": "Jugar",
+    "best": "Mejor puntuación: {n}",
+    "newBest": "¡Nueva mejor puntuación!",
+    "score": "Has acertado {score} de {total}",
+    "relaxed": "Tranquilo (sin cronómetro)",
+    "speed": "Ronda rápida ({s} segundos)",
+    "keys": "Teclado: ← o P = Phishing, → o L = Legítimo, Intro = siguiente",
+    "progress": "{n} / {total}",
+    "points": "{n} puntos",
+    "phish": "Phishing",
+    "legit": "Legítimo",
+    "wasPhish": "Esto era phishing.",
+    "wasLegit": "Este era legítimo."
+  },
+  "exam": {
+    "title": "Examen de práctica",
+    "short": "20 preguntas, 15 minutos, una nota por cada unidad",
+    "open": "Abrir",
+    "intro": "{n} preguntas en {minutes} minutos, de las unidades que has empezado. Necesitas un {pass} % para estar listo para el examen.",
+    "needLesson": "Termina primero una lección: el examen usa preguntas de las unidades que has empezado.",
+    "rule1": "Tienes {minutes} minutos. Las preguntas no respondidas a tiempo cuentan como incorrectas.",
+    "rule2": "No verás si aciertas hasta el final, igual que en un examen real.",
+    "units": "Unidades: {units}",
+    "best": "Mejor nota: {n} %",
+    "start": "Empezar el examen",
+    "back": "Volver a la zona de práctica",
+    "passed": "¡Listo para el examen!",
+    "notYet": "Aún no estás listo para el examen",
+    "resultText": "{right} de {total} correctas. El aprobado es un {pass} %.",
+    "perUnit": "Nota por unidad",
+    "reviewTitle": "Repasa tus {n} respuestas incorrectas",
+    "timedOut": "No respondida a tiempo.",
+    "again": "Hacerlo otra vez"
+  },
+  "placement": {
+    "title": "Prueba de nivel",
+    "intro": "Responde algunas preguntas sobre cada unidad de «{track}». Las unidades que ya conoces se saltan. Lleva unos 5 minutos y fallar no cuesta nada.",
+    "start": "Empezar la prueba",
+    "skip": "Saltar: empezaré desde el principio",
+    "unitLabel": "Unidad {n} de {total}: {unit}",
+    "resultTitle": "¡Genial, puedes adelantar!",
+    "resultText": "Ya conoces {n} unidades ({questions} preguntas respondidas). Ahora están marcadas como hechas.",
+    "fromStart": "Empecemos desde el principio",
+    "fromStartText": "¡Sin problema! La primera unidad es corta y la pasarás volando.",
+    "skipped": "saltada",
+    "toLearn": "por aprender",
+    "startAt": "Empezar {unit}",
+    "allKnown": "¡Lo sabes todo! Ver el camino",
+    "seePath": "Ver el camino de aprendizaje"
+  },
+  "careers": {
+    "intro": "Elige un trabajo de seguridad para ver qué habilidades ya tienes y cuáles te faltan.",
+    "readiness": "{n} % preparado",
+    "dayToDay": "Un día típico",
+    "skills": "Habilidades para este puesto",
+    "unitDone": "{n} % hecho",
+    "accuracy": "{n} % correctas",
+    "labTodo": "laboratorio pendiente",
+    "certs": "Certificaciones habituales",
+    "next": "Siguiente: {unit}",
+    "nextLab": "Siguiente: {lab}",
+    "ready": "Has cubierto todas las habilidades de esta ruta. ¡Hora de crear un portafolio!",
+    "disclaimer": "Las rutas son una guía, no una garantía. Las certificaciones son ejemplos: consulta los requisitos actuales con las organizaciones que las ofrecen.",
+    "resumeTitle": "Ayudante de currículum",
+    "resumeText": "Ideas de viñetas a partir de las unidades que has terminado. Edítalas para que suenen a ti y cópialas en tu currículum.",
+    "resumeEmpty": "Termina una unidad completa y aquí aparecerán ideas para tu currículum.",
+    "copy": "Copiar",
+    "copied": "¡Copiado!"
+  },
+  "interview": {
+    "title": "Entrevista de práctica",
+    "short": "8 preguntas reales de entrevista con los puntos clave de una buena respuesta.",
+    "start": "Practicar",
+    "intro": "Responde en voz alta o escribe tu respuesta y compárala con los puntos clave que cubre una buena respuesta.",
+    "count": "Pregunta {n} de {total}",
+    "kinds": {
+      "behavioural": "Sobre ti",
+      "technical": "Técnica"
+    },
+    "yourAnswer": "Tu respuesta (opcional)",
+    "placeholder": "Escribe aquí tu respuesta o dila en voz alta…",
+    "show": "Mostrar los puntos clave",
+    "keyPoints": "Una buena respuesta cubre…",
+    "covered": "Has cubierto {n} de {total}",
+    "next": "Siguiente pregunta",
+    "doneTitle": "Has cubierto el {n} % de los puntos clave",
+    "doneText": "Vuelve a practicar dentro de unos días. Decir las respuestas en voz alta facilita mucho las entrevistas reales.",
+    "back": "Volver a las rutas profesionales",
+    "privacy": "Tus respuestas se quedan en esta página y no se guardan ni se envían a ningún sitio."
+  },
+  "portfolio": {
+    "intro": "Redacta los laboratorios que has terminado: cuál era el objetivo, qué hiciste, qué encontraste y cómo defenderse. Ideal para un currículum o una entrevista.",
+    "empty": "Termina primero un laboratorio y luego redáctalo aquí.",
+    "count": "{n} de {total} laboratorios redactados",
+    "export": "Descargar como Markdown",
+    "written": "Redactado",
+    "notYet": "Sin redactar",
+    "private": "Privado: solo se guarda en este navegador. No se comparte nada salvo que lo exportes.",
+    "fileTitle": "Mis informes de laboratorio",
+    "fields": {
+      "goal": "Objetivo",
+      "did": "Qué hice",
+      "found": "Qué encontré",
+      "defend": "Cómo detectarlo y defenderse"
+    },
+    "hints": {
+      "goal": "p. ej. Averiguar cómo entró el atacante en el buzón.",
+      "did": "p. ej. Filtré los registros de inicio de sesión y comparé las direcciones IP.",
+      "found": "p. ej. Un inicio de sesión desde un país nuevo a las 23:41 y luego una regla oculta en la bandeja de entrada.",
+      "defend": "p. ej. MFA en todas las cuentas y alertas ante nuevas reglas de bandeja de entrada."
+    }
+  },
+  "puzzles": {
+    "intro": "Preguntas del banco de preguntas, adaptadas a tu nivel como los problemas de ajedrez. Si resuelves una, tu puntuación sube; si fallas, baja un poco.",
+    "short": "Preguntas a tu nivel, con puntuación. La tuya: {n}",
+    "open": "Abrir",
+    "yourRating": "Tu puntuación de retos",
+    "stats": "{played} jugados • {solved} resueltos • mejor racha {best}",
+    "playMixed": "Jugar retos variados",
+    "recent": "Tus últimos cambios de puntuación",
+    "rushTitle": "Reto Rush",
+    "rushText": "Tantos retos como puedas en {minutes} minutos. Cada vez son más difíciles. Con 3 errores se acaba.",
+    "rushRules": "Tienes {minutes} minutos y {strikes} vidas. Cada reto resuelto hace el siguiente más difícil. ¿Listo?",
+    "rushBest": "Mejor puntuación: {n}",
+    "rushStart": "Empezar el rush",
+    "rushScore": "¡Has resuelto {n}!",
+    "seeScore": "Ver mi puntuación",
+    "livesLeft": "Quedan {n} vidas",
+    "topicRating": "Puntuación {n}",
+    "unrated": "Aún sin jugar",
+    "mixed": "Retos variados",
+    "puzzleRating": "Reto {n}",
+    "sessionLine": "Esta sesión: {solved} de {total} resueltos. Cada reto se elige según tu nivel.",
+    "next": "Siguiente reto",
+    "finish": "Terminar",
+    "emptyTitle": "Aquí no hay retos",
+    "emptyText": "Este tema aún no tiene preguntas publicadas. Un administrador puede añadirlas en el banco de preguntas.",
+    "howItWorks": "Cómo funciona la puntuación: todos empiezan en {start}. Cada pregunta también tiene una puntuación de dificultad. Acertar una pregunta más difícil da más puntos; fallar una fácil quita más. Es el sistema Elo que se usa en el ajedrez."
+  },
+  "ctf": {
+    "intro": "Captura la bandera: cada desafío esconde una bandera. Encuéntrala y escríbela. Las banderas tienen este aspecto: BG{...}.",
+    "flagsFound": "{n} de {total} banderas encontradas",
+    "rules": "Todo aquí es inventado y solo funciona en tu navegador. Hackea únicamente lo que tengas permiso para probar.",
+    "toolbox": "Caja de herramientas",
+    "toolInput": "Pega el texto aquí",
+    "toolOutput": "Resultado",
+    "toolError": "Eso no parece una entrada válida para esta herramienta.",
+    "shift": "Desplazamiento César",
+    "viewSource": "Ver código fuente",
+    "wordlist": "Contraseñas comunes (lista de palabras)",
+    "flagLabel": "Bandera",
+    "submit": "Enviar bandera",
+    "correct": "¡Bandera capturada! +{xp} XP",
+    "wrong": "No es la bandera correcta. ¡Sigue buscando!",
+    "format": "Las banderas tienen este aspecto: BG{...}.",
+    "paused": "Espera {s} s",
+    "solved": "¡Resuelto!",
+    "allDone": "Todas las banderas capturadas. ¡Ya eres un auténtico jugador de CTF!",
+    "collapse": "Cerrar todo",
+    "categories": {
+      "crypto": "Criptografía",
+      "web": "Web",
+      "forensics": "Análisis forense",
+      "osint": "OSINT (fuentes abiertas)"
+    }
+  },
+  "codeLab": {
+    "title": "Revisión de código",
+    "count": "Fragmento {n} de {total}",
+    "findLine": "Toca la línea peligrosa",
+    "pickFix": "Ahora elige la corrección adecuada",
+    "goal": "Cada fragmento tiene una línea de la que un atacante podría abusar. Encuéntrala y elige la corrección que elegiría un ingeniero de seguridad.",
+    "code": "Código {language}",
+    "lineLabel": "Línea {n}: {code}",
+    "empty": "(línea vacía)",
+    "notThatLine": "Esa línea no es.",
+    "whichFix": "¿Qué cambio corrige la línea {n}?",
+    "notThatFix": "Esa sigue siendo insegura. Vuelve a leer las opciones.",
+    "fixed": "¡{name} corregido!",
+    "next": "Siguiente fragmento",
+    "rules": "Código inventado para aprender. Si encuentras un fallo de seguridad en software real, notifícalo de forma responsable."
+  },
+  "duels": {
+    "title": "Duelo fantasma",
+    "short": "Compite contra la partida grabada de otro jugador en 8 mensajes.",
+    "play": "Empezar un duelo",
+    "loading": "Buscando un rival…",
+    "missing": "Este enlace de duelo ya no funciona (las partidas antiguas se borran). Prueba un duelo nuevo.",
+    "findGhost": "Buscar un rival",
+    "intro": "Phishing o legítimo, contra el reloj: {n} mensajes. Compites contra el «fantasma» de otro jugador que respondió exactamente a los mismos mensajes.",
+    "kind": {
+      "bot": "El fantasma de Byte",
+      "ghost": "Fantasma al azar",
+      "friend": "Desafío",
+      "mine": "Tu propia partida"
+    },
+    "byte": "Byte",
+    "ghost": "un jugador fantasma",
+    "versus": "Tú contra {name}",
+    "toBeat": "Puntuación a batir: {score}/{total} en {s} s",
+    "ownRun": "Esta es tu propia partida. ¡Envía el enlace a un amigo para que intente superarla!",
+    "noGhosts": "Nadie más ha grabado una partida todavía, así que Byte juega contra ti.",
+    "offline": "Sin el servidor, juegas contra Byte.",
+    "rule1": "Gana quien tenga más respuestas correctas.",
+    "rule2": "Con las mismas correctas, gana el más rápido.",
+    "rule3": "Cada duelo te da {xp} XP, ganes o pierdas.",
+    "start": "Empezar el duelo",
+    "you": "Tú",
+    "win": "¡Has ganado el duelo!",
+    "lose": "Esta vez ha ganado el fantasma",
+    "draw": "¡Empate!",
+    "challengeTitle": "Desafía a un amigo",
+    "challengeText": "Envía este enlace: tu amigo juega los mismos 8 mensajes contra tu partida. Verá tu nombre visible.",
+    "saving": "Guardando tu partida…",
+    "share": "Compartir el enlace",
+    "copied": "Enlace copiado",
+    "shareText": "He sacado {score}/{total} en un duelo fantasma de ByteGuard. ¿Puedes ganarme?",
+    "review": "Los mensajes",
+    "rematch": "Intentar de nuevo",
+    "next": "Siguiente rival"
+  },
+  "crisis": {
+    "title": "Crisis Zero-Day del día",
+    "short": "Un incidente nuevo cada día: tres decisiones. ¿Hasta qué punto puedes contenerlo?",
+    "doneShort": "Ya has gestionado la crisis de hoy. A medianoche llega una nueva.",
+    "see": "Ver tu resultado",
+    "intro": "Una historia de incidente nueva cada día. Toma tres decisiones; cuanto mejores sean, más daño contendrás. Solo cuenta tu primer intento.",
+    "today": "Crisis del {date}",
+    "next": "Próxima crisis en {h} h {m} min",
+    "how": "{n} decisiones, un intento. Al terminar ganas {xp} XP.",
+    "start": "Empezar la crisis",
+    "stage": "Decisión {n} de {total}",
+    "finish": "Ver el resultado",
+    "points": {
+      "0": "Eso empeora las cosas.",
+      "1": "Ayuda un poco, pero había una jugada mejor.",
+      "3": "¡La mejor jugada!"
+    },
+    "yourScore": "Puntuación de contención",
+    "verdict": {
+      "contained": "¡Contenido! Detuviste el incidente rápido y mantuviste el daño bajo.",
+      "partly": "Contenido en parte: hubo algunos daños. Lee las explicaciones y vuelve a intentarlo mañana.",
+      "spread": "El incidente se extendió. ¡Mañana tienes otra oportunidad!"
+    },
+    "players": "jugadores hoy",
+    "average": "puntuación media",
+    "beat": "de jugadores superados",
+    "offline": "Con el servidor verías cómo les fue hoy a los demás.",
+    "comeBack": "Vuelve mañana para una nueva crisis."
+  },
+  "teams": {
+    "title": "Equipo Rojo contra Equipo Azul",
+    "intro": "Cada semana te unes a un equipo. Toda la XP que ganes esta semana tira de la cuerda. Gana el equipo con más XP media por miembro.",
+    "loading": "Cargando los equipos…",
+    "offline": "El juego semanal de equipos necesita el servidor de ByteGuard.",
+    "endsOn": "termina el {date}",
+    "yourTeam": {
+      "red": "Estás en el Equipo Rojo (atacantes)",
+      "blue": "Estás en el Equipo Azul (defensores)"
+    },
+    "yourXp": "Tu XP para el equipo esta semana: {xp}",
+    "red": "Equipo Rojo",
+    "blue": "Equipo Azul",
+    "ropeLabel": "Tira y afloja: media del Equipo Rojo {red} XP, media del Equipo Azul {blue} XP",
+    "average": "{xp} XP de media",
+    "members": "{n} miembros · {xp} XP en total",
+    "leading": {
+      "red": "¡El Equipo Rojo se adelanta!",
+      "blue": "¡El Equipo Azul se adelanta!"
+    },
+    "tied": "La cuerda está en el centro: de momento hay empate.",
+    "lastWinner": {
+      "red": "La semana pasada ganó el Equipo Rojo ({red} contra {blue} XP de media).",
+      "blue": "La semana pasada ganó el Equipo Azul ({blue} contra {red} XP de media)."
+    },
+    "lastDraw": "La semana pasada terminó en empate."
+  },
+  "live": {
+    "title": "Duelo en directo",
+    "short": "Compite contra alguien conectado ahora mismo o contra un amigo con un código.",
+    "play": "Jugar en directo",
+    "offline": "Los duelos en directo necesitan el servidor de ByteGuard. Aun así puedes jugar un duelo fantasma.",
+    "intro": "Compite contra una persona real, al mismo tiempo, con los mismos {n} mensajes. Ves su progreso mientras responde.",
+    "connecting": "Conectando…",
+    "reconnecting": "Conexión perdida. Reconectando…",
+    "online": "{n} estudiantes tienen esta página abierta",
+    "randomTitle": "Rival al azar",
+    "randomText": "Juega contra el siguiente estudiante que busque un duelo. Ninguno de los dos ve el nombre del otro.",
+    "find": "Buscar un rival",
+    "friendTitle": "Jugar con un amigo",
+    "friendText": "Crea una sala y envía el enlace o el código. Tu amigo verá tu nombre visible.",
+    "makeRoom": "Crear una sala",
+    "codePlaceholder": "Código de la sala",
+    "join": "Unirse",
+    "rule3": "Si un jugador cierra la página más de 15 segundos, gana el otro.",
+    "searching": "Buscando un rival…",
+    "quiet": "Ahora mismo no hay muchos estudiantes conectados.",
+    "tryGhost": "Jugar mejor un duelo fantasma",
+    "cancel": "Cancelar",
+    "roomTitle": "Tu sala",
+    "roomText": "Envía este enlace (o el código) a un amigo. El duelo empieza en cuanto se una.",
+    "codeLabel": "Código de la sala: {code}",
+    "waitingFriend": "Esperando a tu amigo…",
+    "shareText": "Únete a mi duelo en directo de ByteGuard: phishing o legítimo, 8 mensajes, ¿quién es más rápido?",
+    "found": "¡Rival encontrado! Prepárate…",
+    "rules": "{n} mensajes. Gana quien tenga más correctas; si hay empate, el más rápido.",
+    "opponent": "Rival",
+    "waiting": "¡Has terminado!",
+    "waitingText": "Esperando a tu rival ({n}/{total})…",
+    "win": "¡Has ganado a {name}!",
+    "lose": "Esta vez ha ganado {name}",
+    "reason": {
+      "forfeitThem": "Tu rival ha abandonado el duelo.",
+      "forfeitMe": "Has abandonado el duelo.",
+      "timeoutThem": "Se acabó el tiempo (2 minutos).",
+      "timeoutMe": "Se acabó el tiempo (2 minutos)."
+    },
+    "again": "Buscar un rival nuevo",
+    "newRoom": "Crear una sala nueva",
+    "notAnswered": "Sin responder",
+    "errors": {
+      "not_found": "Esta sala ya no existe. Pide a tu amigo un enlace nuevo.",
+      "busy": "Termina primero tu duelo.",
+      "own_room": "Esta es tu propia sala: envía el enlace a un amigo.",
+      "network": "Algo ha fallado. Comprueba tu conexión y vuelve a intentarlo."
+    }
+  },
+  "auth": {
+    "loginTitle": "Hola de nuevo",
+    "signupTitle": "Crea tu cuenta",
+    "loginIntro": "Inicia sesión para seguir donde lo dejaste, en cualquier dispositivo.",
+    "signupIntro": "Tu progreso y tu Byte se guardan en tu cuenta, así te acompañan en cualquier dispositivo.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "displayName": "Nombre que se muestra en la app",
+    "passwordHint": "Al menos 10 caracteres. Unas cuantas palabras al azar forman una contraseña fuerte y fácil.",
+    "loginCta": "Iniciar sesión",
+    "signupCta": "Crear cuenta",
+    "haveAccount": "¿Ya tienes cuenta? Inicia sesión",
+    "noAccount": "¿Eres nuevo? Crea una cuenta",
+    "logoutAs": "Cerrar sesión ({name})",
+    "errors": {
+      "email": {
+        "invalid": "Escribe un correo electrónico válido.",
+        "taken": "Ya existe una cuenta con este correo. Inicia sesión."
+      },
+      "name": {
+        "length": "Usa entre 2 y 30 caracteres."
+      },
+      "password": {
+        "short": "Usa al menos 10 caracteres.",
+        "long": "Usa como máximo 128 caracteres.",
+        "containsEmail": "No pongas el nombre de tu correo en la contraseña.",
+        "required": "Escribe tu contraseña.",
+        "same": "Elige una contraseña distinta de la actual.",
+        "wrong": "Esta contraseña es incorrecta."
+      },
+      "invalid": "Correo o contraseña incorrectos.",
+      "network": "No se puede conectar con el servidor de ByteGuard. ¿Está en marcha?",
+      "rateLimited": "Demasiados intentos. Espera 15 minutos y vuelve a intentarlo.",
+      "server": "Algo ha fallado en el servidor. Vuelve a intentarlo.",
+      "recovery": {
+        "invalid": "Un código de recuperación tiene 16 letras y números."
+      },
+      "invalidRecovery": "El correo o el código de recuperación es incorrecto.",
+      "invalidLink": "Este enlace ha caducado o ya se usó. Pide uno nuevo en la página «¿Olvidaste tu contraseña?».",
+      "mailFailed": "No se pudo enviar el correo. Inténtalo más tarde o usa tu código de recuperación."
+    },
+    "account": "Cuenta",
+    "logout": "Cerrar sesión",
+    "loggedInAs": "{name} · {email}",
+    "accountText": "Tu progreso y tu Byte se guardan en esta cuenta.",
+    "offlineText": "Ahora mismo no se puede conectar con el servidor: los cambios se guardan de momento en este navegador.",
+    "forgotTitle": "Restablece tu contraseña",
+    "forgotIntro": "Escribe tu correo, el código de recuperación que guardaste al crear la cuenta y una contraseña nueva.",
+    "forgotCta": "Restablecer contraseña",
+    "forgotLink": "¿Olvidaste tu contraseña?",
+    "backToLogin": "Volver a iniciar sesión",
+    "recoveryCode": "Código de recuperación",
+    "newPassword": "Contraseña nueva",
+    "currentPassword": "Contraseña actual",
+    "changePassword": "Cambiar contraseña",
+    "savePassword": "Guardar la contraseña nueva",
+    "passwordChanged": "Contraseña cambiada. Se cerró la sesión en los demás dispositivos.",
+    "otherDevices": "Se cerrará la sesión en tus otros dispositivos.",
+    "cancel": "Cancelar",
+    "adminBadge": "ADMIN",
+    "recovery": {
+      "title": "Guarda tu código de recuperación",
+      "text": "Si olvidas tu contraseña, este código es la única forma de volver a tu cuenta. Apúntalo o descárgalo y guárdalo en un lugar seguro. Solo se muestra ahora.",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "download": "Descargar como archivo",
+      "confirm": "He guardado mi código de recuperación en un lugar seguro.",
+      "continue": "Continuar",
+      "fileTitle": "código de recuperación",
+      "fileHelp": "Usa este código en la página «¿Olvidaste tu contraseña?» para elegir una contraseña nueva. Cada código funciona una vez; después recibes uno nuevo.",
+      "missing": "Esta cuenta aún no tiene código de recuperación. Crea uno, o no se podrá restablecer una contraseña olvidada.",
+      "create": "Crear un código de recuperación",
+      "renew": "Crear un código de recuperación nuevo",
+      "renewText": "Tu código antiguo dejará de funcionar. Escribe tu contraseña para continuar.",
+      "make": "Crear código"
+    },
+    "forgotEmailTitle": "¿Olvidaste tu contraseña?",
+    "forgotEmailIntro": "Escribe el correo de tu cuenta. Te enviaremos un enlace para elegir una contraseña nueva.",
+    "forgotEmailCta": "Enviarme un enlace",
+    "useCode": "Prefiero usar un código de recuperación",
+    "useEmail": "Prefiero recibir un correo",
+    "sentTitle": "Revisa tu correo",
+    "sentText": "Si {email} tiene una cuenta de ByteGuard, el enlace ya va de camino. Funciona durante 30 minutos. ¿No llega en unos minutos? Mira en la carpeta de spam.",
+    "resetTitle": "Elige una contraseña nueva",
+    "resetIntro": "Se cerrará la sesión en tus otros dispositivos. Tu código de recuperación sigue funcionando.",
+    "resetCta": "Guardar e iniciar sesión"
+  },
+  "lessonScene": {
+    "steps": "Tu camino por esta lección",
+    "state": {
+      "done": "Paso {n}: hecho",
+      "wrong": "Paso {n}: fallado, volverá",
+      "current": "Paso {n}: ahora",
+      "todo": "Paso {n}: pendiente"
+    },
+    "words": "Palabras clave",
+    "sidebar": "Sobre esta lección",
+    "right": "correctas",
+    "combo": "seguidas",
+    "best": "mejor racha",
+    "newIdea": "Idea nueva",
+    "questionOf": "Pregunta {n} de {total}",
+    "practiceTitle": "Sesión de práctica",
+    "practiceGoal": "Mantén fresco lo que has aprendido. Cada respuesta correcta hace que dure un poco más.",
+    "testOutTitle": "Prueba para saltar: {unit}",
+    "niceWork": "¡Buen trabajo! Lee el porqué y sigue adelante.",
+    "onFire": "¡{n} seguidas! Estás que te sales.",
+    "keepGoing": "Tranquilo, de los errores se aprende. Esta pregunta vuelve al final.",
+    "streakTip": "{n} correctas seguidas. ¿Puedes seguir así?",
+    "tips": {
+      "info": "¡Una idea nueva! Léela con calma, toca una palabra para saber más y pulsa Continuar.",
+      "mc": "Lee todas las opciones antes de elegir. Las difíciles parecen casi correctas.",
+      "fill": "¿Qué palabra encaja mejor en el hueco? Prueba a decir la frase en voz alta.",
+      "tf": "¿Es siempre verdad? Piensa en un ejemplo en el que no lo sería.",
+      "scenario": "Imagina que te está pasando de verdad. ¿Qué haría una persona prudente?",
+      "build": "Toca las fichas en el orden correcto. Toca una ficha colocada para quitarla.",
+      "order": "Pon los pasos en orden, del primero al último.",
+      "inspect": "Toca todo lo que parezca sospechoso. ¡Puede haber más de una cosa!",
+      "spot": "Lee línea a línea y toca cada una que parezca peligrosa.",
+      "match": "Toca una palabra de la izquierda y luego su pareja de la derecha."
+    },
+    "retry": "Segundo intento",
+    "forYou": {
+      "home": "Ejemplo para ti en casa",
+      "work": "Ejemplo para ti en el trabajo",
+      "school": "Ejemplo para ti en clase"
+    }
+  },
+  "firewall": {
+    "title": "Laboratorio de cortafuegos",
+    "missionLabel": "Misión {n} de {total}",
+    "howItWorks": "Cómo funciona: cada conexión se compara con tus reglas de arriba abajo. La primera regla que coincide decide. Si ninguna coincide, la regla por defecto la bloquea.",
+    "rulesTitle": "Reglas del cortafuegos",
+    "ruleNumber": "Regla {n}",
+    "columns": {
+      "action": "acción",
+      "service": "servicio",
+      "source": "desde"
+    },
+    "action": {
+      "allow": "Permitir",
+      "block": "Bloquear"
+    },
+    "service": {
+      "https": "HTTPS (443): web segura",
+      "http": "HTTP (80): web",
+      "ssh": "SSH (22): administración remota",
+      "db": "Base de datos (3306)",
+      "any": "Cualquier servicio"
+    },
+    "source": {
+      "any": "Desde cualquiera",
+      "school": "Desde la red del instituto (10.0.0.0/24)",
+      "webserver": "Desde el servidor web (10.0.0.5)",
+      "attacker": "Desde el atacante (203.0.113.66)"
+    },
+    "origin": {
+      "internet": "Visitante en internet (198.51.100.7)",
+      "laptop": "Portátil de un alumno en el instituto (10.0.0.23)",
+      "webserver": "Servidor web del instituto (10.0.0.5)",
+      "attacker": "Atacante (203.0.113.66)"
+    },
+    "defaultRule": "Bloquear todo lo demás (regla por defecto)",
+    "addRule": "Añadir regla",
+    "moveUp": "Subir regla",
+    "moveDown": "Bajar regla",
+    "remove": "Eliminar regla",
+    "trafficTitle": "Tráfico de prueba",
+    "should": {
+      "allow": "Debería: permitirse",
+      "block": "Debería: bloquearse"
+    },
+    "result": {
+      "allow": "Permitido",
+      "block": "Bloqueado"
+    },
+    "matched": "Decidido por la regla {n}",
+    "matchedDefault": "Decidido por la regla por defecto",
+    "portsNote": "Puertos: HTTPS {https}, HTTP {http}, SSH {ssh}, base de datos {db}.",
+    "run": "Ejecutar prueba",
+    "pass": "¡Misión cumplida! Todas las pruebas dieron el resultado correcto.",
+    "fail": "{n} prueba(s) dieron un resultado incorrecto. Cambia las reglas y vuelve a ejecutar la prueba.",
+    "next": "Siguiente misión",
+    "finish": "Terminar laboratorio",
+    "hintButton": "¿Necesitas una pista?",
+    "missions": {
+      "website": {
+        "title": "Abre la web",
+        "goal": "Administras el servidor del instituto. Ahora mismo el cortafuegos lo bloquea todo, así que nadie puede ver la web del instituto. Deja que cualquiera llegue a la web por HTTPS y mantén todo lo demás bloqueado.",
+        "hint": "Añade una regla: Permitir + HTTPS + Desde cualquiera."
+      },
+      "admins": {
+        "title": "Solo administradores",
+        "goal": "El equipo de informática necesita SSH para administrar el servidor, pero solo desde dentro del instituto. La gente de internet no debe tener acceso SSH.",
+        "hint": "Permite SSH, pero solo desde la red del instituto, no desde cualquiera."
+      },
+      "attacker": {
+        "title": "Detén al atacante",
+        "goal": "La dirección 203.0.113.66 no para de atacar la web. Bloquéala por completo, pero mantén la web abierta para todos los demás.",
+        "hint": "Bloquea cualquier servicio desde el atacante. Recuerda: gana la primera regla que coincide, así que ¿dónde debe ir la regla de bloqueo?"
+      },
+      "database": {
+        "title": "Protege la base de datos",
+        "goal": "La web necesita leer su base de datos. Solo el propio servidor web puede conectarse a la base de datos, ni los portátiles de los alumnos ni internet.",
+        "hint": "\"Red del instituto\" también incluye los portátiles de los alumnos. ¿Qué origen es más exacto?"
+      }
+    }
+  },
+  "sqlLab": {
+    "title": "Laboratorio de inyección SQL",
+    "ethics": "Esta es una web ficticia dentro de ByteGuard, hecha para practicar. Probar esto en una web real sin permiso por escrito es ilegal.",
+    "appTitle": "SchoolPortal: iniciar sesión",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "logIn": "Iniciar sesión",
+    "queryTitle": "Lo que el servidor envía a la base de datos",
+    "weakNote": "Las partes resaltadas son exactamente lo que escribiste, pegado dentro del SQL. Fíjate en lo que pasa cuando escribes una comilla: '",
+    "safeNote": "Los valores se envían por separado y solo se tratan como texto: usuario = \"{username}\", contraseña = \"{password}\".",
+    "codeTitle": "Cómo construye la consulta el código de inicio de sesión",
+    "weakMode": "Pegar la entrada en el SQL (inseguro)",
+    "safeMode": "Consulta parametrizada (segura)",
+    "loginFailed": "Inicio de sesión fallido: ningún usuario coincide.",
+    "loggedIn": "Sesión iniciada como {user} ({role})",
+    "rowsReturned": "La base de datos devolvió {n} fila(s). La app inicia sesión con la primera.",
+    "errors": {
+      "unterminated": "Error de base de datos: comilla sin cerrar cerca de \"{near}\"",
+      "syntax": "Error de base de datos: error de sintaxis cerca de \"{near}\"",
+      "column": "Error de base de datos: columna desconocida \"{near}\"",
+      "unsupported": "Esta base de datos de práctica no entiende \"{near}\". Solo conoce =, AND, OR, paréntesis y comentarios --.",
+      "stacked": "Bloqueado: esta base de datos de práctica solo ejecuta un comando a la vez."
+    },
+    "missionDone": "¡Misión cumplida!",
+    "missions": {
+      "normal": {
+        "title": "Inicia sesión normalmente",
+        "goal": "Primero, mira cómo funciona el inicio de sesión. Entra como el alumno \"{username}\" con la contraseña \"{password}\" y observa la consulta de abajo.",
+        "hint": "Escribe {username} como usuario y {password} como contraseña, y pulsa Iniciar sesión.",
+        "lesson": "Tu entrada acabó dentro de las comillas de la consulta. La app confía en ella por completo."
+      },
+      "quote": {
+        "title": "Encuentra el punto débil",
+        "goal": "Los atacantes comprueban primero si la entrada puede \"escapar\" de las comillas. Haz que la base de datos muestre un error.",
+        "hint": "Escribe una comilla simple ' en algún lugar del usuario. Cierra el texto antes de tiempo y el resto de la consulta deja de tener sentido.",
+        "lesson": "Un error tras escribir una comilla es una señal clásica de que la entrada se pega dentro del SQL."
+      },
+      "bypass": {
+        "title": "Entra como administrador",
+        "goal": "Inicia sesión como \"admin\" sin conocer la contraseña del administrador.",
+        "hint": "Termina el texto del usuario con una comilla y usa -- para convertir el resto de la consulta (la comprobación de contraseña) en un comentario. Prueba: admin' --",
+        "lesson": "La comprobación de contraseña se convirtió en un comentario, así que la base de datos solo comprobó el usuario. Cambiar el significado de una consulta así es inyección SQL."
+      },
+      "fix": {
+        "title": "Arregla el código",
+        "goal": "Ahora eres quien desarrolla. Cambia el inicio de sesión a una consulta parametrizada, repite tu ataque y demuestra que ya no funciona.",
+        "hint": "Elige \"Consulta parametrizada (segura)\", vuelve a escribir admin' -- como usuario y pulsa Iniciar sesión.",
+        "lesson": "Con una consulta parametrizada, la entrada es siempre solo texto. La base de datos buscó un usuario llamado literalmente \"admin' --\" y no encontró a nadie."
+      }
+    }
+  },
+  "terminal": {
+    "title": "Laboratorio Linux: arregla los permisos",
+    "welcome": "Bienvenido a la máquina del laboratorio. Escribe \"help\" para ver los comandos que puedes usar.",
+    "mission": "La carpeta compartida está demasiado abierta",
+    "goal": "Alex dice que la carpeta compartida del equipo, /srv/shared, tiene permisos inseguros. Encuentra los archivos problemáticos y arréglalos sin romper el script de copia de seguridad.",
+    "objectives": "Objetivos",
+    "objectives_": {
+      "cd": "Ve a la carpeta compartida /srv/shared",
+      "list": "Lista los archivos con sus permisos",
+      "salaries": "Haz que salaries.csv no se pueda leer por \"otros\"",
+      "backup": "Impide que el grupo y otros modifiquen backup.sh (el propietario aún debe poder ejecutarlo)",
+      "verify": "Vuelve a listar los archivos para comprobar tu arreglo"
+    },
+    "hint": "Pista ({n}/2)",
+    "hints": {
+      "cd": {
+        "nudge": "El comando para \"cambiar de directorio\" es cd.",
+        "command": "cd /srv/shared"
+      },
+      "list": {
+        "nudge": "ls lista archivos. Añade una opción para el formato largo.",
+        "command": "ls -l"
+      },
+      "salaries": {
+        "nudge": "Las tres últimas letras son para \"otros\". Usa chmod para quitarlas todas.",
+        "command": "chmod 660 salaries.csv   (o: chmod o-rwx salaries.csv)"
+      },
+      "backup": {
+        "nudge": "Quita la \"w\" al grupo y a otros, pero mantén la \"x\" del propietario.",
+        "command": "chmod 755 backup.sh   (o: chmod go-w backup.sh)"
+      },
+      "verify": {
+        "nudge": "Vuelve a ejecutar el listado largo.",
+        "command": "ls -l"
+      }
+    },
+    "rules": "Máquina de laboratorio simulada. Nunca cambies permisos en sistemas que no sean tuyos o que no administres.",
+    "doneTitle": "¡Carpeta protegida!",
+    "doneText": "Los salarios vuelven a ser privados y nadie más puede manipular el script de copia de seguridad.",
+    "helpText": "Comandos que puedes usar:\n  pwd            muestra dónde estás\n  ls [-l] [ruta] lista archivos (-l muestra permisos)\n  cd <ruta>      entra en una carpeta (cd .. = subir un nivel)\n  cat <archivo>  muestra un archivo\n  chmod <modo> <archivo>  cambia permisos (p. ej. 640 u o-rwx)\n  whoami         muestra tu nombre de usuario\n  clear          limpia la pantalla",
+    "noDir": "cd: {path}: No existe esa carpeta",
+    "notFound": "{path}: No existe ese archivo o carpeta",
+    "isDir": "cat: {path}: Es una carpeta",
+    "chmodUsage": "uso: chmod <modo> <archivo>   por ejemplo: chmod 640 report.txt",
+    "badMode": "chmod: modo no válido \"{mode}\". Prueba un número como 640 o letras como o-rwx",
+    "unknown": "{command}: comando no encontrado. Escribe \"help\" para ver los comandos."
+  },
+  "hashLab": {
+    "title": "Laboratorio de criptografía: hashes y certificados",
+    "avalanche": {
+      "title": "El efecto avalancha",
+      "goal": "Abajo está el hash SHA-256 de la palabra \"ByteGuard\". Cambia solo una letra y observa el hash.",
+      "label": "Escribe aquí",
+      "yours": "tu texto",
+      "lesson": "Un cambio minúsculo dio un hash totalmente distinto. Por eso los hashes delatan cualquier manipulación."
+    },
+    "download": {
+      "title": "Verifica la descarga",
+      "goal": "La web oficial publica el hash SHA-256 de ByteGuard-Setup.exe. Tres sitios espejo ofrecen el archivo. Calcula cada hash e instala solo el auténtico.",
+      "official": "SHA-256 oficial (de la web del editor)",
+      "mirror": "Espejo {n}",
+      "calculate": "Calcular SHA-256",
+      "install": "Instalar",
+      "lesson": "Solo una coincidencia exacta del hash demuestra que el archivo es el que publicó el editor."
+    },
+    "certs": {
+      "title": "Revisa los certificados",
+      "goal": "Visitas https://shop.example.test cuatro veces y ves cuatro certificados distintos. Toca cada certificado del que tu navegador debería avisarte y pulsa Comprobar.",
+      "card": "Certificado",
+      "issuedTo": "Emitido para",
+      "issuer": "Firmado por",
+      "valid": "Válido",
+      "lesson": "Un certificado debe coincidir exactamente con el nombre del sitio, estar vigente y estar firmado por una autoridad de confianza."
+    },
+    "downloadRight": "¡Correcto! Su hash coincide exactamente con el oficial.",
+    "downloadWrong": "Cuidado: el hash de ese archivo no coincide con el oficial, así que fue modificado. Calcula los hashes y compáralos.",
+    "certsRight": "Correcto: caducado, nombre incorrecto y firmante no fiable significan \"no confíes\".",
+    "certsWrong": "Casi. Revisa tres cosas en cada uno: el nombre exacto, las fechas y quién lo firmó."
+  },
+  "logLab": {
+    "title": "Detective de registros",
+    "mission": "Anoche pasó algo",
+    "goal": "El registro de inicios de sesión del servidor web tiene unas 200 líneas. Usa la búsqueda y el filtro para averiguar qué pasó.",
+    "rules": "Datos de registro inventados. Los registros reales contienen datos personales: investiga solo registros que tengas permiso para ver.",
+    "viewer": "Visor de registros: auth.log",
+    "search": "Busca en el registro, p. ej. Failed o mara",
+    "onlyFailures": "Solo fallos",
+    "count": "{shown} de {total} líneas",
+    "noMatches": "Ninguna línea coincide con tu búsqueda.",
+    "doneTitle": "¡Caso resuelto!",
+    "doneText": "Encontraste el ataque de fuerza bruta, la cuenta hackeada y la hora de la intrusión, y elegiste la respuesta correcta.",
+    "questions": {
+      "ip": {
+        "q": "¿Qué dirección IP está atacando?",
+        "tip": "Filtra por fallos. ¿Qué dirección aparece una y otra vez en poco tiempo?",
+        "why": "Unas 45 contraseñas fallidas en dos minutos desde 198.51.100.23: un ataque de fuerza bruta."
+      },
+      "account": {
+        "q": "¿En qué cuenta entró el atacante?",
+        "tip": "Busca \"Accepted password\" y fíjate en la dirección del atacante.",
+        "why": "Justo después de los fallos, la misma dirección inició sesión en mara."
+      },
+      "time": {
+        "q": "¿A qué hora inició sesión el atacante?",
+        "tip": "Busca la IP del atacante y encuentra la línea que dice Accepted.",
+        "why": "La línea \"Accepted password\" es a las 02:16:41. Un minuto después copiaron customers.csv."
+      },
+      "action": {
+        "q": "¿Qué deberías hacer primero?",
+        "tip": "Piensa en \"contener\": detén al atacante sin destruir pruebas.",
+        "why": "Primero contener: deja fuera al atacante y guarda los registros como prueba."
+      }
+    },
+    "actions": {
+      "contain": "Desactivar la cuenta de mara, restablecer la contraseña y bloquear 198.51.100.23",
+      "deleteLogs": "Borrar auth.log para que el atacante no deje rastro",
+      "wait": "Esperar a mañana para ver si vuelve a pasar"
+    }
+  },
+  "packetLab": {
+    "title": "Detective de paquetes",
+    "mission": "Algo va mal en la red de casa",
+    "goal": "Aquí tienes tráfico capturado de una red doméstica (unos 50 paquetes). Usa el filtro de protocolo y la búsqueda para encontrar dos problemas.",
+    "rules": "Tráfico inventado. Captura tráfico solo en redes que sean tuyas o que tengas permiso para supervisar.",
+    "viewer": "Visor de paquetes",
+    "protocol": "Filtro de protocolo",
+    "all": "Todos",
+    "search": "Buscar, p. ej. 192.168.1.1 o query",
+    "columns": {
+      "no": "N.º",
+      "time": "Tiempo",
+      "source": "Origen",
+      "destination": "Destino",
+      "protocol": "Protocolo",
+      "info": "Info"
+    },
+    "showPacket": "Mostrar paquete {n}",
+    "clickPacket": "Haz clic en un paquete para ver aquí sus detalles.",
+    "questions": {
+      "spoofer": {
+        "q": "¿Qué dirección MAC se hace pasar por el router (192.168.1.1)?",
+        "tip": "Filtra por ARP. Dos direcciones MAC distintas dicen ser 192.168.1.1. ¿Cuál lo repite sin parar sin que nadie pregunte?",
+        "why": "de:ad:be:ef:66:66 se anuncia una y otra vez como el router. Eso es ARP spoofing: permite al atacante leer el tráfico de otros dispositivos."
+      },
+      "tunnel": {
+        "q": "¿Qué dispositivo esconde datos dentro de peticiones DNS?",
+        "tip": "Filtra por DNS. ¿Qué dispositivo pide nombres muy largos y de aspecto aleatorio?",
+        "why": "192.168.1.37 envía muchas consultas con nombres aleatorios: datos troceados y sacados a escondidas. Esto se llama túnel DNS."
+      },
+      "domain": {
+        "q": "¿Qué dominio recibe los datos ocultos?",
+        "tip": "Mira el final de los nombres largos y aleatorios.",
+        "why": "Todos los nombres aleatorios terminan en x7.exfil-cdn.test, el servidor del atacante."
+      },
+      "action": {
+        "q": "¿Qué deberías hacer primero?",
+        "tip": "Piensa en \"contener\": detén el daño y conserva las pruebas.",
+        "why": "Primero contener: saca ambos dispositivos de la red y guarda la captura como prueba."
+      }
+    },
+    "actions": {
+      "isolate": "Desconectar 192.168.1.37 y el dispositivo con MAC de:ad:be:ef:66:66, y guardar la captura como prueba",
+      "reboot": "Reiniciar el router y borrar la captura",
+      "ignore": "Nada: ARP y DNS son protocolos normales"
+    },
+    "doneTitle": "¡Red limpia!",
+    "doneText": "Has detectado ARP spoofing y un túnel DNS, dos cosas que buscan los analistas de verdad."
+  },
+  "cloudLab": {
+    "title": "Laboratorio de nube: corrige las malas configuraciones",
+    "mission": "La nube de NovaCart está abierta de par en par",
+    "goal": "Una revisión de seguridad encontró cinco problemas en la cuenta en la nube de NovaCart. Corrígelos todos, pero mantén funcionando la web y sus actualizaciones automáticas.",
+    "rules": "Una consola ficticia. Nunca cambies ajustes en una cuenta en la nube que no te corresponda administrar.",
+    "console": "Consola de NovaCart Cloud (simulada)",
+    "tabs": {
+      "storage": "Almacenamiento",
+      "users": "Usuarios",
+      "keys": "Claves de acceso",
+      "security": "Seguridad"
+    },
+    "storageHelp": "Cualquiera en internet puede leer los buckets públicos.",
+    "usersHelp": "Da a cada usuario solo los permisos que necesita su trabajo (mínimo privilegio).",
+    "keysHelp": "Las claves de acceso permiten que los programas inicien sesión. Las claves viejas o filtradas deben desactivarse.",
+    "public": "Público",
+    "private": "Privado",
+    "publicSwitch": "Acceso público para {name}",
+    "jobs": {
+      "admin": "Administrador de la nube",
+      "intern": "Becario: solo lee los paneles de monitorización",
+      "robot": "Robot que sube la web"
+    },
+    "roles": {
+      "admin": "Administrador (todo)",
+      "deploy": "Despliegue (subir la web)",
+      "readonly": "Solo lectura (mirar, no cambiar)"
+    },
+    "roleFor": "Rol para {name}",
+    "keyInfo": "Propietario: {owner} • {age} días de antigüedad • último uso {last}",
+    "lastUsed": {
+      "unknown": "hace 2 horas desde un país desconocido",
+      "build": "hoy, desde nuestro servidor de compilación"
+    },
+    "active": "Activa",
+    "inactive": "Desactivada",
+    "keySwitch": "Clave de acceso {name} activa",
+    "mfa": "MFA en la cuenta root",
+    "mfaHelp": "La cuenta root puede hacerlo todo. Con un segundo factor, una contraseña robada no basta.",
+    "logging": "Registro de auditoría",
+    "loggingHelp": "Registra quién cambió qué. Sin él, nadie puede investigar un incidente.",
+    "objectives": {
+      "bucket": "Haz privado el bucket de exportación de clientes",
+      "intern": "Da al becario solo los permisos que necesita",
+      "key": "Desactiva la clave de acceso filtrada",
+      "mfa": "Activa MFA en la cuenta root",
+      "logging": "Activa el registro de auditoría"
+    },
+    "broken": {
+      "website": "La web perdió su logo y sus estilos: ¡website-assets debe seguir siendo público!",
+      "role": "{user} tiene ahora un rol que no encaja con su trabajo.",
+      "deploys": "Las actualizaciones de la web se pararon: el robot de compilación aún necesita su clave."
+    },
+    "doneTitle": "¡Nube blindada!",
+    "doneText": "Los datos de clientes son privados, los permisos encajan con cada trabajo, la clave filtrada está muerta y cada cambio queda registrado."
+  },
+  "malwareLab": {
+    "title": "Triaje de malware",
+    "mission": "¿Qué es este adjunto?",
+    "goal": "Contabilidad recibió Invoice_2026-11.pdf.exe por correo. Mira los detalles del archivo, sus importaciones y sus cadenas, y responde a las preguntas del análisis. Nunca se ejecuta nada.",
+    "rules": "Desactivado e inventado: el archivo no existe y los enlaces se escriben como hxxp y [.]. Las muestras reales solo se manejan en laboratorios aislados y autorizados.",
+    "viewer": "Visor de muestras",
+    "defanged": "Desactivado",
+    "tabs": {
+      "file": "Detalles del archivo",
+      "imports": "Importaciones",
+      "strings": "Cadenas"
+    },
+    "fields": {
+      "name": "Nombre",
+      "size": "Tamaño",
+      "type": "Tipo real",
+      "sha256": "SHA-256",
+      "compiled": "Compilado",
+      "signed": "Firma",
+      "packer": "Empaquetado"
+    },
+    "importsHelp": "Las funciones de Windows que pide este programa. Pasa el ratón o toca una fila para ver una pista.",
+    "function": "Función",
+    "library": "Biblioteca",
+    "importNotes": {
+      "keyboard": "Lee o vigila el teclado",
+      "registry": "Escribe en el registro de Windows",
+      "network": "Se comunica con internet",
+      "files": "Crea o abre archivos",
+      "normal": "Común en muchos programas"
+    },
+    "search": "Busca en las cadenas, p. ej. http o Run",
+    "answers": {
+      "pdf": "Una factura en PDF",
+      "exe": "Un programa de Windows que se hace pasar por PDF",
+      "image": "Una imagen",
+      "keylogger": "Registra las pulsaciones del teclado y las envía fuera (un keylogger)",
+      "viewer": "Solo muestra una factura",
+      "cleaner": "Acelera el ordenador",
+      "run": "Se añade a la clave Run del registro, así arranca con Windows",
+      "none": "No intenta quedarse",
+      "wallpaper": "Cambia el fondo de pantalla",
+      "iocs": "El hash SHA-256 y el dominio C2 (los indicadores de compromiso)",
+      "file": "El propio archivo, por correo a todo el mundo",
+      "nothing": "Nada: mantenerlo en secreto"
+    },
+    "questions": {
+      "type": {
+        "q": "¿Qué tipo de archivo es en realidad?",
+        "tip": "Mira el nombre completo y el campo Tipo real.",
+        "why": "La doble extensión .pdf.exe esconde un programa tras un nombre de documento."
+      },
+      "purpose": {
+        "q": "¿Qué es lo más probable que haga?",
+        "tip": "Revisa las importaciones y busca en las cadenas palabras como log o teclado.",
+        "why": "GetAsyncKeyState, un archivo de registro de teclas y marcas como [ENTER]/[BACKSPACE] apuntan a un keylogger."
+      },
+      "persist": {
+        "q": "¿Cómo sobrevive a un reinicio?",
+        "tip": "Busca Run en las cadenas.",
+        "why": "Escribir en ...\\CurrentVersion\\Run hace que Windows lo arranque en cada inicio de sesión."
+      },
+      "ioc": {
+        "q": "¿Qué indicador deberías bloquear en el cortafuegos?",
+        "tip": "Busca http en las cadenas.",
+        "why": "update-check.cdn-sync.test es adonde sube las pulsaciones robadas (su servidor C2)."
+      },
+      "share": {
+        "q": "¿Qué compartes con otros defensores?",
+        "tip": "Comparte lo que ayuda a otros a detectarlo, sin propagar el malware.",
+        "why": "Los hashes y dominios permiten a otros bloquearlo; el archivo en sí se queda en el laboratorio."
+      }
+    },
+    "doneTitle": "¡Triaje completado!",
+    "doneText": "Identificaste un keylogger disfrazado, cómo se esconde y adónde envía los datos, solo con análisis estático."
+  },
+  "rolesLab": {
+    "title": "Proyecto: diseña los roles",
+    "mission": "Todo el mundo es administrador",
+    "goal": "Brightleaf dio permisos de administrador completos a sus diez empleados. Da a cada persona el rol más pequeño que siga cubriendo su trabajo (mínimo privilegio).",
+    "rules": "Una empresa inventada. En la vida real, confirma los accesos con el responsable de cada persona antes de cambiarlos.",
+    "rolesTitle": "Roles y lo que abren",
+    "roles": {
+      "admin": "Administrador",
+      "finance": "Finanzas",
+      "hr": "RR. HH.",
+      "sales": "Ventas",
+      "web": "Web",
+      "staff": "Personal"
+    },
+    "resources": {
+      "email": "correo",
+      "customers": "lista de clientes",
+      "accounting": "contabilidad",
+      "payroll": "nóminas",
+      "website": "web",
+      "servers": "servidores"
+    },
+    "adminCount": "Administradores ahora mismo: {n} (objetivo: 1)",
+    "people": "Personas",
+    "roleFor": "Rol para {name}",
+    "result": {
+      "missing": "Falta acceso: esta persona no puede hacer su trabajo.",
+      "tooMuch": "Demasiado acceso: más de lo que necesita el trabajo."
+    },
+    "people_": {
+      "sam": {
+        "name": "Sam",
+        "job": "Administrador de sistemas: se encarga de los servidores y de todos los sistemas"
+      },
+      "lea": {
+        "name": "Lea",
+        "job": "Contable: trabaja en el sistema de contabilidad"
+      },
+      "omar": {
+        "name": "Omar",
+        "job": "Técnico de RR. HH.: prepara las nóminas"
+      },
+      "ines": {
+        "name": "Ines",
+        "job": "Ventas: llama a clientes"
+      },
+      "tom": {
+        "name": "Tom",
+        "job": "Ventas: visita a clientes"
+      },
+      "yara": {
+        "name": "Yara",
+        "job": "Diseñadora web: actualiza la web"
+      },
+      "ben": {
+        "name": "Ben",
+        "job": "Panadero en la tienda: solo necesita el correo"
+      },
+      "mia": {
+        "name": "Mia",
+        "job": "Becaria de ventas: consulta la lista de clientes"
+      },
+      "leo": {
+        "name": "Leo",
+        "job": "Repartidor: solo necesita el correo"
+      },
+      "nora": {
+        "name": "Nora",
+        "job": "Directora: aprueba pagos en contabilidad (y pide permisos de administrador \"porque soy la jefa\")"
+      }
+    },
+    "doneTitle": "¡Mínimo privilegio conseguido!",
+    "doneText": "Un solo administrador, y todos los demás tienen exactamente lo que necesita su trabajo. Ahora una cuenta robada hace mucho menos daño."
+  },
+  "reportLab": {
+    "title": "Informe final",
+    "mission": "Escribe el informe del incidente de Brightleaf",
+    "goal": "Rellena el informe como lo haría un equipo de respuesta. Una rúbrica da hasta 10 puntos; necesitas {pass} para aprobar. Puedes mejorarlo y volver a evaluarlo.",
+    "pickOne": "(elige una)",
+    "pickAll": "(elige todas las que correspondan)",
+    "words": "{n} palabras (mínimo {min})",
+    "grade": "Evaluar mi informe",
+    "print": "Imprimir",
+    "passed": "¡Aprobado con {n}/10!",
+    "notYet": "{n}/10: necesitas {pass}. Lee los comentarios y vuelve a intentarlo.",
+    "summaryTitle": "6. Resumen",
+    "summaryHelp": "Con tus propias palabras: qué pasó, cuándo, a quién afectó y qué se hizo. Mínimo {n} palabras.",
+    "summaryFeedback": "Escribe al menos {n} palabras sobre qué, cuándo, quién y la respuesta.",
+    "reflectionTitle": "7. Reflexión",
+    "reflectionHelp": "¿Qué harías diferente la próxima vez o qué has aprendido? Mínimo {n} palabras.",
+    "reflectionFeedback": "Escribe al menos {n} palabras sobre lo que aprendiste.",
+    "sections": {
+      "what": {
+        "title": "¿Qué pasó?",
+        "feedback": "Vuelve a mirar el correo de phishing, los registros de inicio de sesión y los datos bancarios falsos.",
+        "options": {
+          "bec": "Compromiso del correo empresarial: una contraseña robada por phishing permitió a un atacante usar el buzón de Lena para enviar datos bancarios falsos",
+          "ransomware": "Un ransomware cifró los archivos de la panadería",
+          "laptop": "Lena perdió su portátil"
+        }
+      },
+      "affected": {
+        "title": "¿A quién o qué afectó?",
+        "feedback": "Hubo dos partes afectadas; la web y las demás contraseñas no.",
+        "options": {
+          "lena": "El buzón de Lena",
+          "supplier": "El proveedor que pagó 4.800 euros",
+          "website": "La web de la panadería",
+          "allStaff": "Todas las contraseñas del personal"
+        }
+      },
+      "cause": {
+        "title": "¿Cuál fue la causa raíz?",
+        "feedback": "¿Por qué pudo entrar el atacante solo con una contraseña?",
+        "options": {
+          "phishNoMfa": "Lena escribió su contraseña en una página de phishing y su cuenta no tenía MFA",
+          "wifi": "Una contraseña de wifi débil",
+          "printer": "Una impresora sin parchear"
+        }
+      },
+      "actions": {
+        "title": "¿Qué medidas se tomaron?",
+        "feedback": "Elige los pasos de contención de la investigación, no los dañinos.",
+        "options": {
+          "reset": "Se restableció la contraseña de Lena y se cerraron todas sus sesiones",
+          "rule": "Se eliminó la regla oculta de la bandeja de entrada",
+          "block": "Se bloqueó el dominio de phishing",
+          "bank": "Se contactó con el banco y la policía por el pago",
+          "wipe": "Se borraron todos los ordenadores de la empresa",
+          "logs": "Se borraron los registros"
+        }
+      },
+      "improve": {
+        "title": "¿Qué debería cambiar?",
+        "feedback": "Elige las mejoras que impiden que este ataque vuelva a funcionar.",
+        "options": {
+          "mfa": "MFA en todas las cuentas",
+          "training": "Formación sobre phishing y un botón de denuncia fácil",
+          "callback": "Una norma: los cambios de datos bancarios se confirman siempre por teléfono",
+          "newEmail": "Dar a Lena una nueva dirección de correo"
+        }
+      }
+    }
+  },
+  "admin": {
+    "title": "Panel de administración",
+    "backToSite": "Volver a la web",
+    "lock": "Bloquear el panel de administración",
+    "open": "Abrir",
+    "saved": "¡Guardado!",
+    "sections": {
+      "overview": "Resumen",
+      "pages": "Páginas y partes",
+      "units": "Unidades",
+      "pool": "Banco de preguntas",
+      "texts": "Textos",
+      "rules": "Reglas",
+      "announce": "Anuncio",
+      "reports": "Reportes",
+      "stats": "Estadísticas",
+      "backup": "Copia de seguridad y PIN"
+    },
+    "pin": {
+      "title": "Panel de administración",
+      "text": "Introduce el PIN de administración para continuar.",
+      "createTitle": "Crea un PIN de administración",
+      "createText": "Es la primera visita al panel de administración en este navegador. Elige un PIN de al menos 4 caracteres.",
+      "label": "PIN",
+      "repeat": "Repite el PIN",
+      "create": "Crear PIN",
+      "unlock": "Desbloquear",
+      "tooShort": "Usa al menos 4 caracteres.",
+      "noMatch": "Los dos PIN son distintos.",
+      "wrong": "PIN incorrecto.",
+      "note": "Sin servidor, este PIN solo frena a visitantes casuales. Se guarda como hash SHA-256 en este navegador."
+    },
+    "overview": {
+      "units": "Unidades",
+      "hidden": "ocultas",
+      "lessons": "Pasos del recorrido",
+      "custom": "Tus propias preguntas",
+      "edited": "Preguntas editadas",
+      "hiddenPages": "Páginas ocultas",
+      "parts": "partes ocultas",
+      "reports": "Reportes abiertos",
+      "total": "en total",
+      "howTitle": "Cómo funciona el panel de administración",
+      "how1": "Cada cambio se guarda al instante y aparece enseguida en la web.",
+      "how2": "Para que tus cambios sean el valor por defecto en cada instalación nueva, ve a \"Copia de seguridad y PIN\", exporta los ajustes y pon el archivo en el proyecto como app/src/admin/defaults.json. La próxima compilación de la web lo usará."
+    },
+    "pages": {
+      "intro": "Desactiva una página entera (desaparece del menú y su dirección envía a los visitantes a Aprender) o activa y desactiva partes sueltas de una página.",
+      "allOn": "Volver a activarlo todo",
+      "pageSwitch": "Mostrar la página {page}",
+      "locked": "Esta página siempre está activa: la app la necesita.",
+      "names": {
+        "learn": "Aprender",
+        "practice": "Centro de práctica",
+        "puzzles": "Retos",
+        "labs": "Laboratorios prácticos",
+        "threat": "Amenaza de la semana",
+        "ctf": "Mini-CTF",
+        "careers": "Rutas profesionales",
+        "cheatsheets": "Chuletas",
+        "leagues": "Ligas y misiones",
+        "shop": "Tienda de gemas",
+        "profile": "Perfil",
+        "glossary": "Glosario",
+        "settings": "Ajustes",
+        "layout": "Menús y paneles laterales (todas las páginas)",
+        "lesson": "Pantalla de lección",
+        "portfolio": "Portafolio",
+        "duels": "Duelos fantasma",
+        "crisis": "Crisis diaria",
+        "live": "Duelos en directo"
+      }
+    },
+    "parts": {
+      "learn": {
+        "announcement": "Banner de anuncio",
+        "todayPlan": "Plan de hoy",
+        "trackCard": "Selector de itinerario",
+        "pathMascot": "Byte junto a la lección actual",
+        "whatsNew": "Ventana \"Novedades\"",
+        "streakRisk": "Aviso de racha",
+        "event": "Tarjeta del evento mensual"
+      },
+      "practice": {
+        "due": "Pendiente de repaso",
+        "mistakes": "Tus errores",
+        "review": "Repaso rápido",
+        "weak": "Punto débil",
+        "puzzles": "Tarjeta de retos",
+        "exam": "Examen de práctica",
+        "phishGame": "Juego \"¿Phishing o legítimo?\"",
+        "shieldTip": "Consejo de escudos",
+        "generated": "Ejercicios nuevos",
+        "arena": "Tarjetas de duelo fantasma y crisis diaria"
+      },
+      "puzzles": {
+        "rated": "Retos puntuados",
+        "rush": "Retos contrarreloj",
+        "topics": "Lista de temas"
+      },
+      "labs": {
+        "pathLabs": "Laboratorios del recorrido",
+        "extra_packets": "Laboratorio extra: Detective de paquetes",
+        "extra_cloud": "Laboratorio extra: Mala configuración en la nube",
+        "extra_code": "Laboratorio extra: Revisión de código"
+      },
+      "ctf": {
+        "toolbox": "Caja de herramientas",
+        "c_base64": "Reto: la nota \"cifrada\"",
+        "c_caesar": "Reto: la postal de Julio",
+        "c_source": "Reto: Próximamente",
+        "c_metadata": "Reto: Foto de vacaciones",
+        "c_osint": "Reto: La pregunta de seguridad",
+        "c_hash": "Reto: Hash de contraseña filtrado"
+      },
+      "careers": {
+        "soc": "Analista SOC",
+        "pentester": "Pentester",
+        "cloud": "Ingeniero de seguridad en la nube",
+        "appsec": "Ingeniero de seguridad de aplicaciones",
+        "grc": "Analista de GRC y privacidad",
+        "forensics": "Analista forense digital",
+        "interview": "Entrevista simulada",
+        "resume": "Ayudante de currículum"
+      },
+      "cheatsheets": {
+        "everyday": "Lista de seguridad para el día a día",
+        "linux": "Comandos de Linux",
+        "ports": "Puertos comunes",
+        "owasp": "OWASP Top 10",
+        "incident": "Respuesta a incidentes"
+      },
+      "leagues": {
+        "league": "Liga de esta semana",
+        "quests": "Misiones diarias",
+        "weekly": "Misiones semanales",
+        "teams": "Red Team contra Blue Team"
+      },
+      "shop": {
+        "refill": "Recarga de escudos",
+        "freeze": "Protector de racha",
+        "wardrobe": "Armario de Byte",
+        "repair": "Reparar racha"
+      },
+      "profile": {
+        "stats": "Estadísticas",
+        "calendar": "Calendario de racha",
+        "week": "XP esta semana",
+        "score": "Puntuación de seguridad",
+        "skills": "Gráfico de habilidades",
+        "badges": "Insignias",
+        "certificates": "Certificados",
+        "demo": "Opciones de desarrollador (modo demo)",
+        "reset": "Botón de restablecer"
+      },
+      "layout": {
+        "headerStats": "Estadísticas en la barra superior (móviles)",
+        "language": "Selector de idioma",
+        "theme": "Botón claro / oscuro",
+        "install": "Botón de instalar",
+        "rail": "Panel derecho (pantallas grandes)",
+        "railQuests": "Panel derecho: misiones",
+        "railLeague": "Panel derecho: liga",
+        "sidebarTip": "Menú izquierdo: consejo de Byte",
+        "notifications": "Campana de notificaciones"
+      },
+      "lesson": {
+        "coach": "Consejos de Byte",
+        "stepDots": "Puntos de pasos",
+        "sidebar": "Panel lateral (pantallas grandes)",
+        "wordChips": "Palabras clave",
+        "hints": "Botón de pista",
+        "report": "Reportar un problema"
+      }
+    },
+    "units": {
+      "intro": "Una unidad oculta desaparece del recorrido, de los laboratorios y de los retos, y ya no bloquea las unidades siguientes.",
+      "steps": "{n} pasos • {stage}",
+      "questions": "Preguntas"
+    },
+    "texts": {
+      "intro": "Cambia cualquier texto de la web. Busca una palabra o una clave, escribe el texto nuevo y haz clic fuera del cuadro para guardar. Deja el cuadro vacío para volver al original.",
+      "search": "Buscar textos, p. ej. \"Empezar laboratorio\" o nav.learn",
+      "language": "Idioma",
+      "allLanguages": "Todos los idiomas",
+      "onlyChanged": "Solo cambiados ({n})",
+      "placeholder": "Texto nuevo (vacío = original)",
+      "newText": "Texto nuevo para {key}",
+      "undo": "Deshacer",
+      "more": "Solo se muestran los 60 primeros resultados. Busca algo más concreto."
+    },
+    "rules": {
+      "intro": "Las reglas de aprendizaje. Al guardar se recarga la página para que toda la app use los valores nuevos.",
+      "default": "Por defecto: {n}",
+      "save": "Guardar y recargar",
+      "defaults": "Volver a los valores por defecto",
+      "names": {
+        "maxShields": "Escudos por día",
+        "checkpointPass": "Nota para aprobar un punto de control (%)",
+        "unitChestGems": "Gemas en el cofre de unidad",
+        "practiceSize": "Preguntas por sesión de práctica",
+        "examSize": "Preguntas en el examen de práctica",
+        "examMinutes": "Tiempo de examen (minutos)",
+        "puzzleStart": "Puntuación inicial de retos",
+        "puzzleK": "Velocidad de la puntuación de retos (K)",
+        "rushSeconds": "Tiempo de retos contrarreloj (segundos)"
+      }
+    },
+    "announce": {
+      "intro": "Un mensaje corto arriba de la página Aprender, por ejemplo la fecha de una competición o contenido nuevo. Déjalo vacío para quitarlo.",
+      "text": "Texto del anuncio",
+      "placeholder": "p. ej. Novedad de esta semana: ¡el laboratorio de nube!",
+      "tone": "Color",
+      "tones": {
+        "info": "Info (azul)",
+        "success": "Buena noticia (verde)",
+        "warning": "Importante (ámbar)"
+      },
+      "save": "Guardar anuncio"
+    },
+    "reports": {
+      "none": "Aún no hay reportes. Los alumnos pueden reportar una pregunta con \"Reportar un problema\" después de responder.",
+      "open": "Abrir en el banco de preguntas",
+      "resolve": "Marcar como arreglado",
+      "reopen": "Volver a abrir",
+      "delete": "Eliminar"
+    },
+    "stats": {
+      "intro": "Estas estadísticas solo vienen de los alumnos de este dispositivo. Aun así muestran qué temas y preguntas son más difíciles.",
+      "perUnit": "Acierto a la primera por unidad",
+      "hardest": "Preguntas más difíciles (repetición espaciada)",
+      "ease": "facilidad {n}",
+      "noData": "Aún no hay respuestas."
+    },
+    "backup": {
+      "exportTitle": "Exportar los ajustes",
+      "exportText": "Descarga todo lo que cambiaste aquí (páginas, textos, reglas, preguntas) como defaults.json. Pon ese archivo en app/src/admin/ para que sea el valor por defecto de la web. El PIN nunca se exporta.",
+      "export": "Descargar defaults.json",
+      "importTitle": "Importar ajustes",
+      "imported": "Ajustes importados.",
+      "badFile": "No se pudo leer ese archivo.",
+      "dangerTitle": "PIN y restablecer",
+      "changePin": "Cambiar el PIN",
+      "reset": "Restablecer todos los ajustes de administración",
+      "resetConfirm": "¿Borrar todos los cambios de administración (páginas, textos, reglas, tus preguntas)? No se puede deshacer."
+    },
+    "pool": {
+      "intro": "Todas las preguntas de todos los temas. Cada una tiene una puntuación de dificultad que usan los Retos. Solo las preguntas publicadas llegan a los alumnos: los borradores y las desactivadas quedan fuera de lecciones, repasos, puntos de control y retos.",
+      "topics": "Temas",
+      "search": "Buscar preguntas o ids",
+      "type": "Tipo",
+      "allTypes": "Todos los tipos",
+      "status": "Estado",
+      "statusOf": "Estado de {id}",
+      "allStatuses": "Todos los estados",
+      "sort": "Ordenar",
+      "sortOrder": "Orden de las lecciones",
+      "sortEasy": "Más fáciles primero",
+      "sortHard": "Más difíciles primero",
+      "add": "Nueva pregunta",
+      "export": "Exportar tema",
+      "import": "Importar",
+      "imported": "{n} preguntas importadas como borradores.",
+      "showing": "Mostrando {n} de {total}",
+      "rating": "Puntuación",
+      "custom": "tu pregunta",
+      "edited": "editada",
+      "edit": "Editar {id}",
+      "delete": "Eliminar {id}",
+      "deleteConfirm": "¿Eliminar esta pregunta?",
+      "newTitle": "Nueva pregunta",
+      "editTitle": "Editar {id}",
+      "close": "Cerrar",
+      "save": "Guardar pregunta",
+      "restore": "Restaurar el texto original",
+      "preview": "Vista previa en directo",
+      "previewWaiting": "Rellena la pregunta para ver la vista previa.",
+      "noPreview": "Las preguntas de emparejar se previsualizan en la propia lección.",
+      "json": "Pregunta (JSON)",
+      "badJson": "Esto aún no es JSON válido.",
+      "markRight": "La opción {n} es la respuesta correcta",
+      "option": "Opción {n}",
+      "addOption": "Añadir una opción",
+      "removeOption": "Quitar esta opción",
+      "types": {
+        "mc": "Elección",
+        "tf": "Verdadero/falso",
+        "fill": "Rellenar hueco",
+        "scenario": "Escenario",
+        "match": "Emparejar",
+        "build": "Construir",
+        "order": "Ordenar",
+        "inspect": "Inspeccionar",
+        "spot": "Encontrar línea"
+      },
+      "statuses": {
+        "published": "Publicada",
+        "draft": "Borrador",
+        "disabled": "Desactivada"
+      },
+      "fields": {
+        "question": "Pregunta",
+        "statement": "Afirmación",
+        "sentence": "Frase (escribe ___ para el hueco)",
+        "story": "Historia",
+        "options": "Opciones (elige la correcta)",
+        "answer": "Respuesta correcta",
+        "choices": "Elecciones (elige la correcta)",
+        "choiceText": "Lo que hace el alumno",
+        "outcome": "Lo que pasa después (se muestra al responder)",
+        "explain": "Explicación (se muestra al responder)",
+        "hint": "Pista (opcional)"
+      },
+      "errors": {
+        "needQuestion": "Escribe la pregunta.",
+        "needOptions": "Añade al menos 2 opciones.",
+        "needAnswer": "Elige la respuesta correcta.",
+        "needGap": "La frase necesita un hueco: ___",
+        "needStatement": "Escribe la afirmación.",
+        "needStory": "Escribe la historia y la pregunta.",
+        "needOneCorrect": "Exactamente una elección debe ser correcta.",
+        "needPairs": "Añade al menos 2 parejas.",
+        "needTokens": "Añade al menos 2 piezas.",
+        "needItems": "Añade al menos 2 pasos.",
+        "needParts": "Al menos una parte debe ser sospechosa (bad: true).",
+        "needLines": "Añade líneas y marca las malas.",
+        "badType": "Tipo de pregunta desconocido."
+      }
+    },
+    "notAdminTitle": "Solo administradores",
+    "notAdminText": "Tu cuenta no puede cambiar los ajustes de la web. Pide a la persona que gestiona el servidor de ByteGuard que te haga administrador.",
+    "save": {
+      "saving": "Guardando…",
+      "saved": "Guardado para todos",
+      "error": "No se pudo conectar con el servidor. El cambio solo se guarda en este navegador.",
+      "notAdmin": "No guardado: esta cuenta no es administradora."
+    }
   }
 }
