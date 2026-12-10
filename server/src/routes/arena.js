@@ -3,11 +3,11 @@
 // same shared files the website uses), so a changed browser cannot fake one.
 // Other learners are never shown by name, except the person who shared a
 // "challenge a friend" link (they chose to share it).
-import { randomBytes } from 'node:crypto'
 import { Router } from 'express'
 import { crisisFor, scoreCrisis, validDay } from '../../../app/src/shared/crisis.js'
 import { scoreDuel, validSeed } from '../../../app/src/shared/duel.js'
 import { db } from '../db.js'
+import { saveRun } from '../lib/duelRuns.js'
 import { requireUser } from '../middleware/auth.js'
 
 const r = Router()
@@ -39,18 +39,7 @@ r.post('/duels/runs', (req, res) => {
   const { seed, choices } = req.body ?? {}
   const result = scoreDuel(seed, choices)
   if (!result) return res.status(400).json({ error: 'validation' })
-  const id = randomBytes(9).toString('base64url')
-  db.prepare('INSERT INTO duel_runs (id, user_id, seed, choices, score, total_ms, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').run(
-    id,
-    req.user.id,
-    seed,
-    JSON.stringify(choices.map(({ phish, ms }) => ({ phish, ms }))),
-    result.score,
-    result.totalMs,
-    Date.now(),
-  )
-  // Keep the table small: only the newest 2000 runs.
-  db.prepare('DELETE FROM duel_runs WHERE id IN (SELECT id FROM duel_runs ORDER BY created_at DESC LIMIT -1 OFFSET 2000)').run()
+  const id = saveRun(req.user.id, seed, choices, result)
   res.status(201).json({ id, score: result.score, totalMs: result.totalMs })
 })
 

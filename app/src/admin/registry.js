@@ -11,6 +11,7 @@ export const ADMIN_PAGES = [
   { id: 'practice', path: '/practice', parts: ['due', 'mistakes', 'review', 'weak', 'generated', 'puzzles', 'exam', 'phishGame', 'arena', 'shieldTip'] },
   { id: 'crisis', path: '/crisis', parts: [] },
   { id: 'duels', path: '/duels', parts: [] },
+  { id: 'live', path: '/live', parts: [] },
   { id: 'puzzles', path: '/puzzles', parts: ['rated', 'rush', 'topics'] },
   { id: 'labs', path: '/labs', parts: ['pathLabs', ...EXTRA_LABS.map((lab) => `extra_${lab.id}`)] },
   { id: 'threat', path: '/threat', parts: [] },

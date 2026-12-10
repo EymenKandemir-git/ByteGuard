@@ -1474,7 +1474,8 @@
         "lesson": "Ders ekranı",
         "portfolio": "Portfolyo",
         "duels": "Hayalet Düellolar",
-        "crisis": "Günün Krizi"
+        "crisis": "Günün Krizi",
+        "live": "Canlı Düellolar"
       }
     },
     "parts": {
@@ -2306,5 +2307,55 @@
       "blue": "Geçen hafta Mavi Takım kazandı (ortalama {blue} - {red} XP)."
     },
     "lastDraw": "Geçen hafta berabere bitti."
+  },
+  "live": {
+    "title": "Canlı Düello",
+    "short": "Şu an çevrimiçi olan biriyle ya da kodla bir arkadaşınla yarış.",
+    "play": "Canlı oyna",
+    "offline": "Canlı düellolar ByteGuard sunucusunu gerektirir. Yine de hayalet düello oynayabilirsin.",
+    "intro": "Gerçek biriyle aynı anda, aynı {n} Oltalama mı Gerçek mi mesajında yarış. Rakibinin ilerlemesini cevapladıkça görürsün.",
+    "connecting": "Bağlanıyor…",
+    "reconnecting": "Bağlantı koptu. Yeniden bağlanıyor…",
+    "online": "{n} öğrenci bu sayfada",
+    "randomTitle": "Rastgele rakip",
+    "randomText": "Düello arayan sıradaki öğrenciyle oyna. İkiniz de birbirinizin adını görmezsiniz.",
+    "find": "Rakip bul",
+    "friendTitle": "Arkadaşınla oyna",
+    "friendText": "Bir oda aç ve bağlantıyı ya da kodu gönder. Arkadaşın görünen adını görür.",
+    "makeRoom": "Oda aç",
+    "codePlaceholder": "Oda kodu",
+    "join": "Katıl",
+    "rule3": "Bir oyuncu sayfayı 15 saniyeden uzun kapatırsa diğeri kazanır.",
+    "searching": "Rakip aranıyor…",
+    "quiet": "Şu an çevrimiçi pek öğrenci yok.",
+    "tryGhost": "Onun yerine hayalet düello oyna",
+    "cancel": "Vazgeç",
+    "roomTitle": "Odan",
+    "roomText": "Bu bağlantıyı (ya da kodu) bir arkadaşına gönder. O katılır katılmaz düello başlar.",
+    "codeLabel": "Oda kodu: {code}",
+    "waitingFriend": "Arkadaşın bekleniyor…",
+    "shareText": "Canlı ByteGuard düelloma katıl: Oltalama mı Gerçek mi, 8 mesaj, kim daha hızlı?",
+    "found": "Rakip bulundu! Hazırlan…",
+    "rules": "{n} mesaj. Daha çok doğru yapan kazanır; eşitse daha hızlı olan kazanır.",
+    "opponent": "Rakip",
+    "waiting": "Bitirdin!",
+    "waitingText": "Rakibin bekleniyor ({n}/{total})…",
+    "win": "{name} rakibini yendin!",
+    "lose": "Bu sefer {name} kazandı",
+    "reason": {
+      "forfeitThem": "Rakibin düellodan ayrıldı.",
+      "forfeitMe": "Düellodan ayrıldın.",
+      "timeoutThem": "Süre doldu (2 dakika).",
+      "timeoutMe": "Süre doldu (2 dakika)."
+    },
+    "again": "Yeni rakip bul",
+    "newRoom": "Yeni oda aç",
+    "notAnswered": "Cevaplanmadı",
+    "errors": {
+      "not_found": "Bu oda artık yok. Arkadaşından yeni bir bağlantı iste.",
+      "busy": "Önce düellonu bitir.",
+      "own_room": "Bu senin kendi odan: bağlantıyı bir arkadaşına gönder.",
+      "network": "Bir şeyler ters gitti. Bağlantını kontrol edip tekrar dene."
+    }
   }
 }

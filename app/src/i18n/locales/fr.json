@@ -1474,7 +1474,8 @@
         "lesson": "Écran de leçon",
         "portfolio": "Portfolio",
         "duels": "Duels fantômes",
-        "crisis": "Crise du jour"
+        "crisis": "Crise du jour",
+        "live": "Duels en direct"
       }
     },
     "parts": {
@@ -2306,5 +2307,55 @@
       "blue": "La semaine dernière, l’équipe bleue a gagné ({blue} contre {red} XP de moyenne)."
     },
     "lastDraw": "La semaine dernière s’est terminée par une égalité."
+  },
+  "live": {
+    "title": "Duel en direct",
+    "short": "Affronte un joueur en ligne maintenant, ou un ami avec un code.",
+    "play": "Jouer en direct",
+    "offline": "Les duels en direct ont besoin du serveur ByteGuard. Tu peux quand même jouer un duel fantôme.",
+    "intro": "Affronte une vraie personne, en même temps, sur les mêmes {n} messages Hameçonnage ou légitime. Tu vois sa progression pendant qu’elle répond.",
+    "connecting": "Connexion…",
+    "reconnecting": "Connexion perdue. Reconnexion…",
+    "online": "{n} joueurs ont cette page ouverte",
+    "randomTitle": "Adversaire au hasard",
+    "randomText": "Joue contre le prochain joueur qui cherche un duel. Aucun de vous ne voit le nom de l’autre.",
+    "find": "Trouver un adversaire",
+    "friendTitle": "Jouer avec un ami",
+    "friendText": "Crée une salle et envoie le lien ou le code. Ton ami voit ton nom affiché.",
+    "makeRoom": "Créer une salle",
+    "codePlaceholder": "Code de la salle",
+    "join": "Rejoindre",
+    "rule3": "Si un joueur ferme la page plus de 15 secondes, l’autre gagne.",
+    "searching": "Recherche d’un adversaire…",
+    "quiet": "Peu de joueurs sont en ligne en ce moment.",
+    "tryGhost": "Jouer plutôt un duel fantôme",
+    "cancel": "Annuler",
+    "roomTitle": "Ta salle",
+    "roomText": "Envoie ce lien (ou le code) à un ami. Le duel commence dès qu’il arrive.",
+    "codeLabel": "Code de la salle : {code}",
+    "waitingFriend": "En attente de ton ami…",
+    "shareText": "Rejoins mon duel ByteGuard en direct : hameçonnage ou légitime, 8 messages, qui est le plus rapide ?",
+    "found": "Adversaire trouvé ! Prépare-toi…",
+    "rules": "{n} messages. Le plus de bonnes réponses gagne ; à égalité, le plus rapide gagne.",
+    "opponent": "Adversaire",
+    "waiting": "Tu as fini !",
+    "waitingText": "En attente de ton adversaire ({n}/{total})…",
+    "win": "Tu as battu {name} !",
+    "lose": "{name} a gagné cette fois",
+    "reason": {
+      "forfeitThem": "Ton adversaire a quitté le duel.",
+      "forfeitMe": "Tu as quitté le duel.",
+      "timeoutThem": "Temps écoulé (2 minutes).",
+      "timeoutMe": "Temps écoulé (2 minutes)."
+    },
+    "again": "Trouver un nouvel adversaire",
+    "newRoom": "Créer une nouvelle salle",
+    "notAnswered": "Pas de réponse",
+    "errors": {
+      "not_found": "Cette salle n’existe plus. Demande un nouveau lien à ton ami.",
+      "busy": "Termine d’abord ton duel.",
+      "own_room": "C’est ta propre salle : envoie le lien à un ami.",
+      "network": "Un problème est survenu. Vérifie ta connexion et réessaie."
+    }
   }
 }

@@ -8,6 +8,7 @@ import { originGuard, sessionMiddleware } from './middleware/auth.js'
 import admin from './routes/admin.js'
 import arena from './routes/arena.js'
 import auth from './routes/auth.js'
+import live from './routes/live.js'
 import me from './routes/me.js'
 import pwa from './routes/pwa.js'
 
@@ -24,6 +25,7 @@ app.use('/api/auth', auth)
 app.use('/api/pwa', pwa)
 app.use('/api/admin', admin)
 app.use('/api/arena', arena)
+app.use('/api/live', live)
 app.use('/api', me)
 app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }))
 app.use((err, _req, res, _next) => {

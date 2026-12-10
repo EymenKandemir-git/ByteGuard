@@ -7,6 +7,8 @@ process.env.NODE_ENV = 'test'
 process.env.DB_FILE = ':memory:'
 process.env.AUTH_RATE_LIMIT = '1000'
 process.env.MAIL_TRANSPORT = 'memory' // e-mails are kept in a list, not sent
+process.env.LIVE_COUNTDOWN_MS = '0' // live duels start at once in tests
+process.env.LIVE_GRACE_MS = '200' // and a dropped connection counts as leaving after 0.2 s
 
 const { app } = await import('../src/index.js')
 const { sentMail } = await import('../src/lib/mail.js')
@@ -304,4 +306,113 @@ test('red vs blue: learners are spread over both teams and XP counts', async () 
   assert.equal(after.myXp, 40)
   assert.ok(after[after.team].xp >= 40)
   assert.equal(after.team, answers[0].team) // the team stays the same all week
+})
+
+// ---------- Live 1v1 duels ----------
+// Opens the live event stream like the website does, and remembers the newest state.
+async function openStream(cookie) {
+  const controller = new AbortController()
+  const res = await fetch(`${base}/live/events`, { headers: { Cookie: cookie }, signal: controller.signal })
+  assert.match(res.headers.get('content-type'), /^text\/event-stream/)
+  const stream = { latest: null, close: () => controller.abort() }
+  ;(async () => {
+    const decoder = new TextDecoder()
+    let buffer = ''
+    try {
+      for await (const chunk of res.body) {
+        buffer += decoder.decode(chunk, { stream: true })
+        let end
+        while ((end = buffer.indexOf('\n\n')) >= 0) {
+          const block = buffer.slice(0, end)
+          buffer = buffer.slice(end + 2)
+          if (block.startsWith('data: ')) stream.latest = JSON.parse(block.slice(6))
+        }
+      }
+    } catch {
+      // closed by the test
+    }
+  })()
+  stream.waitFor = async (check, ms = 2000) => {
+    for (let t = 0; t < ms; t += 20) {
+      if (stream.latest && check(stream.latest)) return stream.latest
+      await new Promise((r) => setTimeout(r, 20))
+    }
+    assert.fail(`stream never reached the expected state: ${JSON.stringify(stream.latest)}`)
+  }
+  return stream
+}
+const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+
+test('live duels: two learners are matched, the server times the answers, and the result is pushed', async () => {
+  const one = await newLearner('liveone')
+  const two = await newLearner('livetwo')
+  const s1 = await openStream(one)
+  const s2 = await openStream(two)
+  await s1.waitFor((s) => s.status === 'idle')
+
+  const q1 = await call('/live/queue', { method: 'POST', cookie: one, body: {} })
+  assert.equal(q1.data.status, 'queue')
+  const q2 = await call('/live/queue', { method: 'POST', cookie: two, body: {} })
+  assert.equal(q2.data.status, 'match')
+  const m1 = (await s1.waitFor((s) => s.status === 'match')).match
+  assert.equal(m1.seed, q2.data.match.seed) // both race the same messages
+  assert.equal(m1.opponent, null) // random opponents stay nameless
+  assert.equal((await call('/live/queue', { method: 'POST', cookie: one, body: {} })).status, 409) // busy
+
+  const deck = duelDeck(m1.seed)
+  // Answering too soon after the start is refused (nobody reads that fast).
+  assert.equal((await call('/live/answer', { method: 'POST', cookie: one, body: { index: 0, phish: true } })).status, 429)
+  for (let i = 0; i < 8; i++) {
+    await pause(320)
+    const right = MESSAGES[deck[i]].phish
+    const a = await call('/live/answer', { method: 'POST', cookie: one, body: { index: i, phish: right } })
+    assert.equal(a.status, 200)
+    if (i < 4) await call('/live/answer', { method: 'POST', cookie: two, body: { index: i, phish: !right } })
+  }
+  assert.equal((await call('/live/answer', { method: 'POST', cookie: one, body: { index: 3, phish: true } })).status, 409) // out of order
+  const half = await s2.waitFor((s) => s.match?.theirs === 8)
+  assert.equal(half.match.myChoices.length, 4)
+  for (let i = 4; i < 8; i++) {
+    await pause(320)
+    await call('/live/answer', { method: 'POST', cookie: two, body: { index: i, phish: !MESSAGES[deck[i]].phish } })
+  }
+  const end1 = await s1.waitFor((s) => s.match?.done)
+  const end2 = await s2.waitFor((s) => s.match?.done)
+  assert.equal(end1.match.result.outcome, 1)
+  assert.equal(end1.match.result.me.score, 8)
+  assert.equal(end2.match.result.outcome, -1)
+  assert.equal(end2.match.result.reason, 'finished')
+  // Both finished runs became ghosts.
+  const ghost = await call('/arena/duels/ghost', { cookie: one })
+  assert.ok(ghost.data.ghost)
+  s1.close()
+  s2.close()
+})
+
+test('live duels: friend rooms show the name, and leaving the page gives the win to the other player', async () => {
+  const host = await newLearner('livehost')
+  const guest = await newLearner('liveguest')
+  const sh = await openStream(host)
+  const sg = await openStream(guest)
+  await sh.waitFor((s) => s.status === 'idle')
+  const room = await call('/live/rooms', { method: 'POST', cookie: host, body: {} })
+  assert.equal(room.status, 201)
+  assert.match(room.data.code, /^[A-Z2-9]{6}$/)
+  assert.equal((await call(`/live/rooms/${room.data.code}/join`, { method: 'POST', cookie: host, body: {} })).status, 400) // own room
+  assert.equal((await call('/live/rooms/NOPE99/join', { method: 'POST', cookie: guest, body: {} })).status, 404)
+  const joined = await call(`/live/rooms/${room.data.code.toLowerCase()}/join`, { method: 'POST', cookie: guest, body: {} })
+  assert.equal(joined.data.status, 'match')
+  assert.equal(joined.data.match.opponent, 'livehost') // a friend sees the name
+  assert.equal((await sh.waitFor((s) => s.status === 'match')).match.opponent, 'liveguest')
+
+  // The guest closes the page: after the grace time the host wins.
+  sg.close()
+  const end = await sh.waitFor((s) => s.match?.done, 3000)
+  assert.equal(end.match.result.outcome, 1)
+  assert.equal(end.match.result.reason, 'forfeit')
+  // A room is closed when its owner leaves.
+  const again = await call('/live/rooms', { method: 'POST', cookie: host, body: {} })
+  await call('/live/leave', { method: 'POST', cookie: host, body: {} })
+  assert.equal((await call(`/live/rooms/${again.data.code}/join`, { method: 'POST', cookie: guest, body: {} })).status, 404)
+  sh.close()
 })

@@ -22,7 +22,7 @@ export const NAV_ITEMS = [
 
 // Pages that are not in the menu, and the menu item they belong to
 // (so the "Section" pill in the top bar still names something sensible).
-const SECTION_OF = { rules: 'learn', guidebook: 'learn', certificate: 'profile' }
+const SECTION_OF = { rules: 'learn', guidebook: 'learn', certificate: 'profile', live: 'duels' }
 
 // Which menu item the address belongs to, e.g. "/threat/phishing" -> threat.
 export function sectionFor(pathname) {

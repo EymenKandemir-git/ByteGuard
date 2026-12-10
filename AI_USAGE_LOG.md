@@ -837,3 +837,31 @@ One entry per AI interaction. Each entry records:
   - **Browser:** 16 of 16 new checks pass (duel, friend link, broken link, crisis once a day, teams, dark mode, no sideways scrolling at 360 px), with 0 console errors.
   - Lint shows no errors, and the build works.
 - **Tokens / Duration / Human review:** _fill in_ (play a duel against a teammate with the friend link, and read the five crisis stories in Turkish).
+
+## Entry 031 — Live 1v1 duels (real time)
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt (summary):** "Now build the real-time 1v1 duel too" (idea #1, which Entry 030 had put under "later").
+- **Choices made:**
+  - **Server-Sent Events** instead of WebSockets: the page keeps one connection open and the server pushes the duel's state through it; moves are normal requests. Browsers and Express support this without a new package, and it goes through the existing `/api` proxy and login cookie.
+  - The **server measures the time** of every answer (not the browser), so speed cannot be faked; answers less than 0.3 s apart are refused.
+  - The same 8-message race as the ghost duels (same seed means same messages), so the game, the scoring file and the screens are shared.
+  - **Privacy:** random opponents are nameless; only a friend who joins a room by link sees the name. The page shows how many learners are online, never who.
+  - **Fairness:** at most 2 minutes per duel. A player whose page is closed for 15 s loses (so leaving cannot avoid a loss). Normal practice XP only, no gems.
+- **Done:**
+  - **Server** (`server/src/routes/live.js`): event stream, random opponents, rooms with 6-letter codes, answers, results. Finished live runs are saved as ghosts (the saving code moved to `server/src/lib/duelRuns.js`, shared with the ghost duels).
+  - **Website:**
+    - new page `/live`, and `/live/CODE` for invitation links: a start screen, searching, a room with code and link, a 3-2-1 countdown, the race with the opponent's bar moving live, "waiting for your opponent", and the result with the explained messages;
+    - a *Play live* card on the Ghost Duels page, and an admin switch;
+    - texts in English, Turkish and French (the admin name in all six languages).
+    - The pieces shared with the ghost duels moved to `components/DuelParts.jsx`.
+- **Bugs found by the tests and fixed:**
+  - The first click right after the countdown was ignored when the computer's clock was slightly ahead of the server's. The page no longer drops it, and resends it if it arrived a moment too early.
+  - A resent answer could be overtaken by the next one and both were lost; answers are now sent strictly one after another.
+  - Opening a room link while an old result was on screen showed no message.
+  - On phones, the score boxes wrapped.
+- **Checks:**
+  - **Server:** 21 of 21 automatic tests pass. 2 new tests use real event streams: matching, the same messages for both, "too fast", out of order, the result pushed to both, runs saved as ghosts, friend rooms and names, own room, unknown room, leaving gives the win, a closed room.
+  - **Browser:** two separate Chrome windows played each other through the real website: 16 of 16 checks pass with 0 console errors (friend room, live progress, win/lose, random match without names, leaving after 15 s, phone width, dark mode, dead link).
+  - **Earlier checks:** the Entry 030 browser test still passes 16 of 16 after the shared-pieces change. No lint errors, and the build works.
+- **Tokens / Duration / Human review:** _fill in_ (play one live duel between two real devices on the same server).

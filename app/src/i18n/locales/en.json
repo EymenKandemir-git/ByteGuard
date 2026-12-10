@@ -1474,7 +1474,8 @@
         "lesson": "Lesson screen",
         "portfolio": "Portfolio",
         "duels": "Ghost Duels",
-        "crisis": "Daily Crisis"
+        "crisis": "Daily Crisis",
+        "live": "Live Duels"
       }
     },
     "parts": {
@@ -2306,5 +2307,55 @@
       "blue": "Last week the Blue Team won ({blue} vs {red} XP average)."
     },
     "lastDraw": "Last week ended in a draw."
+  },
+  "live": {
+    "title": "Live Duel",
+    "short": "Race a learner who is online right now, or a friend with a code.",
+    "play": "Play live",
+    "offline": "Live duels need the ByteGuard server. You can still play a ghost duel.",
+    "intro": "Race a real person, at the same time, through the same {n} Phish or Legit messages. You see their progress as they answer.",
+    "connecting": "Connecting…",
+    "reconnecting": "Connection lost. Reconnecting…",
+    "online": "{n} learners have this page open",
+    "randomTitle": "Random opponent",
+    "randomText": "Play the next learner who is looking for a duel. Neither of you sees the other's name.",
+    "find": "Find an opponent",
+    "friendTitle": "Play a friend",
+    "friendText": "Make a room and send the link or the code. Your friend sees your display name.",
+    "makeRoom": "Make a room",
+    "codePlaceholder": "Room code",
+    "join": "Join",
+    "rule3": "If a player closes the page for more than 15 seconds, the other one wins.",
+    "searching": "Looking for an opponent…",
+    "quiet": "Not many learners are online right now.",
+    "tryGhost": "Play a ghost duel instead",
+    "cancel": "Cancel",
+    "roomTitle": "Your room",
+    "roomText": "Send this link (or the code) to a friend. The duel starts as soon as they join.",
+    "codeLabel": "Room code: {code}",
+    "waitingFriend": "Waiting for your friend…",
+    "shareText": "Join my live ByteGuard duel: Phish or Legit, 8 messages, who is faster?",
+    "found": "Opponent found! Get ready…",
+    "rules": "{n} messages. More right answers wins; if equal, the faster player wins.",
+    "opponent": "Opponent",
+    "waiting": "You are done!",
+    "waitingText": "Waiting for your opponent ({n}/{total})…",
+    "win": "You beat {name}!",
+    "lose": "{name} won this time",
+    "reason": {
+      "forfeitThem": "Your opponent left the duel.",
+      "forfeitMe": "You left the duel.",
+      "timeoutThem": "Time is up (2 minutes).",
+      "timeoutMe": "Time is up (2 minutes)."
+    },
+    "again": "Find a new opponent",
+    "newRoom": "Make a new room",
+    "notAnswered": "Not answered",
+    "errors": {
+      "not_found": "This room does not exist any more. Ask your friend for a new link.",
+      "busy": "Finish your duel first.",
+      "own_room": "This is your own room: send the link to a friend.",
+      "network": "Something went wrong. Check your connection and try again."
+    }
   }
 }
