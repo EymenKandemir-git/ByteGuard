@@ -779,3 +779,19 @@ One entry per AI interaction. Each entry records:
   - Russian text uses the Inter font, because Plus Jakarta Sans has no Russian letters.
   - The new texts are in English, Turkish and French. German, Spanish and Russian show them in English.
 - **Tokens / Duration / Human review:** _fill in_ (a person should click through the main pages in light and dark before the competition).
+
+## Entry 029 — "Forgot password?" by e-mail through the team's Gmail account
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt (summary):** the team has a Gmail account that sends automatic e-mails for another project and asked whether ByteGuard can use it too. The AI explained that both projects can share it (separate app passwords, a shared limit of about 500 e-mails a day). It said the normal Gmail password is never needed and should be changed if it was shared in a chat. The team made an app password and said "start building it".
+- **Done:**
+  - **Server:** sends "reset your password" e-mails with nodemailer through Gmail (in English, Turkish or French, sender name "ByteGuard Academy"). The link holds a random secret; only its SHA-256 fingerprint is stored, and it works once, for 30 minutes. The answer is the same whether or not an address has an account, so the page cannot be used to find out who is registered.
+  - **Website:** *Forgot password?* asks for the e-mail and shows "Check your e-mail". The link opens a new *Choose a new password* page, which logs the learner in and logs out their other devices. Recovery codes stay available with one click, and are the only option when no e-mail is set up.
+  - **Settings:** the Gmail address and app password go only in `server/.env`, which is not in Git or the zip. The team pastes the app password themselves; the AI never saw it. `server/.env.example` explains the lines.
+- **Bug found by the test and fixed:** going from "Check your e-mail" to the link in the same tab kept showing the old screen, because the page was reused; each log-in page now starts fresh.
+- **Checks:**
+  - **Server:** 16 of 16 automatic tests pass. The new test covers an unknown address getting the same answer with no e-mail sent, the Turkish e-mail, a wrong link, the link working once, and the old password no longer working.
+  - **Browser, e-mail reset (with test e-mails that are printed instead of sent):** 8 of 8 pass.
+  - **Browser, Entry 028 account checks:** 13 of 13 pass. **Entry 027 checklist:** 26 of 26 pass. 0 console errors.
+  - **Not yet tested:** a real e-mail through Gmail. That needs the team's app password in `server/.env`.
+- **Tokens / Duration / Human review:** _fill in_ (send yourself a real reset e-mail once the app password is in place).

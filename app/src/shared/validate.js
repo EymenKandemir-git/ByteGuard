@@ -53,3 +53,14 @@ export function validatePasswordChange({ currentPassword = '', newPassword = '' 
   else if (newPassword === currentPassword) errors.newPassword = 'password.same'
   return errors
 }
+
+// "Forgot password" by e-mail, step 1: just the address.
+export function validateForgot({ email = '' } = {}) {
+  return EMAIL.test(email.trim()) ? {} : { email: 'email.invalid' }
+}
+
+// Step 2, on the page the e-mailed link opens: the new password.
+export function validateNewPassword({ newPassword = '' } = {}) {
+  const problem = passwordProblem(newPassword)
+  return problem ? { newPassword: problem } : {}
+}

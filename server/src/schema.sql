@@ -76,3 +76,12 @@ CREATE TABLE IF NOT EXISTS site_settings (
   value      TEXT NOT NULL,
   updated_at INTEGER NOT NULL
 );
+
+-- "Forgot password" links sent by e-mail. Only a SHA-256 fingerprint of the
+-- link's secret is stored; each link works once, for 30 minutes.
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL,
+  used_at    INTEGER
+);

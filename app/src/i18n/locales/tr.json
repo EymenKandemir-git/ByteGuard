@@ -2156,7 +2156,9 @@
       "recovery": {
         "invalid": "Kurtarma kodu 16 harf ve rakamdan oluşur."
       },
-      "invalidRecovery": "E-posta ya da kurtarma kodu yanlış."
+      "invalidRecovery": "E-posta ya da kurtarma kodu yanlış.",
+      "invalidLink": "Bu bağlantının süresi doldu ya da zaten kullanıldı. “Şifreni mi unuttun?” sayfasından yenisini iste.",
+      "mailFailed": "E-posta gönderilemedi. Daha sonra tekrar dene ya da kurtarma kodunu kullan."
     },
     "account": "Hesap",
     "logout": "Çıkış yap",
@@ -2192,6 +2194,16 @@
       "renew": "Yeni kurtarma kodu oluştur",
       "renewText": "Eski kodun artık çalışmaz. Devam etmek için şifreni gir.",
       "make": "Kodu oluştur"
-    }
+    },
+    "forgotEmailTitle": "Şifreni mi unuttun?",
+    "forgotEmailIntro": "Hesabının e-postasını gir. Yeni bir şifre seçmen için sana bir bağlantı göndereceğiz.",
+    "forgotEmailCta": "Bağlantı gönder",
+    "useCode": "Bunun yerine kurtarma kodum var",
+    "useEmail": "Bunun yerine e-posta gönder",
+    "sentTitle": "E-postanı kontrol et",
+    "sentText": "{email} için bir ByteGuard hesabı varsa bağlantı yolda. 30 dakika çalışır. Birkaç dakika içinde gelmezse istenmeyen (spam) klasörüne bak.",
+    "resetTitle": "Yeni bir şifre seç",
+    "resetIntro": "Diğer cihazlarındaki oturum kapanacak. Kurtarma kodun çalışmaya devam eder.",
+    "resetCta": "Kaydet ve giriş yap"
   }
 }

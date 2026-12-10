@@ -2156,7 +2156,9 @@
       "recovery": {
         "invalid": "Un code de récupération a 16 lettres et chiffres."
       },
-      "invalidRecovery": "L’e-mail ou le code de récupération est faux."
+      "invalidRecovery": "L’e-mail ou le code de récupération est faux.",
+      "invalidLink": "Ce lien a expiré ou a déjà servi. Demande-en un nouveau sur la page « Mot de passe oublié ? ».",
+      "mailFailed": "L’e-mail n’a pas pu être envoyé. Réessaie plus tard ou utilise ton code de récupération."
     },
     "account": "Compte",
     "logout": "Se déconnecter",
@@ -2192,6 +2194,16 @@
       "renew": "Créer un nouveau code de récupération",
       "renewText": "L’ancien code ne marchera plus. Entre ton mot de passe pour continuer.",
       "make": "Créer le code"
-    }
+    },
+    "forgotEmailTitle": "Mot de passe oublié ?",
+    "forgotEmailIntro": "Entre l’e-mail de ton compte. Nous t’enverrons un lien pour choisir un nouveau mot de passe.",
+    "forgotEmailCta": "M’envoyer un lien",
+    "useCode": "J’ai plutôt un code de récupération",
+    "useEmail": "M’envoyer plutôt un e-mail",
+    "sentTitle": "Regarde tes e-mails",
+    "sentText": "Si {email} a un compte ByteGuard, un lien arrive. Il fonctionne 30 minutes. Rien après quelques minutes ? Regarde dans les spams.",
+    "resetTitle": "Choisis un nouveau mot de passe",
+    "resetIntro": "Tes autres appareils seront déconnectés. Ton code de récupération continue de fonctionner.",
+    "resetCta": "Enregistrer et se connecter"
   }
 }

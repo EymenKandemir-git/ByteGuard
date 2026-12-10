@@ -91,6 +91,8 @@ export function AuthProvider({ children }) {
       login: (body) => api('/auth/login', { method: 'POST', body }).then(finish),
       // Forgot password: e-mail + recovery code + new password. Logs in.
       recover: (body) => api('/auth/recover', { method: 'POST', body }).then(finish),
+      // The page an e-mailed reset link opens: { token, newPassword }. Logs in.
+      resetWithLink: (body) => api('/auth/reset-link', { method: 'POST', body }).then(finish),
       changePassword: (body) => api('/auth/password', { method: 'POST', body }),
       // A new recovery code (needs the password); the caller shows it.
       newRecoveryCode: (password) =>

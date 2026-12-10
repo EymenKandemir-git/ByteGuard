@@ -2156,7 +2156,9 @@
       "recovery": {
         "invalid": "A recovery code has 16 letters and numbers."
       },
-      "invalidRecovery": "The e-mail or the recovery code is wrong."
+      "invalidRecovery": "The e-mail or the recovery code is wrong.",
+      "invalidLink": "This link has expired or was already used. Ask for a new one on the “Forgot password?” page.",
+      "mailFailed": "The e-mail could not be sent. Try again later, or use your recovery code."
     },
     "account": "Account",
     "logout": "Log out",
@@ -2192,6 +2194,16 @@
       "renew": "Make a new recovery code",
       "renewText": "Your old code stops working. Enter your password to continue.",
       "make": "Make code"
-    }
+    },
+    "forgotEmailTitle": "Forgot your password?",
+    "forgotEmailIntro": "Enter the e-mail of your account. We will send you a link to choose a new password.",
+    "forgotEmailCta": "Send me a link",
+    "useCode": "I have a recovery code instead",
+    "useEmail": "Send me an e-mail instead",
+    "sentTitle": "Check your e-mail",
+    "sentText": "If {email} has a ByteGuard account, a link is on its way. It works for 30 minutes. Not there after a few minutes? Look in the spam folder.",
+    "resetTitle": "Choose a new password",
+    "resetIntro": "Your other devices will be logged out. Your recovery code keeps working.",
+    "resetCta": "Save and log in"
   }
 }

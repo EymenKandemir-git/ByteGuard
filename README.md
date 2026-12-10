@@ -56,7 +56,15 @@ The server needs no settings. To change one (port, how long a log-in lasts…), 
 
 ## Accounts: forgotten passwords and admins
 
-- **Recovery code.** After signing up, the app shows a **recovery code** (like `AB3D-7KQP-9XYZ-M2TW`) once. Learners must write it down or download it. If they forget their password, *Log in → Forgot password?* asks for the e-mail, the recovery code and a new password. The server cannot send e-mails, so this code is the only way back in. Each code works once; a new one is shown right after.
+- **Reset by e-mail.** When the server has an e-mail account set up, *Log in → Forgot password?* asks for the e-mail address and sends a link that works once, for 30 minutes. To set it up, put these two lines in `server/.env` (this file is never in Git or the zip) and restart the server:
+
+  ```
+  SMTP_USER=your.address@gmail.com
+  SMTP_PASSWORD=the 16-letter app password
+  ```
+
+  Use a Gmail **app password** (*Google account → Security → 2-Step Verification → App passwords*), not the normal Gmail password. Without these lines the app uses recovery codes only. Gmail sends at most about 500 e-mails a day, and the first ones may land in the spam folder.
+- **Recovery code.** After signing up, the app shows a **recovery code** (like `AB3D-7KQP-9XYZ-M2TW`) once. Learners must write it down or download it. If they forget their password, *Log in → Forgot password?* asks for the e-mail, the recovery code and a new password. It works even when no e-mail is set up. Each code works once; a new one is shown right after.
 - **Lost the code too?** While logged in, *Settings → Account → Make a new recovery code* gives a new one (it needs the password). The same place lets learners change their password.
 - **Admins.** The **first account** made on a server is the admin. Only admins can open the admin panel (`/#/admin`), and their changes are saved **on the server for every learner**. To make someone else an admin, stop the server and run, in the `server` folder:
 
@@ -81,7 +89,8 @@ To put admin changes into the project itself (so a new computer starts with them
 
 - **Installed app icon.** The browser-tab icon follows Byte's look at once. An app installed on a phone or computer gets its new icon only when the device decides to check again (Android: usually within a day; iPhone and Windows: often only after reinstalling). Websites cannot force this.
 - **Lesson rewards are trusted.** The server checks gems: they can only grow by what quests and unit chests can really give in a day, and shop items must be paid for. But it does not re-mark every lesson answer, so someone who edits the browser's data can still give themselves XP and the gems those rewards allow.
-- **No e-mail.** A learner who loses both the password and the recovery code cannot get back in and has to make a new account.
+- **Without e-mail set up** (for example on a friend's copy), a learner who loses both the password and the recovery code cannot get back in and has to make a new account.
+- **E-mailed links** point to the address the learner used (for example `http://localhost:3001`), so they only open on a device that can reach the website. Set `APP_URL` in `server/.env` once the site is online.
 - **Russian letters** use the Inter font, because the main font (Plus Jakarta Sans) has no Russian letters.
 
 ## Where things are

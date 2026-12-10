@@ -48,9 +48,10 @@ export default function App() {
       <Suspense fallback={<div className="p-10 text-center text-slate-500" aria-busy="true">…</div>}>
       <Routes>
         {/* Log in and sign up (only used when the ByteGuard server runs) */}
-        <Route path="/login" element={<AuthPage mode="login" />} />
-        <Route path="/signup" element={<AuthPage mode="signup" />} />
-        <Route path="/forgot" element={<AuthPage mode="forgot" />} />
+        <Route path="/login" element={<AuthPage key="login" mode="login" />} />
+        <Route path="/signup" element={<AuthPage key="signup" mode="signup" />} />
+        <Route path="/forgot" element={<AuthPage key="forgot" mode="forgot" />} />
+        <Route path="/reset" element={<AuthPage key="reset" mode="reset" />} />
 
         {/* Every page below needs a log-in (when the server runs) */}
         <Route element={<RequireAuth />}>

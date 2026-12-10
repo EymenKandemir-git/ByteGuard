@@ -6,8 +6,10 @@ import { after, before, test } from 'node:test'
 process.env.NODE_ENV = 'test'
 process.env.DB_FILE = ':memory:'
 process.env.AUTH_RATE_LIMIT = '1000'
+process.env.MAIL_TRANSPORT = 'memory' // e-mails are kept in a list, not sent
 
 const { app } = await import('../src/index.js')
+const { sentMail } = await import('../src/lib/mail.js')
 let server
 let base
 before(async () => {
@@ -202,4 +204,35 @@ test('log-out ends the session', async () => {
   const out = await call('/auth/logout', { method: 'POST', cookie: adaCookie })
   assert.equal(out.status, 204)
   assert.equal((await call('/auth/me', { cookie: adaCookie })).status, 401)
+})
+
+test('forgot password by e-mail: a link that works once', async () => {
+  const user = { email: 'linda@example.com', password: 'first mail pass 1', displayName: 'Mailer' }
+  assert.equal((await call('/auth/signup', { method: 'POST', body: user })).status, 201)
+  assert.equal((await call('/auth/options')).data.emailReset, true)
+
+  // An unknown address gets the same answer, and no e-mail is sent
+  const before = sentMail.length
+  const unknown = await call('/auth/forgot', { method: 'POST', body: { email: 'nobody@example.com' } })
+  assert.equal(unknown.status, 200)
+  assert.equal(sentMail.length, before)
+
+  const asked = await call('/auth/forgot', { method: 'POST', body: { email: user.email, language: 'tr' } })
+  assert.equal(asked.status, 200)
+  const mail = sentMail.at(-1)
+  assert.equal(mail.to, user.email)
+  assert.match(mail.subject, /şifreni/)
+  const token = mail.text.match(/#\/reset\?token=([\w-]+)/)[1]
+
+  const bad = await call('/auth/reset-link', { method: 'POST', body: { token: 'wrong', newPassword: 'second mail pass 2' } })
+  assert.equal(bad.status, 400)
+  assert.equal(bad.data.error, 'invalid_link')
+  const ok = await call('/auth/reset-link', { method: 'POST', body: { token, newPassword: 'second mail pass 2' } })
+  assert.equal(ok.status, 200)
+  assert.equal(ok.data.user.email, user.email)
+  assert.ok(cookieOf(ok.res))
+  const again = await call('/auth/reset-link', { method: 'POST', body: { token, newPassword: 'third mail pass 3' } })
+  assert.equal(again.data.error, 'invalid_link')
+  assert.equal((await call('/auth/login', { method: 'POST', body: { email: user.email, password: 'second mail pass 2' } })).status, 200)
+  assert.equal((await call('/auth/login', { method: 'POST', body: { email: user.email, password: user.password } })).status, 401)
 })
