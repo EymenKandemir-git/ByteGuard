@@ -11,6 +11,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { textOverride, useAdmin } from '../admin/store.js'
 import { DEFAULT_LANGUAGE, LANGUAGES } from '../config.js'
+import { lessonsReady, loadLessons } from '../content/index.js'
 import en from './locales/en.json'
 
 // English is built in (it is also the fallback). The other languages are
@@ -45,29 +46,41 @@ function lookup(dictionary, key) {
 
 const I18nContext = createContext(null)
 
-export function I18nProvider({ children }) {
-  const [language, setLanguage] = useState(detectLanguage)
-  const [, setLoaded] = useState(0) // bumps when a language file arrives
+const isReady = (code) => Boolean(DICTIONARIES[code]) && lessonsReady(code)
 
-  // Download the language file the first time it is needed.
+export function I18nProvider({ children }) {
+  // "wanted" is the language that was picked. "language" is the one on screen:
+  // it only switches once that language's files (texts + lessons) have arrived,
+  // so the app never shows a half-translated page.
+  const [wanted, setWanted] = useState(detectLanguage)
+  const [previous, setPrevious] = useState(null) // shown while the picked one downloads
+  const [, setLoaded] = useState(0) // bumps when the files arrive
+  const language = isReady(wanted) ? wanted : previous
+
+  function setLanguage(next) {
+    setPrevious(language)
+    setWanted(next)
+  }
+
+  // Download the language files the first time they are needed.
   useEffect(() => {
-    if (DICTIONARIES[language] || !LOADERS[language]) return
+    if (isReady(wanted)) return
     let current = true
-    LOADERS[language]().then((module) => {
-      DICTIONARIES[language] = module.default
-      if (current) setLoaded((n) => n + 1)
-    })
+    const texts = DICTIONARIES[wanted] ? null : LOADERS[wanted]().then((module) => (DICTIONARIES[wanted] = module.default))
+    Promise.all([texts, loadLessons(wanted)])
+      .then(() => current && setLoaded((n) => n + 1))
+      .catch(() => current && setPrevious((shown) => shown ?? 'en')) // offline and never loaded: fall back to English
     return () => {
       current = false
     }
-  }, [language])
+  }, [wanted])
 
   // Whenever the language changes: save it and tell the browser
   // (screen readers use the <html lang="..."> attribute to pronounce words correctly).
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, language)
-    document.documentElement.lang = language
-  }, [language])
+    localStorage.setItem(STORAGE_KEY, wanted)
+    if (language) document.documentElement.lang = language
+  }, [wanted, language])
 
   // t('rail.nextRank', { xp: 500, rank: 'Scout' }) fills in {xp} and {rank}.
   // Admin text changes (Admin > Texts) win over the translation files.
@@ -82,6 +95,9 @@ export function I18nProvider({ children }) {
   function formatNumber(number) {
     return number.toLocaleString(language)
   }
+
+  // The very first visit in a not-yet-downloaded language waits a moment for its files.
+  if (!language) return null
 
   return (
     <I18nContext.Provider value={{ language, setLanguage, t, formatNumber, languages: LANGUAGES }}>

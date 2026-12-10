@@ -24,7 +24,24 @@ import { TRACKS, findUnit, stepKey } from '../data/units.js'
 import en from './en.json'
 import tr from './tr.json'
 
+// English and Turkish are built in. The other languages are big files, so they
+// are downloaded only when someone picks that language (see I18nProvider).
 const CONTENT = { en, tr }
+const LOADERS = {
+  fr: () => import('./fr.json'),
+  de: () => import('./de.json'),
+  es: () => import('./es.json'),
+  ru: () => import('./ru.json'),
+}
+
+// True when the lessons of this language can be shown right away.
+export const lessonsReady = (language) => Boolean(CONTENT[language]) || !LOADERS[language]
+
+// Downloads the lessons of a language (does nothing if they are already here).
+export async function loadLessons(language) {
+  if (lessonsReady(language)) return
+  CONTENT[language] = (await LOADERS[language]()).default
+}
 
 const CHECKPOINT_SIZE = 12 // curriculum: 12-15 mixed exercises per checkpoint
 
