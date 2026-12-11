@@ -3,10 +3,10 @@
 // tips, and gives extra XP the first time.
 import { Swords } from 'lucide-react'
 import { useSearchParams } from 'react-router'
-import { STEP_XP } from '../../data/units.js'
+import { CHALLENGE_BONUS_XP, STEP_XP } from '../../shared/course.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 
-export const CHALLENGE_BONUS_XP = 100
+export { CHALLENGE_BONUS_XP }
 
 export function useChallenge() {
   const [params] = useSearchParams()

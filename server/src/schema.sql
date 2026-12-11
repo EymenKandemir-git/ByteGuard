@@ -70,6 +70,15 @@ CREATE TABLE IF NOT EXISTS gem_ledger (
   PRIMARY KEY (user_id, day)
 );
 
+-- XP from replays and practice counted per day (lib/xp.js caps it).
+-- First-time XP is checked against completed_steps instead.
+CREATE TABLE IF NOT EXISTS xp_ledger (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day     TEXT NOT NULL,                  -- 'YYYY-MM-DD' (server time)
+  earned  INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day)
+);
+
 -- Site-wide settings made in the admin panel (key 'admin' = the whole admin config as JSON).
 CREATE TABLE IF NOT EXISTS site_settings (
   key        TEXT PRIMARY KEY,

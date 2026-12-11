@@ -8,9 +8,9 @@
 // A save that claims more is corrected (not refused), and the corrected values
 // are sent back so the website can fix its copy.
 //
-// What this can't stop: someone who fakes finished lessons still gets the
-// rewards those lessons would give. Stopping that needs the server to mark the
-// answers itself; see "Known limits" in the README.
+// XP is checked in the same way by lib/xp.js. What neither can stop: someone
+// who fakes the answers of a lesson still gets that lesson's rewards once (see
+// "Known limits" in the README).
 import { TRACKS } from '../../../app/src/shared/course.js'
 import { COSMETIC_PRICES, DAILY_QUESTS, QUEST_REWARDS, WEEKLY_QUESTS } from '../../../app/src/shared/economy.js'
 import { db } from '../db.js'

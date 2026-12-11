@@ -930,3 +930,22 @@ One entry per AI interaction. Each entry records:
   - **Browser:** 8 of 8 league checks with two real accounts (the other learner shows as "Learner", your own name shows, the table is in the right order, the left panel shows your place, the Settings switch is there, Turkish lessons still load). The translation checks still pass (16 of 16 and 8 of 8). The accessibility scan finds **0 problems** on all 25 pages. Lint shows no errors, and the build works.
 - **Not done (left as known limits):** lesson XP is still reported by the browser (see README, *Known limits*). The 2,000-a-day cap limits the damage in leagues.
 - **Tokens / Duration / Human review:** _fill in_ (make two accounts, open *Leagues & Quests* with both, and try the name switch in Settings).
+
+## Entry 035 — XP is checked by the server too
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt:** "make the XP checked by the server too"
+- **Choice made:** the server checks XP **the same way it already checked gems**: it compares each save with the last one and allows only what real activities can give. The other option was to send every single answer to the server and mark it there. That would mean rewriting all lessons and labs, and the app would no longer work offline, so it was not chosen.
+- **The rules (in `app/src/shared/course.js`, used by the website and the server):**
+  - **First time:** each lesson, lab, checkpoint, threat, extra lab or CTF flag gives its normal XP (plus the perfect and challenge bonuses) **once per account**. The server keeps its own list of what already paid (the `completed_steps` table), so removing a lesson from the browser's list and finishing it again does not pay twice. Made-up lesson names give nothing.
+  - **Again and again:** replays and practice (Practice Hub, duels, crisis, puzzles, Phish or Legit) give at most **1,000 XP a day** (new table `xp_ledger`). A real learner stays far below this.
+  - **XP history** (XP per day, used by the streak calendar and the weekly league) may only rise as much as the XP itself, so XP can't be moved into an old week either.
+  - **Starting over** (Settings → Reset) empties the server's list, so the lessons can be earned again.
+  - **First save of a new account** (progress made before signing up) may carry up to 1,000 XP for each day in its history, plus the first-time XP of everything finished.
+  - Too much XP is **corrected, not refused**, and the website takes the corrected number at once.
+- **Done:** new `server/src/lib/xp.js`, used in `routes/me.js`. The XP amounts, the threat list and the CTF points moved into `shared/course.js` so both sides use the same numbers.
+- **Checks:**
+  - **Server:** 24 of 24 tests pass. The new test covers: a real lesson is accepted, a made-up lesson gives nothing, 99,999 XP is cut to 1,110, the daily replay limit, removing and re-adding a lesson, XP moved into an old week, extra labs and CTF flags, and starting over.
+  - **Browser:** a real lesson played to the end gives 110 XP and the server keeps exactly 110; replaying it is accepted too (4 of 4). A second check (4 of 4): an honest 20 XP stays. 99,999 XP typed into the browser's data becomes 1,000 on the server, and the page shows 1,000 at once. 0 console errors. The league check (8 of 8) and the language checks still pass. Lint shows no errors, and the build works.
+- **Still possible:** someone who fakes the answers of a lesson still gets that lesson's XP once. That can never be more than the whole course gives.
+- **Tokens / Duration / Human review:** _fill in_ (finish a lesson while logged in and check the XP stays the same after reloading).

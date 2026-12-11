@@ -10,23 +10,16 @@
 // stage: 'explorer' | 'practitioner' | 'specialist' (from the curriculum)
 
 import { isUnitOn } from '../admin/store.js'
-import { STEP_XP, TRACKS } from '../shared/course.js'
+import { STEP_XP, THREATS, TRACKS } from '../shared/course.js'
 
 // The course itself lives in shared/course.js (the server reads it too).
-export { STEP_XP, TRACKS }
+export { STEP_XP, THREATS, TRACKS }
 
 // The units of a track that the admin has not hidden (Admin > Units).
 export const visibleUnits = (track) => track.units.filter((unit) => isUnitOn(unit.id))
 
-// "Threat of the Week": a short reading plus a quick check.
-// The archive of past threats (curriculum §11: a searchable library). Newest first:
-// the first one is this week's threat. skill = the lesson that teaches the defence.
-export const THREATS = [
-  { id: 'clickfix', week: '2026-11-23', skill: 'malware/infection' },
-  { id: 'mfafatigue', week: '2026-11-16', skill: 'accounts/mfa' },
-  { id: 'quishing', week: '2026-11-09', skill: 'scams/links' },
-  { id: 'smishing', week: '2026-11-02', skill: 'scams/phishing' },
-]
+// "Threat of the Week": a short reading plus a quick check. The list of
+// threats is in shared/course.js (the server needs it to check XP).
 export const THREAT_OF_THE_WEEK = { unitId: 'threat', stepId: THREATS[0].id, type: 'threat' }
 
 // The key used to remember a finished step, e.g. "accounts/reuse".

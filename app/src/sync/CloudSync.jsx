@@ -7,8 +7,8 @@
 //    1.5 seconds later (several quick changes become one upload), and also
 //    when the tab is hidden or closed.
 // 3. A new Byte colour or accessory is sent almost at once.
-// The server checks gems and shop items in every save and may send back
-// corrected values (it does not trust a browser that edited its gems).
+// The server checks XP, gems and shop items in every save and may send back
+// corrected values (it does not trust a browser that edited them).
 // Nothing is ever sent before step 1 worked, so an empty browser can't
 // overwrite a full account. If the server can't be reached, the app keeps
 // working with the copy in this browser.
@@ -48,8 +48,9 @@ export function CloudSyncProvider({ children }) {
     if (!raw || raw === lastSent.current) return
     const answer = await api('/me/state', { method: 'PUT', body: { state: JSON.parse(raw) }, keepalive: closing && raw.length < KEEPALIVE_LIMIT })
     lastSent.current = raw
-    // The server checks gems and shop items (server/src/lib/economy.js). If it
-    // had to correct them, this browser takes the corrected values.
+    // The server checks XP (server/src/lib/xp.js), gems and shop items
+    // (server/src/lib/economy.js). If it had to correct them, this browser
+    // takes the corrected values.
     if (answer?.corrected) latest.current.update(answer.corrected)
   }
 

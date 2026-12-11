@@ -314,9 +314,11 @@ test('weekly league: a real table, private names, capped XP, moving up', async (
   const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
   const today = key(now)
   const [ada, bo] = [await newLearner('leagueada'), await newLearner('leaguebo')]
-  // Ada shows her name; Bo keeps his private. Bo sends an impossible day of XP.
+  // Ada shows her name; Bo keeps his private. Bo's first save brings 5 days of
+  // history (so the XP check allows 5000), all of it today: the league counts 2000.
   await call('/me/state', { method: 'PUT', cookie: ada, body: { state: { xp: 120, leagueName: true, history: { [today]: 120 } } } })
-  await call('/me/state', { method: 'PUT', cookie: bo, body: { state: { xp: 999999, history: { [today]: 999999 } } } })
+  const old = { '2026-01-01': 0, '2026-01-02': 0, '2026-01-03': 0, '2026-01-04': 0 }
+  await call('/me/state', { method: 'PUT', cookie: bo, body: { state: { xp: 5000, history: { ...old, [today]: 5000 } } } })
   await call('/arena/league', { cookie: bo }) // a learner joins the week's league by opening it
   const seen = (await call('/arena/league', { cookie: ada })).data
   const fromBo = (await call('/arena/league', { cookie: bo })).data
@@ -339,6 +341,37 @@ test('weekly league: a real table, private names, capped XP, moving up', async (
   const moved = (await call('/arena/league', { cookie: carl })).data
   assert.equal(moved.tier, 1)
   assert.equal(moved.lastWeek, 'up')
+})
+
+test('XP: only real finishes count, replays and practice are capped, history follows', async () => {
+  const me = await newLearner('xpchecker')
+  const look = { gems: 0, owned: ['teal', 'none'], equipped: { color: 'teal', accessory: 'none' } }
+  const save = async (state) => (await call('/me/state', { method: 'PUT', cookie: me, body: { state: { ...look, ...state } } })).data
+  const day = '2026-12-10'
+  assert.equal((await save({ xp: 0, completed: [], history: {} })).corrected, undefined)
+  // A real first lesson (100 XP + 10 for no mistakes): accepted as it is.
+  const lesson = { xp: 110, completed: ['accounts/reuse'], history: { [day]: 110 }, day: { xp: 110 }, week: { xp: 110 } }
+  assert.equal((await save(lesson)).corrected, undefined)
+  // A made-up lesson id gives nothing; a typed-in number is cut down to what
+  // replays and practice may give in one day (1000).
+  const fake = await save({ ...lesson, xp: 99999, completed: ['accounts/reuse', 'accounts/not-a-lesson'], history: { [day]: 99999 }, day: { xp: 99999 }, week: { xp: 99999 } })
+  assert.equal(fake.corrected.xp, 1110)
+  assert.equal(fake.corrected.history[day], 1110, 'the history may only rise as much as the XP')
+  assert.equal(fake.corrected.day.xp, 1110)
+  // Today's replay allowance is used up now.
+  assert.equal((await save({ ...lesson, xp: 1500, history: { [day]: 1500 } })).corrected.xp, 1110)
+  // Taking a lesson out of the list and putting it back does not pay first-time XP again.
+  await save({ ...lesson, xp: 1110, completed: [], history: { [day]: 1110 } })
+  assert.equal((await save({ ...lesson, xp: 1220, history: { [day]: 1220 } })).corrected.xp, 1110)
+  // XP moved into an old week (to win last week's league) is taken away again.
+  const moved = await save({ ...lesson, xp: 1110, history: { [day]: 1110, '2026-11-02': 800 } })
+  assert.equal(moved.corrected.history['2026-11-02'], 0)
+  // Real new finishes still count: an extra lab and a CTF flag.
+  const extras = await save({ ...lesson, xp: 1110 + 310 + 100, extras: ['lab/cloud', 'ctf/hash'], history: { [day]: 1520 } })
+  assert.equal(extras.corrected, undefined)
+  // Starting over (Settings > Reset) lets the lessons be earned again.
+  await save({ xp: 0, completed: [], extras: [], history: {} })
+  assert.equal((await save({ ...lesson, history: { [day]: 110 } })).corrected, undefined)
 })
 
 test('admin statistics: totals over every account, only for admins', async () => {

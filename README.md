@@ -101,9 +101,9 @@ To put admin changes into the project itself (so a new computer starts with them
 ## Known limits
 
 - **Installed app icon.** The browser-tab icon follows Byte's look at once. An app installed on a phone or computer gets its new icon only when the device decides to check again (Android: usually within a day; iPhone and Windows: often only after reinstalling). Websites cannot force this.
-- **Lesson rewards are trusted.** The server checks gems: they can only grow by what quests and unit chests can really give in a day, and shop items must be paid for. But it does not re-mark every lesson answer, so someone who edits the browser's data can still give themselves XP and the gems those rewards allow.
+- **XP and gems are checked, lesson answers are not.** The server checks every save. XP can only grow by what the newly finished lessons, labs, threats and CTF flags give the first time (each one pays only once per account), plus at most 1,000 XP a day from replays and practice. Gems can only grow by what quests and unit chests give, and shop items must be paid for. A save that claims more is corrected. What the server does not do is mark each lesson answer again, so someone who fakes the answers still gets each lesson's XP once.
 - **Live duels live in the server's memory.** Restarting the server ends the duels in progress and closes open rooms. It works with one server program, which is how ByteGuard runs now.
-- **Team and league XP are trusted.** Red vs Blue and the weekly leagues use the XP each browser reports, so the same limit as above applies. The league counts at most 2,000 XP a day, so a faked number cannot run away with the table.
+- **Team and league XP** come from the same checked XP, so the limit above applies to them too. The league also counts at most 2,000 XP a day.
 - **Without e-mail set up** (for example on a friend's copy), a learner who loses both the password and the recovery code cannot get back in and has to make a new account.
 - **E-mailed links** point to the address the learner used (for example `http://localhost:3001`), so they only open on a device that can reach the website. Set `APP_URL` in `server/.env` once the site is online.
 - **Russian letters** use the Inter font, because the main font (Plus Jakarta Sans) has no Russian letters.

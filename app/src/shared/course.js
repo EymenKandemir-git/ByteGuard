@@ -5,6 +5,45 @@
 
 // XP a learner earns the first time they finish each kind of step.
 export const STEP_XP = { lesson: 100, lab: 200, checkpoint: 150, threat: 50, ctf: 50 }
+export const REPLAY_XP = 20 // doing a finished lesson again
+export const PRACTICE_XP = 10 // a practice session (Practice Hub, duels, crisis, puzzles...)
+export const PERFECT_BONUS_XP = 10 // extra for a lesson without mistakes
+export const CHALLENGE_BONUS_XP = 100 // extra the first time a lab is done in challenge mode
+// Replays and practice can be done again and again. The server counts at most
+// this much XP from them per day (server/src/lib/xp.js), so nobody can type
+// in a made-up number. A real learner stays far below it.
+export const REPEAT_XP_PER_DAY = 1000
+
+// "Threat of the Week" archive, newest first (the first one is this week's).
+// skill = the lesson that teaches the defence.
+export const THREATS = [
+  { id: 'clickfix', week: '2026-11-23', skill: 'malware/infection' },
+  { id: 'mfafatigue', week: '2026-11-16', skill: 'accounts/mfa' },
+  { id: 'quishing', week: '2026-11-09', skill: 'scams/links' },
+  { id: 'smishing', week: '2026-11-02', skill: 'scams/phishing' },
+]
+// Points (= XP) for each Mini-CTF flag (the stories are in data/ctf.js).
+export const CTF_POINTS = { base64: 50, caesar: 50, source: 50, metadata: 75, osint: 75, hash: 100 }
+// Extra labs outside the learning path (data/extras.js lists them for the pages).
+export const EXTRA_LAB_IDS = ['cloud', 'code']
+
+// The most XP a finish can give the first time. kind: 'step' for a key like
+// "accounts/reuse" or "threat/clickfix", 'extra' for "lab/cloud" or "ctf/base64".
+// 0 means "not a real activity".
+export function firstTimeXp(kind, id) {
+  const [a, b] = String(id).split('/')
+  if (kind === 'extra') {
+    if (a === 'ctf') return CTF_POINTS[b] ?? 0
+    if (a === 'lab' && EXTRA_LAB_IDS.includes(b)) return STEP_XP.lab + CHALLENGE_BONUS_XP + PERFECT_BONUS_XP
+    return 0
+  }
+  if (a === 'threat') return THREATS.some((threat) => threat.id === b) ? STEP_XP.threat + PERFECT_BONUS_XP : 0
+  const step = TRACKS.find((track) => track.units.some((unit) => unit.id === a))
+    ?.units.find((unit) => unit.id === a)
+    ?.steps.find((item) => item.id === b)
+  if (!step) return 0
+  return STEP_XP[step.type] + (step.type === 'lab' ? CHALLENGE_BONUS_XP : 0) + PERFECT_BONUS_XP
+}
 
 export const TRACKS = [
   {

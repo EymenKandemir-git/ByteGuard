@@ -3,6 +3,9 @@
 //
 // Finished ones are saved in progress.extras as "lab/<id>" and "ctf/<id>".
 
+// A new lab or CTF id must also go into EXTRA_LAB_IDS / CTF_POINTS in
+// shared/course.js, or the server will not count its XP.
+
 // Extra labs on the Labs page. Text: extraLabs.<id>.title / .text
 export const EXTRA_LABS = [
   { id: 'cloud', unitId: 'webapps' }, // Cloud misconfiguration

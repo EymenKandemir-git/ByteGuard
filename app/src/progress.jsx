@@ -16,14 +16,14 @@ import { rule } from './admin/store.js'
 import { BADGES } from './data/badges.js'
 import { EVENTS, eventXp } from './data/events.js'
 import { STEP_XP, TRACKS, findStep, isUnitComplete, stepKey } from './data/units.js'
+import { PERFECT_BONUS_XP, PRACTICE_XP, REPLAY_XP } from './shared/course.js'
 import { QUEST_REWARDS } from './shared/economy.js'
 
 export const DAILY_GOALS = [20, 50, 100, 150] // XP per day: casual, regular, serious, intense
 // Rules an admin can change (Admin > Rules; the page reloads to apply them).
 export const MAX_SHIELDS = rule('maxShields')
-export const REPLAY_XP = 20 // XP for doing a finished lesson again
-export const PRACTICE_XP = 10 // XP for a practice session
-export const PERFECT_BONUS_XP = 10 // extra XP for a lesson without mistakes
+// XP amounts live in shared/course.js, because the server checks them too.
+export { PERFECT_BONUS_XP, PRACTICE_XP, REPLAY_XP }
 export const PRICES = { refill: 20, freeze: 50, repair: 100 } // gem prices in the shop
 const REPAIR_DAYS = 2 // a lost streak can be repaired for this many days
 export const MAX_FREEZES = 2

@@ -7,11 +7,13 @@
 // compares - the same trick websites should use for passwords (with salt).
 // English here; other languages in data/translations/<language>.js (see localized.js).
 
+import { CTF_POINTS } from '../shared/course.js'
+
 export const CTF = [
   {
     id: 'base64',
     category: 'crypto',
-    points: 50,
+    points: CTF_POINTS.base64,
     title: 'The "encrypted" note',
     story: 'A developer says this note is encrypted, so it is safe to post in a public chat. Is it really?',
     artifact: { kind: 'text', label: 'note.txt', text: 'Qkd7YmFzZTY0X2lzX25vdF9lbmNyeXB0aW9ufQ==' },
@@ -22,7 +24,7 @@ export const CTF = [
   {
     id: 'caesar',
     category: 'crypto',
-    points: 50,
+    points: CTF_POINTS.caesar,
     title: 'Julius\'s postcard',
     story: 'A postcard arrived with a "secret" message. Every letter was moved a few places in the alphabet.',
     artifact: { kind: 'text', label: 'postcard.txt', text: 'EJ{fdhvdu_lv_hdvb_wr_euhdn}' },
@@ -33,7 +35,7 @@ export const CTF = [
   {
     id: 'source',
     category: 'web',
-    points: 50,
+    points: CTF_POINTS.source,
     title: 'Coming soon',
     story: 'A company\'s new website is "not launched yet". Look closer than a normal visitor would.',
     artifact: {
@@ -59,7 +61,7 @@ export const CTF = [
   {
     id: 'metadata',
     category: 'forensics',
-    points: 75,
+    points: CTF_POINTS.metadata,
     title: 'Holiday photo',
     story: 'Someone posted a holiday photo. The picture shows only a beach, but photo files carry hidden information.',
     artifact: {
@@ -80,7 +82,7 @@ export const CTF = [
   {
     id: 'osint',
     category: 'osint',
-    points: 75,
+    points: CTF_POINTS.osint,
     title: 'The security question',
     story: 'Sam\'s account recovery asks: "What was the name of your first pet?" Can you find the answer from Sam\'s public posts? The flag is BG{name} in lowercase.',
     artifact: {
@@ -100,7 +102,7 @@ export const CTF = [
   {
     id: 'hash',
     category: 'crypto',
-    points: 100,
+    points: CTF_POINTS.hash,
     title: 'Leaked password hash',
     story: 'A badly built website stored passwords as plain SHA-256 hashes with no salt. One leaked hash is below. Which common password is it? The flag is BG{password}.',
     artifact: {
