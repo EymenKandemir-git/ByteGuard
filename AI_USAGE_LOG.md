@@ -865,3 +865,24 @@ One entry per AI interaction. Each entry records:
   - **Browser:** two separate Chrome windows played each other through the real website: 16 of 16 checks pass with 0 console errors (friend room, live progress, win/lose, random match without names, leaving after 15 s, phone width, dark mode, dead link).
   - **Earlier checks:** the Entry 030 browser test still passes 16 of 16 after the shared-pieces change. No lint errors, and the build works.
 - **Tokens / Duration / Human review:** _fill in_ (play one live duel between two real devices on the same server).
+
+## Entry 032 — The whole site in all six languages
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt (summary):** "Finish translations in all languages please and back up the latest version to my drive" (first part of a longer request; the layout fix and the deep analysis follow in the next entries).
+- **Choices made:**
+  - **Tone:** German uses "du" and Spanish uses "tú", like the French and Turkish texts. Russian uses the polite "вы", which is normal for learning apps in Russian.
+  - **What stays the same in every language:** commands, code, web addresses, flags, port numbers and the official English names of the OWASP Top 10 risks. That way the answers to the labs work everywhere.
+  - **Size:** the lesson files for French, German, Spanish and Russian (180 to 270 KB each) are **downloaded only when someone picks that language**, so the first page does not get bigger. While a new language downloads, the screen keeps the old one, so nobody sees half-translated pages.
+- **Done:**
+  - **Interface:** every button, menu and message in German, Spanish and Russian (commit "Translate the whole interface…"; French and Turkish were already done).
+  - **Lessons:** all 17 units (every card, question, answer and explanation) in French, German, Spanish and Russian (`app/src/content/fr.json`, `de.json`, `es.json`, `ru.json`).
+  - **Other texts:** glossary, Phish or Legit messages, Mini-CTF stories, cheat sheets, careers, interview questions, resume lines, the code review lab and the malware lab in French, German, Spanish and Russian (`app/src/data/translations/`).
+  - **Daily Crisis:** the five stories in German, Spanish and Russian (French and Turkish were already done).
+  - **"Forgot password?" e-mail:** now also in German, Spanish and Russian; the server accepts those languages for it.
+- **Checks:**
+  - A script checked that every new data file has exactly the same parts as the Turkish one, and that all 115 crisis texts exist in all six languages.
+  - **Server:** 21 of 21 automatic tests pass. Lint shows no errors, and the build works.
+  - **Browser:** 16 of 16 checks for the lessons (a lesson opens in each of the six languages from a fresh start, and switching to German in Settings changes the next lesson at once) and 8 of 8 for the other texts (Russian and German glossary, Spanish cheat sheets, French careers, and the crisis in German, Spanish and Russian). 0 console errors.
+- **Limits:** translations were written by the AI. A native speaker should read at least one unit per language before the competition.
+- **Tokens / Duration / Human review:** _fill in_ (switch to each language once and read a lesson).

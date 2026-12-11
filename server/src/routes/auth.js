@@ -125,7 +125,7 @@ r.post('/forgot', limiter, async (req, res) => {
       row.id,
       Date.now() + RESET_MINUTES * 60_000,
     )
-    const language = ['en', 'tr', 'fr'].includes(req.body?.language) ? req.body.language : 'en'
+    const language = ['en', 'tr', 'fr', 'de', 'es', 'ru'].includes(req.body?.language) ? req.body.language : 'en'
     try {
       await sendResetMail({ to: row.email, name: row.display_name, link: `${appUrl(req)}/#/reset?token=${token}`, language })
     } catch (error) {

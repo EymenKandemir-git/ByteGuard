@@ -81,7 +81,7 @@ These need the server. Without it (`VITE_API=off`), duels are played against Byt
 
 - **Ghost Duels** (`/#/duels`). A *Phish or Legit?* race of 8 messages against the recorded run of another learner (their "ghost", shown as a second progress bar). More right answers wins; with the same number right, the faster run wins. After a duel, *Challenge a friend* gives a link: the friend plays the same 8 messages against that run. Random ghosts have no name; a shared link shows the sharer's display name. The server keeps the newest 2000 runs.
 - **Live Duels** (`/#/live`, or *Play live* on the Ghost Duels page). The same race, but against a learner who is online **at the same time**: each player sees the other's progress bar move as they answer. *Find an opponent* plays the next learner who is looking (no names shown). *Make a room* gives a 6-letter code and a link (`/#/live/CODE`) for a friend, who then sees your display name. A duel lasts at most 2 minutes. If a player closes the page for more than 15 seconds, the other one wins. The server measures when each answer arrives, so nobody can fake their speed. Finished live runs also become ghosts for the Ghost Duels.
-- **Daily Zero-Day Crisis** (`/#/crisis`). A short incident story with three decisions; everyone gets the same story on the same day. Only the first try counts, and the result is compared with everyone who played that day. The stories are in `app/src/data/crises.js` (English, Turkish and French).
+- **Daily Zero-Day Crisis** (`/#/crisis`). A short incident story with three decisions; everyone gets the same story on the same day. Only the first try counts, and the result is compared with everyone who played that day. The stories are in `app/src/data/crises.js`, in all six languages.
 - **Red Team vs Blue Team** (on *Leagues & Quests*). Each week every learner who opens the page joins the smaller team. The XP earned that week pulls a rope; the team with the higher **average** XP per member wins, so a smaller team can still win. Only counts and averages are shown, never names.
 
 Every score is worked out again by the server from the answers (with the same files the website uses, in `app/src/shared/`), so a changed browser cannot fake a duel or crisis score. None of these give gems; each finished duel or crisis gives the normal practice XP.
@@ -110,7 +110,8 @@ To put admin changes into the project itself (so a new computer starts with them
 
 | Folder / file | Contents |
 |---|---|
-| `app/src/content/en.json`, `tr.json` | Lesson cards and questions |
+| `app/src/content/*.json` | Lesson cards and questions in 6 languages (French, German, Spanish and Russian download only when picked) |
+| `app/src/data/translations/*.js` | Glossary, Phish or Legit, CTF, cheat sheets, careers and interview texts in the other 5 languages |
 | `app/src/i18n/locales/*.json` | Interface text in 6 languages |
 | `app/src/data/` | Course structure (`units.js`), labs, CTF, badges, careers… |
 | `app/src/pages/`, `app/src/components/` | The screens |

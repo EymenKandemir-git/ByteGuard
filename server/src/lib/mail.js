@@ -55,6 +55,30 @@ const TEXTS = {
     ignore: 'Si tu n’as rien demandé, ignore cet e-mail : ton mot de passe ne change pas.',
     button: 'Choisir un nouveau mot de passe',
   },
+  de: {
+    subject: 'Setze dein ByteGuard-Passwort zurück',
+    hello: (name) => `Hallo ${name},`,
+    body: 'Jemand (hoffentlich du) möchte das Passwort deines ByteGuard-Academy-Kontos zurücksetzen. Öffne diesen Link, um ein neues zu wählen:',
+    expires: 'Der Link funktioniert 30 Minuten lang und nur einmal.',
+    ignore: 'Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren: Dein Passwort bleibt gleich.',
+    button: 'Neues Passwort wählen',
+  },
+  es: {
+    subject: 'Restablece tu contraseña de ByteGuard',
+    hello: (name) => `Hola, ${name}:`,
+    body: 'Alguien (esperamos que tú) ha pedido restablecer la contraseña de tu cuenta de ByteGuard Academy. Abre este enlace para elegir una nueva:',
+    expires: 'El enlace funciona durante 30 minutos y solo una vez.',
+    ignore: 'Si no lo has pedido tú, puedes ignorar este correo: tu contraseña no cambia.',
+    button: 'Elegir una contraseña nueva',
+  },
+  ru: {
+    subject: 'Сброс пароля ByteGuard',
+    hello: (name) => `Здравствуйте, ${name}!`,
+    body: 'Кто-то (надеемся, что вы) запросил сброс пароля для вашей учётной записи ByteGuard Academy. Откройте эту ссылку, чтобы выбрать новый пароль:',
+    expires: 'Ссылка действует 30 минут и только один раз.',
+    ignore: 'Если вы этого не запрашивали, просто проигнорируйте это письмо: ваш пароль останется прежним.',
+    button: 'Выбрать новый пароль',
+  },
 }
 
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
