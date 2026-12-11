@@ -994,3 +994,11 @@ One entry per AI interaction. Each entry records:
 - **Done:** the cards in the left column (word of the day, threat, crisis, puzzles, reviews) no longer sit in a box with its own scroll bar. They are a plain list again, a little more compact so all five fit on a 1366 × 768 laptop screen. They still stay in view below the header while the page scrolls.
 - **Checks:** screenshot at 1366 × 768 with the menu open: all five cards visible, no scroll bar, 0 console errors. Lint shows no errors.
 - **Tokens / Duration / Human review:** _fill in_
+
+## Entry 038 — The bottom bar moves to the top
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt:** "Carry this part to the top" (with a screenshot of the bar with the ByteGuard name, language, install, notifications, theme and log-out).
+- **Done:** that bar (formerly the footer, now `components/layout/TopBar.jsx`) is now the first thing on every page, above the profile and the menu. The notifications list opens downwards instead of upwards. The menu bar below it still stays at the top while scrolling. README updated.
+- **Checks:** screenshot with the notifications open; no sideways scrolling on 26 pages at 390 px and 1366 px (26 of 26 each); accessibility scan: 0 problems; league check 8 of 8; lint shows no errors.
+- **Tokens / Duration / Human review:** _fill in_

@@ -1,6 +1,6 @@
-// The bar at the bottom of every page (the son.html design): the ByteGuard
-// name on the left; language, install, notifications, theme and log-out on
-// the right. The notifications list opens upwards from here.
+// The bar at the very top of every page: the ByteGuard name on the left;
+// language, install, notifications, theme and log-out on the right. The
+// notifications list opens downwards from here. (It used to be the footer.)
 import { Download, LogOut, Moon, Sun } from 'lucide-react'
 import { Link } from 'react-router'
 import { Part } from '../../admin/Part.jsx'
@@ -12,13 +12,13 @@ import Mascot from '../Mascot.jsx'
 import { iconButton } from '../ui.jsx'
 import Notifications from './Notifications.jsx'
 
-export default function Footer({ theme, onToggleTheme }) {
+export default function TopBar({ theme, onToggleTheme }) {
   const { t, language, setLanguage, languages } = useI18n()
   const { canInstall, install } = useInstallPrompt()
   const auth = useAuth()
 
   return (
-    <footer className="mt-6 border-t-[1.5px] border-line bg-card">
+    <div className="border-b-[1.5px] border-line bg-card">
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3.5 sm:px-6">
         <Link to="/learn" className="inline-flex items-center gap-2.5 rounded-lg text-base font-extrabold tracking-tight">
           <Mascot className="h-9 w-8" />
@@ -85,6 +85,6 @@ export default function Footer({ theme, onToggleTheme }) {
           )}
         </div>
       </div>
-    </footer>
+    </div>
   )
 }

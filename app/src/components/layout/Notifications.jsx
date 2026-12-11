@@ -1,4 +1,4 @@
-// The bell in the footer (blueprint #90: notification centre); the list opens upwards. It lists what
+// The bell in the top bar (blueprint #90: notification centre); the list opens downwards. It lists what
 // happened recently: badges, quests, unit chests, streak milestones, events.
 // Everything stays on this device; there are no emails or push messages.
 import { Award, Bell, CalendarCheck, Flame, Gem, Gift, Wrench } from 'lucide-react'
@@ -69,7 +69,7 @@ export default function Notifications() {
         {unread > 0 && <span className="absolute right-1.5 top-1.5 h-[7px] w-[7px] rounded-full border-[1.5px] border-card bg-red-500" aria-hidden="true" />}
       </button>
       {open && (
-        <div className="fixed inset-x-3 bottom-20 z-50 overflow-hidden rounded-[14px] border-[1.5px] border-line bg-card shadow-[0_12px_28px_rgba(0,0,0,0.14)] sm:absolute sm:inset-x-auto sm:bottom-full sm:right-0 sm:mb-2.5 sm:w-80" role="dialog" aria-label={t('notify.heading')}>
+        <div className="fixed inset-x-3 top-16 z-50 overflow-hidden rounded-[14px] border-[1.5px] border-line bg-card shadow-[0_12px_28px_rgba(0,0,0,0.14)] sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2.5 sm:w-80" role="dialog" aria-label={t('notify.heading')}>
           <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
             <h2 className="text-[12.5px] font-extrabold">{t('notify.heading')}</h2>
             {notifications.length > 0 && (

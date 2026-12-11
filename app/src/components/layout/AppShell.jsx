@@ -1,7 +1,7 @@
 // The frame around every page (the son.html design):
-//   top:    Header (section pill, hide/show menu, the menu of pill links)
+//   top:    TopBar (ByteGuard name, language, notifications, theme, log-out),
+//           then Header (profile, hide/show menu, the menu of pill links)
 //   middle: the left panel (stats, quests, league) + the page itself
-//   bottom: Footer (language, notifications, theme, log-out)
 // Under 980px wide everything is one column and the page comes first.
 // <Outlet /> is where React Router puts the current page.
 import { Navigate, Outlet } from 'react-router'
@@ -9,9 +9,9 @@ import { Part } from '../../admin/Part.jsx'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useProgress } from '../../progress.jsx'
 import { useTheme } from '../../theme.js'
-import Footer from './Footer.jsx'
 import Header from './Header.jsx'
 import SidePanel from './SidePanel.jsx'
+import TopBar from './TopBar.jsx'
 
 export default function AppShell() {
   const { t } = useI18n()
@@ -31,11 +31,15 @@ export default function AppShell() {
         {t('a11y.skipToContent')}
       </a>
 
+      <div className="print:hidden">
+        <TopBar theme={theme} onToggleTheme={toggleTheme} />
+      </div>
+
       <div className="contents print:hidden">
         <Header />
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1600px] flex-1 items-start gap-5 px-4 pt-5 sm:px-6 min-[980px]:grid-cols-[276px_minmax(0,1fr)]">
+      <div className="mx-auto grid w-full max-w-[1600px] flex-1 items-start gap-5 px-4 pb-6 pt-5 sm:px-6 min-[980px]:grid-cols-[276px_minmax(0,1fr)]">
         <main id="main" className="min-w-0 min-[980px]:col-start-2 min-[980px]:row-start-1">
           <Outlet />
         </main>
@@ -46,9 +50,6 @@ export default function AppShell() {
         </div>
       </div>
 
-      <div className="print:hidden">
-        <Footer theme={theme} onToggleTheme={toggleTheme} />
-      </div>
     </div>
   )
 }
