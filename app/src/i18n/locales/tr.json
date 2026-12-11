@@ -55,12 +55,13 @@
     "questProgress": "{done}/{goal}",
     "questReward": "+{n} mücevher",
     "league": "Bronz Lig",
-    "leagueSoon": "Haftalık ligler yakında geliyor. Önde başlamak için şimdiden XP kazan!",
     "you": "Sen",
     "tipTitle": "Byte diyor ki",
     "tip": "Bir web adresinin gerçek sahibini bulmak için adresi sağdan sola oku.",
     "label": "İlerlemen",
-    "statsTitle": "İstatistikler ve rütbe"
+    "statsTitle": "İstatistikler ve rütbe",
+    "leaguePlace": "Bu hafta {n} kişi içinde {rank}. sıradasın.",
+    "leagueWeek": "Bu hafta kazanılan XP."
   },
   "quests": {
     "earnXp": "Bugün {n} XP kazan",
@@ -487,12 +488,30 @@
     "intro": "Ligde yükselmek için XP kazan. Günlük görevler mücevher verir.",
     "weekXp": "bu hafta",
     "table": "Lig tablosu",
-    "serverNote": "Çevrimiçi lig hazır olduğunda diğer oyuncular görünecek. Şimdilik sadece sen varsın.",
     "questsTitle": "Bugünün görevleri",
     "claimed": "Ödül alındı",
     "resetNote": "Görevler her gün gece yarısı yenilenir.",
     "weeklyTitle": "Haftalık görevler",
-    "weeklyNote": "Haftalık görevler her pazartesi yeniden başlar."
+    "weeklyNote": "Haftalık görevler her pazartesi yeniden başlar.",
+    "tiers": [
+      "Bronz",
+      "Gümüş",
+      "Altın",
+      "Platin",
+      "Elmas"
+    ],
+    "title": "{tier} Ligi",
+    "rules": "Pazartesiden pazara, en fazla 30 öğrenci. İlk {up} kişi bir üst lige çıkar, son {down} kişi bir alt lige düşer.",
+    "movedUp": "Tebrikler: {tier} Ligine yükseldin!",
+    "movedDown": "{tier} Ligine düştün. Bu hafta yerini geri kazan!",
+    "tierList": "Ligler, en alttan en üste",
+    "hidden": "Öğrenci",
+    "alone": "Bu hafta bu ligdeki ilk kişi sensin. Diğer öğrenciler liglerini açtıklarında katılır.",
+    "privacy": "Diğerleri adını sadece Ayarlar’da izin verirsen görür. Günde en fazla {cap} XP sayılır.",
+    "offline": "Lig tablosu için ByteGuard sunucusu ve bir hesap gerekir. XP’n yine de sayılır.",
+    "loading": "Lig yükleniyor…",
+    "zoneUp": "Yükselir",
+    "zoneDown": "Düşer"
   },
   "shop": {
     "intro": "Günlük görevlerden kazandığın mücevherleri harca.",
@@ -886,7 +905,11 @@
       "loose": "En geniş"
     },
     "dataSaver": "Veri tasarrufu",
-    "dataSaverText": "Animasyon, konfeti ve ses yok. Yavaş veya sınırlı internet için iyi."
+    "dataSaverText": "Animasyon, konfeti ve ses yok. Yavaş veya sınırlı internet için iyi.",
+    "leagueName": "Ligde adımı göster",
+    "leagueNameText": "Kapalı: diğer öğrenciler seni Byte’ınla birlikte \"Öğrenci\" olarak görür.",
+    "dataTextAccount": "İlerlemen hesabına ve bu tarayıcıya kaydedilir. Bir kopyasını indirebilir ya da başka bir cihaza taşıyabilirsin.",
+    "deleteConfirmAccount": "Bütün ilerlemen, cevapların ve ayarların silinsin mi? Hesabın kalır ama ilerlemesi her cihazda sıfıra döner. Bu geri alınamaz."
   },
   "onboarding": {
     "back": "Geri",
@@ -1449,7 +1472,9 @@
       "total": "toplam",
       "howTitle": "Yönetim paneli nasıl çalışır",
       "how1": "Her değişiklik hemen bu tarayıcıya kaydedilir ve bu tarayıcıyı kullanan herkes için web sitesinde anında görünür.",
-      "how2": "Değişikliklerini her ziyaretçi için varsayılan yapmak üzere \"Yedek ve PIN\"e git, ayarları dışa aktar ve dosyayı projeye app/src/admin/defaults.json olarak koy. Web sitesinin bir sonraki derlemesi onu kullanır."
+      "how2": "Değişikliklerini her ziyaretçi için varsayılan yapmak üzere \"Yedek ve PIN\"e git, ayarları dışa aktar ve dosyayı projeye app/src/admin/defaults.json olarak koy. Web sitesinin bir sonraki derlemesi onu kullanır.",
+      "how1Server": "Her değişiklik anında sunucuya kaydedilir ve hemen bütün öğrencilere ulaşır.",
+      "how2Server": "Bir kopya saklamak ya da sitenin yeni bir kopyasını bu ayarlarla başlatmak için \"Yedek\" bölümünden dışa aktar ve dosyayı projeye app/src/admin/defaults.json olarak koy."
     },
     "pages": {
       "intro": "Bütün bir sayfayı kapat (menüden kaybolur ve adresi ziyaretçileri Öğren'e gönderir) ya da bir sayfanın tek tek bölümlerini aç ve kapat.",
@@ -1637,7 +1662,11 @@
       "perUnit": "Ünite başına ilk cevap doğruluğu",
       "hardest": "En zor sorular (aralıklı tekrar)",
       "ease": "kolaylık {n}",
-      "noData": "Henüz cevap yok."
+      "noData": "Henüz cevap yok.",
+      "introServer": "Bu sunucudaki bütün hesapların toplamları, asla isimler değil. Sınıfın hangi konu ve soruları en zor bulduğunu gösterir.",
+      "accounts": "Hesaplar",
+      "active": "Son 7 günde aktif",
+      "learners": "{n} öğrenci"
     },
     "backup": {
       "exportTitle": "Ayarları dışa aktar",
@@ -1649,7 +1678,8 @@
       "dangerTitle": "PIN ve sıfırlama",
       "changePin": "PIN'i değiştir",
       "reset": "Bütün yönetici ayarlarını sıfırla",
-      "resetConfirm": "Bu tarayıcıdaki her yönetici değişikliği (sayfalar, metinler, kurallar, soruların) silinsin mi? Bu geri alınamaz."
+      "resetConfirm": "Bu tarayıcıdaki her yönetici değişikliği (sayfalar, metinler, kurallar, soruların) silinsin mi? Bu geri alınamaz.",
+      "resetConfirmServer": "Bütün admin değişiklikleri (sayfalar, metinler, kurallar, soruların) bütün öğrenciler için silinsin mi? Bu geri alınamaz."
     },
     "pool": {
       "intro": "Her konunun her sorusu. Her birinin Bulmacalar'da kullanılan bir zorluk puanı var. Öğrencilere sadece yayınlanmış sorular ulaşır: taslaklar ve devre dışı olanlar derslerin, tekrarların, ünite sınavlarının ve bulmacaların dışında kalır.",

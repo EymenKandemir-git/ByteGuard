@@ -26,7 +26,8 @@ import {
   SlidersHorizontal,
   Type,
 } from 'lucide-react'
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { api } from '../auth/api.js'
 import { Link, NavLink, Navigate, useLocation, useParams } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
 import { Card, primaryButton, secondaryButton } from '../components/ui.jsx'
@@ -158,8 +159,8 @@ function Overview() {
       </div>
       <Card className="p-5 text-sm leading-relaxed">
         <h2 className="font-display text-lg font-extrabold">{t('admin.overview.howTitle')}</h2>
-        <p className="mt-2">{t('admin.overview.how1')}</p>
-        <p className="mt-2">{t('admin.overview.how2')}</p>
+        <p className="mt-2">{t(API_ENABLED ? 'admin.overview.how1Server' : 'admin.overview.how1')}</p>
+        <p className="mt-2">{t(API_ENABLED ? 'admin.overview.how2Server' : 'admin.overview.how2')}</p>
       </Card>
     </div>
   )
@@ -407,27 +408,64 @@ function ReportsSection() {
   )
 }
 
+// With the server: totals over every account (the whole class). Without it,
+// or while loading: this device's own progress.
+function useClassStats() {
+  const [stats, setStats] = useState(null)
+  useEffect(() => {
+    if (!API_ENABLED) return
+    let current = true
+    api('/admin/stats')
+      .then((data) => current && setStats(data))
+      .catch(() => {})
+    return () => {
+      current = false
+    }
+  }, [])
+  return stats
+}
+
 function StatsSection() {
-  const { t } = useI18n()
+  const { t, formatNumber } = useI18n()
   const progress = useProgress()
+  const server = useClassStats()
   const units = TRACKS.flatMap((track) => track.units)
-  const hardest = Object.entries(progress.cards)
-    .sort((a, b) => a[1].ease - b[1].ease)
-    .slice(0, 8)
+  const skills = server?.skills ?? progress.skills
+  const hardest = server
+    ? server.hardest.map((q) => [q.id, q.ease, q.learners])
+    : Object.entries(progress.cards)
+        .sort((a, b) => a[1].ease - b[1].ease)
+        .slice(0, 8)
+        .map(([id, card]) => [id, card.ease, null])
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted">{t('admin.stats.intro')}</p>
+      <p className="text-sm text-muted">{t(server ? 'admin.stats.introServer' : 'admin.stats.intro')}</p>
+      {server && (
+        <div className="grid grid-cols-2 gap-3">
+          <Card className="p-4">
+            <p className="text-xs font-bold text-muted">{t('admin.stats.accounts')}</p>
+            <p className="font-display text-3xl font-extrabold tabular-nums">{formatNumber(server.accounts)}</p>
+          </Card>
+          <Card className="p-4">
+            <p className="text-xs font-bold text-muted">{t('admin.stats.active')}</p>
+            <p className="font-display text-3xl font-extrabold tabular-nums">{formatNumber(server.active)}</p>
+          </Card>
+        </div>
+      )}
       <Card className="p-5">
         <h2 className="font-display text-lg font-extrabold">{t('admin.stats.perUnit')}</h2>
         <ul className="mt-3 space-y-2">
           {units.map((unit) => {
-            const skill = progress.skills[unit.id]
+            const skill = skills[unit.id]
             const percent = skill?.answered ? Math.round((skill.correct / skill.answered) * 100) : null
             return (
               <li key={unit.id}>
                 <div className="flex justify-between text-sm">
                   <span>{t(`learn.units.${unit.id}.title`)}</span>
-                  <span className="tabular-nums text-slate-500">{percent === null ? '—' : `${percent}% (${skill.answered})`}</span>
+                  <span className="tabular-nums text-slate-500">
+                    {percent === null ? '—' : `${percent}% (${skill.answered})`}
+                    {skill?.learners ? ` · ${t('admin.stats.learners', { n: skill.learners })}` : ''}
+                  </span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">
                   <div className="h-full rounded-full bg-brand-dark dark:bg-brand" style={{ width: `${percent ?? 0}%` }} />
@@ -443,10 +481,11 @@ function StatsSection() {
           <p className="mt-2 text-sm text-slate-500">{t('admin.stats.noData')}</p>
         ) : (
           <ol className="mt-3 space-y-1 text-sm">
-            {hardest.map(([id, card]) => (
-              <li key={id} className="flex items-center gap-2">
+            {hardest.map(([id, ease, learners]) => (
+              <li key={id} className="flex flex-wrap items-center gap-2">
                 <Link to={`/admin/pool?q=${encodeURIComponent(id)}`} className="font-mono text-brand-dark underline dark:text-brand">{id}</Link>
-                <span className="text-slate-500">{t('admin.stats.ease', { n: card.ease.toFixed(2) })}</span>
+                <span className="text-slate-500">{t('admin.stats.ease', { n: ease.toFixed(2) })}</span>
+                {learners !== null && <span className="text-slate-500">· {t('admin.stats.learners', { n: learners })}</span>}
               </li>
             ))}
           </ol>
@@ -511,7 +550,7 @@ function BackupSection() {
           <button
             type="button"
             className="btn-3d inline-flex items-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold text-alert dark:bg-card-dark"
-            onClick={() => window.confirm(t('admin.backup.resetConfirm')) && (resetConfig(), sessionStorage.removeItem(UNLOCK_KEY), window.location.reload())}
+            onClick={() => window.confirm(t(API_ENABLED ? 'admin.backup.resetConfirmServer' : 'admin.backup.resetConfirm')) && (resetConfig(), sessionStorage.removeItem(UNLOCK_KEY), window.location.reload())}
           >
             {t('admin.backup.reset')}
           </button>

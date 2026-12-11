@@ -518,7 +518,7 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-brand-border bg-brand-soft text-brand-ink">
             <UnitIcon className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="truncate">{lessonTitle}</span>
+          <h1 className="truncate text-sm font-bold">{lessonTitle}</h1>
           {item.type !== 'info' && (
             <span className="ml-auto shrink-0 rounded-md border border-line bg-card px-2 py-0.5 font-mono text-[11px] font-bold text-muted">
               {position >= total ? t('lessonScene.retry') : t('lessonScene.questionOf', { n: questionNumber, total: questionCount })}

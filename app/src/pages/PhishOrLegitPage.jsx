@@ -112,7 +112,7 @@ export default function PhishOrLegitPage() {
   // ---- Start screen ----
   if (!mode) {
     return (
-      <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-5 px-6 text-center">
+      <main id="main" className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-5 px-6 text-center">
         <Mascot className="h-24 w-24" mood="thinking" />
         <h1 className="font-display text-3xl font-extrabold">{t('phishGame.title')}</h1>
         <p className="text-muted">{t('phishGame.intro', { n: ROUND_SIZE })}</p>
@@ -129,7 +129,7 @@ export default function PhishOrLegitPage() {
           </button>
         </div>
         <p className="text-xs text-slate-500">{t('phishGame.keys')}</p>
-      </div>
+      </main>
     )
   }
 

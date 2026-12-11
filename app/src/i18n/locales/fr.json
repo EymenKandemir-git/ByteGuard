@@ -55,12 +55,13 @@
     "questProgress": "{done}/{goal}",
     "questReward": "+{n} gemmes",
     "league": "Ligue de bronze",
-    "leagueSoon": "Les ligues hebdomadaires arrivent bientôt. Gagne de l'XP dès maintenant pour prendre de l'avance !",
     "you": "Toi",
     "tipTitle": "Byte te conseille",
     "tip": "Lis une adresse web de droite à gauche pour savoir à qui elle appartient vraiment.",
     "label": "Ta progression",
-    "statsTitle": "Statistiques et rang"
+    "statsTitle": "Statistiques et rang",
+    "leaguePlace": "{rank}e sur {n} cette semaine.",
+    "leagueWeek": "XP gagnée cette semaine."
   },
   "quests": {
     "earnXp": "Gagne {n} XP aujourd'hui",
@@ -487,12 +488,30 @@
     "intro": "Gagne de l’XP pour monter dans la ligue. Les quêtes du jour rapportent des gemmes.",
     "weekXp": "cette semaine",
     "table": "Classement de la ligue",
-    "serverNote": "Les autres joueurs apparaîtront quand la ligue en ligne sera prête. Pour l’instant, il n’y a que toi.",
     "questsTitle": "Quêtes du jour",
     "claimed": "Récompense reçue",
     "resetNote": "Les quêtes se renouvellent chaque jour à minuit.",
     "weeklyTitle": "Quêtes de la semaine",
-    "weeklyNote": "Les quêtes de la semaine recommencent chaque lundi."
+    "weeklyNote": "Les quêtes de la semaine recommencent chaque lundi.",
+    "tiers": [
+      "Bronze",
+      "Argent",
+      "Or",
+      "Platine",
+      "Diamant"
+    ],
+    "title": "Ligue {tier}",
+    "rules": "Du lundi au dimanche, jusqu’à 30 apprenants. Les {up} premiers montent d’une ligue, les {down} derniers descendent.",
+    "movedUp": "Bravo : tu montes en ligue {tier} !",
+    "movedDown": "Tu descends en ligue {tier}. Reprends ta place cette semaine !",
+    "tierList": "Les ligues, de la plus basse à la plus haute",
+    "hidden": "Apprenant",
+    "alone": "Tu es le premier dans cette ligue cette semaine. Les autres arrivent quand ils ouvrent leur ligue.",
+    "privacy": "Les autres voient ton nom seulement si tu l’autorises dans les Réglages. L’XP compte jusqu’à {cap} par jour.",
+    "offline": "Le classement a besoin du serveur ByteGuard et d’un compte. Ton XP compte quand même.",
+    "loading": "Chargement de la ligue…",
+    "zoneUp": "Monte",
+    "zoneDown": "Descend"
   },
   "shop": {
     "intro": "Dépense les gemmes gagnées grâce aux quêtes du jour.",
@@ -886,7 +905,11 @@
       "loose": "Le plus large"
     },
     "dataSaver": "Économiseur de données",
-    "dataSaverText": "Pas d'animations, de confettis ni de sons. Bien pour une connexion lente ou limitée."
+    "dataSaverText": "Pas d'animations, de confettis ni de sons. Bien pour une connexion lente ou limitée.",
+    "leagueName": "Afficher mon nom dans la ligue",
+    "leagueNameText": "Désactivé : les autres te voient comme « Apprenant » avec ton Byte.",
+    "dataTextAccount": "Ta progression est enregistrée dans ton compte et dans ce navigateur. Tu peux en télécharger une copie ou la déplacer vers un autre appareil.",
+    "deleteConfirmAccount": "Supprimer toute ta progression, tes réponses et tes réglages ? Ton compte reste, mais sa progression revient à zéro sur tous les appareils. Impossible d’annuler."
   },
   "onboarding": {
     "back": "Retour",
@@ -1449,7 +1472,9 @@
       "total": "au total",
       "howTitle": "Comment fonctionne le panneau d'administration",
       "how1": "Chaque changement est enregistré tout de suite dans ce navigateur et apparaît immédiatement sur le site, pour toute personne qui utilise ce navigateur.",
-      "how2": "Pour que tes changements deviennent la valeur par défaut pour tous les visiteurs, va dans « Sauvegarde et PIN », exporte les réglages et place le fichier dans le projet sous app/src/admin/defaults.json. La prochaine version du site l'utilisera."
+      "how2": "Pour que tes changements deviennent la valeur par défaut pour tous les visiteurs, va dans « Sauvegarde et PIN », exporte les réglages et place le fichier dans le projet sous app/src/admin/defaults.json. La prochaine version du site l'utilisera.",
+      "how1Server": "Chaque modification est enregistrée sur le serveur tout de suite et arrive aussitôt chez tous les apprenants.",
+      "how2Server": "Pour garder une copie, ou lancer une nouvelle copie du site avec ces réglages, exporte-les dans « Sauvegarde » et place le fichier dans le projet sous app/src/admin/defaults.json."
     },
     "pages": {
       "intro": "Désactive une page entière (elle disparaît du menu et son adresse renvoie les visiteurs vers Apprendre), ou active et désactive des parties d'une page.",
@@ -1637,7 +1662,11 @@
       "perUnit": "Précision des premières réponses par unité",
       "hardest": "Questions les plus difficiles (répétition espacée)",
       "ease": "facilité {n}",
-      "noData": "Pas encore de réponses."
+      "noData": "Pas encore de réponses.",
+      "introServer": "Des totaux sur tous les comptes de ce serveur, jamais de noms. Ils montrent les sujets et les questions que la classe trouve les plus difficiles.",
+      "accounts": "Comptes",
+      "active": "Actifs ces 7 derniers jours",
+      "learners": "{n} apprenants"
     },
     "backup": {
       "exportTitle": "Exporter les réglages",
@@ -1649,7 +1678,8 @@
       "dangerTitle": "PIN et réinitialisation",
       "changePin": "Changer le PIN",
       "reset": "Réinitialiser tous les réglages admin",
-      "resetConfirm": "Supprimer tous les changements admin dans ce navigateur (pages, textes, règles, tes questions) ? C'est irréversible."
+      "resetConfirm": "Supprimer tous les changements admin dans ce navigateur (pages, textes, règles, tes questions) ? C'est irréversible.",
+      "resetConfirmServer": "Supprimer toutes les modifications admin (pages, textes, règles, tes questions) pour tous les apprenants ? Impossible d’annuler."
     },
     "pool": {
       "intro": "Toutes les questions de tous les thèmes. Chacune a un classement de difficulté utilisé par les Énigmes. Seules les questions publiées arrivent aux apprenants : les brouillons et les questions désactivées sont exclus des leçons, révisions, bilans et énigmes.",

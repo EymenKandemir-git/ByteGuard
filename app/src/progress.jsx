@@ -91,6 +91,7 @@ const EMPTY = {
   history: {}, // XP earned per day: { '2026-11-29': 120 } (streak calendar, XP chart)
   bestPhish: 0, // best score in the Phish or Legit? game
   crisisDay: null, // the last day the daily crisis was played (one try per day)
+  leagueName: false, // show my name to other learners in the weekly league (off = "Learner")
   crisisScore: 0, // that day's containment score (0-100)
   crisisChoices: [], // the options chosen that day
   bestExam: 0, // best score (%) in the timed practice exam

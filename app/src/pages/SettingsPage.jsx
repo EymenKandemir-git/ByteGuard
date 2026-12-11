@@ -97,7 +97,7 @@ export default function SettingsPage() {
   }
 
   function deleteEverything() {
-    if (!window.confirm(t('settings.deleteConfirm'))) return
+    if (!window.confirm(t(auth?.user ? 'settings.deleteConfirmAccount' : 'settings.deleteConfirm'))) return
     progress.deleteEverything()
     clearReports()
     setMessage(t('settings.deleted'))
@@ -157,6 +157,15 @@ export default function SettingsPage() {
           title={t('settings.unlimitedShields')}
           text={t('settings.unlimitedShieldsText')}
         />
+        {/* The weekly league is online, so only with an account */}
+        {auth?.user && (
+          <Toggle
+            checked={progress.leagueName === true}
+            onChange={(leagueName) => progress.update({ leagueName })}
+            title={t('settings.leagueName')}
+            text={t('settings.leagueNameText')}
+          />
+        )}
       </Card>
 
       <Card className="divide-y divide-slate-200 p-5 dark:divide-line">
@@ -208,7 +217,7 @@ export default function SettingsPage() {
 
       <Card className="space-y-3 p-5">
         <h2 className="font-display text-lg font-extrabold">{t('settings.data')}</h2>
-        <p className="text-sm text-muted">{t('settings.dataText')}</p>
+        <p className="text-sm text-muted">{t(auth?.user ? 'settings.dataTextAccount' : 'settings.dataText')}</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={exportData} className={secondaryButton}>
             <Download className="h-4 w-4" aria-hidden="true" /> {t('settings.export')}

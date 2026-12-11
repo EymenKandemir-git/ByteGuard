@@ -33,4 +33,49 @@ r.put('/config', requireAdmin, (req, res) => {
   res.json({ updatedAt: now })
 })
 
+// Class statistics for admins (teachers): totals over every account on this
+// server, so they can see which topics are hardest. Never names or single
+// learners' answers.
+const pad = (n) => String(n).padStart(2, '0')
+const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+r.get('/stats', requireAdmin, (_req, res) => {
+  const weekAgo = new Date()
+  weekAgo.setDate(weekAgo.getDate() - 6)
+  const since = dayKey(weekAgo)
+  const accounts = db.prepare('SELECT COUNT(*) AS n FROM users').get().n
+  const skills = {}
+  const cards = {}
+  let active = 0
+  for (const row of db.prepare('SELECT data, last_active_day FROM learn_progress').all()) {
+    let state
+    try {
+      state = JSON.parse(row.data) ?? {}
+    } catch {
+      continue
+    }
+    if (row.last_active_day && row.last_active_day >= since) active += 1
+    for (const [unit, skill] of Object.entries(state.skills ?? {})) {
+      const answered = Number(skill?.answered) || 0
+      if (!answered) continue
+      const total = (skills[unit] ??= { answered: 0, correct: 0, learners: 0 })
+      total.answered += answered
+      total.correct += Math.min(answered, Number(skill?.correct) || 0)
+      total.learners += 1
+    }
+    for (const [id, card] of Object.entries(state.cards ?? {})) {
+      const ease = Number(card?.ease)
+      if (!Number.isFinite(ease)) continue
+      const total = (cards[id] ??= { easeSum: 0, learners: 0 })
+      total.easeSum += ease
+      total.learners += 1
+    }
+  }
+  const hardest = Object.entries(cards)
+    .map(([id, c]) => ({ id, ease: c.easeSum / c.learners, learners: c.learners }))
+    .sort((a, b) => a.ease - b.ease || b.learners - a.learners)
+    .slice(0, 10)
+  res.set('Cache-Control', 'no-store').json({ accounts, active, skills, hardest })
+})
+
 export default r

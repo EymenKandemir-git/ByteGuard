@@ -55,12 +55,13 @@
     "questProgress": "{done}/{goal}",
     "questReward": "+{n} gemas",
     "league": "Liga de bronce",
-    "leagueSoon": "Las ligas semanales llegarán pronto. ¡Gana XP ahora para empezar con ventaja!",
     "you": "Tú",
     "tipTitle": "Byte dice",
     "tip": "Lee una dirección web de derecha a izquierda para saber a quién pertenece realmente.",
     "label": "Tu progreso",
-    "statsTitle": "Estadísticas y rango"
+    "statsTitle": "Estadísticas y rango",
+    "leaguePlace": "Puesto {rank} de {n} esta semana.",
+    "leagueWeek": "XP ganada esta semana."
   },
   "quests": {
     "earnXp": "Gana {n} XP hoy",
@@ -487,12 +488,30 @@
     "intro": "Gana XP para subir en la liga. Las misiones diarias dan gemas.",
     "weekXp": "esta semana",
     "table": "Clasificación de la liga",
-    "serverNote": "Aparecerán otros jugadores cuando la liga en línea esté lista. Por ahora solo estás tú.",
     "questsTitle": "Misiones de hoy",
     "claimed": "Recompensa recibida",
     "resetNote": "Las misiones se renuevan cada día a medianoche.",
     "weeklyTitle": "Misiones semanales",
-    "weeklyNote": "Las misiones semanales empiezan de nuevo cada lunes."
+    "weeklyNote": "Las misiones semanales empiezan de nuevo cada lunes.",
+    "tiers": [
+      "Bronce",
+      "Plata",
+      "Oro",
+      "Platino",
+      "Diamante"
+    ],
+    "title": "Liga {tier}",
+    "rules": "De lunes a domingo, hasta 30 estudiantes. Los {up} primeros suben de liga y los {down} últimos bajan.",
+    "movedUp": "¡Muy bien: has subido a la Liga {tier}!",
+    "movedDown": "Has bajado a la Liga {tier}. ¡Recupera tu puesto esta semana!",
+    "tierList": "Las ligas, de la más baja a la más alta",
+    "hidden": "Estudiante",
+    "alone": "Eres el primero en esta liga esta semana. Los demás se unen cuando abren su liga.",
+    "privacy": "Los demás solo ven tu nombre si lo permites en Ajustes. Cuentan como máximo {cap} XP al día.",
+    "offline": "La clasificación necesita el servidor de ByteGuard y una cuenta. Tu XP cuenta igualmente.",
+    "loading": "Cargando la liga…",
+    "zoneUp": "Sube",
+    "zoneDown": "Baja"
   },
   "shop": {
     "intro": "Gasta las gemas que ganas con las misiones diarias.",
@@ -929,7 +948,11 @@
       "loose": "El más amplio"
     },
     "dataSaver": "Ahorro de datos",
-    "dataSaverText": "Sin animaciones, confeti ni sonidos. Ideal para una conexión lenta o limitada."
+    "dataSaverText": "Sin animaciones, confeti ni sonidos. Ideal para una conexión lenta o limitada.",
+    "leagueName": "Mostrar mi nombre en la liga",
+    "leagueNameText": "Desactivado: los demás te ven como «Estudiante» con tu Byte.",
+    "dataTextAccount": "Tu progreso se guarda en tu cuenta y en este navegador. Puedes descargar una copia o pasarlo a otro dispositivo.",
+    "deleteConfirmAccount": "¿Borrar todo tu progreso, tus respuestas y tus ajustes? Tu cuenta se queda, pero su progreso vuelve a cero en todos los dispositivos. No se puede deshacer."
   },
   "onboarding": {
     "back": "Atrás",
@@ -2064,7 +2087,9 @@
       "total": "en total",
       "howTitle": "Cómo funciona el panel de administración",
       "how1": "Cada cambio se guarda al instante y aparece enseguida en la web.",
-      "how2": "Para que tus cambios sean el valor por defecto en cada instalación nueva, ve a \"Copia de seguridad y PIN\", exporta los ajustes y pon el archivo en el proyecto como app/src/admin/defaults.json. La próxima compilación de la web lo usará."
+      "how2": "Para que tus cambios sean el valor por defecto en cada instalación nueva, ve a \"Copia de seguridad y PIN\", exporta los ajustes y pon el archivo en el proyecto como app/src/admin/defaults.json. La próxima compilación de la web lo usará.",
+      "how1Server": "Cada cambio se guarda en el servidor al instante y llega enseguida a todos los estudiantes.",
+      "how2Server": "Para guardar una copia, o empezar una copia nueva de la web con estos ajustes, expórtalos en «Copia de seguridad» y pon el archivo en el proyecto como app/src/admin/defaults.json."
     },
     "pages": {
       "intro": "Desactiva una página entera (desaparece del menú y su dirección envía a los visitantes a Aprender) o activa y desactiva partes sueltas de una página.",
@@ -2252,7 +2277,11 @@
       "perUnit": "Acierto a la primera por unidad",
       "hardest": "Preguntas más difíciles (repetición espaciada)",
       "ease": "facilidad {n}",
-      "noData": "Aún no hay respuestas."
+      "noData": "Aún no hay respuestas.",
+      "introServer": "Totales de todas las cuentas de este servidor, nunca nombres. Muestran qué temas y preguntas le cuestan más a la clase.",
+      "accounts": "Cuentas",
+      "active": "Activos en los últimos 7 días",
+      "learners": "{n} estudiantes"
     },
     "backup": {
       "exportTitle": "Exportar los ajustes",
@@ -2264,7 +2293,8 @@
       "dangerTitle": "PIN y restablecer",
       "changePin": "Cambiar el PIN",
       "reset": "Restablecer todos los ajustes de administración",
-      "resetConfirm": "¿Borrar todos los cambios de administración (páginas, textos, reglas, tus preguntas)? No se puede deshacer."
+      "resetConfirm": "¿Borrar todos los cambios de administración (páginas, textos, reglas, tus preguntas)? No se puede deshacer.",
+      "resetConfirmServer": "¿Borrar todos los cambios de administración (páginas, textos, reglas, tus preguntas) para todos los estudiantes? No se puede deshacer."
     },
     "pool": {
       "intro": "Todas las preguntas de todos los temas. Cada una tiene una puntuación de dificultad que usan los Retos. Solo las preguntas publicadas llegan a los alumnos: los borradores y las desactivadas quedan fuera de lecciones, repasos, puntos de control y retos.",

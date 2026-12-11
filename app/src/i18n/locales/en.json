@@ -55,12 +55,13 @@
     "questProgress": "{done}/{goal}",
     "questReward": "+{n} gems",
     "league": "Bronze League",
-    "leagueSoon": "Weekly leagues are coming soon. Earn XP now to get a head start!",
     "you": "You",
     "tipTitle": "Byte says",
     "tip": "Read a web address from right to left to find who really owns it.",
     "label": "Your progress",
-    "statsTitle": "Stats and rank"
+    "statsTitle": "Stats and rank",
+    "leaguePlace": "Place {rank} of {n} this week.",
+    "leagueWeek": "XP earned this week."
   },
   "quests": {
     "earnXp": "Earn {n} XP today",
@@ -487,12 +488,30 @@
     "intro": "Earn XP to climb the league. Daily quests give you gems.",
     "weekXp": "this week",
     "table": "League table",
-    "serverNote": "Other players will appear once the online league is ready. For now it's just you.",
     "questsTitle": "Today's quests",
     "claimed": "Reward received",
     "resetNote": "Quests reset every day at midnight.",
     "weeklyTitle": "Weekly quests",
-    "weeklyNote": "Weekly quests start again every Monday."
+    "weeklyNote": "Weekly quests start again every Monday.",
+    "tiers": [
+      "Bronze",
+      "Silver",
+      "Gold",
+      "Platinum",
+      "Diamond"
+    ],
+    "title": "{tier} League",
+    "rules": "Monday to Sunday, up to 30 learners. The top {up} move up a league, the bottom {down} move down.",
+    "movedUp": "Well done: you moved up to the {tier} League!",
+    "movedDown": "You moved down to the {tier} League. Win your place back this week!",
+    "tierList": "The leagues, from lowest to highest",
+    "hidden": "Learner",
+    "alone": "You are the first in this league this week. Other learners join when they open their league.",
+    "privacy": "Others see your name only if you allow it in Settings. XP counts up to {cap} a day.",
+    "offline": "The league table needs the ByteGuard server and an account. Your XP still counts.",
+    "loading": "Loading the league…",
+    "zoneUp": "Moves up",
+    "zoneDown": "Moves down"
   },
   "shop": {
     "intro": "Spend the gems you earn from daily quests.",
@@ -886,7 +905,11 @@
       "loose": "Widest"
     },
     "dataSaver": "Data saver",
-    "dataSaverText": "No animations, confetti or sounds. Good for slow or limited internet."
+    "dataSaverText": "No animations, confetti or sounds. Good for slow or limited internet.",
+    "leagueName": "Show my name in the league",
+    "leagueNameText": "Off: other learners see you as \"Learner\" with your Byte.",
+    "dataTextAccount": "Your progress is saved to your account and in this browser. You can download a copy or move it to another device.",
+    "deleteConfirmAccount": "Delete all your progress, answers and settings? Your account stays, but its progress goes back to zero on every device. This cannot be undone."
   },
   "onboarding": {
     "back": "Back",
@@ -1449,7 +1472,9 @@
       "total": "in total",
       "howTitle": "How the admin panel works",
       "how1": "Every change is saved in this browser at once and shows up on the website straight away, for anyone using this browser.",
-      "how2": "To make your changes the default for every visitor, go to \"Backup and PIN\", export the settings, and put the file in the project as app/src/admin/defaults.json. The next build of the website will use it."
+      "how2": "To make your changes the default for every visitor, go to \"Backup and PIN\", export the settings, and put the file in the project as app/src/admin/defaults.json. The next build of the website will use it.",
+      "how1Server": "Every change is saved on the server at once and reaches every learner straight away.",
+      "how2Server": "To keep a copy, or to start a new copy of the website with these settings, export them under \"Backup\" and put the file in the project as app/src/admin/defaults.json."
     },
     "pages": {
       "intro": "Switch a whole page off (it disappears from the menu and its address sends visitors to Learn), or switch single parts of a page on and off.",
@@ -1637,7 +1662,11 @@
       "perUnit": "First-answer accuracy per unit",
       "hardest": "Hardest questions (spaced repetition)",
       "ease": "ease {n}",
-      "noData": "No answers yet."
+      "noData": "No answers yet.",
+      "introServer": "Totals over every account on this server, never names. They show which topics and questions the class finds hardest.",
+      "accounts": "Accounts",
+      "active": "Active in the last 7 days",
+      "learners": "{n} learners"
     },
     "backup": {
       "exportTitle": "Export the settings",
@@ -1649,7 +1678,8 @@
       "dangerTitle": "PIN and reset",
       "changePin": "Change the PIN",
       "reset": "Reset all admin settings",
-      "resetConfirm": "Delete every admin change in this browser (pages, texts, rules, your questions)? This cannot be undone."
+      "resetConfirm": "Delete every admin change in this browser (pages, texts, rules, your questions)? This cannot be undone.",
+      "resetConfirmServer": "Delete every admin change (pages, texts, rules, your questions) for every learner? This cannot be undone."
     },
     "pool": {
       "intro": "Every question of every topic. Each has a difficulty rating used by Puzzles. Only published questions reach learners: drafts and disabled ones are left out of lessons, reviews, checkpoints and puzzles.",

@@ -115,3 +115,15 @@ CREATE TABLE IF NOT EXISTS team_members (
   team    TEXT NOT NULL CHECK (team IN ('red', 'blue')),
   PRIMARY KEY (user_id, week)
 );
+
+-- Weekly leagues: every week a learner is in one tier (0 = Bronze ... 4 = Diamond)
+-- and one group of up to 30 learners of that tier. The XP itself is read from
+-- the saved progress history, like Red vs Blue.
+CREATE TABLE IF NOT EXISTS league_members (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  week    TEXT NOT NULL,
+  tier    INTEGER NOT NULL,
+  grp     INTEGER NOT NULL,
+  PRIMARY KEY (user_id, week)
+);
+CREATE INDEX IF NOT EXISTS league_members_group ON league_members (week, tier, grp);

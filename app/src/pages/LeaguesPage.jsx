@@ -1,13 +1,14 @@
-// /leagues  this week's league (only the learner for now) and today's quests.
+// /leagues  this week's league, Red vs Blue, and the daily and weekly quests.
 import { Check, Gem, Trophy } from 'lucide-react'
 import { Part } from '../admin/Part.jsx'
+import LeagueCard from '../components/LeagueCard.jsx'
 import TeamsCard from '../components/TeamsCard.jsx'
 import { Card, PageHeader, ProgressBar } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { getDailyQuests, getWeeklyQuests, useProgress } from '../progress.jsx'
 
 export default function LeaguesPage() {
-  const { t, formatNumber } = useI18n()
+  const { t } = useI18n()
   const progress = useProgress()
   const quests = getDailyQuests(progress)
   const weeklyQuests = getWeeklyQuests(progress)
@@ -17,19 +18,7 @@ export default function LeaguesPage() {
       <PageHeader icon={Trophy} title={t('nav.leagues')} intro={t('leagues.intro')} />
 
       <Part id="leagues.league">
-      <Card className="p-5">
-        <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
-          <Trophy className="h-5 w-5 text-xp" aria-hidden="true" /> {t('rail.league')}
-        </h2>
-        <p className="mt-1 text-sm text-muted">{t('leagues.table')}</p>
-        <div className="mt-3 flex items-center justify-between rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 font-bold text-brand-ink">
-          <span>1. {t('rail.you')}</span>
-          <span>
-            {formatNumber(progress.week.xp)} XP <span className="text-xs font-semibold opacity-80">({t('leagues.weekXp')})</span>
-          </span>
-        </div>
-        <p className="mt-3 text-sm text-muted">{t('leagues.serverNote')}</p>
-      </Card>
+        <LeagueCard />
       </Part>
 
       <Part id="leagues.teams">

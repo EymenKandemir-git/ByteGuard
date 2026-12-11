@@ -55,12 +55,13 @@
     "questProgress": "{done}/{goal}",
     "questReward": "+{n} Edelsteine",
     "league": "Bronze-Liga",
-    "leagueSoon": "Wöchentliche Ligen kommen bald. Sammle schon jetzt XP, um einen Vorsprung zu haben!",
     "you": "Du",
     "tipTitle": "Byte sagt",
     "tip": "Lies eine Webadresse von rechts nach links, um herauszufinden, wem sie wirklich gehört.",
     "label": "Dein Fortschritt",
-    "statsTitle": "Statistik und Rang"
+    "statsTitle": "Statistik und Rang",
+    "leaguePlace": "Platz {rank} von {n} diese Woche.",
+    "leagueWeek": "Diese Woche verdiente XP."
   },
   "quests": {
     "earnXp": "Sammle heute {n} XP",
@@ -487,12 +488,30 @@
     "intro": "Sammle XP, um in der Liga aufzusteigen. Tägliche Aufgaben bringen Edelsteine.",
     "weekXp": "diese Woche",
     "table": "Ligatabelle",
-    "serverNote": "Andere Spieler erscheinen, sobald die Online-Liga fertig ist. Im Moment bist nur du dabei.",
     "questsTitle": "Heutige Aufgaben",
     "claimed": "Belohnung erhalten",
     "resetNote": "Die Aufgaben werden jeden Tag um Mitternacht erneuert.",
     "weeklyTitle": "Wochenaufgaben",
-    "weeklyNote": "Wochenaufgaben beginnen jeden Montag neu."
+    "weeklyNote": "Wochenaufgaben beginnen jeden Montag neu.",
+    "tiers": [
+      "Bronze",
+      "Silber",
+      "Gold",
+      "Platin",
+      "Diamant"
+    ],
+    "title": "{tier}-Liga",
+    "rules": "Montag bis Sonntag, bis zu 30 Lernende. Die besten {up} steigen eine Liga auf, die letzten {down} steigen ab.",
+    "movedUp": "Super: Du bist in die {tier}-Liga aufgestiegen!",
+    "movedDown": "Du bist in die {tier}-Liga abgestiegen. Hol dir diese Woche deinen Platz zurück!",
+    "tierList": "Die Ligen, von der niedrigsten zur höchsten",
+    "hidden": "Lernende Person",
+    "alone": "Du bist diese Woche als Erste in dieser Liga. Andere kommen dazu, wenn sie ihre Liga öffnen.",
+    "privacy": "Andere sehen deinen Namen nur, wenn du es in den Einstellungen erlaubst. Pro Tag zählen höchstens {cap} XP.",
+    "offline": "Die Ligatabelle braucht den ByteGuard-Server und ein Konto. Deine XP zählen trotzdem.",
+    "loading": "Liga wird geladen…",
+    "zoneUp": "Steigt auf",
+    "zoneDown": "Steigt ab"
   },
   "shop": {
     "intro": "Gib die Edelsteine aus, die du mit täglichen Aufgaben verdienst.",
@@ -929,7 +948,11 @@
       "loose": "Am weitesten"
     },
     "dataSaver": "Datensparmodus",
-    "dataSaverText": "Keine Animationen, kein Konfetti, keine Töne. Gut für langsames oder begrenztes Internet."
+    "dataSaverText": "Keine Animationen, kein Konfetti, keine Töne. Gut für langsames oder begrenztes Internet.",
+    "leagueName": "Meinen Namen in der Liga zeigen",
+    "leagueNameText": "Aus: Andere sehen dich als „Lernende Person“ mit deinem Byte.",
+    "dataTextAccount": "Dein Fortschritt wird in deinem Konto und in diesem Browser gespeichert. Du kannst eine Kopie herunterladen oder ihn auf ein anderes Gerät übertragen.",
+    "deleteConfirmAccount": "Deinen ganzen Fortschritt, deine Antworten und Einstellungen löschen? Dein Konto bleibt, aber sein Fortschritt geht auf jedem Gerät auf null zurück. Das kann nicht rückgängig gemacht werden."
   },
   "onboarding": {
     "back": "Zurück",
@@ -2064,7 +2087,9 @@
       "total": "insgesamt",
       "howTitle": "So funktioniert der Adminbereich",
       "how1": "Jede Änderung wird sofort gespeichert und erscheint direkt auf der Website.",
-      "how2": "Um deine Änderungen zum Standard für jede neue Installation zu machen, geh zu „Sicherung und PIN“, exportiere die Einstellungen und lege die Datei als app/src/admin/defaults.json ins Projekt. Der nächste Build der Website verwendet sie."
+      "how2": "Um deine Änderungen zum Standard für jede neue Installation zu machen, geh zu „Sicherung und PIN“, exportiere die Einstellungen und lege die Datei als app/src/admin/defaults.json ins Projekt. Der nächste Build der Website verwendet sie.",
+      "how1Server": "Jede Änderung wird sofort auf dem Server gespeichert und erreicht direkt alle Lernenden.",
+      "how2Server": "Um eine Kopie zu behalten oder eine neue Kopie der Website mit diesen Einstellungen zu starten, exportiere sie unter „Sicherung“ und lege die Datei als app/src/admin/defaults.json ins Projekt."
     },
     "pages": {
       "intro": "Schalte eine ganze Seite aus (sie verschwindet aus dem Menü und ihre Adresse schickt Besucher zu Lernen) oder schalte einzelne Teile einer Seite an und aus.",
@@ -2252,7 +2277,11 @@
       "perUnit": "Trefferquote beim ersten Versuch pro Einheit",
       "hardest": "Schwerste Fragen (verteilte Wiederholung)",
       "ease": "Leichtigkeit {n}",
-      "noData": "Noch keine Antworten."
+      "noData": "Noch keine Antworten.",
+      "introServer": "Summen über alle Konten auf diesem Server, nie Namen. Sie zeigen, welche Themen und Fragen die Klasse am schwierigsten findet.",
+      "accounts": "Konten",
+      "active": "Aktiv in den letzten 7 Tagen",
+      "learners": "{n} Lernende"
     },
     "backup": {
       "exportTitle": "Einstellungen exportieren",
@@ -2264,7 +2293,8 @@
       "dangerTitle": "PIN und Zurücksetzen",
       "changePin": "PIN ändern",
       "reset": "Alle Admin-Einstellungen zurücksetzen",
-      "resetConfirm": "Jede Admin-Änderung löschen (Seiten, Texte, Regeln, deine Fragen)? Das kann nicht rückgängig gemacht werden."
+      "resetConfirm": "Jede Admin-Änderung löschen (Seiten, Texte, Regeln, deine Fragen)? Das kann nicht rückgängig gemacht werden.",
+      "resetConfirmServer": "Alle Admin-Änderungen (Seiten, Texte, Regeln, deine Fragen) für alle Lernenden löschen? Das kann nicht rückgängig gemacht werden."
     },
     "pool": {
       "intro": "Jede Frage aus jedem Thema. Jede hat eine Schwierigkeitswertung, die die Rätsel nutzen. Nur veröffentlichte Fragen erreichen die Lernenden: Entwürfe und deaktivierte Fragen fehlen in Lektionen, Wiederholungen, Kontrollpunkten und Rätseln.",

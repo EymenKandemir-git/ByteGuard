@@ -904,3 +904,29 @@ One entry per AI interaction. Each entry records:
   - **Browser:** all 25 main pages at 1920, 1366, 1024 and 390 px: 26 of 26 checks pass at each size (no sideways scrolling, 0 console errors), and the screenshots were looked at one by one.
   - The translation checks from Entry 032 still pass (16 of 16 and 8 of 8). Lint shows no errors, and the build works.
 - **Tokens / Duration / Human review:** _fill in_ (open the site on a big monitor and on a phone).
+
+## Entry 034 — Deep analysis: where the site fell behind, and the fixes
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt (summary):** "Do a deep analysis on the parts where the site really falls behind and fix them."
+- **How the analysis was done:** the AI read every page and the server code, compared the features with well-known learning apps (mechanics only, not their look), measured the download size, scanned all 25 main pages for accessibility problems, and checked the security setup.
+- **What fell behind (found):**
+  1. **The league was fake.** *Leagues & Quests* showed a table with only you in it, with a note saying real leagues "need a server". The server existed, so this was the biggest gap.
+  2. **Outdated texts.** Settings and the admin panel still said "everything is saved only in this browser", which is wrong now that accounts exist.
+  3. **Admin statistics only looked at the admin's own device**, so a teacher could not see how the class was doing.
+  4. **The first download carried the Turkish lessons** even for learners who never use Turkish.
+  5. **Three small accessibility gaps:** the lesson screen, the welcome screen and the *Phish or Legit?* start screen had no main heading or main area for screen readers.
+  6. **Link previews:** a shared link showed no title or picture in chat apps.
+  - Already fine: passwords are stored with scrypt, logins are rate-limited, cookies are httpOnly and sameSite, and scores of duels and crises are checked by the server.
+- **Done:**
+  - **Real weekly leagues** (server `routes/arena.js`, new table `league_members`): groups of up to 30, five leagues (Bronze to Diamond), top 5 move up and bottom 5 move down each week. Names are private unless the learner switches on *Settings → Show my name in the league*. At most 2,000 XP a day counts, so a faked number cannot run away with the table. The league also shows in the left panel ("Place 2 of 2 this week").
+  - **Class statistics for admins** (`GET /api/admin/stats`): number of accounts, learners active in the last 7 days, results per unit and the 10 hardest questions over every account. No names.
+  - **Texts corrected** in Settings and the admin panel, in all six languages.
+  - **Smaller first download:** Turkish lessons now load only when someone picks Turkish, like the other languages. The main file went from 246 KB to 194 KB (compressed), about 21 % smaller.
+  - **Accessibility:** the three missing headings / main areas were added.
+  - **Link preview tags** in `app/index.html`.
+- **Checks:**
+  - **Server:** 23 of 23 automatic tests pass, with two new ones (league: private names, the 2,000 cap, moving up; statistics: only admins can open them).
+  - **Browser:** 8 of 8 league checks with two real accounts (the other learner shows as "Learner", your own name shows, the table is in the right order, the left panel shows your place, the Settings switch is there, Turkish lessons still load). The translation checks still pass (16 of 16 and 8 of 8). The accessibility scan finds **0 problems** on all 25 pages. Lint shows no errors, and the build works.
+- **Not done (left as known limits):** lesson XP is still reported by the browser (see README, *Known limits*). The 2,000-a-day cap limits the damage in leagues.
+- **Tokens / Duration / Human review:** _fill in_ (make two accounts, open *Leagues & Quests* with both, and try the name switch in Settings).

@@ -22,12 +22,13 @@
 import { getConfig } from '../admin/store.js'
 import { TRACKS, findUnit, stepKey } from '../data/units.js'
 import en from './en.json'
-import tr from './tr.json'
 
-// English and Turkish are built in. The other languages are big files, so they
-// are downloaded only when someone picks that language (see I18nProvider).
-const CONTENT = { en, tr }
+// English is built in (every other language falls back to it). The other
+// languages are big files, so they are downloaded only when someone picks
+// that language (see I18nProvider).
+const CONTENT = { en }
 const LOADERS = {
+  tr: () => import('./tr.json'),
   fr: () => import('./fr.json'),
   de: () => import('./de.json'),
   es: () => import('./es.json'),

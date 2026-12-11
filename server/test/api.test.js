@@ -308,6 +308,54 @@ test('red vs blue: learners are spread over both teams and XP counts', async () 
   assert.equal(after.team, answers[0].team) // the team stays the same all week
 })
 
+test('weekly league: a real table, private names, capped XP, moving up', async () => {
+  const { db } = await import('../src/db.js')
+  const now = new Date()
+  const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const today = key(now)
+  const [ada, bo] = [await newLearner('leagueada'), await newLearner('leaguebo')]
+  // Ada shows her name; Bo keeps his private. Bo sends an impossible day of XP.
+  await call('/me/state', { method: 'PUT', cookie: ada, body: { state: { xp: 120, leagueName: true, history: { [today]: 120 } } } })
+  await call('/me/state', { method: 'PUT', cookie: bo, body: { state: { xp: 999999, history: { [today]: 999999 } } } })
+  await call('/arena/league', { cookie: bo }) // a learner joins the week's league by opening it
+  const seen = (await call('/arena/league', { cookie: ada })).data
+  const fromBo = (await call('/arena/league', { cookie: bo })).data
+  assert.equal(seen.tier, 0)
+  const boRow = seen.rows.find((row) => !row.me && row.xp === 2000)
+  assert.ok(boRow, 'XP is capped at 2000 a day')
+  assert.equal(boRow.name, null, 'a private learner has no name in the table')
+  assert.equal(fromBo.rows.find((row) => row.xp === 120)?.name, 'leagueada', 'a learner who chose to show the name has it')
+  assert.equal(fromBo.rows.find((row) => row.me)?.name, 'leaguebo', 'you always see your own name')
+  assert.deepEqual(seen.rows.map((row) => row.rank), seen.rows.map((_, i) => i + 1))
+
+  // Last week: a learner who finished in the top 5 of a group with XP moves up one tier.
+  const carl = await newLearner('leaguecarl')
+  const me = (await call('/auth/me', { cookie: carl })).data
+  const userId = me.user?.id ?? me.id
+  const monday = new Date(now)
+  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7) - 7)
+  db.prepare('INSERT INTO league_members (user_id, week, tier, grp) VALUES (?, ?, 0, 99)').run(userId, key(monday))
+  await call('/me/state', { method: 'PUT', cookie: carl, body: { state: { xp: 50, history: { [key(monday)]: 50 } } } })
+  const moved = (await call('/arena/league', { cookie: carl })).data
+  assert.equal(moved.tier, 1)
+  assert.equal(moved.lastWeek, 'up')
+})
+
+test('admin statistics: totals over every account, only for admins', async () => {
+  const learner = await newLearner('statslearner')
+  await call('/me/state', { method: 'PUT', cookie: learner, body: { state: { xp: 10, skills: { accounts: { answered: 4, correct: 3 } }, cards: { 'q-hard': { ease: 1.3 } } } } })
+  assert.equal((await call('/admin/stats', { cookie: learner })).status, 403)
+  const { db } = await import('../src/db.js')
+  const boss = await newLearner('statsboss')
+  db.prepare("UPDATE users SET role = 'admin' WHERE display_name = 'statsboss'").run()
+  const stats = await call('/admin/stats', { cookie: boss })
+  assert.equal(stats.status, 200)
+  assert.ok(stats.data.accounts >= 2)
+  assert.ok(stats.data.skills.accounts.answered >= 4)
+  assert.equal(stats.data.hardest.find((q) => q.id === 'q-hard')?.learners, 1)
+  assert.ok(!JSON.stringify(stats.data).includes('statslearner'), 'no names in the statistics')
+})
+
 // ---------- Live 1v1 duels ----------
 // Opens the live event stream like the website does, and remembers the newest state.
 async function openStream(cookie) {

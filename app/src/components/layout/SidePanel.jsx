@@ -2,9 +2,11 @@
 // Byte's tip, daily quests and the league. On narrow screens (under 980px)
 // it moves below the page, so the page itself comes first.
 import { Flame, Gem, Shield, Trophy, Zap } from 'lucide-react'
+import { Link } from 'react-router'
 import { Part } from '../../admin/Part.jsx'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { MAX_SHIELDS, getDailyQuests, getRank, useProgress } from '../../progress.jsx'
+import { useLeague } from '../LeagueCard.jsx'
 import Mascot from '../Mascot.jsx'
 import { ProgressBar } from '../ui.jsx'
 
@@ -33,6 +35,8 @@ export default function SidePanel() {
   const { t, formatNumber } = useI18n()
   const progress = useProgress()
   const { streak, xp, shields, gems } = progress
+  const league = useLeague().data
+  const myRow = league?.rows.find((row) => row.me)
   const rank = getRank(xp)
   const quests = getDailyQuests(progress)
   const rankPercent = rank.next ? ((xp - rank.current.minXp) / (rank.next.minXp - rank.current.minXp)) * 100 : 100
@@ -91,19 +95,23 @@ export default function SidePanel() {
         </section>
       </Part>
 
-      {/* League (only the learner for now) */}
+      {/* This week's league: your place and XP (the full table is on the Leagues page) */}
       <Part id="layout.railLeague">
-        <section className={card}>
+        <Link to="/leagues" className={`${card} block hover:border-brand-border`}>
           <h2 className="mb-3 flex items-center gap-2 text-sm font-extrabold">
             <Trophy className="h-4 w-4 text-xp" aria-hidden="true" />
-            {t('rail.league')}
+            {t('leagues.title', { tier: t(`leagues.tiers.${league?.tier ?? 0}`) })}
           </h2>
           <div className="flex items-center justify-between rounded-[10px] border-[1.5px] border-brand-border bg-brand-soft px-3 py-2 text-[13px] font-bold text-brand-ink">
-            <span>1. {t('rail.you')}</span>
-            <span className="font-mono text-xs">{formatNumber(xp)} XP</span>
+            <span>
+              {myRow?.rank ?? 1}. {t('rail.you')}
+            </span>
+            <span className="font-mono text-xs">{formatNumber(myRow?.xp ?? progress.week.xp)} XP</span>
           </div>
-          <p className="mt-3 text-xs leading-snug text-muted">{t('rail.leagueSoon')}</p>
-        </section>
+          <p className="mt-3 text-xs leading-snug text-muted">
+            {league ? t('rail.leaguePlace', { rank: myRow?.rank ?? 1, n: league.rows.length }) : t('rail.leagueWeek')}
+          </p>
+        </Link>
       </Part>
     </aside>
   )

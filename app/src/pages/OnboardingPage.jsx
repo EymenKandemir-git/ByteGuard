@@ -110,9 +110,9 @@ export default function OnboardingPage() {
           {/* Byte asks the question in a speech bubble */}
           <div className="flex items-center gap-4">
             <Mascot className="h-24 w-24 shrink-0" mood={moods[current]} />
-            <div className="rounded-r-xl border-l-[3px] border-brand bg-card px-4 py-3 text-lg font-extrabold shadow-[0_0_0_1.5px_var(--line)]">
+            <h1 className="rounded-r-xl border-l-[3px] border-brand bg-card px-4 py-3 text-lg font-extrabold shadow-[0_0_0_1.5px_var(--line)]">
               {t(`onboarding.${current}.title`, { app: APP_NAME })}
-            </div>
+            </h1>
           </div>
           {t(`onboarding.${current}.text`) !== `onboarding.${current}.text` && (
             <p className="mt-4 text-muted">{t(`onboarding.${current}.text`)}</p>
