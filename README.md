@@ -138,7 +138,7 @@ To put admin changes into the project itself (so a new computer starts with them
 | `app/src/pages/`, `app/src/components/` | The screens |
 | `app/src/admin/` | The admin panel and question pool |
 | `app/src/learn/` | The circuit-board Learn page |
-| `app/src/components/layout/` | The frame of every page: top bar (language, theme, log-out), profile and menu, left panel |
+| `app/src/components/layout/` | The frame of every page: top bar (profile card, language, theme, log-out), menu, left panel |
 | `app/src/index.css` | The colours and fonts of the design (light and dark) |
 | `app/src/auth/`, `app/src/sync/`, `app/src/pages/AuthPage.jsx` | Log-in on the website, and saving progress to the account |
 | `app/src/shared/` | Code used by both the website and the server (Byte's drawing, the form rules, the course list, the gem prices) |
