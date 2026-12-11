@@ -74,7 +74,14 @@ export function isUnitComplete(unit, completed = []) {
 export function withStatus(unit, completed = [], unlockAll = false) {
   const track = TRACKS.find((item) => item.units.some((other) => other.id === unit.id))
   // Hidden units don't block the ones after them.
-  const earlierUnits = visibleUnits(track).filter((other) => track.units.indexOf(other) < track.units.indexOf(unit))
+  // In a track with domains, a unit only waits for Foundations and the earlier
+  // units of its own domain. The capstone (and units without a domain) wait for
+  // everything before them.
+  const blocks = (other) =>
+    !unit.domain || unit.domain === 'capstone' || other.domain === 'foundations' || other.domain === unit.domain
+  const earlierUnits = visibleUnits(track).filter(
+    (other) => track.units.indexOf(other) < track.units.indexOf(unit) && blocks(other),
+  )
   const started = unit.steps.some((step) => completed.includes(stepKey(unit.id, step.id)))
   const unlocked = started || earlierUnits.every((other) => isUnitComplete(other, completed))
   let currentFound = !unlocked // when locked, no step can be "current"

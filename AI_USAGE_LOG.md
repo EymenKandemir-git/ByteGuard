@@ -1002,3 +1002,32 @@ One entry per AI interaction. Each entry records:
 - **Done:** that bar (formerly the footer, now `components/layout/TopBar.jsx`) is now the first thing on every page, above the profile and the menu. The notifications list opens downwards instead of upwards. The menu bar below it still stays at the top while scrolling. README updated.
 - **Checks:** screenshot with the notifications open; no sideways scrolling on 26 pages at 390 px and 1366 px (26 of 26 each); accessibility scan: 0 problems; league check 8 of 8; lint shows no errors.
 - **Tokens / Duration / Human review:** _fill in_
+
+## Entry 039 — A bigger, professional lesson catalogue grouped by domain
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt:** "Please increase the catalogue of lessons and categorise the topics like Web apps and SQL differently and more professionally", with a list of 100 subjects in 8 domains (network, application, identity, cloud & infrastructure, cryptography & data protection, GRC, threat intelligence & incident response, emerging). "Divide them into parts and categorise according to their association to the topic. Choose the lessons you would like to add."
+- **Done:**
+  - **Track 1 is now the "Professional Path":** 18 units (was 10) in 10 domains, with a heading for each domain on the *Learn* page and how many of its units are done. Existing units got professional names (for example "Web Apps and SQL" → "Web Application Security", "Linux Basics" → "Operating System Security"). Track 0 did not change.
+  - **8 new units, 35 new lessons, each with a checkpoint:**
+    - Network Defence: network access control and proxies, DNS security, DDoS protection, monitoring and honeypots;
+    - Secure Software Development: secure development life cycle, SAST/DAST/fuzzing, API security with OAuth and JWT, memory safety;
+    - Advanced Identity Security: SAML and OIDC, Active Directory, RBAC and ABAC, identity threat detection;
+    - Cloud & Container Security: shared responsibility, CSPM and CASB, infrastructure as code, containers and Kubernetes;
+    - Data Protection: classification and DLP, encryption at rest, tokenization and masking, key management, post-quantum cryptography;
+    - Risk, Compliance & Resilience: risk management, ISO 27001 and NIST CSF, GDPR/HIPAA/PCI DSS, business continuity, policies and audits;
+    - Security Operations: SIEM/SOAR/EDR/XDR, threat hunting with MITRE ATT&CK, digital forensics, vulnerability management, red/blue/purple teams;
+    - Securing New Technology: AI attacks, IoT, industrial systems (OT/SCADA), smart contracts, insider threats.
+  - Each lesson has 2 reading cards and 4 exercises (multiple choice, true/false, matching, fill-in or ordering, and a scenario), written in English and translated into Turkish, French, German, Spanish and Russian with the same answers.
+  - **Opening order:** after Foundations, every domain opens, so learners can start where they like; inside a domain the units go in order; the capstone needs everything.
+  - Icons, career roadmaps (the cloud, AppSec, GRC, SOC and forensics roles now point to the new units) and CV lines in all languages. README has a new "What learners study" section.
+- **Checks:**
+  - **Content:** all 35 new lessons have the same structure and answers in all 6 languages (only names like "Active Directory" or "ISO/IEC 27001" stay in English). Every translation key exists in every language.
+  - **Server:** 26 of 26 tests pass. Against the running server, the 35 new lessons give their full XP (3,960), while 35 made-up lesson names are cut to the daily limit (1,110).
+  - **Browser:**
+    - new catalogue: 36 of 36 (domain headings, new units and renamed tab in 6 languages; the opening order; the first lesson of every new unit in every language; a new checkpoint);
+    - every page in every language: no new problems;
+    - accessibility: 0 problems;
+    - no sideways scrolling on phones: 26 of 26.
+  - Lint shows no errors, and the build works. The first download is 225 KB (was 196 KB), because the English lessons, which load first as the fallback language, are now about twice as many.
+- **Tokens / Duration / Human review:** _fill in_ (read a few new lessons in your own language, and check that the new unit names and the domain order make sense to you).

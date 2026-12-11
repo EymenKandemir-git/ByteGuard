@@ -115,9 +115,52 @@
         "outcome": "Hesaplarını, cihazlarını, paranı ve aileni internette koru."
       },
       "track1": {
-        "tab": "Yol 1: Siber Temeller",
-        "title": "Siber Güvenlik Temelleri",
-        "outcome": "Saldırıların ve savunmaların nasıl çalıştığını anla ve temel güvenlik analizi yap."
+        "tab": "Yol 1: Profesyonel Yol",
+        "title": "Siber Güvenlik Profesyonel Yolu",
+        "outcome": "Ağlardan buluta, riskten olay müdahalesine kadar ana güvenlik alanlarını öğren ve gerçek güvenlik analizi yap."
+      }
+    },
+    "domainProgress": "{done}/{total} ünite tamam",
+    "domains": {
+      "foundations": {
+        "title": "Temeller",
+        "text": "Her güvenlik uzmanının kullandığı fikirler. Tüm alanları açmak için önce bunu bitir."
+      },
+      "network": {
+        "title": "Ağ Güvenliği",
+        "text": "Trafik nasıl ilerler; onu nasıl izler, filtreler ve korursun."
+      },
+      "appsec": {
+        "title": "Uygulama Güvenliği",
+        "text": "Web uygulamaları, API'ler ve kod: yazılımdaki açıkları bulmak ve önlemek."
+      },
+      "iam": {
+        "title": "Kimlik ve Erişim Yönetimi",
+        "text": "Kim olduğun, neye iznin olduğu ve kimliklere nasıl saldırıldığı."
+      },
+      "infra": {
+        "title": "Bulut ve Altyapı Güvenliği",
+        "text": "İşletim sistemleri, bulut platformları, konteynerler ve kod olarak altyapı."
+      },
+      "crypto": {
+        "title": "Kriptografi ve Veri Koruma",
+        "text": "Şifreleme, anahtarlar, sertifikalar ve hassas verileri korumak."
+      },
+      "grc": {
+        "title": "Yönetişim, Risk ve Uyum",
+        "text": "Risk, standartlar, gizlilik yasaları, denetimler ve felaketten sonra işi sürdürmek."
+      },
+      "threat": {
+        "title": "Tehdit İstihbaratı ve Olay Müdahalesi",
+        "text": "Zararlı yazılımlar, saldırganlar, güvenlik operasyon merkezi ve olayları yönetmek."
+      },
+      "emerging": {
+        "title": "Yeni ve Uzmanlık Alanları",
+        "text": "Yapay zekâ, IoT, endüstriyel sistemler, blokzincir ve içeriden tehditler."
+      },
+      "capstone": {
+        "title": "Bitirme Projesi",
+        "text": "Her şeyi gerçekçi bir soruşturmada birlikte kullan."
       }
     },
     "units": {
@@ -135,7 +178,7 @@
         }
       },
       "mindset": {
-        "title": "Güvenlik Bakış Açısı",
+        "title": "Güvenlik İlkeleri",
         "description": "CIA üçlüsü, tehdit, zafiyet ve risk farkı, katmanlı savunma ve etik kurallar.",
         "lessons": {
           "assets": "Neyi koruyoruz?",
@@ -175,7 +218,7 @@
         }
       },
       "network": {
-        "title": "Ağlar ve Güvenlik Duvarları",
+        "title": "Ağ Mimarisi ve Güvenlik Duvarları",
         "description": "Veri nasıl taşınır, IP adresleri, portlar ve bir güvenlik duvarı neyin içeri girdiğine nasıl karar verir.",
         "lessons": {
           "internet": "Veri nasıl taşınır",
@@ -190,8 +233,8 @@
         }
       },
       "webapps": {
-        "title": "Web Uygulamaları ve SQL",
-        "description": "İstemciler ve sunucular, veritabanları, SQL temelleri, SQL enjeksiyonu ve nasıl durdurulur.",
+        "title": "Web Uygulaması Güvenliği",
+        "description": "Web uygulamaları ve veritabanları nasıl çalışır, SQL enjeksiyonu, XSS, kimlik doğrulama, erişim kontrolü ve güvenlik başlıkları.",
         "lessons": {
           "web": "Web nasıl çalışır",
           "databases": "Veritabanları",
@@ -241,7 +284,7 @@
         }
       },
       "linux": {
-        "title": "Linux Temelleri",
+        "title": "İşletim Sistemi Güvenliği",
         "description": "Terminal, dosyalar ve klasörler, izinler, süreçler ve kayıtlar: savunucunun araç kutusu.",
         "lessons": {
           "whylinux": "Savunucular neden Linux kullanır",
@@ -256,7 +299,7 @@
         }
       },
       "crypto": {
-        "title": "Kriptografi Temelleri",
+        "title": "Uygulamalı Kriptografi",
         "description": "Özetleme (hash), parolaları saklamak, simetrik ve açık anahtarlı şifreleme, imzalar ve sertifikalar.",
         "lessons": {
           "hashing": "Özetleme ve bütünlük",
@@ -286,7 +329,7 @@
         }
       },
       "internet": {
-        "title": "İnternet Nasıl Çalışır",
+        "title": "İnternet Protokolleri ve Trafik",
         "description": "DNS, HTTP, HTTPS ve TLS, web adreslerini okumak ve incelenecek bir paket kaydı.",
         "lessons": {
           "dns": "DNS: internetin telefon rehberi",
@@ -298,7 +341,7 @@
         }
       },
       "malware": {
-        "title": "Zararlı Yazılımlar ve Tehditler",
+        "title": "Zararlı Yazılım ve Tehdit İstihbaratı",
         "description": "Zararlı yazılım aileleri, bulaşmalar nasıl olur, fidye yazılımı, botnetler, tehdit istihbaratı ve güvenlik bültenleri.",
         "lessons": {
           "families": "Zararlı yazılım aileleri",
@@ -312,7 +355,7 @@
         }
       },
       "iam": {
-        "title": "Kimlik ve Erişim",
+        "title": "Kimlik ve Erişimin Temelleri",
         "description": "Kimlik doğrulama ve yetkilendirme, en az yetki, tek oturum açma, yönetici hesapları ve gizli bilgiler, sıfır güven.",
         "lessons": {
           "aaa": "Kimlik doğrulama, yetkilendirme, kayıt tutma",
@@ -333,6 +376,97 @@
           "investigation": "İnceleme",
           "containment": "Sınırlama ve düzeltmeler",
           "lab": "Olay raporu"
+        }
+      },
+      "netdefense": {
+        "title": "Ağ Savunması",
+        "description": "Ağ erişim kontrolü, web proxy'leri, DNS güvenliği, DDoS koruması, trafik izleme ve bal küpleri.",
+        "lessons": {
+          "nac": "Ağ erişim kontrolü ve proxy'ler",
+          "dnssec": "DNS güvenliği",
+          "ddos": "DDoS koruması",
+          "deception": "Trafik izleme ve bal küpleri",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      },
+      "appsec": {
+        "title": "Güvenli Yazılım Geliştirme",
+        "description": "Geliştirme yaşam döngüsünde güvenlik, güvenlik testleri, API güvenliği ve bellek güvenliği hataları.",
+        "lessons": {
+          "sdlc": "Güvenli geliştirme yaşam döngüsü",
+          "testing": "SAST, DAST ve fuzzing",
+          "api": "API güvenliği, OAuth ve JWT",
+          "memory": "Arabellek taşmaları ve bellek güvenliği",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      },
+      "identity": {
+        "title": "İleri Kimlik Güvenliği",
+        "description": "SAML ve OIDC ile federasyon, Active Directory, rol ve özniteliğe dayalı erişim ve kimlik tehdidi tespiti.",
+        "lessons": {
+          "federation": "Federasyon: SAML ve OIDC",
+          "directory": "Dizin hizmetleri ve Active Directory",
+          "abac": "RBAC ve ABAC",
+          "itdr": "Kimlik tehdidi tespiti ve müdahalesi",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      },
+      "cloud": {
+        "title": "Bulut ve Konteyner Güvenliği",
+        "description": "Paylaşılan sorumluluk modeli, bulut yanlış yapılandırmaları, kod olarak altyapı ve konteyner güvenliği.",
+        "lessons": {
+          "shared": "Paylaşılan sorumluluk modeli",
+          "posture": "Bulut yanlış yapılandırması, CSPM ve CASB",
+          "iac": "Kod olarak altyapı",
+          "containers": "Konteynerler ve Kubernetes",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      },
+      "dataprot": {
+        "title": "Veri Koruma",
+        "description": "Veri sınıflandırma ve DLP, durağan ve aktarım hâlindeki verinin şifrelenmesi, tokenizasyon, anahtar yönetimi ve kuantum sonrası kriptografi.",
+        "lessons": {
+          "classification": "Veri sınıflandırma ve DLP",
+          "tokenization": "Durağan veri şifreleme, tokenizasyon ve maskeleme",
+          "kms": "Anahtar yönetimi",
+          "postquantum": "Kuantum sonrası kriptografi",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      },
+      "grc": {
+        "title": "Risk, Uyum ve Dayanıklılık",
+        "description": "Risk yönetimi, ISO 27001 ve NIST CSF, gizlilik yasaları, iş sürekliliği, politikalar ve denetimler.",
+        "lessons": {
+          "riskmgmt": "Risk değerlendirme ve yönetimi",
+          "frameworks": "ISO 27001 ve NIST CSF",
+          "privacy": "GDPR, HIPAA ve PCI DSS",
+          "continuity": "İş sürekliliği ve felaket kurtarma",
+          "audits": "Politikalar, denetimler ve tedarikçi riski",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      },
+      "secops": {
+        "title": "Güvenlik Operasyonları",
+        "description": "SIEM, SOAR, EDR ve XDR, tehdit avcılığı, dijital adli bilişim, zafiyet yönetimi ve kırmızı, mavi ve mor takımlar.",
+        "lessons": {
+          "siem": "SIEM, SOAR, EDR ve XDR",
+          "hunting": "Tehdit avcılığı ve MITRE ATT&CK",
+          "forensics": "Dijital adli bilişim",
+          "vulnmgmt": "Zafiyet yönetimi ve sızma testi",
+          "teams": "Kırmızı, mavi ve mor takımlar",
+          "checkpoint": "Ünite kontrol noktası"
+        }
+      },
+      "emerging": {
+        "title": "Yeni Teknolojileri Korumak",
+        "description": "Yapay zekâya, IoT'ye ve endüstriyel kontrol sistemlerine saldırılar, akıllı sözleşme açıkları ve içeriden tehditler.",
+        "lessons": {
+          "ai": "Yapay zekâ ve makine öğrenmesi güvenliği",
+          "iot": "IoT güvenliği",
+          "ot": "Endüstriyel sistemler (OT ve SCADA)",
+          "blockchain": "Blokzincir ve akıllı sözleşmeler",
+          "insider": "İçeriden tehditler",
+          "checkpoint": "Ünite kontrol noktası"
         }
       }
     },

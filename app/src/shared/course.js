@@ -132,12 +132,16 @@ export const TRACKS = [
   },
   {
     id: 'track1',
-    // Curriculum Track 1 (Cyber Foundations). Digital hygiene and phishing are
+    // Track 1, the professional catalogue. Digital hygiene and phishing are
     // taught in Track 0, so this track starts with the mindset and goes deeper.
+    // Units are grouped by domain (DOMAINS below lists the order). A unit opens
+    // once Foundations and the earlier units of its own domain are done, so a
+    // learner can pick the domain they like after Foundations.
     units: [
       {
         id: 'mindset',
         number: 1,
+        domain: 'foundations',
         stage: 'explorer',
         steps: [
           { id: 'assets', type: 'lesson' },
@@ -153,6 +157,7 @@ export const TRACKS = [
       {
         id: 'internet',
         number: 2,
+        domain: 'network',
         stage: 'explorer',
         steps: [
           { id: 'dns', type: 'lesson' },
@@ -167,6 +172,7 @@ export const TRACKS = [
       {
         id: 'network',
         number: 3,
+        domain: 'network',
         stage: 'explorer',
         steps: [
           { id: 'internet', type: 'lesson' },
@@ -182,42 +188,22 @@ export const TRACKS = [
         ],
       },
       {
-        id: 'linux',
+        id: 'netdefense',
         number: 4,
+        domain: 'network',
         stage: 'practitioner',
         steps: [
-          { id: 'whylinux', type: 'lesson' },
-          { id: 'files', type: 'lesson' },
-          { id: 'permissions', type: 'lesson' },
-          { id: 'processes', type: 'lesson' },
-          { id: 'logs', type: 'lesson' },
-          { id: 'hardening', type: 'lesson' },
-          { id: 'windows', type: 'lesson' },
-          // kind: 'terminal' = the simulated Linux terminal lab
-          { id: 'lab', type: 'lab', kind: 'terminal' },
-          { id: 'checkpoint', type: 'checkpoint' },
-        ],
-      },
-      {
-        id: 'crypto',
-        number: 5,
-        stage: 'practitioner',
-        steps: [
-          { id: 'whycrypto', type: 'lesson' },
-          { id: 'hashing', type: 'lesson' },
-          { id: 'storing', type: 'lesson' },
-          { id: 'symmetric', type: 'lesson' },
-          { id: 'publickey', type: 'lesson' },
-          { id: 'certificates', type: 'lesson' },
-          { id: 'mistakes', type: 'lesson' },
-          // kind: 'hash' = the hash and certificate checker lab
-          { id: 'lab', type: 'lab', kind: 'hash' },
+          { id: 'nac', type: 'lesson' },
+          { id: 'dnssec', type: 'lesson' },
+          { id: 'ddos', type: 'lesson' },
+          { id: 'deception', type: 'lesson' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },
       {
         id: 'webapps',
-        number: 6,
+        number: 5,
+        domain: 'appsec',
         stage: 'practitioner',
         steps: [
           { id: 'web', type: 'lesson' },
@@ -235,24 +221,22 @@ export const TRACKS = [
         ],
       },
       {
-        id: 'malware',
-        number: 7,
+        id: 'appsec',
+        number: 6,
+        domain: 'appsec',
         stage: 'practitioner',
         steps: [
-          { id: 'families', type: 'lesson' },
-          { id: 'infection', type: 'lesson' },
-          { id: 'ransomware', type: 'lesson' },
-          { id: 'botnets', type: 'lesson' },
-          { id: 'intel', type: 'lesson' },
-          { id: 'advisory', type: 'lesson' },
-          // kind: 'malware' = static triage of a defanged sample
-          { id: 'lab', type: 'lab', kind: 'malware' },
+          { id: 'sdlc', type: 'lesson' },
+          { id: 'testing', type: 'lesson' },
+          { id: 'api', type: 'lesson' },
+          { id: 'memory', type: 'lesson' },
           { id: 'checkpoint', type: 'checkpoint' },
         ],
       },
       {
         id: 'iam',
-        number: 8,
+        number: 7,
+        domain: 'iam',
         stage: 'practitioner',
         steps: [
           { id: 'aaa', type: 'lesson' },
@@ -267,8 +251,115 @@ export const TRACKS = [
         ],
       },
       {
-        id: 'incident',
+        id: 'identity',
+        number: 8,
+        domain: 'iam',
+        stage: 'practitioner',
+        steps: [
+          { id: 'federation', type: 'lesson' },
+          { id: 'directory', type: 'lesson' },
+          { id: 'abac', type: 'lesson' },
+          { id: 'itdr', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'linux',
         number: 9,
+        domain: 'infra',
+        stage: 'practitioner',
+        steps: [
+          { id: 'whylinux', type: 'lesson' },
+          { id: 'files', type: 'lesson' },
+          { id: 'permissions', type: 'lesson' },
+          { id: 'processes', type: 'lesson' },
+          { id: 'logs', type: 'lesson' },
+          { id: 'hardening', type: 'lesson' },
+          { id: 'windows', type: 'lesson' },
+          // kind: 'terminal' = the simulated Linux terminal lab
+          { id: 'lab', type: 'lab', kind: 'terminal' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'cloud',
+        number: 10,
+        domain: 'infra',
+        stage: 'practitioner',
+        steps: [
+          { id: 'shared', type: 'lesson' },
+          { id: 'posture', type: 'lesson' },
+          { id: 'iac', type: 'lesson' },
+          { id: 'containers', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'crypto',
+        number: 11,
+        domain: 'crypto',
+        stage: 'practitioner',
+        steps: [
+          { id: 'whycrypto', type: 'lesson' },
+          { id: 'hashing', type: 'lesson' },
+          { id: 'storing', type: 'lesson' },
+          { id: 'symmetric', type: 'lesson' },
+          { id: 'publickey', type: 'lesson' },
+          { id: 'certificates', type: 'lesson' },
+          { id: 'mistakes', type: 'lesson' },
+          // kind: 'hash' = the hash and certificate checker lab
+          { id: 'lab', type: 'lab', kind: 'hash' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'dataprot',
+        number: 12,
+        domain: 'crypto',
+        stage: 'practitioner',
+        steps: [
+          { id: 'classification', type: 'lesson' },
+          { id: 'tokenization', type: 'lesson' },
+          { id: 'kms', type: 'lesson' },
+          { id: 'postquantum', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'grc',
+        number: 13,
+        domain: 'grc',
+        stage: 'practitioner',
+        steps: [
+          { id: 'riskmgmt', type: 'lesson' },
+          { id: 'frameworks', type: 'lesson' },
+          { id: 'privacy', type: 'lesson' },
+          { id: 'continuity', type: 'lesson' },
+          { id: 'audits', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'malware',
+        number: 14,
+        domain: 'threat',
+        stage: 'practitioner',
+        steps: [
+          { id: 'families', type: 'lesson' },
+          { id: 'infection', type: 'lesson' },
+          { id: 'ransomware', type: 'lesson' },
+          { id: 'botnets', type: 'lesson' },
+          { id: 'intel', type: 'lesson' },
+          { id: 'advisory', type: 'lesson' },
+          // kind: 'malware' = static triage of a defanged sample
+          { id: 'lab', type: 'lab', kind: 'malware' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'incident',
+        number: 15,
+        domain: 'threat',
         stage: 'specialist',
         steps: [
           { id: 'what', type: 'lesson' },
@@ -284,8 +375,37 @@ export const TRACKS = [
         ],
       },
       {
+        id: 'secops',
+        number: 16,
+        domain: 'threat',
+        stage: 'specialist',
+        steps: [
+          { id: 'siem', type: 'lesson' },
+          { id: 'hunting', type: 'lesson' },
+          { id: 'forensics', type: 'lesson' },
+          { id: 'vulnmgmt', type: 'lesson' },
+          { id: 'teams', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
+        id: 'emerging',
+        number: 17,
+        domain: 'emerging',
+        stage: 'specialist',
+        steps: [
+          { id: 'ai', type: 'lesson' },
+          { id: 'iot', type: 'lesson' },
+          { id: 'ot', type: 'lesson' },
+          { id: 'blockchain', type: 'lesson' },
+          { id: 'insider', type: 'lesson' },
+          { id: 'checkpoint', type: 'checkpoint' },
+        ],
+      },
+      {
         id: 'capstone',
-        number: 10,
+        number: 18,
+        domain: 'capstone',
         stage: 'specialist',
         steps: [
           { id: 'briefing', type: 'lesson' },

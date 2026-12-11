@@ -115,9 +115,52 @@
         "outcome": "Schütze deine Konten, Geräte, dein Geld und deine Familie im Internet."
       },
       "track1": {
-        "tab": "Kurs 1: Cyber-Grundlagen",
-        "title": "Grundlagen der Cybersicherheit",
-        "outcome": "Verstehe, wie Angriffe und Abwehr funktionieren, und führe einfache Sicherheitsanalysen durch."
+        "tab": "Pfad 1: Profi-Pfad",
+        "title": "Profi-Pfad Cybersicherheit",
+        "outcome": "Lerne die wichtigsten Sicherheitsbereiche kennen, von Netzwerken und Cloud bis zu Risiko und Vorfallsreaktion, und mache echte Sicherheitsanalysen."
+      }
+    },
+    "domainProgress": "{done}/{total} Einheiten fertig",
+    "domains": {
+      "foundations": {
+        "title": "Grundlagen",
+        "text": "Die Ideen, die alle Sicherheitsprofis nutzen. Schließe sie zuerst ab, um alle Bereiche zu öffnen."
+      },
+      "network": {
+        "title": "Netzwerksicherheit",
+        "text": "Wie Datenverkehr fließt und wie man ihn überwacht, filtert und schützt."
+      },
+      "appsec": {
+        "title": "Anwendungssicherheit",
+        "text": "Web-Apps, APIs und Code: Schwachstellen in Software finden und vermeiden."
+      },
+      "iam": {
+        "title": "Identitäts- und Zugriffsmanagement",
+        "text": "Wer du bist, was du darfst und wie Identitäten angegriffen werden."
+      },
+      "infra": {
+        "title": "Cloud- und Infrastruktursicherheit",
+        "text": "Betriebssysteme, Cloud-Plattformen, Container und Infrastructure as Code."
+      },
+      "crypto": {
+        "title": "Kryptografie und Datenschutz",
+        "text": "Verschlüsselung, Schlüssel, Zertifikate und der Schutz sensibler Daten."
+      },
+      "grc": {
+        "title": "Governance, Risiko und Compliance",
+        "text": "Risiko, Standards, Datenschutzgesetze, Audits und Weiterarbeiten nach einer Katastrophe."
+      },
+      "threat": {
+        "title": "Threat Intelligence und Vorfallsreaktion",
+        "text": "Schadsoftware, Angreifer, das Security Operations Center und der Umgang mit Vorfällen."
+      },
+      "emerging": {
+        "title": "Neue und spezielle Bereiche",
+        "text": "KI, IoT, Industrieanlagen, Blockchain und Innentäter."
+      },
+      "capstone": {
+        "title": "Abschlussprojekt",
+        "text": "Nutze alles zusammen in einer realistischen Untersuchung."
       }
     },
     "units": {
@@ -135,7 +178,7 @@
         }
       },
       "mindset": {
-        "title": "Sicherheitsdenken",
+        "title": "Sicherheitsprinzipien",
         "description": "Die CIA-Triade, Bedrohungen, Schwachstellen und Risiko, gestaffelte Verteidigung und Verhaltensregeln.",
         "lessons": {
           "assets": "Was schützen wir?",
@@ -175,7 +218,7 @@
         }
       },
       "network": {
-        "title": "Netzwerke und Firewalls",
+        "title": "Netzwerkarchitektur und Firewalls",
         "description": "Wie Daten reisen, IP-Adressen, Ports und wie eine Firewall entscheidet, was hineinkommt.",
         "lessons": {
           "internet": "Wie Daten reisen",
@@ -190,8 +233,8 @@
         }
       },
       "webapps": {
-        "title": "Web-Apps und SQL",
-        "description": "Clients und Server, Datenbanken, SQL-Grundlagen, SQL-Injection und wie man sie stoppt.",
+        "title": "Sicherheit von Webanwendungen",
+        "description": "Wie Webanwendungen und Datenbanken funktionieren, SQL-Injection, XSS, Authentifizierung, Zugriffskontrolle und Sicherheits-Header.",
         "lessons": {
           "web": "Wie das Web funktioniert",
           "databases": "Datenbanken",
@@ -241,7 +284,7 @@
         }
       },
       "linux": {
-        "title": "Linux-Grundlagen",
+        "title": "Betriebssystemsicherheit",
         "description": "Das Terminal, Dateien und Ordner, Berechtigungen, Prozesse und Protokolle: das Werkzeug der Verteidiger.",
         "lessons": {
           "whylinux": "Warum Verteidiger Linux nutzen",
@@ -256,7 +299,7 @@
         }
       },
       "crypto": {
-        "title": "Kryptografie-Grundlagen",
+        "title": "Angewandte Kryptografie",
         "description": "Hashing, Passwörter speichern, symmetrische und Public-Key-Verschlüsselung, Signaturen und Zertifikate.",
         "lessons": {
           "hashing": "Hashing und Integrität",
@@ -271,7 +314,7 @@
         }
       },
       "incident": {
-        "title": "Vorfallbehandlung",
+        "title": "Vorfallsreaktion",
         "description": "Was als Vorfall zählt, der Ablauf der Reaktion, Triage, Protokolle lesen und Eindämmung.",
         "lessons": {
           "what": "Was ist ein Vorfall?",
@@ -286,7 +329,7 @@
         }
       },
       "internet": {
-        "title": "Wie das Internet funktioniert",
+        "title": "Internetprotokolle und Datenverkehr",
         "description": "DNS, HTTP, HTTPS und TLS, Webadressen lesen und ein Paketmitschnitt zum Untersuchen.",
         "lessons": {
           "dns": "DNS: das Telefonbuch des Internets",
@@ -298,7 +341,7 @@
         }
       },
       "malware": {
-        "title": "Schadsoftware und Bedrohungen",
+        "title": "Schadsoftware und Threat Intelligence",
         "description": "Schadsoftware-Familien, wie Infektionen passieren, Ransomware, Botnetze, Bedrohungsinformationen und Sicherheitshinweise.",
         "lessons": {
           "families": "Schadsoftware-Familien",
@@ -312,7 +355,7 @@
         }
       },
       "iam": {
-        "title": "Identität und Zugriff",
+        "title": "Grundlagen von Identität und Zugriff",
         "description": "Authentifizierung und Autorisierung, minimale Rechte, Single Sign-on, Admin-Konten und Geheimnisse sowie Zero Trust.",
         "lessons": {
           "aaa": "Authentifizierung, Autorisierung, Protokollierung",
@@ -333,6 +376,97 @@
           "investigation": "Die Untersuchung",
           "containment": "Eindämmung und Korrekturen",
           "lab": "Der Vorfallbericht"
+        }
+      },
+      "netdefense": {
+        "title": "Netzwerkverteidigung",
+        "description": "Netzwerkzugangskontrolle, Web-Proxys, DNS-Sicherheit, DDoS-Schutz, Verkehrsüberwachung und Honeypots.",
+        "lessons": {
+          "nac": "Netzwerkzugangskontrolle und Proxys",
+          "dnssec": "DNS-Sicherheit",
+          "ddos": "DDoS-Schutz",
+          "deception": "Verkehrsüberwachung und Honeypots",
+          "checkpoint": "Abschlusstest der Einheit"
+        }
+      },
+      "appsec": {
+        "title": "Sichere Softwareentwicklung",
+        "description": "Sicherheit im Entwicklungszyklus, Sicherheitstests, API-Sicherheit und Speicherfehler.",
+        "lessons": {
+          "sdlc": "Der sichere Entwicklungszyklus",
+          "testing": "SAST, DAST und Fuzzing",
+          "api": "API-Sicherheit, OAuth und JWT",
+          "memory": "Pufferüberläufe und Speichersicherheit",
+          "checkpoint": "Abschlusstest der Einheit"
+        }
+      },
+      "identity": {
+        "title": "Fortgeschrittene Identitätssicherheit",
+        "description": "Föderation mit SAML und OIDC, Active Directory, rollen- und attributbasierter Zugriff und Erkennung von Identitätsbedrohungen.",
+        "lessons": {
+          "federation": "Föderation: SAML und OIDC",
+          "directory": "Verzeichnisdienste und Active Directory",
+          "abac": "RBAC und ABAC",
+          "itdr": "Erkennung und Abwehr von Identitätsbedrohungen",
+          "checkpoint": "Abschlusstest der Einheit"
+        }
+      },
+      "cloud": {
+        "title": "Cloud- und Containersicherheit",
+        "description": "Das Modell der geteilten Verantwortung, Fehlkonfigurationen in der Cloud, Infrastructure as Code und Containersicherheit.",
+        "lessons": {
+          "shared": "Das Modell der geteilten Verantwortung",
+          "posture": "Cloud-Fehlkonfiguration, CSPM und CASB",
+          "iac": "Infrastructure as Code",
+          "containers": "Container und Kubernetes",
+          "checkpoint": "Abschlusstest der Einheit"
+        }
+      },
+      "dataprot": {
+        "title": "Datenschutz",
+        "description": "Datenklassifizierung und DLP, Verschlüsselung im Ruhezustand und bei der Übertragung, Tokenisierung, Schlüsselverwaltung und Post-Quanten-Kryptografie.",
+        "lessons": {
+          "classification": "Datenklassifizierung und DLP",
+          "tokenization": "Verschlüsselung, Tokenisierung und Maskierung",
+          "kms": "Schlüsselverwaltung",
+          "postquantum": "Post-Quanten-Kryptografie",
+          "checkpoint": "Abschlusstest der Einheit"
+        }
+      },
+      "grc": {
+        "title": "Risiko, Compliance und Resilienz",
+        "description": "Risikomanagement, ISO 27001 und NIST CSF, Datenschutzgesetze, Business Continuity, Richtlinien und Audits.",
+        "lessons": {
+          "riskmgmt": "Risikobewertung und Risikomanagement",
+          "frameworks": "ISO 27001 und das NIST CSF",
+          "privacy": "DSGVO, HIPAA und PCI DSS",
+          "continuity": "Business Continuity und Disaster Recovery",
+          "audits": "Richtlinien, Audits und Lieferantenrisiko",
+          "checkpoint": "Abschlusstest der Einheit"
+        }
+      },
+      "secops": {
+        "title": "Security Operations",
+        "description": "SIEM, SOAR, EDR und XDR, Threat Hunting, digitale Forensik, Schwachstellenmanagement und rote, blaue und violette Teams.",
+        "lessons": {
+          "siem": "SIEM, SOAR, EDR und XDR",
+          "hunting": "Threat Hunting und MITRE ATT&CK",
+          "forensics": "Digitale Forensik",
+          "vulnmgmt": "Schwachstellenmanagement und Penetrationstests",
+          "teams": "Rote, blaue und violette Teams",
+          "checkpoint": "Abschlusstest der Einheit"
+        }
+      },
+      "emerging": {
+        "title": "Neue Technologien absichern",
+        "description": "Angriffe auf KI, IoT und industrielle Steuerungssysteme, Fehler in Smart Contracts und Innentäter.",
+        "lessons": {
+          "ai": "Sicherheit von KI und maschinellem Lernen",
+          "iot": "IoT-Sicherheit",
+          "ot": "Industrieanlagen (OT und SCADA)",
+          "blockchain": "Blockchain und Smart Contracts",
+          "insider": "Innentäter",
+          "checkpoint": "Abschlusstest der Einheit"
         }
       }
     },

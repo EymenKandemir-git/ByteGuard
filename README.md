@@ -77,6 +77,24 @@ The server needs no settings. To change one (port, how long a log-in lasts…), 
 - **Several devices.** A learner can use a phone and a computer with the same account. Each save says which version of the account it started from. If the other device saved in between, the website combines both (finished lessons, XP, gems, settings) instead of overwriting them. A tab that comes back into view downloads newer progress from the other device.
 - **Class statistics.** *Admin → Statistics* shows totals over **every account** on the server: how many accounts there are, how many learned in the last 7 days, how well each unit goes and the 10 hardest questions. It shows no names.
 
+## What learners study
+
+- **Track 0: Everyday Safety.** Six units for everyone: accounts, scams, devices, home network, money and family.
+- **Track 1: Professional Path.** 18 units grouped into security domains, each with a heading on the *Learn* page:
+  - Foundations
+  - Network Security
+  - Application Security
+  - Identity & Access Management
+  - Cloud & Infrastructure Security
+  - Cryptography & Data Protection
+  - Governance, Risk & Compliance
+  - Threat Intelligence & Incident Response
+  - Emerging & Specialised Areas (AI, IoT, industrial systems, blockchain, insiders)
+  - the Capstone project
+
+  After Foundations, every domain opens, so learners can start with the one they like. Inside a domain, the units go in order. The capstone opens once everything else is done.
+- **Where things are:** the list of units and steps is in `app/src/shared/course.js`. The lesson texts are in `app/src/content/<language>.json`, and the unit and domain names are in `app/src/i18n/locales/<language>.json`. A new unit also needs an icon (`app/src/data/unitThemes.js`) and a CV line (`app/src/data/interview.js`, plus `app/src/data/translations/`).
+
 ## Playing against other learners
 
 These need the server. Without it (`VITE_API=off`), duels are played against Byte and the crisis works alone, without everyone's numbers.

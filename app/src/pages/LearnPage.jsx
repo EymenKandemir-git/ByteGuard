@@ -2,9 +2,9 @@
 // "chips" (learn/CircuitUnit.jsx).
 import { AnnouncementBanner, Part } from '../admin/Part.jsx'
 import { CalendarCheck, Check, ShieldCheck, Sparkles, Star, TrendingDown, Trophy, Zap } from 'lucide-react'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router'
-import { TRACKS, trackStats, visibleUnits } from '../data/units.js'
+import { TRACKS, isUnitComplete, trackStats, visibleUnits } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { EventCard, StreakRisk, WhatsNewDialog } from '../components/LearnExtras.jsx'
 import { nextStep, weakestUnit } from '../insights.js'
@@ -53,6 +53,24 @@ function TrackCard({ track, selectedId, onSelect }) {
         {t('learn.outcome')} {t(`learn.tracks.${track.id}.outcome`)}
       </p>
     </section>
+  )
+}
+
+// ---------- Domain heading (Track 1 groups its units by security domain) ----------
+function DomainHeader({ domain, units }) {
+  const { t } = useI18n()
+  const { completed } = useProgress()
+  const done = units.filter((unit) => isUnitComplete(unit, completed)).length
+  return (
+    <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 px-1 pt-3">
+      <div className="min-w-0">
+        <h2 className="font-display text-lg font-extrabold sm:text-xl">{t(`learn.domains.${domain}.title`)}</h2>
+        <p className="text-sm text-muted">{t(`learn.domains.${domain}.text`)}</p>
+      </div>
+      <p className="shrink-0 font-mono text-xs font-bold text-brand-ink">
+        {t('learn.domainProgress', { done, total: units.length })}
+      </p>
+    </header>
   )
 }
 
@@ -177,8 +195,14 @@ export default function LearnPage() {
       <Part id="learn.trackCard">
       <TrackCard track={track} selectedId={trackId} onSelect={selectTrack} />
       </Part>
-      {visibleUnits(track).map((unit) => (
-        <CircuitUnit key={unit.id} unit={unit} />
+      {visibleUnits(track).map((unit, index, units) => (
+        <Fragment key={unit.id}>
+          {/* A heading before the first unit of each domain (Track 1 only) */}
+          {unit.domain && unit.domain !== units[index - 1]?.domain && (
+            <DomainHeader domain={unit.domain} units={units.filter((other) => other.domain === unit.domain)} />
+          )}
+          <CircuitUnit unit={unit} />
+        </Fragment>
       ))}
     </div>
   )

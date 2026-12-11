@@ -71,5 +71,13 @@ export const RESUME_BULLETS = {
   internet: 'Explained DNS, HTTP and TLS, read URLs safely and analysed a packet capture for spoofing and tunnelling.',
   malware: 'Performed static triage of a defanged malware sample and extracted indicators of compromise.',
   iam: 'Designed role-based access with least privilege for a ten-person company.',
+  netdefense: 'Explained network access control, DNS security, DDoS protection and honeypots for defending a network.',
+  appsec: 'Applied a secure development life cycle: SAST, DAST, fuzzing and API security with OAuth and JWT.',
+  identity: 'Explained federation with SAML and OIDC, Active Directory risks, RBAC and ABAC, and identity threat detection.',
+  cloud: 'Assessed cloud security with the shared responsibility model, CSPM, infrastructure-as-code scanning and container hardening.',
+  dataprot: 'Protected sensitive data with classification, DLP, tokenization and key management, and planned for post-quantum cryptography.',
+  grc: 'Assessed risks and mapped controls to ISO 27001, NIST CSF, GDPR and PCI DSS; explained business continuity with RTO and RPO.',
+  secops: 'Explained SOC tooling (SIEM, SOAR, EDR, XDR), threat hunting with MITRE ATT&CK, digital forensics and vulnerability prioritisation.',
+  emerging: 'Analysed security risks of AI (prompt injection, data poisoning), IoT, industrial control systems, smart contracts and insiders.',
   capstone: 'Completed an incident-response capstone: investigated a business email compromise and wrote the incident report.',
 }

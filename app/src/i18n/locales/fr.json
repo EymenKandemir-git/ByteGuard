@@ -115,9 +115,52 @@
         "outcome": "Protège tes comptes, tes appareils, ton argent et ta famille en ligne."
       },
       "track1": {
-        "tab": "Parcours 1 : Bases de la cybersécurité",
-        "title": "Bases de la cybersécurité",
-        "outcome": "Comprends comment fonctionnent les attaques et les défenses, et réalise des analyses de sécurité simples."
+        "tab": "Parcours 1 : Parcours pro",
+        "title": "Parcours professionnel en cybersécurité",
+        "outcome": "Découvre les grands domaines de la sécurité, des réseaux et du cloud jusqu'au risque et à la réponse aux incidents, et fais de vraies analyses de sécurité."
+      }
+    },
+    "domainProgress": "{done}/{total} unités terminées",
+    "domains": {
+      "foundations": {
+        "title": "Fondamentaux",
+        "text": "Les idées que tout professionnel de la sécurité utilise. Termine-les d'abord pour ouvrir tous les domaines."
+      },
+      "network": {
+        "title": "Sécurité réseau",
+        "text": "Comment le trafic circule, et comment le surveiller, le filtrer et le défendre."
+      },
+      "appsec": {
+        "title": "Sécurité des applications",
+        "text": "Applications web, API et code : trouver et éviter les failles des logiciels."
+      },
+      "iam": {
+        "title": "Gestion des identités et des accès",
+        "text": "Qui tu es, ce que tu as le droit de faire et comment les identités sont attaquées."
+      },
+      "infra": {
+        "title": "Sécurité du cloud et des infrastructures",
+        "text": "Systèmes d'exploitation, plateformes cloud, conteneurs et infrastructure as code."
+      },
+      "crypto": {
+        "title": "Cryptographie et protection des données",
+        "text": "Chiffrement, clés, certificats et protection des données sensibles."
+      },
+      "grc": {
+        "title": "Gouvernance, risque et conformité",
+        "text": "Risque, normes, lois sur la vie privée, audits et continuité après un sinistre."
+      },
+      "threat": {
+        "title": "Renseignement sur les menaces et réponse aux incidents",
+        "text": "Logiciels malveillants, attaquants, centre des opérations de sécurité et gestion des incidents."
+      },
+      "emerging": {
+        "title": "Domaines émergents et spécialisés",
+        "text": "IA, IoT, systèmes industriels, blockchain et menaces internes."
+      },
+      "capstone": {
+        "title": "Projet final",
+        "text": "Utilise tout ensemble dans une enquête réaliste."
       }
     },
     "units": {
@@ -135,7 +178,7 @@
         }
       },
       "mindset": {
-        "title": "L'état d'esprit sécurité",
+        "title": "Principes de sécurité",
         "description": "La triade CIA, menaces, vulnérabilités et risque, la défense en profondeur et les règles d'engagement.",
         "lessons": {
           "assets": "Que protégeons-nous ?",
@@ -175,7 +218,7 @@
         }
       },
       "network": {
-        "title": "Réseaux et pare-feu",
+        "title": "Architecture réseau et pare-feu",
         "description": "Comment les données voyagent, les adresses IP, les ports et comment un pare-feu décide de ce qui entre.",
         "lessons": {
           "internet": "Comment les données voyagent",
@@ -190,8 +233,8 @@
         }
       },
       "webapps": {
-        "title": "Applis web et SQL",
-        "description": "Clients et serveurs, bases de données, bases du SQL, injection SQL et comment l'arrêter.",
+        "title": "Sécurité des applications web",
+        "description": "Fonctionnement des applications web et des bases de données, injection SQL, XSS, authentification, contrôle d'accès et en-têtes de sécurité.",
         "lessons": {
           "web": "Comment fonctionne le web",
           "databases": "Bases de données",
@@ -241,7 +284,7 @@
         }
       },
       "linux": {
-        "title": "Bases de Linux",
+        "title": "Sécurité des systèmes d'exploitation",
         "description": "Le terminal, les fichiers et dossiers, les permissions, les processus et les journaux : la boîte à outils du défenseur.",
         "lessons": {
           "whylinux": "Pourquoi les défenseurs utilisent Linux",
@@ -256,7 +299,7 @@
         }
       },
       "crypto": {
-        "title": "Bases de la cryptographie",
+        "title": "Cryptographie appliquée",
         "description": "Hachage, stockage des mots de passe, chiffrement symétrique et à clé publique, signatures et certificats.",
         "lessons": {
           "hashing": "Hachage et intégrité",
@@ -286,7 +329,7 @@
         }
       },
       "internet": {
-        "title": "Comment fonctionne Internet",
+        "title": "Protocoles Internet et trafic",
         "description": "DNS, HTTP, HTTPS et TLS, lire les adresses web et une capture de paquets à analyser.",
         "lessons": {
           "dns": "DNS : l'annuaire d'Internet",
@@ -298,7 +341,7 @@
         }
       },
       "malware": {
-        "title": "Logiciels malveillants et menaces",
+        "title": "Logiciels malveillants et renseignement",
         "description": "Familles de malwares, comment se produisent les infections, rançongiciels, botnets, renseignement sur les menaces et avis de sécurité.",
         "lessons": {
           "families": "Familles de malwares",
@@ -312,7 +355,7 @@
         }
       },
       "iam": {
-        "title": "Identité et accès",
+        "title": "Bases des identités et des accès",
         "description": "Authentification et autorisation, moindre privilège, authentification unique, comptes admin et secrets, et zero trust.",
         "lessons": {
           "aaa": "Authentification, autorisation, traçabilité",
@@ -333,6 +376,97 @@
           "investigation": "L'enquête",
           "containment": "Confinement et corrections",
           "lab": "Le rapport d'incident"
+        }
+      },
+      "netdefense": {
+        "title": "Défense réseau",
+        "description": "Contrôle d'accès au réseau, proxys web, sécurité DNS, protection DDoS, surveillance du trafic et pots de miel.",
+        "lessons": {
+          "nac": "Contrôle d'accès au réseau et proxys",
+          "dnssec": "Sécurité DNS",
+          "ddos": "Protection contre les DDoS",
+          "deception": "Surveillance du trafic et pots de miel",
+          "checkpoint": "Bilan de l'unité"
+        }
+      },
+      "appsec": {
+        "title": "Développement logiciel sécurisé",
+        "description": "La sécurité dans le cycle de développement, les tests de sécurité, la sécurité des API et les bugs mémoire.",
+        "lessons": {
+          "sdlc": "Le cycle de développement sécurisé",
+          "testing": "SAST, DAST et fuzzing",
+          "api": "Sécurité des API, OAuth et JWT",
+          "memory": "Débordements de tampon et sûreté mémoire",
+          "checkpoint": "Bilan de l'unité"
+        }
+      },
+      "identity": {
+        "title": "Sécurité avancée des identités",
+        "description": "Fédération avec SAML et OIDC, Active Directory, accès basé sur les rôles et les attributs, et détection des menaces d'identité.",
+        "lessons": {
+          "federation": "Fédération : SAML et OIDC",
+          "directory": "Annuaires et Active Directory",
+          "abac": "RBAC et ABAC",
+          "itdr": "Détection et réponse aux menaces d'identité",
+          "checkpoint": "Bilan de l'unité"
+        }
+      },
+      "cloud": {
+        "title": "Sécurité du cloud et des conteneurs",
+        "description": "Le modèle de responsabilité partagée, les erreurs de configuration du cloud, l'infrastructure as code et la sécurité des conteneurs.",
+        "lessons": {
+          "shared": "Le modèle de responsabilité partagée",
+          "posture": "Erreurs de configuration, CSPM et CASB",
+          "iac": "Infrastructure as code",
+          "containers": "Conteneurs et Kubernetes",
+          "checkpoint": "Bilan de l'unité"
+        }
+      },
+      "dataprot": {
+        "title": "Protection des données",
+        "description": "Classification des données et DLP, chiffrement au repos et en transit, tokenisation, gestion des clés et cryptographie post-quantique.",
+        "lessons": {
+          "classification": "Classification des données et DLP",
+          "tokenization": "Chiffrement au repos, tokenisation et masquage",
+          "kms": "Gestion des clés",
+          "postquantum": "Cryptographie post-quantique",
+          "checkpoint": "Bilan de l'unité"
+        }
+      },
+      "grc": {
+        "title": "Risque, conformité et résilience",
+        "description": "Gestion des risques, ISO 27001 et NIST CSF, lois sur la vie privée, continuité d'activité, politiques et audits.",
+        "lessons": {
+          "riskmgmt": "Évaluation et gestion des risques",
+          "frameworks": "ISO 27001 et le NIST CSF",
+          "privacy": "RGPD, HIPAA et PCI DSS",
+          "continuity": "Continuité d'activité et reprise après sinistre",
+          "audits": "Politiques, audits et risque fournisseurs",
+          "checkpoint": "Bilan de l'unité"
+        }
+      },
+      "secops": {
+        "title": "Opérations de sécurité",
+        "description": "SIEM, SOAR, EDR et XDR, chasse aux menaces, investigation numérique, gestion des vulnérabilités et équipes rouge, bleue et violette.",
+        "lessons": {
+          "siem": "SIEM, SOAR, EDR et XDR",
+          "hunting": "Chasse aux menaces et MITRE ATT&CK",
+          "forensics": "Investigation numérique (forensique)",
+          "vulnmgmt": "Gestion des vulnérabilités et tests d'intrusion",
+          "teams": "Équipes rouge, bleue et violette",
+          "checkpoint": "Bilan de l'unité"
+        }
+      },
+      "emerging": {
+        "title": "Sécuriser les nouvelles technologies",
+        "description": "Attaques contre l'IA, l'IoT et les systèmes industriels, failles des contrats intelligents et menaces internes.",
+        "lessons": {
+          "ai": "Sécurité de l'IA et de l'apprentissage automatique",
+          "iot": "Sécurité de l'IoT",
+          "ot": "Systèmes industriels (OT et SCADA)",
+          "blockchain": "Blockchain et contrats intelligents",
+          "insider": "Menaces internes",
+          "checkpoint": "Bilan de l'unité"
         }
       }
     },

@@ -115,9 +115,52 @@
         "outcome": "Protege tus cuentas, tus dispositivos, tu dinero y a tu familia en internet."
       },
       "track1": {
-        "tab": "Itinerario 1: Fundamentos",
-        "title": "Fundamentos de ciberseguridad",
-        "outcome": "Entiende cómo funcionan los ataques y las defensas, y realiza análisis de seguridad básicos."
+        "tab": "Ruta 1: Ruta profesional",
+        "title": "Ruta profesional de ciberseguridad",
+        "outcome": "Aprende los principales ámbitos de la seguridad, de las redes y la nube al riesgo y la respuesta a incidentes, y haz análisis de seguridad reales."
+      }
+    },
+    "domainProgress": "{done}/{total} unidades hechas",
+    "domains": {
+      "foundations": {
+        "title": "Fundamentos",
+        "text": "Las ideas que usa todo profesional de la seguridad. Termínalos primero para abrir todos los ámbitos."
+      },
+      "network": {
+        "title": "Seguridad de redes",
+        "text": "Cómo viaja el tráfico y cómo vigilarlo, filtrarlo y defenderlo."
+      },
+      "appsec": {
+        "title": "Seguridad de aplicaciones",
+        "text": "Aplicaciones web, API y código: encontrar y evitar fallos en el software."
+      },
+      "iam": {
+        "title": "Gestión de identidades y accesos",
+        "text": "Quién eres, qué puedes hacer y cómo se atacan las identidades."
+      },
+      "infra": {
+        "title": "Seguridad en la nube e infraestructura",
+        "text": "Sistemas operativos, plataformas en la nube, contenedores e infraestructura como código."
+      },
+      "crypto": {
+        "title": "Criptografía y protección de datos",
+        "text": "Cifrado, claves, certificados y cómo proteger los datos sensibles."
+      },
+      "grc": {
+        "title": "Gobierno, riesgo y cumplimiento",
+        "text": "Riesgo, normas, leyes de privacidad, auditorías y seguir funcionando tras un desastre."
+      },
+      "threat": {
+        "title": "Inteligencia de amenazas y respuesta a incidentes",
+        "text": "Malware, atacantes, el centro de operaciones de seguridad y la gestión de incidentes."
+      },
+      "emerging": {
+        "title": "Ámbitos emergentes y especializados",
+        "text": "IA, IoT, sistemas industriales, blockchain y amenazas internas."
+      },
+      "capstone": {
+        "title": "Proyecto final",
+        "text": "Usa todo junto en una investigación realista."
       }
     },
     "units": {
@@ -135,7 +178,7 @@
         }
       },
       "mindset": {
-        "title": "Mentalidad de seguridad",
+        "title": "Principios de seguridad",
         "description": "La tríada CIA, amenazas, vulnerabilidades y riesgo, la defensa en profundidad y las reglas de actuación.",
         "lessons": {
           "assets": "¿Qué estamos protegiendo?",
@@ -175,7 +218,7 @@
         }
       },
       "network": {
-        "title": "Redes y cortafuegos",
+        "title": "Arquitectura de red y cortafuegos",
         "description": "Cómo viajan los datos, direcciones IP, puertos y cómo decide un cortafuegos qué entra.",
         "lessons": {
           "internet": "Cómo viajan los datos",
@@ -190,8 +233,8 @@
         }
       },
       "webapps": {
-        "title": "Apps web y SQL",
-        "description": "Clientes y servidores, bases de datos, nociones de SQL, inyección SQL y cómo frenarla.",
+        "title": "Seguridad de aplicaciones web",
+        "description": "Cómo funcionan las aplicaciones web y las bases de datos, inyección SQL, XSS, autenticación, control de acceso y cabeceras de seguridad.",
         "lessons": {
           "web": "Cómo funciona la web",
           "databases": "Bases de datos",
@@ -241,7 +284,7 @@
         }
       },
       "linux": {
-        "title": "Nociones de Linux",
+        "title": "Seguridad de sistemas operativos",
         "description": "La terminal, archivos y carpetas, permisos, procesos y registros: la caja de herramientas del defensor.",
         "lessons": {
           "whylinux": "Por qué los defensores usan Linux",
@@ -256,7 +299,7 @@
         }
       },
       "crypto": {
-        "title": "Nociones de criptografía",
+        "title": "Criptografía aplicada",
         "description": "Hashing, almacenar contraseñas, cifrado simétrico y de clave pública, firmas y certificados.",
         "lessons": {
           "hashing": "Hashing e integridad",
@@ -286,7 +329,7 @@
         }
       },
       "internet": {
-        "title": "Cómo funciona internet",
+        "title": "Protocolos de Internet y tráfico",
         "description": "DNS, HTTP, HTTPS y TLS, leer direcciones web y una captura de paquetes para investigar.",
         "lessons": {
           "dns": "DNS: la guía telefónica de internet",
@@ -298,7 +341,7 @@
         }
       },
       "malware": {
-        "title": "Malware y amenazas",
+        "title": "Malware e inteligencia de amenazas",
         "description": "Familias de malware, cómo ocurren las infecciones, ransomware, botnets, inteligencia de amenazas y avisos de seguridad.",
         "lessons": {
           "families": "Familias de malware",
@@ -312,7 +355,7 @@
         }
       },
       "iam": {
-        "title": "Identidad y acceso",
+        "title": "Fundamentos de identidad y acceso",
         "description": "Autenticación y autorización, mínimo privilegio, inicio de sesión único, cuentas de administrador y secretos, y confianza cero.",
         "lessons": {
           "aaa": "Autenticación, autorización y registro",
@@ -333,6 +376,97 @@
           "investigation": "La investigación",
           "containment": "Contención y correcciones",
           "lab": "El informe del incidente"
+        }
+      },
+      "netdefense": {
+        "title": "Defensa de redes",
+        "description": "Control de acceso a la red, proxies web, seguridad DNS, protección contra DDoS, vigilancia del tráfico y honeypots.",
+        "lessons": {
+          "nac": "Control de acceso a la red y proxies",
+          "dnssec": "Seguridad DNS",
+          "ddos": "Protección contra DDoS",
+          "deception": "Vigilancia del tráfico y honeypots",
+          "checkpoint": "Prueba de la unidad"
+        }
+      },
+      "appsec": {
+        "title": "Desarrollo de software seguro",
+        "description": "La seguridad en el ciclo de desarrollo, las pruebas de seguridad, la seguridad de API y los fallos de memoria.",
+        "lessons": {
+          "sdlc": "El ciclo de desarrollo seguro",
+          "testing": "SAST, DAST y fuzzing",
+          "api": "Seguridad de API, OAuth y JWT",
+          "memory": "Desbordamientos de búfer y seguridad de memoria",
+          "checkpoint": "Prueba de la unidad"
+        }
+      },
+      "identity": {
+        "title": "Seguridad avanzada de identidades",
+        "description": "Federación con SAML y OIDC, Active Directory, acceso basado en roles y atributos, y detección de amenazas de identidad.",
+        "lessons": {
+          "federation": "Federación: SAML y OIDC",
+          "directory": "Servicios de directorio y Active Directory",
+          "abac": "RBAC y ABAC",
+          "itdr": "Detección y respuesta a amenazas de identidad",
+          "checkpoint": "Prueba de la unidad"
+        }
+      },
+      "cloud": {
+        "title": "Seguridad en la nube y contenedores",
+        "description": "El modelo de responsabilidad compartida, las configuraciones erróneas en la nube, la infraestructura como código y la seguridad de contenedores.",
+        "lessons": {
+          "shared": "El modelo de responsabilidad compartida",
+          "posture": "Configuración errónea, CSPM y CASB",
+          "iac": "Infraestructura como código",
+          "containers": "Contenedores y Kubernetes",
+          "checkpoint": "Prueba de la unidad"
+        }
+      },
+      "dataprot": {
+        "title": "Protección de datos",
+        "description": "Clasificación de datos y DLP, cifrado en reposo y en tránsito, tokenización, gestión de claves y criptografía poscuántica.",
+        "lessons": {
+          "classification": "Clasificación de datos y DLP",
+          "tokenization": "Cifrado en reposo, tokenización y enmascaramiento",
+          "kms": "Gestión de claves",
+          "postquantum": "Criptografía poscuántica",
+          "checkpoint": "Prueba de la unidad"
+        }
+      },
+      "grc": {
+        "title": "Riesgo, cumplimiento y resiliencia",
+        "description": "Gestión de riesgos, ISO 27001 y NIST CSF, leyes de privacidad, continuidad del negocio, políticas y auditorías.",
+        "lessons": {
+          "riskmgmt": "Evaluación y gestión de riesgos",
+          "frameworks": "ISO 27001 y el NIST CSF",
+          "privacy": "RGPD, HIPAA y PCI DSS",
+          "continuity": "Continuidad del negocio y recuperación ante desastres",
+          "audits": "Políticas, auditorías y riesgo de proveedores",
+          "checkpoint": "Prueba de la unidad"
+        }
+      },
+      "secops": {
+        "title": "Operaciones de seguridad",
+        "description": "SIEM, SOAR, EDR y XDR, caza de amenazas, análisis forense digital, gestión de vulnerabilidades y equipos rojo, azul y morado.",
+        "lessons": {
+          "siem": "SIEM, SOAR, EDR y XDR",
+          "hunting": "Caza de amenazas y MITRE ATT&CK",
+          "forensics": "Análisis forense digital",
+          "vulnmgmt": "Gestión de vulnerabilidades y pentesting",
+          "teams": "Equipos rojo, azul y morado",
+          "checkpoint": "Prueba de la unidad"
+        }
+      },
+      "emerging": {
+        "title": "Proteger las nuevas tecnologías",
+        "description": "Ataques a la IA, al IoT y a los sistemas de control industrial, fallos en contratos inteligentes y amenazas internas.",
+        "lessons": {
+          "ai": "Seguridad de la IA y el aprendizaje automático",
+          "iot": "Seguridad del IoT",
+          "ot": "Sistemas industriales (OT y SCADA)",
+          "blockchain": "Blockchain y contratos inteligentes",
+          "insider": "Amenazas internas",
+          "checkpoint": "Prueba de la unidad"
         }
       }
     },

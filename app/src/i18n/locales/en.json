@@ -115,9 +115,52 @@
         "outcome": "Protect your accounts, devices, money and family online."
       },
       "track1": {
-        "tab": "Track 1: Cyber Foundations",
-        "title": "Cyber Foundations",
-        "outcome": "Understand how attacks and defences work, and do basic security analysis."
+        "tab": "Track 1: Professional Path",
+        "title": "Cybersecurity Professional Path",
+        "outcome": "Learn the main security domains, from networks and cloud to risk and incident response, and do real security analysis."
+      }
+    },
+    "domainProgress": "{done}/{total} units done",
+    "domains": {
+      "foundations": {
+        "title": "Foundations",
+        "text": "The ideas every security professional uses. Finish this first to open all domains."
+      },
+      "network": {
+        "title": "Network Security",
+        "text": "How traffic moves, and how to watch, filter and defend it."
+      },
+      "appsec": {
+        "title": "Application Security",
+        "text": "Web apps, APIs and code: finding and preventing flaws in software."
+      },
+      "iam": {
+        "title": "Identity & Access Management",
+        "text": "Who you are, what you may do, and how identities are attacked."
+      },
+      "infra": {
+        "title": "Cloud & Infrastructure Security",
+        "text": "Operating systems, cloud platforms, containers and infrastructure as code."
+      },
+      "crypto": {
+        "title": "Cryptography & Data Protection",
+        "text": "Encryption, keys, certificates, and keeping sensitive data safe."
+      },
+      "grc": {
+        "title": "Governance, Risk & Compliance",
+        "text": "Risk, standards, privacy laws, audits and staying in business after a disaster."
+      },
+      "threat": {
+        "title": "Threat Intelligence & Incident Response",
+        "text": "Malware, attackers, the security operations centre and handling incidents."
+      },
+      "emerging": {
+        "title": "Emerging & Specialised Areas",
+        "text": "AI, IoT, industrial systems, blockchain and insider threats."
+      },
+      "capstone": {
+        "title": "Capstone Project",
+        "text": "Use everything together in one realistic investigation."
       }
     },
     "units": {
@@ -135,7 +178,7 @@
         }
       },
       "mindset": {
-        "title": "Security Mindset",
+        "title": "Security Principles",
         "description": "The CIA triad, threats vs. vulnerabilities vs. risk, defence in depth and rules of engagement.",
         "lessons": {
           "assets": "What are we protecting?",
@@ -175,7 +218,7 @@
         }
       },
       "network": {
-        "title": "Networks and Firewalls",
+        "title": "Network Architecture & Firewalls",
         "description": "How data travels, IP addresses, ports, and how a firewall decides what gets in.",
         "lessons": {
           "internet": "How data travels",
@@ -190,8 +233,8 @@
         }
       },
       "webapps": {
-        "title": "Web Apps and SQL",
-        "description": "Clients and servers, databases, SQL basics, SQL injection and how to stop it.",
+        "title": "Web Application Security",
+        "description": "How web apps and databases work, SQL injection, XSS, authentication, access control and security headers.",
         "lessons": {
           "web": "How the web works",
           "databases": "Databases",
@@ -241,7 +284,7 @@
         }
       },
       "linux": {
-        "title": "Linux Basics",
+        "title": "Operating System Security",
         "description": "The terminal, files and folders, permissions, processes and logs: the defender's toolkit.",
         "lessons": {
           "whylinux": "Why defenders use Linux",
@@ -256,7 +299,7 @@
         }
       },
       "crypto": {
-        "title": "Cryptography Basics",
+        "title": "Applied Cryptography",
         "description": "Hashing, storing passwords, symmetric and public-key encryption, signatures and certificates.",
         "lessons": {
           "hashing": "Hashing and integrity",
@@ -286,7 +329,7 @@
         }
       },
       "internet": {
-        "title": "How the Internet Works",
+        "title": "Internet Protocols & Traffic",
         "description": "DNS, HTTP, HTTPS and TLS, reading web addresses, and a packet capture to investigate.",
         "lessons": {
           "dns": "DNS: the internet's phonebook",
@@ -298,7 +341,7 @@
         }
       },
       "malware": {
-        "title": "Malware and Threats",
+        "title": "Malware & Threat Intelligence",
         "description": "Malware families, how infections happen, ransomware, botnets, threat intelligence and security advisories.",
         "lessons": {
           "families": "Malware families",
@@ -312,7 +355,7 @@
         }
       },
       "iam": {
-        "title": "Identity and Access",
+        "title": "Identity & Access Fundamentals",
         "description": "Authentication and authorization, least privilege, single sign-on, admin accounts and secrets, and zero trust.",
         "lessons": {
           "aaa": "Authentication, authorization, accounting",
@@ -333,6 +376,97 @@
           "investigation": "The investigation",
           "containment": "Containment and fixes",
           "lab": "The incident report"
+        }
+      },
+      "netdefense": {
+        "title": "Network Defence",
+        "description": "Network access control, web proxies, DNS security, DDoS protection, traffic monitoring and honeypots.",
+        "lessons": {
+          "nac": "Network access control and proxies",
+          "dnssec": "DNS security",
+          "ddos": "DDoS protection",
+          "deception": "Traffic monitoring and honeypots",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "appsec": {
+        "title": "Secure Software Development",
+        "description": "Security in the development life cycle, security testing, API security and memory-safety bugs.",
+        "lessons": {
+          "sdlc": "The secure development life cycle",
+          "testing": "SAST, DAST and fuzzing",
+          "api": "API security, OAuth and JWT",
+          "memory": "Buffer overflows and memory safety",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "identity": {
+        "title": "Advanced Identity Security",
+        "description": "Federation with SAML and OIDC, Active Directory, role- and attribute-based access, and identity threat detection.",
+        "lessons": {
+          "federation": "Federation: SAML and OIDC",
+          "directory": "Directory services and Active Directory",
+          "abac": "RBAC and ABAC",
+          "itdr": "Identity threat detection and response",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "cloud": {
+        "title": "Cloud & Container Security",
+        "description": "The shared responsibility model, cloud misconfigurations, infrastructure as code and container security.",
+        "lessons": {
+          "shared": "The shared responsibility model",
+          "posture": "Cloud misconfiguration, CSPM and CASB",
+          "iac": "Infrastructure as code",
+          "containers": "Containers and Kubernetes",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "dataprot": {
+        "title": "Data Protection",
+        "description": "Data classification and DLP, encryption at rest and in transit, tokenization, key management and post-quantum cryptography.",
+        "lessons": {
+          "classification": "Data classification and DLP",
+          "tokenization": "Encryption at rest, tokenization and masking",
+          "kms": "Key management",
+          "postquantum": "Post-quantum cryptography",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "grc": {
+        "title": "Risk, Compliance & Resilience",
+        "description": "Risk management, ISO 27001 and NIST CSF, privacy laws, business continuity, policies and audits.",
+        "lessons": {
+          "riskmgmt": "Risk assessment and management",
+          "frameworks": "ISO 27001 and the NIST CSF",
+          "privacy": "GDPR, HIPAA and PCI DSS",
+          "continuity": "Business continuity and disaster recovery",
+          "audits": "Policies, audits and third-party risk",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "secops": {
+        "title": "Security Operations",
+        "description": "SIEM, SOAR, EDR and XDR, threat hunting, digital forensics, vulnerability management and red, blue and purple teams.",
+        "lessons": {
+          "siem": "SIEM, SOAR, EDR and XDR",
+          "hunting": "Threat hunting and MITRE ATT&CK",
+          "forensics": "Digital forensics",
+          "vulnmgmt": "Vulnerability management and pentesting",
+          "teams": "Red, blue and purple teams",
+          "checkpoint": "Unit checkpoint"
+        }
+      },
+      "emerging": {
+        "title": "Securing New Technology",
+        "description": "Attacks on AI, IoT and industrial control systems, smart contract flaws and insider threats.",
+        "lessons": {
+          "ai": "AI and machine learning security",
+          "iot": "IoT security",
+          "ot": "Industrial systems (OT and SCADA)",
+          "blockchain": "Blockchain and smart contracts",
+          "insider": "Insider threats",
+          "checkpoint": "Unit checkpoint"
         }
       }
     },
