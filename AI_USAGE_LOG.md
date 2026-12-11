@@ -1031,3 +1031,17 @@ One entry per AI interaction. Each entry records:
     - no sideways scrolling on phones: 26 of 26.
   - Lint shows no errors, and the build works. The first download is 225 KB (was 196 KB), because the English lessons, which load first as the fallback language, are now about twice as many.
 - **Tokens / Duration / Human review:** _fill in_ (read a few new lessons in your own language, and check that the new unit names and the domain order make sense to you).
+
+## Entry 040 — Profile card in the top bar, then made compact
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompts:**
+  1. "Replace the logo with the profile style I have shown in the image; style the colour and the text so it is appropriate to the site." (screenshot of another site's "Welcome back, [name]" card with a framed picture, a crown and two stat lines)
+  2. "Align the welcome part with the profile to the buttons on the right like download and language selection buttons. Shortly, reduce the size of the top part of the page."
+- **Done:**
+  - The "ByteGuard Academy" logo at the top left is now the learner's profile card. It shows their Byte in a small framed picture, "Welcome back, [name]" with a gold crown (it shows the rank on hover), then XP, rank and streak in one small line. A new learner sees "Welcome," instead. It uses the site's teal and gold, and it opens *Profile & Certificates*.
+  - The card is as tall as the buttons on the right, so the top bar is now one row (about 60 px instead of about 140 px). On phones, "Install app" and log-out show only their icons, so the buttons fit on one line.
+  - The profile chip in the menu bar below was removed, because the card above now does the same job.
+  - Texts in all 6 languages.
+- **Checks:** screenshots in English, Russian and German, in the dark and light themes, on a laptop and a phone. No sideways scrolling at 390 px and 1024 px (26 of 26 each); accessibility: 0 problems; every translation key exists in every language. Lint shows no errors, and the build works.
+- **Tokens / Duration / Human review:** _fill in_

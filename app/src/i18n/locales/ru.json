@@ -39,6 +39,12 @@
     "hideMenu": "Скрыть меню",
     "showMenu": "Показать меню"
   },
+  "topbar": {
+    "welcome": "Добро пожаловать,",
+    "welcomeBack": "С возвращением,",
+    "xp": "{n} XP · {rank}",
+    "streak": "Дней подряд: {n}"
+  },
   "stats": {
     "streak": "Дней подряд",
     "xp": "Всего XP",

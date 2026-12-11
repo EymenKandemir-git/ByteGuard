@@ -1,7 +1,6 @@
 // The top of every page (the son.html design):
-//   - a slim bar: the Byte logo, the learner's profile (their Byte, name, rank
-//     and XP; it opens Profile & Certificates) and a button that hides or
-//     shows the menu (the choice is remembered),
+//   - a slim bar with a button that hides or shows the menu (the choice is
+//     remembered). The learner's profile card is in the bar above (TopBar.jsx),
 //   - under it, the menu itself: one rounded "pill" link per page, wrapping
 //     onto more lines when the screen is narrow.
 // On phones the menu starts hidden and closes again after picking a page, so
@@ -9,13 +8,11 @@
 // where the left panel is not beside the page.
 import { ChevronUp, Flame, Gem, Shield } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 import { Part } from '../../admin/Part.jsx'
 import { isPageOn, useAdmin } from '../../admin/store.js'
-import { useAuth } from '../../auth/AuthProvider.jsx'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
-import { getRank, useProgress } from '../../progress.jsx'
-import Mascot from '../Mascot.jsx'
+import { useProgress } from '../../progress.jsx'
 import { NAV_ITEMS as ALL_NAV_ITEMS, sectionFor } from './navItems.js'
 
 const MENU_KEY = 'menuHidden'
@@ -34,10 +31,7 @@ function MiniStat({ icon: Icon, value, label, className }) {
 
 export default function Header() {
   const { t, language, formatNumber } = useI18n()
-  const { streak, gems, shields, dueReviews, xp, name } = useProgress()
-  const auth = useAuth()
-  const profileName = auth?.user?.displayName || name || t('rail.you')
-  const rank = getRank(xp).current
+  const { streak, gems, shields, dueReviews } = useProgress()
   // The header's height (it grows when the menu is shown), for the left
   // column's cards that stay in view below it (SideExtras.jsx).
   const headerRef = useRef(null)
@@ -67,24 +61,7 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-40 border-b-[1.5px] border-line bg-surface">
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <div className="flex min-w-0 items-center gap-2.5">
-          {/* The learner's profile: their Byte, name, rank and XP */}
-          <Link
-            to="/profile"
-            className="flex min-w-0 items-center gap-2 rounded-full border-[1.5px] border-brand-border bg-brand-soft py-1 pl-1 pr-3 text-brand-ink transition hover:border-brand"
-            aria-label={`${t('nav.profile')}: ${profileName}, ${t(`ranks.${rank.id}`)}, ${formatNumber(xp)} XP`}
-          >
-            <Mascot className="h-7 w-7 shrink-0" />
-            <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[12.5px] font-bold">{profileName}</span>
-              <span className="block truncate text-[11px] font-semibold text-muted">
-                {t(`ranks.${rank.id}`)} · <span className="font-mono">{formatNumber(xp)} XP</span>
-              </span>
-            </span>
-          </Link>
-        </div>
-
+      <div className="mx-auto flex max-w-[1600px] items-center justify-end gap-3 px-4 py-2.5 sm:px-6">
         <div className="flex shrink-0 items-center gap-1.5">
           <Part id="layout.headerStats">
             <div className="flex items-center gap-1 min-[980px]:hidden">

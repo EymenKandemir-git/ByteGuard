@@ -1,5 +1,5 @@
 // The frame around every page (the son.html design):
-//   top:    TopBar (ByteGuard name, language, notifications, theme, log-out),
+//   top:    TopBar (the learner's profile card, language, notifications, theme, log-out),
 //           then Header (profile, hide/show menu, the menu of pill links)
 //   middle: the left panel (stats, quests, league) + the page itself
 // Under 980px wide everything is one column and the page comes first.

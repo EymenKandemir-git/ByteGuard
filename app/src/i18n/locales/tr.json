@@ -39,6 +39,12 @@
     "hideMenu": "Menüyü gizle",
     "showMenu": "Menüyü göster"
   },
+  "topbar": {
+    "welcome": "Hoş geldin,",
+    "welcomeBack": "Tekrar hoş geldin,",
+    "xp": "{n} XP · {rank}",
+    "streak": "{n} günlük seri"
+  },
   "stats": {
     "streak": "Günlük seri",
     "xp": "Toplam XP",

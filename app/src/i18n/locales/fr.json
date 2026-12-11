@@ -39,6 +39,12 @@
     "hideMenu": "Masquer le menu",
     "showMenu": "Afficher le menu"
   },
+  "topbar": {
+    "welcome": "Bienvenue,",
+    "welcomeBack": "Bon retour,",
+    "xp": "{n} XP · {rank}",
+    "streak": "Série : {n} j"
+  },
   "stats": {
     "streak": "Jours d'affilée",
     "xp": "XP total",
