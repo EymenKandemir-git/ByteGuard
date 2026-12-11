@@ -15,12 +15,12 @@ export default function CheatSheetsPage() {
   const sheet = sheets.find((item) => item.id === sheetId) ?? sheets[0]
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <div className="print:hidden">
+    <div className="page-grid">
+      <div className="span-all print:hidden">
         <PageHeader icon={FileText} title={t('nav.cheatsheets')} intro={t('cheatsheets.intro')} />
       </div>
 
-      <div className="flex flex-wrap gap-2 print:hidden" role="tablist" aria-label={t('nav.cheatsheets')}>
+      <div className="span-all flex flex-wrap gap-2 print:hidden" role="tablist" aria-label={t('nav.cheatsheets')}>
         {sheets.map((item) => (
           <button
             key={item.id}
@@ -36,13 +36,15 @@ export default function CheatSheetsPage() {
       </div>
 
       {sheet && (
-      <Card className="p-5 print:border-0 print:p-0" as="article">
+      <Card className="span-all p-5 print:border-0 print:p-0" as="article">
         <div className="flex items-start justify-between gap-3">
           <h2 className="font-display text-2xl font-extrabold">{sheet.title}</h2>
           <button type="button" onClick={() => window.print()} className={`${secondaryButton} shrink-0 print:hidden`}>
             <Printer className="h-4 w-4" aria-hidden="true" /> {t('cheatsheets.print')}
           </button>
         </div>
+        {/* Two columns of sections on wide screens */}
+        <div className="xl:columns-2 xl:gap-10">
         {sheet.sections.map((section) => (
           <section key={section.title} className="mt-5 break-inside-avoid">
             <h3 className="font-display text-sm font-extrabold text-brand-ink">{section.title}</h3>
@@ -56,6 +58,7 @@ export default function CheatSheetsPage() {
             </dl>
           </section>
         ))}
+        </div>
         <p className="mt-6 text-xs text-slate-500">{t('cheatsheets.footer')}</p>
       </Card>
       )}

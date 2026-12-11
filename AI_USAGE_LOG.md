@@ -886,3 +886,21 @@ One entry per AI interaction. Each entry records:
   - **Browser:** 16 of 16 checks for the lessons (a lesson opens in each of the six languages from a fresh start, and switching to German in Settings changes the next lesson at once) and 8 of 8 for the other texts (Russian and German glossary, Spanish cheat sheets, French careers, and the crisis in German, Spanish and Russian). 0 console errors.
 - **Limits:** translations were written by the AI. A native speaker should read at least one unit per language before the competition.
 - **Tokens / Duration / Human review:** _fill in_ (switch to each language once and read a lesson).
+
+## Entry 033 — No more empty screens on wide monitors
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt (summary):** "There are some issues about most of the screen being background in some sectors."
+- **What was wrong (measured):** on a 1920 px screen, most pages used a 672 px column in the middle of a 1056 px space, so about a third of the space next to the left panel was empty, plus wide empty bands at both sides of the frame. A script measured how much of the width each page really used.
+- **Choices made:**
+  - Two shared layouts instead of fixing each page by hand: **page-grid** (one column on phones and laptops, two columns of cards from 1280 px) and **page-focus** (a wider centred column for games and step-by-step screens such as duels, the crisis and the mock interview).
+  - Lessons, quizzes and *Phish or Legit?* keep their narrow centred column on purpose: one question at a time is easier to read, like other learning apps.
+  - The frame (menu, page, footer) grows from 1400 px to 1600 px.
+- **Done:**
+  - Practice Hub, Labs, Puzzles, Leagues, Profile, Settings, Guidebook, Rules and Portfolio show their cards in two columns. The Glossary shows all its words across the full width (three columns on very wide screens).
+  - Pages with a natural "main + side" split got one: Threat of the Week (this week left, archive right), Mini-CTF (challenges left, the toolbox stays in view on the right), Careers (jobs left, interview and resume help right), Gem Shop (gems and items left, Byte's wardrobe right), Cheat Sheets (sections in two columns).
+  - The Learn page uses the full width next to the left panel.
+- **Checks:**
+  - **Browser:** all 25 main pages at 1920, 1366, 1024 and 390 px: 26 of 26 checks pass at each size (no sideways scrolling, 0 console errors), and the screenshots were looked at one by one.
+  - The translation checks from Entry 032 still pass (16 of 16 and 8 of 8). Lint shows no errors, and the build works.
+- **Tokens / Duration / Human review:** _fill in_ (open the site on a big monitor and on a phone).

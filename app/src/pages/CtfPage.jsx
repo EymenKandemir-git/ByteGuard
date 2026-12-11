@@ -243,10 +243,10 @@ export default function CtfPage() {
   const earned = CTF.filter((c) => solvedIds.includes(c.id)).reduce((sum, c) => sum + c.points, 0)
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid items-start">
       <PageHeader icon={Flag} title={t('nav.ctf')} intro={t('ctf.intro')} />
 
-      <Card className="p-5">
+      <Card className="p-5 xl:col-start-1">
         <div className="mb-2 flex justify-between text-sm font-bold">
           <span>{t('ctf.flagsFound', { n: solvedIds.length, total: CTF.length })}</span>
           <span className="tabular-nums">{earned}/{total} XP</span>
@@ -255,9 +255,14 @@ export default function CtfPage() {
         <p className="mt-3 text-xs text-muted">{t('ctf.rules')}</p>
       </Card>
 
-      {partOn('ctf.toolbox') && <Toolbox />}
+      {/* On wide screens the toolbox stays in view next to the challenges */}
+      {partOn('ctf.toolbox') && (
+        <div className="xl:sticky xl:top-4 xl:col-start-2 xl:row-span-4 xl:row-start-2">
+          <Toolbox />
+        </div>
+      )}
 
-      <div className="space-y-3">
+      <div className="space-y-3 xl:col-start-1">
         {CTF.filter((challenge) => partOn(`ctf.c_${challenge.id}`)).map((challenge) => (
           <Challenge
             key={challenge.id}
@@ -270,9 +275,9 @@ export default function CtfPage() {
       </div>
 
       {solvedIds.length === CTF.length && (
-        <p className="rounded-xl bg-success/10 p-4 text-center font-display font-extrabold text-success-dark dark:text-success">{t('ctf.allDone')}</p>
+        <p className="rounded-xl bg-success/10 p-4 text-center xl:col-start-1 font-display font-extrabold text-success-dark dark:text-success">{t('ctf.allDone')}</p>
       )}
-      <p className="pb-4 text-center">
+      <p className="pb-4 text-center xl:col-start-1">
         <button type="button" className={secondaryButton} onClick={() => setOpenId(null)}>
           {t('ctf.collapse')}
         </button>

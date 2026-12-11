@@ -13,7 +13,7 @@ export default function LeaguesPage() {
   const weeklyQuests = getWeeklyQuests(progress)
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid">
       <PageHeader icon={Trophy} title={t('nav.leagues')} intro={t('leagues.intro')} />
 
       <Part id="leagues.league">

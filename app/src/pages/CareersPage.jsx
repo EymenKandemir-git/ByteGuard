@@ -151,13 +151,14 @@ export default function CareersPage() {
   const [openId, setOpenId] = useState(CAREERS[0].id)
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid items-start">
       <PageHeader icon={MapIcon} title={t('nav.careers')} intro={t('careers.intro')} />
       <div className="space-y-3">
         {CAREERS.filter((career) => partOn(`careers.${career.id}`)).map((career) => (
           <Role key={career.id} career={career} open={openId === career.id} onToggle={() => setOpenId(openId === career.id ? null : career.id)} />
         ))}
       </div>
+      <div className="space-y-6">
       {partOn('careers.interview') && (
         <Card className="flex flex-wrap items-center justify-between gap-4 bg-linear-to-br from-brand/10 to-lab/10 p-5">
           <div className="flex items-center gap-3">
@@ -171,7 +172,8 @@ export default function CareersPage() {
         </Card>
       )}
       {partOn('careers.resume') && <ResumeHelper />}
-      <p className="pb-4 text-xs text-muted">{t('careers.disclaimer')}</p>
+      </div>
+      <p className="span-all pb-4 text-xs text-muted">{t('careers.disclaimer')}</p>
     </div>
   )
 }

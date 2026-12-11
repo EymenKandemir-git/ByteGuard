@@ -109,7 +109,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 pb-6">
+    <div className="page-grid items-start pb-6">
       <PageHeader icon={Settings} title={t('nav.settings')} intro={t('settings.intro')} />
 
       {message && (

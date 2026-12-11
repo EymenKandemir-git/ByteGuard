@@ -30,7 +30,7 @@ export default function PracticePage() {
   const weak = weakestUnit(skills)
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid">
       <PageHeader icon={Dumbbell} title={t('nav.practice')} intro={t('practice.intro')} />
 
       {/* Spaced repetition: questions come back just before you would forget them */}

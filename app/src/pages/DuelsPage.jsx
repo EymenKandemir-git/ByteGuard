@@ -136,14 +136,14 @@ function Duel({ runId }) {
   // ---------- Loading / missing link ----------
   if (!opponent) {
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="page-focus">
         <PageHeader icon={Swords} title={t('duels.title')} intro={t('duels.loading')} />
       </div>
     )
   }
   if (opponent.kind === 'missing') {
     return (
-      <div className="mx-auto max-w-2xl space-y-6">
+      <div className="page-focus space-y-6">
         <PageHeader icon={Swords} title={t('duels.title')} intro={t('duels.missing')} />
         <Link to="/duels" className={primaryButton}>
           {t('duels.findGhost')}
@@ -158,7 +158,7 @@ function Duel({ runId }) {
   // ---------- Intro ----------
   if (phase === 'intro') {
     return (
-      <div className="mx-auto max-w-2xl space-y-6">
+      <div className="page-focus space-y-6">
         <PageHeader icon={Swords} title={t('duels.title')} intro={t('duels.intro', { n: DUEL_SIZE })} />
         <Card className="p-5">
           <div className="flex items-center gap-4">
@@ -210,7 +210,7 @@ function Duel({ runId }) {
   // ---------- Playing ----------
   if (phase === 'playing') {
     return (
-      <div className="mx-auto max-w-2xl space-y-5">
+      <div className="page-focus space-y-5">
         <div className="flex items-center justify-between">
           <h1 className="flex items-center gap-2 text-xl font-extrabold">
             <Swords className="h-5 w-5 text-brand-ink" aria-hidden="true" /> {t('duels.versus', { name: opponentName })}
@@ -229,7 +229,7 @@ function Duel({ runId }) {
   // ---------- Result ----------
   const outcomeKey = result.outcome > 0 ? 'win' : result.outcome < 0 ? 'lose' : 'draw'
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="page-focus space-y-5">
       <Card className="p-6 text-center">
         <Mascot className="mx-auto h-20 w-20" mood={result.outcome >= 0 ? 'cheer' : 'thinking'} />
         <h1 className="mt-3 text-2xl font-extrabold">{t(`duels.${outcomeKey}`)}</h1>

@@ -45,7 +45,7 @@ export default function InterviewPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="page-focus space-y-5">
       <PageHeader icon={MessagesSquare} title={t('interview.title')} intro={t('interview.intro')} />
       <p className="text-sm font-bold text-muted">
         {t('interview.count', { n: index + 1, total: INTERVIEW.length })} • {t(`interview.kinds.${question.kind}`)}

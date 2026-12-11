@@ -58,19 +58,19 @@ export default function PortfolioPage() {
   const written = labs.filter((lab) => FIELDS.some((field) => notes[lab.id]?.[field]?.trim())).length
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <div className="print:hidden">
+    <div className="page-grid">
+      <div className="span-all print:hidden">
         <PageHeader icon={NotebookPen} title={t('nav.portfolio')} intro={t('portfolio.intro')} />
       </div>
       {labs.length === 0 ? (
-        <Card className="p-5 text-center">
+        <Card className="span-all p-5 text-center">
           <FlaskConical className="mx-auto h-10 w-10 text-lab" aria-hidden="true" />
           <p className="mt-2 text-muted">{t('portfolio.empty')}</p>
           <Link to="/labs" className={`${primaryButton} mt-4`}>{t('nav.labs')}</Link>
         </Card>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-3 print:hidden">
+          <div className="span-all flex flex-wrap items-center gap-3 print:hidden">
             <span className="text-sm font-bold">{t('portfolio.count', { n: written, total: labs.length })}</span>
             <button type="button" className={secondaryButton} onClick={exportAll} disabled={written === 0}>
               <Download className="h-4 w-4" aria-hidden="true" /> {t('portfolio.export')}

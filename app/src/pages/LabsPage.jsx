@@ -16,7 +16,7 @@ export default function LabsPage() {
   const partOn = usePartOn()
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid">
       <PageHeader icon={Terminal} title={t('nav.labs')} intro={t('labs.intro')} />
 
       {partOn('labs.pathLabs') && allSteps('lab').filter(({ unit }) => isUnitOn(unit.id)).map(({ track, unit, step }) => {

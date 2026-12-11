@@ -31,9 +31,10 @@ export default function ThreatPage() {
     .filter((item) => !q || item.cards.some((card) => `${card.title} ${card.text}`.toLowerCase().includes(q)))
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid items-start">
       <PageHeader icon={Radar} title={t('nav.threat')} />
 
+      <div className="space-y-4">
       <Card className="overflow-hidden p-0">
         <div className="bg-linear-to-br from-alert to-xp px-5 py-5 text-white">
           <p className="text-xs font-bold font-mono opacity-90">
@@ -66,6 +67,7 @@ export default function ThreatPage() {
             <Check className="h-4 w-4" aria-hidden="true" /> {t('threat.done')}
           </span>
         )}
+      </div>
       </div>
 
       {/* The archive */}

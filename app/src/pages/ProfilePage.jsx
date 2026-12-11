@@ -230,7 +230,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid items-start">
       {/* Header with Byte in the learner's outfit */}
       <header className="flex items-center gap-4">
         <Mascot className="h-20 w-20" mood="proud" />

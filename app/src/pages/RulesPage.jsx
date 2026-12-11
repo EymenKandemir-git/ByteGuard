@@ -15,12 +15,12 @@ const RULES = [
 export default function RulesPage() {
   const { t } = useI18n()
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <Link to="/learn" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-dark hover:underline dark:text-brand">
+    <div className="page-grid">
+      <Link to="/learn" className="span-all inline-flex items-center gap-1.5 text-sm font-bold text-brand-dark hover:underline dark:text-brand">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t('guidebook.back')}
       </Link>
       <PageHeader icon={ShieldCheck} title={t('learn.rulesOfEngagement')} intro={t('rules.intro')} />
-      <ol className="space-y-3">
+      <ol className="span-all grid gap-3 xl:grid-cols-2">
         {RULES.map(({ id, icon: Icon }, index) => (
           <Card as="li" key={id} className="flex items-start gap-4">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lab/15 text-lab dark:text-violet-300">

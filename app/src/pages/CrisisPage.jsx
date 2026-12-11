@@ -85,7 +85,7 @@ export default function CrisisPage() {
     const stage = crisis.stages[stageIndex]
     const chosen = picked !== null ? stage.options[picked] : null
     return (
-      <div className="mx-auto max-w-2xl space-y-5">
+      <div className="page-focus space-y-5">
         <div className="flex items-center justify-between gap-3">
           <span className={monoTag}>
             <Siren className="h-3.5 w-3.5" aria-hidden="true" /> {t('crisis.stage', { n: stageIndex + 1, total: crisis.stages.length })}
@@ -141,7 +141,7 @@ export default function CrisisPage() {
   // ---------- Start screen / today's result ----------
   const score = progress.crisisScore ?? 0
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-focus space-y-6">
       <PageHeader icon={Siren} title={t('crisis.title')} intro={t('crisis.intro')} />
 
       <Card className="p-5">

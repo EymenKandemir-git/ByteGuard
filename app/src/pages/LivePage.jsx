@@ -100,7 +100,7 @@ export default function LivePage() {
 
   if (!API_ENABLED) {
     return (
-      <div className="mx-auto max-w-2xl space-y-6">
+      <div className="page-focus space-y-6">
         <PageHeader icon={Radio} title={t('live.title')} intro={t('live.offline')} />
         <Link to="/duels" className={primaryButton}>
           {t('duels.play')}
@@ -155,7 +155,7 @@ export default function LivePage() {
       const { outcome, reason, me, them } = match.result
       const outcomeKey = outcome > 0 ? 'live.win' : outcome < 0 ? 'live.lose' : 'duels.draw'
       return (
-        <div className="mx-auto max-w-2xl space-y-5">
+        <div className="page-focus space-y-5">
           {errorBox}
           <Card className="p-6 text-center">
             <Mascot className="mx-auto h-20 w-20" mood={outcome >= 0 ? 'cheer' : 'thinking'} />
@@ -193,7 +193,7 @@ export default function LivePage() {
     // "3, 2, 1"
     if (serverNow < match.startAt) {
       return (
-        <div className="mx-auto max-w-2xl space-y-5">
+        <div className="page-focus space-y-5">
           {header}
           {lostBox}
           <Card className="p-8 text-center">
@@ -208,7 +208,7 @@ export default function LivePage() {
     }
 
     return (
-      <div className="mx-auto max-w-2xl space-y-5">
+      <div className="page-focus space-y-5">
         {header}
         {lostBox}
         <RaceBars mine={choices.length} theirs={match.theirs} opponentName={opponentName} />
@@ -237,7 +237,7 @@ export default function LivePage() {
   if (state?.status === 'queue') {
     const waited = Math.max(0, Math.floor((serverNow - state.since) / 1000))
     return (
-      <div className="mx-auto max-w-2xl space-y-5">
+      <div className="page-focus space-y-5">
         <PageHeader icon={Radio} title={t('live.title')} />
         {lostBox}
         <Card className="p-6 text-center">
@@ -277,7 +277,7 @@ export default function LivePage() {
       setCopied(true)
     }
     return (
-      <div className="mx-auto max-w-2xl space-y-5">
+      <div className="page-focus space-y-5">
         <PageHeader icon={Radio} title={t('live.title')} />
         {lostBox}
         <Card className="p-6">
@@ -310,7 +310,7 @@ export default function LivePage() {
 
   // ---------- Start: find an opponent, or play a friend ----------
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="page-focus space-y-5">
       <PageHeader icon={Radio} title={t('live.title')} intro={t('live.intro', { n: DUEL_SIZE })} />
       {lostBox}
       {errorBox}

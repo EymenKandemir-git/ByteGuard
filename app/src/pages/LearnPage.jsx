@@ -151,7 +151,7 @@ export default function LearnPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
+    <div className="mx-auto w-full max-w-[80rem] space-y-5">
       {/* Reminder so demo mode is never left on by accident */}
       {unlockAll && (
         <p className="rounded-xl bg-xp/15 px-4 py-2 text-sm font-semibold text-xp-dark dark:text-xp">

@@ -52,7 +52,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b-[1.5px] border-line bg-surface">
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
           <Link to="/learn" className="shrink-0 rounded-lg" aria-label={t('nav.learn')}>
             <Mascot className="h-8 w-8" />
@@ -86,7 +86,7 @@ export default function Header() {
         </div>
       </div>
 
-      <nav id="main-menu" aria-label={t('a11y.mainMenu')} hidden={hidden} className="mx-auto max-w-[1400px] px-4 pb-3.5 pt-1 sm:px-6">
+      <nav id="main-menu" aria-label={t('a11y.mainMenu')} hidden={hidden} className="mx-auto max-w-[1600px] px-4 pb-3.5 pt-1 sm:px-6">
         <ul className="flex flex-wrap items-center gap-1.5">
           {items.map(({ id, path, icon: Icon }) => (
             <li key={id}>

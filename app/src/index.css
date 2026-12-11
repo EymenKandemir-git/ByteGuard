@@ -169,6 +169,37 @@
     opacity: 0.45;
     cursor: not-allowed;
   }
+
+  /* Page layouts inside the main frame (next to the left panel).
+     page-grid: one column on phones and laptops, two columns of cards on wide
+     screens, so the page does not leave a large empty band. The page title
+     (<header>) and anything with "span-all" use the full width.
+     page-focus: a wider centred column for games and step-by-step screens. */
+  .page-grid {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    align-content: start;
+  }
+  .page-grid > * {
+    min-width: 0;
+  }
+  @media (min-width: 1280px) {
+    .page-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .page-grid > header,
+    .page-grid > .span-all {
+      grid-column: 1 / -1;
+    }
+  }
+  .page-focus {
+    width: 100%;
+    max-width: 56rem;
+    margin-inline: auto;
+  }
 }
 
 /* Readable font option: replaces every font except code. */

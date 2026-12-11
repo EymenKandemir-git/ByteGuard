@@ -99,9 +99,10 @@ export default function ShopPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid items-start">
       <PageHeader icon={Gem} title={t('nav.shop')} intro={t('shop.intro')} />
 
+      <div className="space-y-6">
       <Card className="flex items-center justify-between p-5">
         <span className="font-bold">{t('shop.balance')}</span>
         <span className="flex items-center gap-2 font-display text-2xl font-extrabold text-sky-700 dark:text-sky-400">
@@ -138,6 +139,7 @@ export default function ShopPage() {
           </Card>
         ))}
       </div>
+      </div>
 
       {/* Byte's wardrobe */}
       <Part id="shop.wardrobe">
@@ -166,7 +168,7 @@ export default function ShopPage() {
       </Card>
       </Part>
 
-      <p className="text-sm text-muted">{t('shop.earnTip')}</p>
+      <p className="span-all text-sm text-muted">{t('shop.earnTip')}</p>
     </div>
   )
 }

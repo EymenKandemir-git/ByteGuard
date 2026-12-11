@@ -18,8 +18,8 @@ export default function GuidebookPage() {
     .filter((step) => step.cards.length > 0)
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <Link to="/learn" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-dark hover:underline dark:text-brand">
+    <div className="page-grid">
+      <Link to="/learn" className="span-all inline-flex items-center gap-1.5 text-sm font-bold text-brand-dark hover:underline dark:text-brand">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t('guidebook.back')}
       </Link>
       <PageHeader

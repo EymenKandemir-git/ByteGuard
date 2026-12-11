@@ -20,7 +20,7 @@ export default function PuzzlesPage() {
   const log = puzzles.log ?? []
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="page-grid">
       <PageHeader icon={Puzzle} title={t('nav.puzzles')} intro={t('puzzles.intro')} />
 
       <Part id="puzzles.rated">

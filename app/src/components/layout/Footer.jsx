@@ -19,7 +19,7 @@ export default function Footer({ theme, onToggleTheme }) {
 
   return (
     <footer className="mt-6 border-t-[1.5px] border-line bg-card">
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3.5 sm:px-6">
         <Link to="/learn" className="inline-flex items-center gap-2.5 rounded-lg text-base font-extrabold tracking-tight">
           <Mascot className="h-9 w-8" />
           {APP_NAME}

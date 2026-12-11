@@ -35,7 +35,7 @@ export default function AppShell() {
         <Header />
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1400px] flex-1 items-start gap-5 px-4 pt-5 sm:px-6 min-[980px]:grid-cols-[276px_minmax(0,1fr)]">
+      <div className="mx-auto grid w-full max-w-[1600px] flex-1 items-start gap-5 px-4 pt-5 sm:px-6 min-[980px]:grid-cols-[276px_minmax(0,1fr)]">
         <main id="main" className="min-w-0 min-[980px]:col-start-2 min-[980px]:row-start-1">
           <Outlet />
         </main>
