@@ -30,7 +30,7 @@ function useTimeLeft() {
 const verdict = (score) => (score >= 80 ? 'contained' : score >= 50 ? 'partly' : 'spread')
 
 export default function CrisisPage() {
-  const { t, language } = useI18n()
+  const { t, language, formatDate } = useI18n()
   const progress = useProgress()
   const { sound } = useSettings()
   const today = dayKey()
@@ -146,7 +146,7 @@ export default function CrisisPage() {
 
       <Card className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className={monoTag}>{t('crisis.today', { date: today })}</span>
+          <span className={monoTag}>{t('crisis.today', { date: formatDate(today) })}</span>
           <span className="flex items-center gap-1 text-xs font-bold text-muted">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {t('crisis.next', timeLeft)}
           </span>

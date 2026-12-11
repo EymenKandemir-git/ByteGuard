@@ -80,7 +80,7 @@ export default function PuzzlesPage() {
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-bold">{t(`learn.units.${unit.id}.title`)}</span>
+                        <span className="block font-bold leading-tight">{t(`learn.units.${unit.id}.title`)}</span>
                         <span className="text-xs text-muted">{rating ? t('puzzles.topicRating', { n: rating }) : t('puzzles.unrated')}</span>
                       </span>
                     </Link>

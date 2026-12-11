@@ -949,3 +949,40 @@ One entry per AI interaction. Each entry records:
   - **Browser:** a real lesson played to the end gives 110 XP and the server keeps exactly 110; replaying it is accepted too (4 of 4). A second check (4 of 4): an honest 20 XP stays. 99,999 XP typed into the browser's data becomes 1,000 on the server, and the page shows 1,000 at once. 0 console errors. The league check (8 of 8) and the language checks still pass. Lint shows no errors, and the build works.
 - **Still possible:** someone who fakes the answers of a lesson still gets that lesson's XP once. That can never be more than the whole course gives.
 - **Tokens / Duration / Human review:** _fill in_ (finish a lesson while logged in and check the XP stays the same after reloading).
+
+## Entry 036 — Second deep analysis: correcting mistakes, and a fuller left column
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompts:** "Do another deep analysis and fix what's still behind. Your main focus should be correcting the mistakes." Then, during the work: "The side part that shows your XP doesn't go all the way down… add little parts from the other sections like word of the day from the glossary. Also the part that says *Section: Learn*: make that a part where we can see our profile."
+- **How the mistakes were searched for (automatic checks, then reading the code):**
+  - Every one of the 847 text names used in the code exists in all 6 languages.
+  - A browser visited **111 pages in all 6 languages** (every page, lesson, lab, checkpoint, test-out and guidebook), looking for raw text names, "undefined", unfilled `{placeholders}`, leftover English and page errors. **Nothing wrong was found**, apart from real lesson content such as `auth.log`.
+  - The same check covered all admin pages in all 6 languages.
+  - All lesson content: in every language, each question has the same right answer, option count and structure as English.
+  - The generated practice questions and the lesson facts most often gotten wrong (hashing, encryption, ports, HTTPS, Wi-Fi) were checked by hand: correct.
+  - A check for text that is cut off because it doesn't fit, in all 6 languages, at laptop and phone size.
+- **Mistakes found and corrected:**
+  1. **Two devices could overwrite each other.** A tab left open with an old copy saved over newer progress from another device. Now each save names the account version it was built on. The server refuses an out-of-date save, and the website combines both copies (`app/src/sync/merge.js`): finished lessons, XP, gems and XP per day from both devices are kept, and settings changed here win. A tab that comes back into view downloads newer progress. Saves now go out one at a time.
+  2. **The admin question editor changed a question in every language.** A Turkish teacher fixing a typo would have replaced the French, German… text too. Rewrites are now saved per language, the editor says so, and the admin list shows the questions in the admin's language. Older saved rewrites still work.
+  3. **Restoring a backup after a reset lost replay XP.** The new XP check (Entry 035) only allowed 1,000 XP for the whole import. A reset account is now treated like a new one.
+  4. **The XP and gem limits used UTC days** (they reset at 03:00 in Turkey). They now use the server's own date, like the leagues.
+  5. **Dates showed as 2026-12-13 in every language** (league, Red vs Blue, daily crisis, certificate refresher). They now follow the language (13 Dec 2026, 13.12.2026, 11 дек. 2026 г.).
+  6. **Cut-off text:** the Russian "Дней подряд" in the left panel, puzzle topic names (even in English) and the monthly event title on phones now wrap instead of being cut.
+  7. **League card:** after logging out and in as someone else, the previous learner's table could flash for a moment. Fixed.
+  8. **The admin labels said "Right panel"** for the panel that is on the left. Corrected in all languages.
+  9. **Start scripts:** with an older Node.js (for example version 20) the server failed with an unclear error. Both scripts now check for 22.12 or newer and say what to do. On a Mac, closing the window now also stops the server program itself.
+- **Requested additions:**
+  - **Left column:** below the league are new small cards: *Word of the day* (glossary), *Threat of the Week*, today's *Daily Crisis* (played or not), the puzzle rating and the review cards waiting. Each opens its page. On wide screens this group stays in view below the header while scrolling, so the column no longer ends in an empty space. The cards load after the page appears (2.6 KB), and pages an admin switched off are left out. Admins can hide the whole group (*Admin → Pages*).
+  - **Profile spot:** the "Section: Learn" chip is now the learner's profile: their Byte, name, rank and XP, opening *Profile & Certificates*.
+- **Checks:**
+  - **Server:** 26 of 26 tests pass. New ones: an out-of-date save is refused with the newer copy, combining two copies keeps both devices' work, and a backup import after a reset is accepted.
+  - **Browser:**
+    - two devices on one account: 6 of 6;
+    - a Turkish-only question rewrite: 4 of 4;
+    - league: 8 of 8;
+    - XP: 4 of 4 and 4 of 4;
+    - languages: 16 of 16 and 8 of 8;
+    - accessibility: 0 problems on 25 pages;
+    - no sideways scrolling at 1024 px: 26 of 26.
+  - Lint shows no errors, and the build works. The first download is 196 KB (was 194 KB).
+- **Tokens / Duration / Human review:** _fill in_ (open the site on a phone and a computer with the same account, and look at the new left column on a long page).

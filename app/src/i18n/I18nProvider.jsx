@@ -96,11 +96,17 @@ export function I18nProvider({ children }) {
     return number.toLocaleString(language)
   }
 
+  // A saved day ("2026-12-13") written the way the language does: 13 Dec 2026 / 13 Ara 2026 / 13.12.2026...
+  function formatDate(day, options = { day: 'numeric', month: 'short', year: 'numeric' }) {
+    const date = new Date(`${day}T12:00:00`)
+    return Number.isNaN(date.getTime()) ? String(day ?? '') : date.toLocaleDateString(language, options)
+  }
+
   // The very first visit in a not-yet-downloaded language waits a moment for its files.
   if (!language) return null
 
   return (
-    <I18nContext.Provider value={{ language, setLanguage, t, formatNumber, languages: LANGUAGES }}>
+    <I18nContext.Provider value={{ language, setLanguage, t, formatNumber, formatDate, languages: LANGUAGES }}>
       {children}
     </I18nContext.Provider>
   )

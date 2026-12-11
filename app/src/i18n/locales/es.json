@@ -36,7 +36,6 @@
     "switchToDark": "Cambiar al tema oscuro",
     "switchToLight": "Cambiar al tema claro",
     "install": "Instalar la app",
-    "section": "Sección:",
     "hideMenu": "Ocultar menú",
     "showMenu": "Mostrar menú"
   },
@@ -61,7 +60,16 @@
     "label": "Tu progreso",
     "statsTitle": "Estadísticas y rango",
     "leaguePlace": "Puesto {rank} de {n} esta semana.",
-    "leagueWeek": "XP ganada esta semana."
+    "leagueWeek": "XP ganada esta semana.",
+    "wordTitle": "Palabra del día",
+    "threatTodo": "Léela y haz la prueba rápida",
+    "threatDone": "Hecho esta semana ✓",
+    "crisisTodo": "La historia de hoy te espera: un solo intento",
+    "crisisDone": "Jugado hoy: {score}/100",
+    "puzzleRating": "Tu puntuación",
+    "puzzlePlay": "Jugar un acertijo",
+    "reviews": "{n} tarjetas para repasar",
+    "reviewsNone": "Nada que repasar hoy. Prueba una sesión de práctica."
   },
   "quests": {
     "earnXp": "Gana {n} XP hoy",
@@ -2205,11 +2213,12 @@
         "language": "Selector de idioma",
         "theme": "Botón claro / oscuro",
         "install": "Botón de instalar",
-        "rail": "Panel derecho (pantallas grandes)",
-        "railQuests": "Panel derecho: misiones",
-        "railLeague": "Panel derecho: liga",
-        "sidebarTip": "Menú izquierdo: consejo de Byte",
-        "notifications": "Campana de notificaciones"
+        "rail": "Panel izquierdo (pantallas grandes)",
+        "railQuests": "Panel izquierdo: misiones",
+        "railLeague": "Panel izquierdo: liga",
+        "sidebarTip": "Panel izquierdo: consejo de Byte",
+        "notifications": "Campana de notificaciones",
+        "railExtras": "Panel izquierdo: palabra del día, amenaza, crisis, acertijos, repasos"
       },
       "lesson": {
         "coach": "Consejos de Byte",
@@ -2377,7 +2386,8 @@
         "needParts": "Al menos una parte debe ser sospechosa (bad: true).",
         "needLines": "Añade líneas y marca las malas.",
         "badType": "Tipo de pregunta desconocido."
-      }
+      },
+      "languageNote": "Este cambio se guarda solo para {language}. Los demás idiomas conservan su propio texto. La puntuación y el estado valen para todos los idiomas."
     },
     "notAdminTitle": "Solo administradores",
     "notAdminText": "Tu cuenta no puede cambiar los ajustes de la web. Pide a la persona que gestiona el servidor de ByteGuard que te haga administrador.",

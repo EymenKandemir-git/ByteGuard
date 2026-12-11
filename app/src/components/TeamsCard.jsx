@@ -15,7 +15,7 @@ const TEAM_STYLE = {
 }
 
 export default function TeamsCard() {
-  const { t, formatNumber } = useI18n()
+  const { t, formatNumber, formatDate } = useI18n()
   const [data, setData] = useState(null)
   const [failed, setFailed] = useState(!API_ENABLED)
 
@@ -53,7 +53,7 @@ export default function TeamsCard() {
     <Card className="p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         {title}
-        <span className={monoTag}>{t('teams.endsOn', { date: data.endsOn })}</span>
+        <span className={monoTag}>{t('teams.endsOn', { date: formatDate(data.endsOn) })}</span>
       </div>
       <p className="mt-1 text-sm text-muted">{t('teams.intro')}</p>
 

@@ -96,7 +96,7 @@ function Preview({ item }) {
 
 // ---------- The editor ----------
 function Editor({ entry, unitId, onClose }) {
-  const { t } = useI18n()
+  const { t, language, languages } = useI18n()
   const isNew = !entry
   const [item, setItem] = useState(() => structuredClone(entry?.item ?? blank('mc')))
   const [rating, setRating] = useState(entry?.rating ?? defaultRating(unitId, item))
@@ -142,7 +142,14 @@ function Editor({ entry, unitId, onClose }) {
     } else {
       setConfig((c) => ({
         ...c,
-        questions: { ...c.questions, overrides: { ...c.questions.overrides, [entry.id]: { ...c.questions.overrides[entry.id], item: clean, rating: finalRating, status } } },
+        // Saved for the language the admin is using; the other languages keep their translation.
+        questions: {
+          ...c.questions,
+          overrides: {
+            ...c.questions.overrides,
+            [entry.id]: { ...c.questions.overrides[entry.id], items: { ...c.questions.overrides[entry.id]?.items, [language]: clean }, rating: finalRating, status },
+          },
+        },
       }))
     }
     onClose()
@@ -286,16 +293,24 @@ function Editor({ entry, unitId, onClose }) {
           </button>
           <button type="button" onClick={onClose} className={secondaryButton}>{t('report.cancel')}</button>
           {error && <span className="text-sm font-semibold text-alert">{t(`admin.pool.errors.${error}`)}</span>}
+          {entry?.source === 'built-in' && (
+            <span className="w-full text-xs text-muted">{t('admin.pool.languageNote', { language: languages.find((l) => l.code === language)?.label ?? language })}</span>
+          )}
           {entry?.source === 'built-in' && entry.edited && (
             <button
               type="button"
               className="ml-auto text-sm font-bold text-alert"
               onClick={() => {
                 setConfig((c) => {
+                  // Undo the rewrite in this language (or an older one made for every language).
                   const overrides = { ...c.questions.overrides }
-                  const { item: _edited, ...rest } = overrides[entry.id] ?? {}
-                  void _edited
-                  overrides[entry.id] = rest
+                  const current = { ...overrides[entry.id] }
+                  if (current.items?.[language]) {
+                    const { [language]: _undone, ...others } = current.items
+                    void _undone
+                    current.items = others
+                  } else delete current.item
+                  overrides[entry.id] = current
                   return { ...c, questions: { ...c.questions, overrides } }
                 })
                 onClose()
@@ -312,7 +327,7 @@ function Editor({ entry, unitId, onClose }) {
 
 // ---------- The pool ----------
 export default function AdminPool() {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
   const config = useAdmin()
   const [params, setParams] = useSearchParams()
   const q = params.get('q') ?? ''
@@ -326,7 +341,7 @@ export default function AdminPool() {
   // config is a dependency so the list updates after every change.
   // Worked out on every draw (fast enough), so edits show up straight away.
   void config
-  const pool = poolFor(topic)
+  const pool = poolFor(topic, language)
   const counts = Object.fromEntries(TRACKS.flatMap((track) => track.units).map((unit) => [unit.id, poolFor(unit.id).length]))
 
   const query = q.trim().toLowerCase()

@@ -36,7 +36,6 @@
     "switchToDark": "Koyu temaya geç",
     "switchToLight": "Açık temaya geç",
     "install": "Uygulamayı yükle",
-    "section": "Bölüm:",
     "hideMenu": "Menüyü gizle",
     "showMenu": "Menüyü göster"
   },
@@ -61,7 +60,16 @@
     "label": "İlerlemen",
     "statsTitle": "İstatistikler ve rütbe",
     "leaguePlace": "Bu hafta {n} kişi içinde {rank}. sıradasın.",
-    "leagueWeek": "Bu hafta kazanılan XP."
+    "leagueWeek": "Bu hafta kazanılan XP.",
+    "wordTitle": "Günün kelimesi",
+    "threatTodo": "Oku ve kısa testi çöz",
+    "threatDone": "Bu hafta tamamlandı ✓",
+    "crisisTodo": "Bugünün hikâyesi seni bekliyor: tek deneme hakkı",
+    "crisisDone": "Bugün oynandı: {score}/100",
+    "puzzleRating": "Puanın",
+    "puzzlePlay": "Bir bulmaca çöz",
+    "reviews": "Tekrar edilecek {n} kart",
+    "reviewsNone": "Bugün tekrar edilecek bir şey yok. Bir alıştırma dene."
   },
   "quests": {
     "earnXp": "Bugün {n} XP kazan",
@@ -1590,11 +1598,12 @@
         "language": "Dil seçici",
         "theme": "Açık / koyu düğmesi",
         "install": "Yükleme düğmesi",
-        "rail": "Sağ panel (büyük ekranlar)",
-        "railQuests": "Sağ panel: görevler",
-        "railLeague": "Sağ panel: lig",
-        "sidebarTip": "Sol menü: Byte'ın ipucu",
-        "notifications": "Bildirim zili"
+        "rail": "Sol panel (büyük ekranlar)",
+        "railQuests": "Sol panel: görevler",
+        "railLeague": "Sol panel: lig",
+        "sidebarTip": "Sol panel: Byte'ın ipucu",
+        "notifications": "Bildirim zili",
+        "railExtras": "Sol panel: günün kelimesi, tehdit, kriz, bulmacalar, tekrarlar"
       },
       "lesson": {
         "coach": "Byte'ın koçluk ipuçları",
@@ -1762,7 +1771,8 @@
         "needParts": "En az bir bölüm şüpheli olmalı (bad: true).",
         "needLines": "Satırları ekle ve kötü olanları işaretle.",
         "badType": "Bilinmeyen soru türü."
-      }
+      },
+      "languageNote": "Bu değişiklik yalnızca {language} için kaydedilir. Diğer diller kendi metinlerini korur. Puan ve durum tüm diller için geçerlidir."
     },
     "notAdminTitle": "Yalnızca yöneticiler",
     "notAdminText": "Hesabın site ayarlarını değiştiremez. ByteGuard sunucusunu çalıştıran kişiden seni yönetici yapmasını iste.",

@@ -36,7 +36,6 @@
     "switchToDark": "Passer au thème sombre",
     "switchToLight": "Passer au thème clair",
     "install": "Installer l'appli",
-    "section": "Section :",
     "hideMenu": "Masquer le menu",
     "showMenu": "Afficher le menu"
   },
@@ -61,7 +60,16 @@
     "label": "Ta progression",
     "statsTitle": "Statistiques et rang",
     "leaguePlace": "{rank}e sur {n} cette semaine.",
-    "leagueWeek": "XP gagnée cette semaine."
+    "leagueWeek": "XP gagnée cette semaine.",
+    "wordTitle": "Le mot du jour",
+    "threatTodo": "Lis-la et fais le petit test",
+    "threatDone": "Fait cette semaine ✓",
+    "crisisTodo": "L'histoire du jour t'attend : un seul essai",
+    "crisisDone": "Joué aujourd'hui : {score}/100",
+    "puzzleRating": "Ta note",
+    "puzzlePlay": "Jouer une énigme",
+    "reviews": "{n} cartes à réviser",
+    "reviewsNone": "Rien à réviser aujourd'hui. Essaie une séance d'entraînement."
   },
   "quests": {
     "earnXp": "Gagne {n} XP aujourd'hui",
@@ -1590,11 +1598,12 @@
         "language": "Choix de la langue",
         "theme": "Bouton clair / sombre",
         "install": "Bouton d'installation",
-        "rail": "Panneau de droite (grands écrans)",
-        "railQuests": "Panneau de droite : quêtes",
-        "railLeague": "Panneau de droite : ligue",
-        "sidebarTip": "Menu de gauche : astuce de Byte",
-        "notifications": "Cloche des notifications"
+        "rail": "Panneau de gauche (grands écrans)",
+        "railQuests": "Panneau de gauche : quêtes",
+        "railLeague": "Panneau de gauche : ligue",
+        "sidebarTip": "Panneau de gauche : astuce de Byte",
+        "notifications": "Cloche des notifications",
+        "railExtras": "Panneau de gauche : mot du jour, menace, crise, énigmes, révisions"
       },
       "lesson": {
         "coach": "Conseils de Byte",
@@ -1762,7 +1771,8 @@
         "needParts": "Au moins une partie doit être suspecte (bad: true).",
         "needLines": "Ajoute des lignes et marque les mauvaises.",
         "badType": "Type de question inconnu."
-      }
+      },
+      "languageNote": "Cette modification est enregistrée pour {language} seulement. Les autres langues gardent leur texte. La note et le statut valent pour toutes les langues."
     },
     "notAdminTitle": "Réservé aux admins",
     "notAdminText": "Ton compte ne peut pas modifier les réglages du site. Demande à la personne qui fait tourner le serveur ByteGuard de te rendre admin.",

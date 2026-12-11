@@ -62,6 +62,9 @@ export function shuffle(list) {
 // a specialist unit about 1550. Admins can change a rating, put a question in
 // "draft" or "disabled" (it is then left out everywhere), rewrite it, or add
 // new questions to any topic. Admin-made questions have ids "<unit>/custom/<id>".
+// A rewrite of a built-in question is saved per language (override.items.tr…),
+// so fixing the Turkish text doesn't replace the French one. (Older saves have
+// one override.item for every language; it still works.)
 const TYPE_RATING = { tf: 600, mc: 800, fill: 850, match: 900, scenario: 1000, build: 1000, order: 1050, inspect: 1100, spot: 1150 }
 const STAGE_BONUS = { explorer: 0, practitioner: 200, specialist: 400 }
 
@@ -71,6 +74,8 @@ export function defaultRating(unitId, item) {
 }
 
 const overrideOf = (id) => getConfig().questions.overrides[id]
+// The admin's rewrite of a built-in question in this language, if any.
+export const editedItem = (id, language) => overrideOf(id)?.items?.[language] ?? overrideOf(id)?.item
 const customOf = (unitId) => getConfig().questions.custom.filter((question) => question.unitId === unitId)
 const customId = (question) => `${question.unitId}/custom/${question.id}`
 
@@ -83,14 +88,15 @@ function statusOf(id) {
 export const isLive = (id) => statusOf(id) === 'published'
 
 // Every question of a topic (unit), with its rating and status, for the admin
-// panel and the puzzles. The item is the English one (with admin edits).
-export function poolFor(unitId) {
+// panel and the puzzles. The item is the one in this language (with admin edits).
+export function poolFor(unitId, language = 'en') {
   const steps = findUnit(unitId)?.unit.steps ?? []
   const builtIn = steps.flatMap((step) =>
     (en[unitId]?.[step.id] ?? []).map((raw, index) => {
       const id = `${unitId}/${step.id}/${index}`
-      const item = overrideOf(id)?.item ?? raw
-      return { id, unitId, stepId: step.id, source: 'built-in', item, edited: Boolean(overrideOf(id)?.item), rating: overrideOf(id)?.rating ?? defaultRating(unitId, item), status: statusOf(id) }
+      const edited = editedItem(id, language)
+      const item = edited ?? CONTENT[language]?.[unitId]?.[step.id]?.[index] ?? raw
+      return { id, unitId, stepId: step.id, source: 'built-in', item, edited: Boolean(edited), rating: overrideOf(id)?.rating ?? defaultRating(unitId, raw), status: statusOf(id) }
     }),
   )
   const custom = customOf(unitId).map((question) => ({
@@ -108,12 +114,12 @@ export function poolFor(unitId) {
 export const allTopics = () => TRACKS.flatMap((track) => track.units.map((unit) => unit.id))
 
 // The raw items of one step, plus whether they are in the asked language.
-// Admin rewrites replace the item in every language.
+// Admin rewrites replace the item in their own language.
 function rawItems(language, unitId, stepId) {
   if (stepId === 'custom') return { items: [], translated: true }
   const own = CONTENT[language]?.[unitId]?.[stepId]
   const base = own ?? en[unitId]?.[stepId] ?? []
-  const items = base.map((item, index) => overrideOf(`${unitId}/${stepId}/${index}`)?.item ?? item)
+  const items = base.map((item, index) => editedItem(`${unitId}/${stepId}/${index}`, language) ?? item)
   return { items, translated: Boolean(own) || language === 'en' }
 }
 
@@ -198,7 +204,7 @@ export function questionIds(completedKeys, types = null) {
   const builtIn = completedKeys.flatMap((key) => {
     const [unitId, stepId] = key.split('/')
     return (en[unitId]?.[stepId] ?? [])
-      .map((item, index) => (wanted(overrideOf(`${key}/${index}`)?.item ?? item) && isLive(`${key}/${index}`) ? `${key}/${index}` : null))
+      .map((item, index) => (wanted(editedItem(`${key}/${index}`, 'en') ?? item) && isLive(`${key}/${index}`) ? `${key}/${index}` : null))
       .filter(Boolean)
   })
   const units = [...new Set(completedKeys.map((key) => key.split('/')[0]))]
@@ -212,7 +218,7 @@ export function quizQuestions(language, unitIds, size) {
   const keys = unitIds.flatMap((unitId) => findUnit(unitId)?.unit.steps.map((step) => stepKey(unitId, step.id)) ?? [])
   const ids = shuffle(questionIds(keys).filter((id) => {
     const [unitId, stepId, index] = id.split('/')
-    const item = stepId === 'custom' ? customOf(unitId).find((q) => q.id === index)?.item : overrideOf(id)?.item ?? en[unitId][stepId][Number(index)]
+    const item = stepId === 'custom' ? customOf(unitId).find((q) => q.id === index)?.item : editedItem(id, 'en') ?? en[unitId][stepId][Number(index)]
     return item && item.type !== 'match'
   }))
   return buildFromIds(language, ids.slice(0, size))
@@ -226,7 +232,7 @@ export function infoCards(language, unitId, stepId) {
 // Picks the next puzzle: a published question from these topics whose rating is
 // close to the learner's (with a little randomness), not seen recently.
 export function pickPuzzle(language, topics, target, recent = []) {
-  const pool = topics.flatMap(poolFor).filter((entry) => entry.status === 'published' && entry.item.type !== 'match')
+  const pool = topics.flatMap((topic) => poolFor(topic)).filter((entry) => entry.status === 'published' && entry.item.type !== 'match')
   const fresh = pool.filter((entry) => !recent.includes(entry.id))
   const candidates = fresh.length ? fresh : pool
   if (!candidates.length) return null

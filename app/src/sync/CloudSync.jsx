@@ -10,7 +10,11 @@
 // The server checks XP, gems and shop items in every save and may send back
 // corrected values (it does not trust a browser that edited them).
 // Nothing is ever sent before step 1 worked, so an empty browser can't
-// overwrite a full account. If the server can't be reached, the app keeps
+// overwrite a full account. Each save names the account version it was built
+// on: if another device saved in between, the server says "conflict" and this
+// browser combines both copies (sync/merge.js) instead of overwriting them.
+// When the tab comes back into view, a newer copy from another device is
+// downloaded. If the server can't be reached, the app keeps
 // working with the copy in this browser.
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { api } from '../auth/api.js'
@@ -18,6 +22,7 @@ import { useAuth } from '../auth/AuthProvider.jsx'
 import { API_ENABLED } from '../config.js'
 import { useProgress } from '../progress.jsx'
 import { setFlush } from './bus.js'
+import { mergeProgress } from './merge.js'
 
 const KEY = 'progress-v1'
 const KEEPALIVE_LIMIT = 60_000 // browsers only allow small uploads while a page closes
@@ -42,16 +47,52 @@ export function CloudSyncProvider({ children }) {
   const lastSent = useRef(null)
   const byteSent = useRef('')
   const timer = useRef(null)
+  const version = useRef(0) // the account version this browser's copy is built on
+  const base = useRef(null) // the account's copy at that version (for combining)
+  const queue = useRef(Promise.resolve()) // saves go out one after the other
 
-  async function pushState(closing = false) {
+  async function sendState(closing) {
     const raw = localStorage.getItem(KEY)
     if (!raw || raw === lastSent.current) return
-    const answer = await api('/me/state', { method: 'PUT', body: { state: JSON.parse(raw) }, keepalive: closing && raw.length < KEEPALIVE_LIMIT })
+    const state = JSON.parse(raw)
+    let answer
+    try {
+      answer = await api('/me/state', { method: 'PUT', body: { state, baseVersion: version.current }, keepalive: closing && raw.length < KEEPALIVE_LIMIT })
+    } catch (error) {
+      if (error.status !== 409 || !error.body) throw error
+      // Another device saved first: combine both copies. Restoring the combined
+      // copy saves it in this browser, which sends it again (step 2).
+      const merged = mergeProgress(base.current, state, error.body.state)
+      version.current = error.body.version
+      base.current = error.body.state
+      latest.current.restore(merged)
+      return
+    }
     lastSent.current = raw
+    version.current = answer.version
+    base.current = answer.corrected ? { ...state, ...answer.corrected } : state
     // The server checks XP (server/src/lib/xp.js), gems and shop items
     // (server/src/lib/economy.js). If it had to correct them, this browser
     // takes the corrected values.
-    if (answer?.corrected) latest.current.update(answer.corrected)
+    if (answer.corrected) latest.current.update(answer.corrected)
+  }
+  const pushState = (closing = false) => {
+    const run = queue.current.then(() => sendState(closing))
+    queue.current = run.catch(() => {})
+    return run
+  }
+
+  // Downloads the account's copy if another device saved a newer one, as long
+  // as this browser has nothing waiting to be sent.
+  async function pullNewer() {
+    const raw = localStorage.getItem(KEY)
+    if (!ready.current || raw !== lastSent.current) return
+    const answer = await api('/me/state')
+    if (!answer?.state || answer.version <= version.current || localStorage.getItem(KEY) !== raw) return
+    version.current = answer.version
+    base.current = answer.state
+    skipNext.current = true
+    latest.current.restore(answer.state)
   }
 
   // 1. Download once per login.
@@ -61,9 +102,11 @@ export function CloudSyncProvider({ children }) {
     let live = true
     ;(async () => {
       try {
-        const [{ state }, byte] = await Promise.all([api('/me/state'), api('/byte')])
+        const [{ state, version: v }, byte] = await Promise.all([api('/me/state'), api('/byte')])
         if (!live) return
         const p = latest.current
+        version.current = v ?? 0
+        base.current = state
         if (state) {
           skipNext.current = true
           p.restore({ ...state, equipped: byte.equipped, owned: [...new Set([...(state.owned ?? []), ...byte.owned])] })
@@ -99,13 +142,18 @@ export function CloudSyncProvider({ children }) {
         return
       }
       clearTimeout(timer.current)
-      timer.current = setTimeout(() => pushState().catch(() => {}), 1500)
+      timer.current = setTimeout(() => {
+        timer.current = null
+        pushState().catch(() => {})
+      }, 1500)
     }
     const onHide = () => {
       if (document.visibilityState === 'hidden' && ready.current) {
         clearTimeout(timer.current)
+        timer.current = null
         pushState(true).catch(() => {})
       }
+      if (document.visibilityState === 'visible') pullNewer().catch(() => {})
     }
     window.addEventListener('progress-saved', onSaved)
     document.addEventListener('visibilitychange', onHide)

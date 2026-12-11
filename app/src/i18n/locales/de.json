@@ -36,7 +36,6 @@
     "switchToDark": "Zum dunklen Design wechseln",
     "switchToLight": "Zum hellen Design wechseln",
     "install": "App installieren",
-    "section": "Bereich:",
     "hideMenu": "Menü ausblenden",
     "showMenu": "Menü einblenden"
   },
@@ -61,7 +60,16 @@
     "label": "Dein Fortschritt",
     "statsTitle": "Statistik und Rang",
     "leaguePlace": "Platz {rank} von {n} diese Woche.",
-    "leagueWeek": "Diese Woche verdiente XP."
+    "leagueWeek": "Diese Woche verdiente XP.",
+    "wordTitle": "Wort des Tages",
+    "threatTodo": "Lies sie und mach den kurzen Test",
+    "threatDone": "Diese Woche erledigt ✓",
+    "crisisTodo": "Die Geschichte von heute wartet: nur ein Versuch",
+    "crisisDone": "Heute gespielt: {score}/100",
+    "puzzleRating": "Deine Wertung",
+    "puzzlePlay": "Ein Rätsel spielen",
+    "reviews": "{n} Karten zum Wiederholen",
+    "reviewsNone": "Heute gibt es nichts zu wiederholen. Probier eine Übungsrunde."
   },
   "quests": {
     "earnXp": "Sammle heute {n} XP",
@@ -2205,11 +2213,12 @@
         "language": "Sprachauswahl",
         "theme": "Hell-/Dunkel-Knopf",
         "install": "Installieren-Knopf",
-        "rail": "Rechte Leiste (große Bildschirme)",
-        "railQuests": "Rechte Leiste: Quests",
-        "railLeague": "Rechte Leiste: Liga",
-        "sidebarTip": "Linkes Menü: Bytes Tipp",
-        "notifications": "Benachrichtigungsglocke"
+        "rail": "Linke Leiste (große Bildschirme)",
+        "railQuests": "Linke Leiste: Quests",
+        "railLeague": "Linke Leiste: Liga",
+        "sidebarTip": "Linke Leiste: Bytes Tipp",
+        "notifications": "Benachrichtigungsglocke",
+        "railExtras": "Linke Leiste: Wort des Tages, Bedrohung, Krise, Rätsel, Wiederholungen"
       },
       "lesson": {
         "coach": "Coaching-Tipps von Byte",
@@ -2377,7 +2386,8 @@
         "needParts": "Mindestens ein Teil muss verdächtig sein (bad: true).",
         "needLines": "Füge Zeilen hinzu und markiere die schlechten.",
         "badType": "Unbekannter Fragetyp."
-      }
+      },
+      "languageNote": "Diese Änderung wird nur für {language} gespeichert. Die anderen Sprachen behalten ihren eigenen Text. Wertung und Status gelten für alle Sprachen."
     },
     "notAdminTitle": "Nur für Admins",
     "notAdminText": "Dein Konto kann die Einstellungen der Website nicht ändern. Bitte die Person, die den ByteGuard-Server betreibt, dich zum Admin zu machen.",

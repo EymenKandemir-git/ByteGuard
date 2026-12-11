@@ -20,7 +20,8 @@ const UNITS = TRACKS.flatMap((track) => track.units)
 export const QUEST_GEMS_PER_DAY = [...DAILY_QUESTS, ...WEEKLY_QUESTS].reduce((sum, id) => sum + QUEST_REWARDS[id], 0)
 const HISTORY_DAYS_COUNTED = 120
 
-const today = () => new Date().toISOString().slice(0, 10)
+// The server's own date, like routes/arena.js (not UTC, so a day starts at local midnight).
+const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const int = (v) => (Number.isFinite(v) ? Math.max(0, Math.trunc(v)) : 0)
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [])
 

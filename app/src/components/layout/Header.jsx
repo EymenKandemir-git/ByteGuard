@@ -1,18 +1,20 @@
 // The top of every page (the son.html design):
-//   - a slim bar: the Byte logo, "Section: <current page>" and a button that
-//     hides or shows the menu (the choice is remembered),
+//   - a slim bar: the Byte logo, the learner's profile (their Byte, name, rank
+//     and XP; it opens Profile & Certificates) and a button that hides or
+//     shows the menu (the choice is remembered),
 //   - under it, the menu itself: one rounded "pill" link per page, wrapping
 //     onto more lines when the screen is narrow.
 // On phones the menu starts hidden and closes again after picking a page, so
 // it never covers the lesson content. Quick stats sit in the bar on screens
 // where the left panel is not beside the page.
 import { ChevronUp, Flame, Gem, Shield } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { Part } from '../../admin/Part.jsx'
 import { isPageOn, useAdmin } from '../../admin/store.js'
+import { useAuth } from '../../auth/AuthProvider.jsx'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
-import { useProgress } from '../../progress.jsx'
+import { getRank, useProgress } from '../../progress.jsx'
 import Mascot from '../Mascot.jsx'
 import { NAV_ITEMS as ALL_NAV_ITEMS, sectionFor } from './navItems.js'
 
@@ -32,7 +34,20 @@ function MiniStat({ icon: Icon, value, label, className }) {
 
 export default function Header() {
   const { t, language, formatNumber } = useI18n()
-  const { streak, gems, shields, dueReviews } = useProgress()
+  const { streak, gems, shields, dueReviews, xp, name } = useProgress()
+  const auth = useAuth()
+  const profileName = auth?.user?.displayName || name || t('rail.you')
+  const rank = getRank(xp).current
+  // The header's height (it grows when the menu is shown), for the left
+  // column's cards that stay in view below it (SideExtras.jsx).
+  const headerRef = useRef(null)
+  useEffect(() => {
+    const element = headerRef.current
+    if (!element || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${element.offsetHeight}px`))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
   const adminConfig = useAdmin()
   const location = useLocation()
   // Pages the admin switched off are left out of the menu.
@@ -51,18 +66,23 @@ export default function Header() {
     gems >= 1000 ? new Intl.NumberFormat(language, { notation: 'compact', maximumFractionDigits: 1 }).format(gems) : formatNumber(gems)
 
   return (
-    <header className="sticky top-0 z-40 border-b-[1.5px] border-line bg-surface">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b-[1.5px] border-line bg-surface">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
-          <Link to="/learn" className="shrink-0 rounded-lg" aria-label={t('nav.learn')}>
-            <Mascot className="h-8 w-8" />
-          </Link>
-          <p className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-muted">
-            <span className="hidden sm:inline">{t('header.section')}</span>
-            <span className="min-w-0 truncate rounded-full border-[1.5px] border-brand-border bg-brand-soft px-3 py-1 text-[12.5px] font-bold leading-none text-brand-ink">
-              {t(`nav.${sectionFor(location.pathname)}`)}
+          {/* The learner's profile: their Byte, name, rank and XP */}
+          <Link
+            to="/profile"
+            className="flex min-w-0 items-center gap-2 rounded-full border-[1.5px] border-brand-border bg-brand-soft py-1 pl-1 pr-3 text-brand-ink transition hover:border-brand"
+            aria-label={`${t('nav.profile')}: ${profileName}, ${t(`ranks.${rank.id}`)}, ${formatNumber(xp)} XP`}
+          >
+            <Mascot className="h-7 w-7 shrink-0" />
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[12.5px] font-bold">{profileName}</span>
+              <span className="block truncate text-[11px] font-semibold text-muted">
+                {t(`ranks.${rank.id}`)} · <span className="font-mono">{formatNumber(xp)} XP</span>
+              </span>
             </span>
-          </p>
+          </Link>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">

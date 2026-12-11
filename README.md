@@ -74,6 +74,7 @@ The server needs no settings. To change one (port, how long a log-in lasts…), 
   ```
 
   Without the server (`VITE_API=off`), the admin panel still uses a PIN saved in the browser.
+- **Several devices.** A learner can use a phone and a computer with the same account. Each save says which version of the account it started from. If the other device saved in between, the website combines both (finished lessons, XP, gems, settings) instead of overwriting them. A tab that comes back into view downloads newer progress from the other device.
 - **Class statistics.** *Admin → Statistics* shows totals over **every account** on the server: how many accounts there are, how many learned in the last 7 days, how well each unit goes and the 10 hardest questions. It shows no names.
 
 ## Playing against other learners
@@ -101,7 +102,7 @@ To put admin changes into the project itself (so a new computer starts with them
 ## Known limits
 
 - **Installed app icon.** The browser-tab icon follows Byte's look at once. An app installed on a phone or computer gets its new icon only when the device decides to check again (Android: usually within a day; iPhone and Windows: often only after reinstalling). Websites cannot force this.
-- **XP and gems are checked, lesson answers are not.** The server checks every save. XP can only grow by what the newly finished lessons, labs, threats and CTF flags give the first time (each one pays only once per account), plus at most 1,000 XP a day from replays and practice. Gems can only grow by what quests and unit chests give, and shop items must be paid for. A save that claims more is corrected. What the server does not do is mark each lesson answer again, so someone who fakes the answers still gets each lesson's XP once.
+- **XP and gems are checked, lesson answers are not.** The server checks every save. XP can only grow by what the newly finished lessons, labs, threats and CTF flags give the first time (each one pays only once per account), plus at most 1,000 XP a day from replays and practice. Gems can only grow by what quests and unit chests give, and shop items must be paid for. A save that claims more is corrected. What the server does not do is mark each lesson answer again, so someone who fakes the answers still gets each lesson's XP once. A new account, or one that was just reset, may bring progress made earlier (for example an imported backup file) with up to 1,000 XP of replays and practice for each day in its history. To import a backup into an account, first use *Settings → Reset*, or the replay XP above today's 1,000 is not counted.
 - **Live duels live in the server's memory.** Restarting the server ends the duels in progress and closes open rooms. It works with one server program, which is how ByteGuard runs now.
 - **Team and league XP** come from the same checked XP, so the limit above applies to them too. The league also counts at most 2,000 XP a day.
 - **Without e-mail set up** (for example on a friend's copy), a learner who loses both the password and the recovery code cannot get back in and has to make a new account.

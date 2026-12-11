@@ -1,7 +1,9 @@
 // The left column next to every page (the son.html design): stats and rank,
-// Byte's tip, daily quests and the league. On narrow screens (under 980px)
-// it moves below the page, so the page itself comes first.
+// Byte's tip, daily quests, the league, and small cards from other sections
+// (SideExtras.jsx) that stay in view while the page scrolls. On narrow screens
+// (under 980px) it moves below the page, so the page itself comes first.
 import { Flame, Gem, Shield, Trophy, Zap } from 'lucide-react'
+import { Suspense, lazy } from 'react'
 import { Link } from 'react-router'
 import { Part } from '../../admin/Part.jsx'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
@@ -11,6 +13,8 @@ import Mascot from '../Mascot.jsx'
 import { ProgressBar } from '../ui.jsx'
 
 const card = 'rounded-2xl border-[1.5px] border-line bg-card p-4'
+// Loaded after the page appears, so its glossary texts don't slow the first visit.
+const SideExtras = lazy(() => import('./SideExtras.jsx'))
 
 // One coloured box in the 2×2 stats grid.
 const TONES = {
@@ -25,7 +29,7 @@ function StatBox({ icon: Icon, value, label, tone }) {
       <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
       <div className="min-w-0">
         <p className="text-[13.5px] font-extrabold leading-tight">{value}</p>
-        <p className="truncate text-[11px] font-semibold text-muted">{label}</p>
+        <p className="text-[11px] font-semibold leading-tight text-muted [overflow-wrap:anywhere]">{label}</p>
       </div>
     </div>
   )
@@ -42,7 +46,7 @@ export default function SidePanel() {
   const rankPercent = rank.next ? ((xp - rank.current.minXp) / (rank.next.minXp - rank.current.minXp)) * 100 : 100
 
   return (
-    <aside className="flex flex-col gap-4" aria-label={t('rail.label')}>
+    <aside className="flex flex-col gap-4 min-[980px]:h-full" aria-label={t('rail.label')}>
       {/* Stats + rank */}
       <section className={card}>
         <h2 className="sr-only">{t('rail.statsTitle')}</h2>
@@ -112,6 +116,15 @@ export default function SidePanel() {
             {league ? t('rail.leaguePlace', { rank: myRow?.rank ?? 1, n: league.rows.length }) : t('rail.leagueWeek')}
           </p>
         </Link>
+      </Part>
+
+      {/* Word of the day, threat, crisis, puzzles, reviews: they stay in view below the header while scrolling */}
+      <Part id="layout.railExtras">
+        <div className="min-[980px]:sticky min-[980px]:top-[calc(var(--header-h,4rem)+1rem)] min-[980px]:max-h-[calc(100vh-var(--header-h,4rem)-2rem)] min-[980px]:overflow-y-auto">
+          <Suspense fallback={null}>
+            <SideExtras />
+          </Suspense>
+        </div>
       </Part>
     </aside>
   )

@@ -13,6 +13,15 @@ if errorlevel 1 (
   exit /b 1
 )
 
+rem The server needs Node.js 22.12 or newer (for its built-in database).
+node -e "const [a,b]=process.versions.node.split('.').map(Number);process.exit(a>22||(a===22&&b>=12)?0:1)"
+if errorlevel 1 (
+  echo This computer has an older Node.js. ByteGuard needs version 22.12 or newer.
+  echo Download the LTS version from https://nodejs.org, install it, then double-click this file again.
+  pause
+  exit /b 1
+)
+
 if not exist server\node_modules (
   echo First start: downloading the server tools...
   pushd server

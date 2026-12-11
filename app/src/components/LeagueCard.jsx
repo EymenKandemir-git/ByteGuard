@@ -32,7 +32,8 @@ export function useLeague() {
   const progress = useProgress()
   const online = API_ENABLED && Boolean(auth?.user) && !auth?.offline
   const key = online ? `${auth.user.id}:${progress.week.xp}` : null
-  const [data, setData] = useState(cache.data)
+  // A table kept from another account (after logging out and in) is not shown.
+  const [data, setData] = useState(() => (key && cache.key?.split(':')[0] === key.split(':')[0] ? cache.data : null))
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -84,7 +85,7 @@ function Row({ data, row }) {
 }
 
 export default function LeagueCard() {
-  const { t, formatNumber } = useI18n()
+  const { t, formatNumber, formatDate } = useI18n()
   const progress = useProgress()
   const { online, data, failed } = useLeague()
   const tierName = (tier) => t(`leagues.tiers.${tier}`)
@@ -116,7 +117,7 @@ export default function LeagueCard() {
     <Card className="p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         {title(data.tier)}
-        <span className={monoTag}>{t('teams.endsOn', { date: data.endsOn })}</span>
+        <span className={monoTag}>{t('teams.endsOn', { date: formatDate(data.endsOn) })}</span>
       </div>
       <p className="mt-1 text-sm text-muted">
         {t('leagues.rules', { up: data.move, down: data.move })}

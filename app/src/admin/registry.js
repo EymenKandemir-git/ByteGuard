@@ -24,6 +24,6 @@ export const ADMIN_PAGES = [
   { id: 'profile', path: '/profile', parts: ['stats', 'calendar', 'week', 'score', 'skills', 'badges', 'certificates', 'demo', 'reset'] },
   { id: 'glossary', path: '/glossary', parts: [] },
   { id: 'settings', path: '/settings', locked: true, parts: [] },
-  { id: 'layout', page: false, parts: ['headerStats', 'notifications', 'language', 'theme', 'install', 'rail', 'railQuests', 'railLeague', 'sidebarTip'] },
+  { id: 'layout', page: false, parts: ['headerStats', 'notifications', 'language', 'theme', 'install', 'rail', 'railQuests', 'railLeague', 'railExtras', 'sidebarTip'] },
   { id: 'lesson', page: false, parts: ['coach', 'stepDots', 'sidebar', 'wordChips', 'hints', 'report'] },
 ]

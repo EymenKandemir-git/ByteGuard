@@ -372,6 +372,43 @@ test('XP: only real finishes count, replays and practice are capped, history fol
   // Starting over (Settings > Reset) lets the lessons be earned again.
   await save({ xp: 0, completed: [], extras: [], history: {} })
   assert.equal((await save({ ...lesson, history: { [day]: 110 } })).corrected, undefined)
+  // Starting over and importing a backup with 3 days of replays brings them back.
+  await save({ xp: 0, completed: [], extras: [], history: {} })
+  const backup = { ...lesson, xp: 110 + 2500, history: { '2026-12-01': 900, '2026-12-02': 900, [day]: 810 } }
+  assert.equal((await save(backup)).corrected, undefined)
+})
+
+test('two devices: an out-of-date save is refused with the newer copy', async () => {
+  const me = await newLearner('twodevices')
+  const look = { gems: 0, owned: ['teal', 'none'], equipped: { color: 'teal', accessory: 'none' } }
+  const first = await call('/me/state', { method: 'PUT', cookie: me, body: { baseVersion: 0, state: { ...look, xp: 0 } } })
+  assert.equal(first.data.version, 1)
+  // The phone saves a lesson (version 1 -> 2).
+  const phone = { ...look, xp: 110, completed: ['accounts/reuse'], history: { '2026-12-10': 110 } }
+  assert.equal((await call('/me/state', { method: 'PUT', cookie: me, body: { baseVersion: 1, state: phone } })).data.version, 2)
+  // The laptop still has version 1: its save is refused, and it gets the phone's copy.
+  const stale = await call('/me/state', { method: 'PUT', cookie: me, body: { baseVersion: 1, state: { ...look, xp: 0 } } })
+  assert.equal(stale.status, 409)
+  assert.equal(stale.data.version, 2)
+  assert.equal(stale.data.state.xp, 110)
+  assert.equal((await call('/me/state', { cookie: me })).data.state.xp, 110, 'the phone\'s lesson is not overwritten')
+})
+
+test('combining two copies keeps what both devices did', async () => {
+  const { mergeProgress } = await import('../../app/src/sync/merge.js')
+  const base = { xp: 100, gems: 10, completed: ['a/1'], history: { d1: 100 }, mistakes: ['q1', 'q2'], dailyGoal: 50, lastActiveDay: 'd1', streak: 1, bestStreak: 1, day: { date: 'd1', xp: 100, claimed: [] }, skills: { a: { answered: 4, correct: 3 } } }
+  const local = { ...base, xp: 210, gems: 40, completed: ['a/1', 'a/2'], history: { d1: 100, d2: 110 }, mistakes: ['q2'], dailyGoal: 100, lastActiveDay: 'd2', streak: 2, bestStreak: 2, day: { date: 'd2', xp: 110, claimed: ['earnXp'] }, skills: { a: { answered: 8, correct: 6 } } }
+  const server = { ...base, xp: 150, gems: 10, completed: ['a/1', 'b/1'], history: { d1: 150 }, mistakes: ['q1', 'q2', 'q3'], skills: { a: { answered: 5, correct: 5 } } }
+  const out = mergeProgress(base, local, server)
+  assert.equal(out.xp, 260, 'the server\'s 150 plus the 110 earned here')
+  assert.equal(out.gems, 40)
+  assert.deepEqual(out.completed.sort(), ['a/1', 'a/2', 'b/1'])
+  assert.deepEqual(out.history, { d1: 150, d2: 110 })
+  assert.deepEqual(out.mistakes.sort(), ['q2', 'q3'], 'q1 was fixed here, q3 is new there')
+  assert.equal(out.dailyGoal, 100, 'a setting changed here wins')
+  assert.equal(out.streak, 2)
+  assert.deepEqual(out.skills.a, { answered: 9, correct: 8 })
+  assert.equal(out.day.date, 'd2')
 })
 
 test('admin statistics: totals over every account, only for admins', async () => {

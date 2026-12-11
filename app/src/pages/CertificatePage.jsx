@@ -19,7 +19,7 @@ function certificateId(text) {
 
 export default function CertificatePage() {
   const { trackId } = useParams()
-  const { t, language } = useI18n()
+  const { t, language, formatDate } = useI18n()
   const progress = useProgress()
   const track = TRACKS.find((item) => item.id === trackId)
   if (!track) return <Navigate to="/profile" replace />
@@ -79,7 +79,7 @@ export default function CertificatePage() {
           <div className="mt-2 rounded-2xl border-[1.5px] border-dashed border-slate-300 p-4 text-sm print:hidden dark:border-line-strong">
             <p className="font-bold">{t('refresher.title')}</p>
             <p className="mt-1 text-muted">
-              {progress.refreshers?.[trackId] ? t('refresher.last', { date: progress.refreshers[trackId] }) : t('refresher.never')} {refresherDue ? t('refresher.due') : ''}
+              {progress.refreshers?.[trackId] ? t('refresher.last', { date: formatDate(progress.refreshers[trackId]) }) : t('refresher.never')} {refresherDue ? t('refresher.due') : ''}
             </p>
             <Link to={`/refresher/${trackId}`} className="mt-2 inline-block font-bold text-brand-dark underline dark:text-brand">{t('refresher.start')}</Link>
           </div>

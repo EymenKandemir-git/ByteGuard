@@ -45,7 +45,7 @@ export function EventCard() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-mono text-xs font-bold text-lab dark:text-violet-300">{t('events.label')}</p>
-          <h2 id="event-title" className="truncate font-extrabold">{t(`events.${event.id}.title`)}</h2>
+          <h2 id="event-title" className="font-extrabold leading-tight">{t(`events.${event.id}.title`)}</h2>
         </div>
         <span className="flex shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] font-bold text-muted">
           <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" /> {t('events.daysLeft', { n: daysLeft })}

@@ -26,10 +26,19 @@ r.put('/me/state', (req, res) => {
   if (!sent || typeof sent !== 'object' || Array.isArray(sent)) return res.status(400).json({ error: 'validation' })
   const raw = Array.isArray(sent.completed) ? sent.completed : []
   const keys = raw.filter((k) => typeof k === 'string' && k.length < 100).slice(0, 5000)
+  // baseVersion: the version of the account this copy was built on. If another
+  // device saved in between, the save is refused (409) with the newer copy, so
+  // the website can combine both instead of overwriting the other device's work.
+  const base = req.body?.baseVersion
   let corrected = null
+  let conflict = null
   let s = sent
   const version = transaction(() => {
     const prev = db.prepare('SELECT version, data FROM learn_progress WHERE user_id = ?').get(req.user.id)
+    if (Number.isInteger(base) && base !== (prev?.version ?? 0)) {
+      conflict = { state: prev ? JSON.parse(prev.data) : null, version: prev?.version ?? 0 }
+      return null
+    }
     // Gems and shop items (lib/economy.js) and XP (lib/xp.js) are checked
     // against the last save.
     const before = prev ? JSON.parse(prev.data) : null
@@ -73,6 +82,7 @@ r.put('/me/state', (req, res) => {
     ).run(req.user.id, s.equipped.color, s.equipped.accessory, Date.now())
     return next
   })
+  if (conflict) return res.status(409).json({ error: 'conflict', ...conflict })
   // When something had to be corrected, the website gets the right values back.
   res.json(corrected ? { version, corrected } : { version })
 })

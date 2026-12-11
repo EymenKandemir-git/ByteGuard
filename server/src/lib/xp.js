@@ -22,7 +22,8 @@ import { db } from '../db.js'
 const HISTORY_DAYS_COUNTED = 120
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 
-const today = () => new Date().toISOString().slice(0, 10)
+// The server's own date, like routes/arena.js (not UTC, so a day starts at local midnight).
+const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const int = (v) => (Number.isFinite(v) ? Math.max(0, Math.trunc(v)) : 0)
 const list = (v) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === 'string' && x.length < 100))] : [])
 // The key used in completed_steps for an extra ("lab/cloud" -> "extra:lab/cloud").
@@ -56,9 +57,11 @@ export function checkXp(userId, prev, next) {
   const ledger = db.prepare('SELECT earned FROM xp_ledger WHERE user_id = ? AND day = ?').get(userId, day)
   let repeat = Math.max(0, REPEAT_XP_PER_DAY - (ledger?.earned ?? 0))
   const history = cleanHistory(next.history)
-  // First save of an account: the progress was made before signing up, so
-  // every day in its history may have had replays and practice.
-  if (!prev) repeat = Math.max(repeat, Object.keys(history).length * REPEAT_XP_PER_DAY)
+  // First save of an account (progress made before signing up), or the first
+  // save after starting over (for example importing a backup file): every day
+  // in its history may have had replays and practice.
+  const empty = !prev || (int(prev.xp) === 0 && list(prev.completed).length === 0 && list(prev.extras).length === 0)
+  if (empty) repeat = Math.max(repeat, Object.keys(history).length * REPEAT_XP_PER_DAY)
 
   const prevXp = prev ? int(prev.xp) : 0
   const claimed = int(next.xp)

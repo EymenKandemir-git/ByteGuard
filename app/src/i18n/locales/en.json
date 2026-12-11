@@ -36,7 +36,6 @@
     "switchToDark": "Switch to dark theme",
     "switchToLight": "Switch to light theme",
     "install": "Install app",
-    "section": "Section:",
     "hideMenu": "Hide menu",
     "showMenu": "Show menu"
   },
@@ -61,7 +60,16 @@
     "label": "Your progress",
     "statsTitle": "Stats and rank",
     "leaguePlace": "Place {rank} of {n} this week.",
-    "leagueWeek": "XP earned this week."
+    "leagueWeek": "XP earned this week.",
+    "wordTitle": "Word of the day",
+    "threatTodo": "Read it and take the quick check",
+    "threatDone": "Done this week ✓",
+    "crisisTodo": "Today's story is waiting: one try only",
+    "crisisDone": "Played today: {score}/100",
+    "puzzleRating": "Your rating",
+    "puzzlePlay": "Play a puzzle",
+    "reviews": "{n} cards to review",
+    "reviewsNone": "Nothing to review today. Try a practice session."
   },
   "quests": {
     "earnXp": "Earn {n} XP today",
@@ -1590,11 +1598,12 @@
         "language": "Language picker",
         "theme": "Light / dark button",
         "install": "Install button",
-        "rail": "Right panel (big screens)",
-        "railQuests": "Right panel: quests",
-        "railLeague": "Right panel: league",
-        "sidebarTip": "Left menu: Byte's tip",
-        "notifications": "Notification bell"
+        "rail": "Left panel (big screens)",
+        "railQuests": "Left panel: quests",
+        "railLeague": "Left panel: league",
+        "sidebarTip": "Left panel: Byte's tip",
+        "notifications": "Notification bell",
+        "railExtras": "Left panel: word of the day, threat, crisis, puzzles, reviews"
       },
       "lesson": {
         "coach": "Byte coaching tips",
@@ -1762,7 +1771,8 @@
         "needParts": "At least one part must be suspicious (bad: true).",
         "needLines": "Add lines and mark the bad ones.",
         "badType": "Unknown question type."
-      }
+      },
+      "languageNote": "This change is saved for {language} only. The other languages keep their own text. Rating and status apply to every language."
     },
     "notAdminTitle": "Admins only",
     "notAdminText": "Your account cannot change the site settings. Ask the person who runs the ByteGuard server to make you an admin.",

@@ -39,7 +39,7 @@ export default function AppShell() {
         <main id="main" className="min-w-0 min-[980px]:col-start-2 min-[980px]:row-start-1">
           <Outlet />
         </main>
-        <div className="print:hidden min-[980px]:col-start-1 min-[980px]:row-start-1">
+        <div className="print:hidden min-[980px]:col-start-1 min-[980px]:row-start-1 min-[980px]:self-stretch min-[980px]:pb-5">
           <Part id="layout.rail">
             <SidePanel />
           </Part>
