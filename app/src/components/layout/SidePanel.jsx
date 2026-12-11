@@ -120,7 +120,7 @@ export default function SidePanel() {
 
       {/* Word of the day, threat, crisis, puzzles, reviews: they stay in view below the header while scrolling */}
       <Part id="layout.railExtras">
-        <div className="min-[980px]:sticky min-[980px]:top-[calc(var(--header-h,4rem)+1rem)] min-[980px]:max-h-[calc(100vh-var(--header-h,4rem)-2rem)] min-[980px]:overflow-y-auto">
+        <div className="min-[980px]:sticky min-[980px]:top-[calc(var(--header-h,4rem)+1rem)]">
           <Suspense fallback={null}>
             <SideExtras />
           </Suspense>

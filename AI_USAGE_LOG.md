@@ -986,3 +986,11 @@ One entry per AI interaction. Each entry records:
     - no sideways scrolling at 1024 px: 26 of 26.
   - Lint shows no errors, and the build works. The first download is 196 KB (was 194 KB).
 - **Tokens / Duration / Human review:** _fill in_ (open the site on a phone and a computer with the same account, and look at the new left column on a long page).
+
+## Entry 037 — Left column cards without a scroll bar
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompt:** "Don't make that part slidable, only plain and simple."
+- **Done:** the cards in the left column (word of the day, threat, crisis, puzzles, reviews) no longer sit in a box with its own scroll bar. They are a plain list again, a little more compact so all five fit on a 1366 × 768 laptop screen. They still stay in view below the header while the page scrolls.
+- **Checks:** screenshot at 1366 × 768 with the menu open: all five cards visible, no scroll bar, 0 console errors. Lint shows no errors.
+- **Tokens / Duration / Human review:** _fill in_

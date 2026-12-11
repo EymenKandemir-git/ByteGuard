@@ -15,14 +15,14 @@ import { THREATS } from '../../data/units.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { dayKey, useProgress } from '../../progress.jsx'
 
-const card = 'block rounded-2xl border-[1.5px] border-line bg-card p-4 hover:border-brand-border'
+const card = 'block rounded-2xl border-[1.5px] border-line bg-card px-4 py-3 hover:border-brand-border'
 // The number of the day, so everyone sees the same word on the same day.
 const dayNumber = (day) => Math.floor(Date.parse(`${day}T00:00:00Z`) / 86_400_000)
 
 function Extra({ to, icon: Icon, title, children }) {
   return (
     <Link to={to} className={card}>
-      <h2 className="mb-1.5 flex items-center gap-2 text-sm font-extrabold">
+      <h2 className="mb-1 flex items-center gap-2 text-sm font-extrabold">
         <Icon className="h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" />
         {title}
       </h2>
@@ -61,7 +61,7 @@ export default function SideExtras() {
   const reviews = progress.dueReviews ?? 0
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       {word && isPageOn('glossary', config) && (
         <Extra to="/glossary" icon={BookOpen} title={t('rail.wordTitle')}>
           <p className="font-bold text-brand-ink">{word.term}</p>
