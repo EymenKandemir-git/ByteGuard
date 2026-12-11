@@ -28,7 +28,13 @@
     "labs": "Labos",
     "threat": "Menace",
     "more": "Plus",
-    "puzzles": "Énigmes"
+    "puzzles": "Énigmes",
+    "crisis": "Crise",
+    "duels": "Duels",
+    "leagues": "Ligues",
+    "shop": "Boutique",
+    "settings": "Paramètres",
+    "glossary": "Glossaire"
   },
   "header": {
     "academy": "Académie",
@@ -36,8 +42,7 @@
     "switchToDark": "Passer au thème sombre",
     "switchToLight": "Passer au thème clair",
     "install": "Installer l'appli",
-    "hideMenu": "Masquer le menu",
-    "showMenu": "Afficher le menu"
+    "menu": "Menu"
   },
   "topbar": {
     "welcome": "Bienvenue,",

@@ -28,7 +28,13 @@
     "labs": "Lab",
     "threat": "Tehdit",
     "more": "Daha fazla",
-    "puzzles": "Bulmaca"
+    "puzzles": "Bulmaca",
+    "crisis": "Kriz",
+    "duels": "Düellolar",
+    "leagues": "Ligler",
+    "shop": "Dükkan",
+    "settings": "Ayarlar",
+    "glossary": "Sözlük"
   },
   "header": {
     "academy": "Akademi",
@@ -36,8 +42,7 @@
     "switchToDark": "Koyu temaya geç",
     "switchToLight": "Açık temaya geç",
     "install": "Uygulamayı yükle",
-    "hideMenu": "Menüyü gizle",
-    "showMenu": "Menüyü göster"
+    "menu": "Menü"
   },
   "topbar": {
     "welcome": "Hoş geldin,",

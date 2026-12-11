@@ -28,7 +28,13 @@
     "labs": "Labs",
     "threat": "Amenaza",
     "more": "Más",
-    "puzzles": "Retos"
+    "puzzles": "Retos",
+    "crisis": "Crisis",
+    "duels": "Duelos",
+    "leagues": "Ligas",
+    "shop": "Tienda",
+    "settings": "Ajustes",
+    "glossary": "Glosario"
   },
   "header": {
     "academy": "Academia",
@@ -36,8 +42,7 @@
     "switchToDark": "Cambiar al tema oscuro",
     "switchToLight": "Cambiar al tema claro",
     "install": "Instalar la app",
-    "hideMenu": "Ocultar menú",
-    "showMenu": "Mostrar menú"
+    "menu": "Menú"
   },
   "topbar": {
     "welcome": "Hola,",

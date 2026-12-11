@@ -28,7 +28,13 @@
     "labs": "Labore",
     "threat": "Bedrohung",
     "more": "Mehr",
-    "puzzles": "Rätsel"
+    "puzzles": "Rätsel",
+    "crisis": "Krise",
+    "duels": "Duelle",
+    "leagues": "Ligen",
+    "shop": "Shop",
+    "settings": "Einstellungen",
+    "glossary": "Glossar"
   },
   "header": {
     "academy": "Akademie",
@@ -36,8 +42,7 @@
     "switchToDark": "Zum dunklen Design wechseln",
     "switchToLight": "Zum hellen Design wechseln",
     "install": "App installieren",
-    "hideMenu": "Menü ausblenden",
-    "showMenu": "Menü einblenden"
+    "menu": "Menü"
   },
   "topbar": {
     "welcome": "Willkommen,",

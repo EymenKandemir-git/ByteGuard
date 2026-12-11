@@ -28,7 +28,13 @@
     "labs": "Labs",
     "threat": "Threat",
     "more": "More",
-    "puzzles": "Puzzles"
+    "puzzles": "Puzzles",
+    "crisis": "Crisis",
+    "duels": "Duels",
+    "leagues": "Leagues",
+    "shop": "Shop",
+    "settings": "Settings",
+    "glossary": "Glossary"
   },
   "header": {
     "academy": "Academy",
@@ -36,8 +42,7 @@
     "switchToDark": "Switch to dark theme",
     "switchToLight": "Switch to light theme",
     "install": "Install app",
-    "hideMenu": "Hide menu",
-    "showMenu": "Show menu"
+    "menu": "Menu"
   },
   "topbar": {
     "welcome": "Welcome,",

@@ -1045,3 +1045,29 @@ One entry per AI interaction. Each entry records:
   - Texts in all 6 languages.
 - **Checks:** screenshots in English, Russian and German, in the dark and light themes, on a laptop and a phone. No sideways scrolling at 390 px and 1024 px (26 of 26 each); accessibility: 0 problems; every translation key exists in every language. Lint shows no errors, and the build works.
 - **Tokens / Duration / Human review:** _fill in_
+
+## Entry 041 — One-row menu with a "More" list
+
+- **Date / time:** 2026-12-11 (UTC+03:00)
+- **Prompts:**
+  1. "What do you think is the best menu style for this part? Offer me some options, will you?" (screenshot of the two-row menu with 16 pill links). Claude offered four styles: grouped dropdowns (recommended), a main row with "More", a side rail and one big "Menu" panel. The team chose **main row + "More"**.
+  2. "Add Gem Shop and Settings to the main line menu; remove them from the More part."
+  3. "Add Glossary there too, will you?"
+- **Done:**
+  - The menu is one row instead of two, and the "Hide menu" bar above it is gone. The header is now 55 px tall.
+  - Nine pages are always in the row: Learn, Practice Hub, Hands-On Labs, Daily Crisis, Ghost Duels, Leagues & Quests, Glossary, Gem Shop and Settings. The other seven are in a "More" list that opens under its button. The list closes when you pick a page, click outside it or press Esc. When the open page is in the list, "More" lights up teal.
+  - The row adapts to the screen:
+    - wide screens show the full names;
+    - laptops show short names ("Duels", "Shop");
+    - tablets show icons only, and the name appears on hover;
+    - phones show one "Menu" button that lists every page.
+  - The switch-over widths were measured separately for each language, because Russian and French names are much longer than English ones.
+  - New short names and the "Menu" word in all 6 languages. The old "Hide menu" / "Show menu" texts were removed.
+- **Checks:**
+  - Measured each language at the switch-over widths and at 1024, 768, 640 and 390 px. Nothing pokes out sideways, and the open list stays fully on screen.
+  - Two problems found by these measurements were fixed:
+    - at 1366 px the "More" list opened past the right edge;
+    - on a 640 px tablet, the Turkish "More" button ran over the streak counter.
+  - Accessibility: 0 problems. No sideways scrolling: 26 of 26. Every translation key exists in every language.
+  - Lint shows no errors, and the build works.
+- **Tokens / Duration / Human review:** _fill in_ (open the menu on your own laptop and phone, and check that the nine main pages are the ones you want)

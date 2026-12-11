@@ -28,7 +28,13 @@
     "labs": "Лабы",
     "threat": "Угроза",
     "more": "Ещё",
-    "puzzles": "Задачи"
+    "puzzles": "Задачи",
+    "crisis": "Кризис",
+    "duels": "Дуэли",
+    "leagues": "Лиги",
+    "shop": "Магазин",
+    "settings": "Настройки",
+    "glossary": "Глоссарий"
   },
   "header": {
     "academy": "Академия",
@@ -36,8 +42,7 @@
     "switchToDark": "Включить тёмную тему",
     "switchToLight": "Включить светлую тему",
     "install": "Установить приложение",
-    "hideMenu": "Скрыть меню",
-    "showMenu": "Показать меню"
+    "menu": "Меню"
   },
   "topbar": {
     "welcome": "Добро пожаловать,",
