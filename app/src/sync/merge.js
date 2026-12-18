@@ -50,10 +50,11 @@ export function mergeProgress(base, local, server) {
     } else out[key] = local[key]
   }
 
-  // 2. Lists: keep what either side added; mistakes fixed here are removed.
-  for (const key of ['completed', 'extras', 'eventBadges', 'owned']) out[key] = union(server[key], local[key])
+  // 2. Lists: keep what either side added; mistakes fixed on either device are removed.
+  for (const key of ['completed', 'extras', 'challengeCompleted', 'eventBadges', 'owned']) out[key] = union(server[key], local[key])
   const fixedHere = arr(base.mistakes).filter((id) => !arr(local.mistakes).includes(id))
-  out.mistakes = union(server.mistakes, local.mistakes).filter((id) => !fixedHere.includes(id))
+  const fixedThere = arr(base.mistakes).filter((id) => !arr(server.mistakes).includes(id))
+  out.mistakes = union(server.mistakes, local.mistakes).filter((id) => !fixedHere.includes(id) && !fixedThere.includes(id))
   const notes = new Map([...arr(server.notifications), ...arr(local.notifications)].map((note) => [note.id, note]))
   out.notifications = [...notes.values()].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 40)
 
@@ -79,12 +80,21 @@ export function mergeProgress(base, local, server) {
   out.week = counters(base.week, local.week, server.week, 'id')
 
   // 4. Streak: the side that was active more recently knows the streak.
-  const localNewer = String(local.lastActiveDay ?? '') > String(server.lastActiveDay ?? '')
-  out.streak = localNewer ? local.streak : server.streak
+  const localDay = String(local.lastActiveDay ?? '')
+  const serverDay = String(server.lastActiveDay ?? '')
+  const localNewer = localDay > serverDay
+  out.streak = localDay === serverDay ? Math.max(num(local.streak), num(server.streak)) : localNewer ? local.streak : server.streak
   out.lastActiveDay = localNewer ? local.lastActiveDay : server.lastActiveDay
   out.bestStreak = Math.max(num(local.bestStreak), num(server.bestStreak))
-  // Puzzles: keep the side that played more.
-  if (num(local.puzzles?.played) < num(server.puzzles?.played)) out.puzzles = server.puzzles
+  // Puzzles: keep the side that played more, while never losing a higher best score.
+  if (num(local.puzzles?.played) < num(server.puzzles?.played)) out.puzzles = { ...server.puzzles }
+  if (isObject(out.puzzles)) {
+    out.puzzles = {
+      ...out.puzzles,
+      rushBest: Math.max(num(local.puzzles?.rushBest), num(server.puzzles?.rushBest)),
+      bestRun: Math.max(num(local.puzzles?.bestRun), num(server.puzzles?.bestRun)),
+    }
+  }
   for (const key of ['bestPhish', 'bestExam']) out[key] = Math.max(num(local[key]), num(server[key]))
   return out
 }

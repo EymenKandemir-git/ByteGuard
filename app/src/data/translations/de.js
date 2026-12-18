@@ -73,6 +73,14 @@ export default {
     ['StreamBox-Abrechnung <billing@stream-billing-update.test>', 'Ihre Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte innerhalb von 24 Stunden, sonst verlieren Sie den Zugang.', 'Eine seltsame Abrechnungsdomain und eine Drohung mit Frist.'],
     ['Schulnewsletter <news@school.example.test>', 'Sportfest ist am 12. Juni. Bringt Wasser und Sonnencreme mit!', 'Eine erwartete Nachricht, die nichts verlangt.'],
     ['Soziale App', 'Jemand hat versucht, sich in Ihr Konto einzuloggen. Wenn Sie es nicht waren, bestätigen Sie hier Ihr Passwort: social-login-check.test', 'Echte Apps bitten dich nie, dein Passwort über einen Link zu bestätigen.'],
+    ["Stadt Parkamt","Unbezahltes Knöllchen 45 €. Zahle innerhalb von 2 Stunden unter city-park-fine.test.","Dringende Strafe mit gefälschtem Zahlungslink (klassisches Smishing/Quishing)."],
+    ["CloudDocs Share <notify@clouddocs-oauth.test>","Alex hat „Gehalt_2026.pdf“ geteilt. Mit Google anmelden und vollen Postfachzugriff erteilen.","OAuth-Phishing: Ein PDF benötigt niemals Vollzugriff auf dein Postfach."],
+    ["IT-Betrieb <it@school.example.test>","Geplante Wartung: Das WLAN startet Sonntag 02:00–02:30 Uhr neu. Keine Aktion nötig.","Erwartete Mitteilung der offiziellen Domain ohne Link oder Passwortabfrage."],
+    ["DocuSign Abrechnung <docs@docusign-invoice-pay.test>","Dein Dokument „Offene Rechnung #8841“ ist bereit. Öffne die angehängte HTML-Datei und melde dich an.","Gefälschte Domain plus HTML-Anhang mit Login-Abfrage."],
+    ["Sprachnachricht (unbekannt)","Dringend von der Finanzleitung: Ich steige ins Flugzeug, überweise sofort 4.800 € und ruf mich nicht an.","Zeitdruck, Geheimhaltung und Umgehung der Prüfung – klassischer CEO-/KI-Stimmenbetrug."],
+    ["Passwort-Tresor <security@vault.example.test>","Neue Anmeldung über Firefox unter Linux (Brüssel). Warst du es, ignoriere dies; sonst öffne die Vault-App.","Informative Sicherheitsmeldung ohne Passwort-Link."],
+    ["GitHub Sicherheit <alerts@github-token-renew.test>","Dein Zugriffstoken läuft in 1 Stunde ab! Füge dein aktuelles Token hier ein.","Gefälschte Domain fragt nach geheimem Token – echte Dienste tun das nie."],
+    ["Kontowiederherstellung <noreply@account.example.test>","Freundlicher Hinweis: Bewahre deine Wiederherstellungscodes sicher offline auf. Keine Antwort nötig.","Hilfreicher Hinweis der offiziellen Domain ohne Link oder Datenabfrage."],
   ],
 
   ctf: {

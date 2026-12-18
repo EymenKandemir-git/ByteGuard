@@ -47,7 +47,7 @@ export default function PhishOrLegitPage() {
   function end(finalScore, answered) {
     const best = progress.bestPhish ?? 0
     // finishStep first: it saves a whole new copy of the progress, so an update() made before it would be lost.
-    setSummary(progress.finishStep({ key: null, type: 'practice', practice: true, perfect: finalScore === answered }))
+    setSummary(progress.finishStep({ key: null, type: 'practice', practice: true, perfect: answered > 0 && finalScore === answered }))
     if (finalScore > best) progress.update({ bestPhish: finalScore })
     setResult({ score: finalScore, answered, best: Math.max(best, finalScore), newBest: finalScore > best })
   }
@@ -72,11 +72,14 @@ export default function PhishOrLegitPage() {
   // Speed round countdown.
   useEffect(() => {
     if (mode !== 'speed' || summary) return
-    if (secondsLeft <= 0) {
-      end(score, answeredRef.current)
-      return
-    }
-    const timer = setTimeout(() => setSecondsLeft((s) => s - 1), 1000)
+    const timer = setTimeout(() => {
+      if (secondsLeft <= 1) {
+        setSecondsLeft(0)
+        end(score, answeredRef.current)
+      } else {
+        setSecondsLeft((s) => s - 1)
+      }
+    }, 1000)
     return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, secondsLeft, summary])
@@ -89,7 +92,11 @@ export default function PhishOrLegitPage() {
   useEffect(() => {
     function onKey(event) {
       const { answer, next, last } = keys.current
-      if (last && event.key === 'Enter') return next()
+      if (last && event.key === 'Enter') {
+        if (event.target.tagName === 'BUTTON') return
+        event.preventDefault()
+        return next()
+      }
       if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'p') answer(true)
       if (event.key === 'ArrowRight' || event.key.toLowerCase() === 'l') answer(false)
     }

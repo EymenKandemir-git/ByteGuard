@@ -16,7 +16,7 @@ import { rule } from './admin/store.js'
 import { BADGES } from './data/badges.js'
 import { EVENTS, eventXp } from './data/events.js'
 import { STEP_XP, TRACKS, findStep, isUnitComplete, stepKey } from './data/units.js'
-import { PERFECT_BONUS_XP, PRACTICE_XP, REPLAY_XP } from './shared/course.js'
+import { CHALLENGE_BONUS_XP, PERFECT_BONUS_XP, PRACTICE_XP, REPLAY_XP } from './shared/course.js'
 import { QUEST_REWARDS } from './shared/economy.js'
 
 export const DAILY_GOALS = [20, 50, 100, 150] // XP per day: casual, regular, serious, intense
@@ -100,6 +100,8 @@ const EMPTY = {
   puzzles: { ratings: {}, played: 0, solved: 0, run: 0, bestRun: 0, recent: [], rushBest: 0, log: [] },
   // Things outside the learning path: extra labs ("lab/packets") and CTF flags ("ctf/base64")
   extras: [],
+  challengeCompleted: [], // labs completed in Challenge Mode (+100 XP)
+  certDates: {}, // track completion dates: { track0: '2026-12-12' }
   day: { date: null, xp: 0, labs: 0, perfect: 0, claimed: [] }, // today's counters
   week: { id: null, xp: 0, lessons: 0, labs: 0, puzzles: 0, claimed: [] }, // this week's counters (league, weekly quests)
   lostStreak: null, // { value, day } when a streak was just lost (it can be repaired in the shop)
@@ -118,7 +120,15 @@ function load() {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
     // Older saves didn't have the onboarding questions: treat them as onboarded only if they have progress.
     // Shields are capped in case an admin lowered the daily maximum.
-    return saved ? { ...EMPTY, ...saved, shields: Math.min(saved.shields ?? MAX_SHIELDS, MAX_SHIELDS) } : EMPTY
+    return saved
+      ? {
+          ...EMPTY,
+          ...saved,
+          completed: Array.isArray(saved.completed) ? saved.completed.filter((k) => typeof k === 'string') : [],
+          extras: Array.isArray(saved.extras) ? saved.extras.filter((k) => typeof k === 'string') : [],
+          shields: Math.min(saved.shields ?? MAX_SHIELDS, MAX_SHIELDS),
+        }
+      : EMPTY
   } catch {
     return EMPTY // broken data: start again rather than crash
   }
@@ -232,15 +242,26 @@ function stepsUpTo(unitId) {
 // examScore: the % of a practice exam (the best one is kept).
 // session: this was "Today's session" (ticks it off in Today's plan).
 // xp: XP for the first time, instead of the usual amount for the type (CTF points).
-function applyFinish(state, { key, type, perfect, practice, answers = [], testOut, extra, examScore, session, xp }) {
+function applyFinish(state, { key, type, perfect, practice, answers = [], testOut, extra, examScore, session, xp, challenge }) {
   let s = refresh(state)
   const today = s.day.date
-  const firstTime = extra ? !s.extras.includes(extra) : Boolean(key) && !s.completed.includes(key)
-  const baseXp = practice ? PRACTICE_XP : firstTime ? (xp ?? STEP_XP[type]) : REPLAY_XP
+  const validKey = typeof key === 'string' && key.length > 0 ? key : null
+  const challengeKey = extra ?? validKey
+  const challengesDone = Array.isArray(s.challengeCompleted) ? s.challengeCompleted : []
+  const firstTime = extra ? !s.extras.includes(extra) : Boolean(validKey) && !s.completed.includes(validKey)
+  const firstChallenge = Boolean(challenge && challengeKey && !challengesDone.includes(challengeKey))
+  const baseXp = practice
+    ? PRACTICE_XP
+    : firstTime
+      ? (xp ?? STEP_XP[type])
+      : firstChallenge
+        ? REPLAY_XP + CHALLENGE_BONUS_XP
+        : REPLAY_XP
   const usedHints = answers.some((answer) => answer.hinted)
-  const bonusXp = perfect && !practice && !usedHints && answers.length > 0 ? PERFECT_BONUS_XP : 0
+  const bonusXp = perfect && !practice && !usedHints && (answers.length > 0 || type === 'lab') ? PERFECT_BONUS_XP : 0
   const xpGained = baseXp + bonusXp
   const countsAsPerfect = perfect && !practice
+  const shieldsBefore = s.shields
 
   // Streak: +1 if the last active day was yesterday, start at 1 after a gap.
   let streak = s.streak
@@ -258,7 +279,7 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
     skills[unitId] = { answered: skill.answered + 1, correct: skill.correct + (correct ? 1 : 0) }
   }
 
-  let completed = firstTime ? [...s.completed, key] : s.completed
+  let completed = firstTime && validKey ? [...s.completed, validKey] : s.completed
   if (testOut) completed = [...new Set([...completed, ...stepsUpTo(testOut)])]
 
   // XP history, keeping only the last HISTORY_DAYS days.
@@ -274,6 +295,7 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
     lastActiveDay: today,
     completed,
     extras: extra && firstTime ? [...s.extras, extra] : s.extras,
+    challengeCompleted: firstChallenge ? [...challengesDone, challengeKey] : challengesDone,
     bestExam: examScore === undefined ? s.bestExam : Math.max(s.bestExam, examScore),
     history,
     cards,
@@ -334,7 +356,7 @@ function applyFinish(state, { key, type, perfect, practice, answers = [], testOu
       streak,
       streakExtended,
       quests: [...newQuests, ...newWeekly],
-      shieldEarned: practice,
+      shieldEarned: practice && s.shields > shieldsBefore,
       firstTime,
       newBadges,
       unitChest: unitChest ? { unitId: found.unit.id, gems: UNIT_CHEST_GEMS } : null,
@@ -352,7 +374,11 @@ export function ProgressProvider({ children }) {
 
   // Save after every change.
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    } catch {
+      // Storage quota or private browsing restriction.
+    }
     // Tells the cloud sync (sync/CloudSync.jsx) that there is something new to send.
     window.dispatchEvent(new Event('progress-saved'))
   }, [state])
@@ -367,7 +393,17 @@ export function ProgressProvider({ children }) {
   const actions = {
     update: (changes) => setState((s) => ({ ...s, ...changes })), // onboarding answers, name, daily goal
     // Replaces everything with a saved copy (the learner's account, after logging in).
-    restore: (saved) => setState(() => refresh({ ...EMPTY, ...saved, shields: Math.min(saved?.shields ?? MAX_SHIELDS, MAX_SHIELDS) })),
+    restore: (saved) =>
+      setState(() => {
+        const clean = saved && typeof saved === 'object' ? saved : {}
+        return refresh({
+          ...EMPTY,
+          ...clean,
+          completed: Array.isArray(clean.completed) ? clean.completed.filter((k) => typeof k === 'string') : [],
+          extras: Array.isArray(clean.extras) ? clean.extras.filter((k) => typeof k === 'string') : [],
+          shields: Math.min(clean.shields ?? MAX_SHIELDS, MAX_SHIELDS),
+        })
+      }),
     loseShield: () => setState((s) => ({ ...s, shields: Math.max(0, s.shields - 1) })),
     addMistake: (id) => setState((s) => (s.mistakes.includes(id) || id.startsWith('gen/') ? s : { ...s, mistakes: [...s.mistakes, id] })),
     removeMistake: (id) => setState((s) => ({ ...s, mistakes: s.mistakes.filter((m) => m !== id) })),
@@ -446,7 +482,17 @@ export function ProgressProvider({ children }) {
         refresh({ ...EMPTY, onboarded: s.onboarded, goal: s.goal, experience: s.experience, dailyGoal: s.dailyGoal, pledged: s.pledged, name: s.name }),
       ),
     // Replaces everything with an exported file's data (Settings > Your data).
-    importData: (data) => setState(refresh({ ...EMPTY, ...data })),
+    importData: (data) =>
+      setState(() => {
+        const clean = data && typeof data === 'object' && !Array.isArray(data) ? data : {}
+        return refresh({
+          ...EMPTY,
+          ...clean,
+          completed: Array.isArray(clean.completed) ? clean.completed.filter((k) => typeof k === 'string') : [],
+          extras: Array.isArray(clean.extras) ? clean.extras.filter((k) => typeof k === 'string') : [],
+          shields: Math.min(clean.shields ?? MAX_SHIELDS, MAX_SHIELDS),
+        })
+      }),
     deleteEverything: () => setState(refresh(EMPTY)),
   }
 

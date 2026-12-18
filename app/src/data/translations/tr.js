@@ -73,6 +73,14 @@ export default {
     ['StreamBox Faturalandırma <billing@stream-billing-update.test>', 'Ödemeniz başarısız oldu. Kartınızı 24 saat içinde güncelleyin, yoksa erişiminizi kaybedersiniz.', 'Tuhaf bir faturalandırma alan adı ve son tarihli bir tehdit.'],
     ['Okul bülteni <news@school.example.test>', 'Spor günü 12 Haziran’da. Su ve güneş kremi getirin!', 'Hiçbir şey istemeyen, beklenen bir haber.'],
     ['Sosyal uygulama', 'Biri hesabınıza giriş yapmaya çalıştı. Siz değilseniz parolanızı buradan onaylayın: social-login-check.test', 'Gerçek uygulamalar parolanı bir bağlantı üzerinden onaylamanı asla istemez.'],
+    ["Şehir Otoparkı","Ödenmemiş 45 € park cezası. 2 saat içinde city-park-fine.test adresinden ödeyin.","Sahte ödeme bağlantılı acil ceza tuzağı (klasik smishing/quishing)."],
+    ["CloudDocs Paylaşım <notify@clouddocs-oauth.test>","Alex \"Maas_2026.pdf\" dosyasını paylaştı. Görüntülemek için Google ile giriş yapıp tam posta kutusu izni verin.","OAuth izin avı: bir PDF görmek asla tam posta kutusu yetkisi gerektirmez."],
+    ["BT Operasyonları <it@school.example.test>","Planlı bakım: Wi-Fi pazar 02:00–02:30 arası yeniden başlatılacak. Herhangi bir işlem gerekmiyor.","Resmî alan adından beklenen duyuru; bağlantı veya şifre isteği yok."],
+    ["DocuSign Faturalandırma <docs@docusign-invoice-pay.test>","\"Gecikmiş Fatura #8841\" belgeniz hazır. Ekteki HTML dosyasını açıp giriş yapın.","Sahte alan adı ve giriş isteyen HTML eki."],
+    ["Sesli mesaj (bilinmeyen)","Finans Direktöründen acil: Uçağa biniyorum, yeni tedarikçiye hemen 4.800 € gönder ve beni arama.","Aciliyet, gizlilik ve doğrulamayı atlama — klasik yapay zekâ sesi / yönetici dolandırıcılığı."],
+    ["Parola Kasası <security@vault.example.test>","Linux Firefox üzerinden yeni giriş (Brüksel). Sizseniz yok sayın; değilseniz Vault uygulamasını açıp iptal edin.","Şifre bağlantısı olmadan resmî uygulamaya yönlendiren bilgilendirme uyarısı."],
+    ["GitHub Güvenlik <alerts@github-token-renew.test>","Erişim belirteciniz 1 saat içinde doluyor! Aktif tutmak için mevcut belirtecinizi buraya yapıştırın.","Sahte alan adı gizli belirteç istiyor — gerçek servisler belirteç istemez."],
+    ["Hesap Kurtarma <noreply@account.example.test>","Küçük hatırlatma: kurtarma kodlarınızın çevrimdışı güvenli bir yerde olduğundan emin olun. Yanıt gerekmez.","Resmî alan adından bağlantı veya veri istemeyen faydalı hatırlatma."],
   ],
 
   ctf: {

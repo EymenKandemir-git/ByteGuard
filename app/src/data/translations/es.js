@@ -73,6 +73,14 @@ export default {
     ['Facturación StreamBox <billing@stream-billing-update.test>', 'Su pago ha fallado. Actualice su tarjeta en 24 horas o perderá el acceso.', 'Un dominio de facturación raro y una amenaza con plazo.'],
     ['Boletín del colegio <news@school.example.test>', 'El día del deporte es el 12 de junio. ¡Traed agua y crema solar!', 'Una noticia esperada que no pide nada.'],
     ['App social', 'Alguien intentó entrar en su cuenta. Si no fue usted, confirme su contraseña aquí: social-login-check.test', 'Las apps de verdad nunca te piden confirmar la contraseña desde un enlace.'],
+    ["Aparcamiento Municipal","Multa impagada de 45 €. Paga en 2 horas en city-park-fine.test.","Multa urgente con enlace imitador (smishing/quishing clásico)."],
+    ["CloudDocs Share <notify@clouddocs-oauth.test>","Alex compartió «Salarios_2026.pdf». Inicia sesión con Google y concede acceso total al correo.","Phishing OAuth: ver un PDF nunca requiere acceso total al buzón."],
+    ["Operaciones TI <it@school.example.test>","Mantenimiento previsto: el Wi-Fi se reiniciará el domingo de 02:00 a 02:30. No hace falta hacer nada.","Aviso esperado del dominio oficial, sin enlaces ni petición de claves."],
+    ["DocuSign Facturación <docs@docusign-invoice-pay.test>","Tu documento «Factura vencida #8841» está listo. Abre el archivo HTML adjunto e inicia sesión.","Dominio falso y adjunto HTML pidiendo credenciales."],
+    ["Nota de voz (desconocido)","Urgente de Dirección Financiera: subo a un vuelo, transfiere 4.800 € ahora mismo y no me llames.","Urgencia, secreto y evitar verificación: fraude del CEO / voz IA."],
+    ["Bóveda de Claves <security@vault.example.test>","Nuevo inicio de sesión desde Firefox en Linux (Bruselas). Si fuiste tú, ignóralo; si no, abre la app Vault.","Alerta informativa que remite a la app oficial sin enlace de contraseña."],
+    ["GitHub Seguridad <alerts@github-token-renew.test>","¡Tu token caduca en 1 hora! Pega aquí tu token actual para mantenerlo activo.","Dominio suplantado pidiendo un token secreto; ningún servicio real hace eso."],
+    ["Recuperación de cuenta <noreply@account.example.test>","Recordatorio: guarda tus códigos de recuperación en un lugar seguro sin conexión. No hace falta responder.","Recordatorio útil del dominio oficial sin enlaces ni petición de datos."],
   ],
 
   ctf: {

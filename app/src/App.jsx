@@ -31,6 +31,7 @@ const DuelsPage = lazy(() => import('./pages/DuelsPage.jsx'))
 const LivePage = lazy(() => import('./pages/LivePage.jsx'))
 const CtfPage = lazy(() => import('./pages/CtfPage.jsx'))
 const ExtraLabPage = lazy(() => import('./pages/ExtraLabPage.jsx'))
+const SandboxTerminalPage = lazy(() => import('./pages/SandboxTerminalPage.jsx'))
 const GlossaryPage = lazy(() => import('./pages/GlossaryPage.jsx'))
 const GuidebookPage = lazy(() => import('./pages/GuidebookPage.jsx'))
 const LabsPage = lazy(() => import('./pages/LabsPage.jsx'))
@@ -96,6 +97,7 @@ export default function App() {
         <Route path="/placement/:trackId" element={<PlacementPage />} />
         <Route path="/refresher/:trackId" element={<RefresherPage />} />
         <Route path="/labs/extra/:labId" element={<PageGate page="labs"><ExtraLabPage /></PageGate>} />
+        <Route path="/labs/sandbox" element={<PageGate page="labs"><SandboxTerminalPage /></PageGate>} />
         <Route path="/puzzles/play/:topic" element={<PageGate page="puzzles"><PuzzlePlayPage /></PageGate>} />
         <Route path="/puzzles/rush" element={<PageGate page="puzzles"><RushPage /></PageGate>} />
         </Route>

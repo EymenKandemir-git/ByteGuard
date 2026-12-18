@@ -25,13 +25,15 @@
           "Site hesabını siler"
         ],
         "answer": 0,
-        "explain": "Saldırganlar sızan şifreleri başka sitelerde dener. E-postanı ele geçirirlerse diğer hesaplarının şifrelerini sıfırlayabilirler."
+        "explain": "Saldırganlar sızan şifreleri başka sitelerde dener. E-postanı ele geçirirlerse diğer hesaplarının şifrelerini sıfırlayabilirler.",
+        "hint": "Temel fikri hatırla: \"Bir sızıntı, birçok kapı\"."
       },
       {
         "type": "tf",
         "statement": "Kimlik bilgisi doldurma, saldırganların sızan şifreleri birçok başka sitede denemesidir.",
         "answer": true,
-        "explain": "Evet. Binlerce sızmış e-posta ve şifre çiftini otomatik olarak deneyen programlar kullanırlar."
+        "explain": "Evet. Binlerce sızmış e-posta ve şifre çiftini otomatik olarak deneyen programlar kullanırlar.",
+        "hint": "Temel fikri hatırla: \"Bir sızıntı, birçok kapı\"."
       },
       {
         "type": "fill",
@@ -42,7 +44,8 @@
           "şifrelemesi"
         ],
         "answer": 0,
-        "explain": "Şifre tekrarı, tek bir sızıntıyı birçok hacklenmiş hesaba dönüştürür."
+        "explain": "Şifre tekrarı, tek bir sızıntıyı birçok hacklenmiş hesaba dönüştürür.",
+        "hint": "Temel fikri hatırla: \"Her hesaba ayrı şifre\"."
       },
       {
         "type": "mc",
@@ -53,7 +56,8 @@
           "E-posta hesabını sil"
         ],
         "answer": 0,
-        "explain": "Saldırganlar denemeden önce sızan şifreyi kullandığın her yerde değiştir."
+        "explain": "Saldırganlar denemeden önce sızan şifreyi kullandığın her yerde değiştir.",
+        "hint": "Temel fikri hatırla: \"Her hesaba ayrı şifre\"."
       }
     ],
     "passphrases": [
@@ -77,13 +81,15 @@
           "Ali2010"
         ],
         "answer": 0,
-        "explain": "Dört rastgele kelime, tahmin edilmesi zor uzun bir şifre oluşturur. Diğerleri kırma araçlarının önce denediği kalıplara uyar."
+        "explain": "Dört rastgele kelime, tahmin edilmesi zor uzun bir şifre oluşturur. Diğerleri kırma araçlarının önce denediği kalıplara uyar.",
+        "hint": "Temel fikri hatırla: \"Uzunluk, numaralardan iyidir\"."
       },
       {
         "type": "tf",
         "statement": "Harfleri sembollerle değiştirmek (a → @, o → 0) zayıf bir şifreyi güçlü yapar.",
         "answer": false,
-        "explain": "Kırma araçları bu değişiklikleri otomatik olarak dener. Uzunluk ve rastgelelik çok daha önemlidir."
+        "explain": "Kırma araçları bu değişiklikleri otomatik olarak dener. Uzunluk ve rastgelelik çok daha önemlidir.",
+        "hint": "Temel fikri hatırla: \"Uzunluk, numaralardan iyidir\"."
       },
       {
         "type": "fill",
@@ -94,7 +100,8 @@
           "iki"
         ],
         "answer": 0,
-        "explain": "Dört veya daha fazla rastgele kelime, hatırlaması kolay ama güçlü bir parola cümlesi verir."
+        "explain": "Dört veya daha fazla rastgele kelime, hatırlaması kolay ama güçlü bir parola cümlesi verir.",
+        "hint": "Temel fikri hatırla: \"Parola cümlesi oluştur\"."
       },
       {
         "type": "mc",
@@ -105,7 +112,8 @@
           "Kelimeler arasında tireler"
         ],
         "answer": 0,
-        "explain": "Evcil hayvan adı gibi kişisel bilgiler sosyal medyada kolayca bulunur."
+        "explain": "Evcil hayvan adı gibi kişisel bilgiler sosyal medyada kolayca bulunur.",
+        "hint": "Temel fikri hatırla: \"Parola cümlesi oluştur\"."
       }
     ],
     "managers": [
@@ -128,13 +136,15 @@
           "Hiçbir şeyi"
         ],
         "answer": 0,
-        "explain": "Ana şifre kasayı açar; bu yüzden uzun bir parola cümlesi yap ve asla başka yerde kullanma."
+        "explain": "Ana şifre kasayı açar; bu yüzden uzun bir parola cümlesi yap ve asla başka yerde kullanma.",
+        "hint": "Temel fikri hatırla: \"Şifrelerin için bir kasa\"."
       },
       {
         "type": "tf",
         "statement": "Şifre yöneticisi, benzer görünen bir oltalama sitesinde şifreni doldurmayı reddedebilir.",
         "answer": true,
-        "explain": "Gerçek web adresini kontrol eder; sahte bir site bu adresi birebir kopyalayamaz."
+        "explain": "Gerçek web adresini kontrol eder; sahte bir site bu adresi birebir kopyalayamaz.",
+        "hint": "Temel fikri hatırla: \"Şifrelerin için bir kasa\"."
       },
       {
         "type": "match",
@@ -167,7 +177,8 @@
           "Tarayıcının şifre yöneticisi"
         ],
         "answer": 0,
-        "explain": "Yanından geçen herkes not kâğıdını okuyabilir."
+        "explain": "Yanından geçen herkes not kâğıdını okuyabilir.",
+        "hint": "Temel fikri hatırla: \"Sahte siteleri fark edebilir\"."
       }
     ],
     "mfa": [
@@ -213,13 +224,15 @@
           "Güvenlik sorusu"
         ],
         "answer": 0,
-        "explain": "Geçiş anahtarları ve güvenlik anahtarları gerçek web adresini kontrol eder; sahte bir site bunları kullanamaz."
+        "explain": "Geçiş anahtarları ve güvenlik anahtarları gerçek web adresini kontrol eder; sahte bir site bunları kullanamaz.",
+        "hint": "Temel fikri hatırla: \"İkinci bir kilit\"."
       },
       {
         "type": "tf",
         "statement": "Arayan kişi bankadan olduğunu söylüyorsa, az önce gelen giriş kodunu ona okuyabilirsin.",
         "answer": false,
-        "explain": "Giriş kodunu asla paylaşma. Gerçek bankalar bunu asla istemez. Kodu isteyen kişi hesabına girmeye çalışıyordur."
+        "explain": "Giriş kodunu asla paylaşma. Gerçek bankalar bunu asla istemez. Kodu isteyen kişi hesabına girmeye çalışıyordur.",
+        "hint": "Temel fikri hatırla: \"İkinci bir kilit\"."
       },
       {
         "type": "fill",
@@ -230,7 +243,8 @@
           "şifreleme"
         ],
         "answer": 0,
-        "explain": "Kimlik doğrulama, kim olduğunu kanıtlamak demektir."
+        "explain": "Kimlik doğrulama, kim olduğunu kanıtlamak demektir.",
+        "hint": "Temel fikri hatırla: \"Geçiş anahtarları (passkey)\"."
       }
     ],
     "lab": [
@@ -248,7 +262,8 @@
           "Kalsın, hatırlaması kolay"
         ],
         "answer": 0,
-        "explain": "İsim artı yıl, saldırganların ilk denediği şeylerden biridir."
+        "explain": "İsim artı yıl, saldırganların ilk denediği şeylerden biridir.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "mc",
@@ -259,13 +274,15 @@
           "Şifreyi telefon kılıfına yaz"
         ],
         "answer": 0,
-        "explain": "MFA, saldırganlar şifreyi ele geçirse bile onları durdurur."
+        "explain": "MFA, saldırganlar şifreyi ele geçirse bile onları durdurur.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "tf",
         "statement": "Kurtarma telefon numarası, Sam'in artık kullanmadığı eski bir numara. Bu bir güvenlik riskidir.",
         "answer": true,
-        "explain": "O numarayı şimdi kim alırsa Sam'in şifresini sıfırlamak için kullanabilir."
+        "explain": "O numarayı şimdi kim alırsa Sam'in şifresini sıfırlamak için kullanabilir.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "mc",
@@ -276,7 +293,8 @@
           "Bunu internette paylaşmalı"
         ],
         "answer": 0,
-        "explain": "Şifreyi değiştirmek ve her yerden çıkış yapmak saldırganı dışarı atar."
+        "explain": "Şifreyi değiştirmek ve her yerden çıkış yapmak saldırganı dışarı atar.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "match",
@@ -341,13 +359,15 @@
           "Arkadaşlarıma gönderdiğim bir e-postada"
         ],
         "answer": 0,
-        "explain": "Telefonunu kaybetsen bile ulaşabileceğin güvenli bir yerde."
+        "explain": "Telefonunu kaybetsen bile ulaşabileceğin güvenli bir yerde.",
+        "hint": "Temel fikri hatırla: \"Kurtarma seçenekleri\"."
       },
       {
         "type": "tf",
         "statement": "Artık kullanmadığın eski bir telefon numarası güvenli bir kurtarma seçeneğidir.",
         "answer": false,
-        "explain": "Telefon numaraları yeni kişilere verilir; onlar da parolanı sıfırlayabilir."
+        "explain": "Telefon numaraları yeni kişilere verilir; onlar da parolanı sıfırlayabilir.",
+        "hint": "Temel fikri hatırla: \"Kurtarma seçenekleri\"."
       },
       {
         "type": "fill",
@@ -358,7 +378,8 @@
           "posta"
         ],
         "answer": 0,
-        "explain": "Kurtarma kodları senin yedek anahtarındır."
+        "explain": "Kurtarma kodları senin yedek anahtarındır.",
+        "hint": "Temel fikri hatırla: \"Onları güncel tut\"."
       },
       {
         "type": "scenario",
@@ -380,7 +401,8 @@
             "correct": false,
             "outcome": "Bu, en iyi korumanı ortadan kaldırır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Onları güncel tut\"."
       }
     ]
   },
@@ -405,13 +427,15 @@
           "Ücretsiz bir internet reklamı"
         ],
         "answer": 0,
-        "explain": "Fotoğrafların değerli ve kişiseldir, bu yüzden korunmaları gerekir."
+        "explain": "Fotoğrafların değerli ve kişiseldir, bu yüzden korunmaları gerekir.",
+        "hint": "Temel fikri hatırla: \"Varlık nedir?\"."
       },
       {
         "type": "tf",
         "statement": "İtibar, korunmaya değer bir varlık olabilir.",
         "answer": true,
-        "explain": "Hacklenmiş bir sosyal medya hesabı, insanların seni veya bir şirketi görme biçimine zarar verebilir."
+        "explain": "Hacklenmiş bir sosyal medya hesabı, insanların seni veya bir şirketi görme biçimine zarar verebilir.",
+        "hint": "Temel fikri hatırla: \"Varlık nedir?\"."
       },
       {
         "type": "mc",
@@ -422,7 +446,8 @@
           "Eski afişler"
         ],
         "answer": 0,
-        "explain": "Tıbbi kayıtlar özeldir ve hastaları tedavi etmek için gereklidir."
+        "explain": "Tıbbi kayıtlar özeldir ve hastaları tedavi etmek için gereklidir.",
+        "hint": "Temel fikri hatırla: \"Önemli olandan başla\"."
       },
       {
         "type": "fill",
@@ -433,7 +458,8 @@
           "alarm"
         ],
         "answer": 0,
-        "explain": "Güvenliğin koruduğu şey varlıklardır."
+        "explain": "Güvenliğin koruduğu şey varlıklardır.",
+        "hint": "Temel fikri hatırla: \"Önemli olandan başla\"."
       }
     ],
     "cia": [
@@ -479,7 +505,8 @@
           "Erişilebilirlik"
         ],
         "answer": 0,
-        "explain": "Veriler izinsiz değiştirildi, bu yüzden bütünlükleri bozuldu."
+        "explain": "Veriler izinsiz değiştirildi, bu yüzden bütünlükleri bozuldu.",
+        "hint": "Temel fikri hatırla: \"CIA üçlüsü\"."
       },
       {
         "type": "mc",
@@ -490,13 +517,15 @@
           "Gizlilik"
         ],
         "answer": 0,
-        "explain": "İnsanlar siteyi kullanamıyor, yani erişilebilirlik bozuldu."
+        "explain": "İnsanlar siteyi kullanamıyor, yani erişilebilirlik bozuldu.",
+        "hint": "Temel fikri hatırla: \"CIA üçlüsü\"."
       },
       {
         "type": "tf",
         "statement": "Dosyaları şifrelemek esas olarak gizliliği korur.",
         "answer": true,
-        "explain": "Şifreleme, verileri anahtarı olmayan herkes için okunamaz hale getirir."
+        "explain": "Şifreleme, verileri anahtarı olmayan herkes için okunamaz hale getirir.",
+        "hint": "Temel fikri hatırla: \"Örnekler\"."
       }
     ],
     "risk": [
@@ -537,13 +566,15 @@
           "Varlıktır"
         ],
         "answer": 0,
-        "explain": "Bir saldırganın kullanabileceği bir zayıflıktır."
+        "explain": "Bir saldırganın kullanabileceği bir zayıflıktır.",
+        "hint": "Temel fikri hatırla: \"Üç önemli kelime\"."
       },
       {
         "type": "tf",
         "statement": "Bir tehdit olasıysa ve zarar ciddi olacaksa risk yüksektir.",
         "answer": true,
-        "explain": "Risk, olasılığı ve etkiyi birleştirir."
+        "explain": "Risk, olasılığı ve etkiyi birleştirir.",
+        "hint": "Temel fikri hatırla: \"Üç önemli kelime\"."
       },
       {
         "type": "mc",
@@ -554,7 +585,8 @@
           "Bilinmeyen sitelerden uygulama yüklemek"
         ],
         "answer": 0,
-        "explain": "Güncellemeler bilinen zafiyetleri giderir."
+        "explain": "Güncellemeler bilinen zafiyetleri giderir.",
+        "hint": "Temel fikri hatırla: \"Riski azaltmak\"."
       }
     ],
     "attackers": [
@@ -599,13 +631,15 @@
           "Bir devlet casusu"
         ],
         "answer": 0,
-        "explain": "Amaç para, bu da siber suçluları gösterir."
+        "explain": "Amaç para, bu da siber suçluları gösterir.",
+        "hint": "Temel fikri hatırla: \"Kim saldırır?\"."
       },
       {
         "type": "tf",
         "statement": "Yalnızca büyük şirketler saldırıya uğrar. Sıradan insanlar asla hedef olmaz.",
         "answer": false,
-        "explain": "Birçok saldırı otomatiktir ve herkesi vurur: oltalama, şifre doldurma ve dolandırıcılık."
+        "explain": "Birçok saldırı otomatiktir ve herkesi vurur: oltalama, şifre doldurma ve dolandırıcılık.",
+        "hint": "Temel fikri hatırla: \"Kim saldırır?\"."
       },
       {
         "type": "mc",
@@ -616,7 +650,8 @@
           "Bir erişilebilirlik sorunudur"
         ],
         "answer": 0,
-        "explain": "Zaten sahip olduğu erişimi kötüye kullandı."
+        "explain": "Zaten sahip olduğu erişimi kötüye kullandı.",
+        "hint": "Temel fikri hatırla: \"Neden önemli?\"."
       }
     ],
     "surface": [
@@ -639,13 +674,15 @@
           "Her yerde tek şifre kullanmak"
         ],
         "answer": 0,
-        "explain": "Kullanılmayan her uygulama, zayıflığı olabilecek bir şey daha demektir."
+        "explain": "Kullanılmayan her uygulama, zayıflığı olabilecek bir şey daha demektir.",
+        "hint": "Temel fikri hatırla: \"Saldırı yüzeyi\"."
       },
       {
         "type": "tf",
         "statement": "İnsanlar saldırı yüzeyinin bir parçası olabilir.",
         "answer": true,
-        "explain": "Oltalama ve dolandırıcılık aramaları bilgisayarlara değil insanlara saldırır."
+        "explain": "Oltalama ve dolandırıcılık aramaları bilgisayarlara değil insanlara saldırır.",
+        "hint": "Temel fikri hatırla: \"Saldırı yüzeyi\"."
       },
       {
         "type": "fill",
@@ -656,7 +693,8 @@
           "yeniden başlatmaktır"
         ],
         "answer": 0,
-        "explain": "Saldırganlar önce bilgi toplar, örneğin sosyal medyadan."
+        "explain": "Saldırganlar önce bilgi toplar, örneğin sosyal medyadan.",
+        "hint": "Temel fikri hatırla: \"Saldırı aşamaları\"."
       },
       {
         "type": "mc",
@@ -667,7 +705,8 @@
           "Yaramaz, yalnızca son adım önemlidir"
         ],
         "answer": 0,
-        "explain": "Her aşama, zarar oluşmadan saldırıyı durdurmak için bir fırsattır."
+        "explain": "Her aşama, zarar oluşmadan saldırıyı durdurmak için bir fırsattır.",
+        "hint": "Temel fikri hatırla: \"Saldırı aşamaları\"."
       },
       {
         "type": "order",
@@ -701,13 +740,15 @@
           "Ekran parlaklığı"
         ],
         "answer": 0,
-        "explain": "MFA, saldırganın sahip olmadığı ikinci bir kanıt ister."
+        "explain": "MFA, saldırganın sahip olmadığı ikinci bir kanıt ister.",
+        "hint": "Temel fikri hatırla: \"Savunma katmanları\"."
       },
       {
         "type": "tf",
         "statement": "Derinlemesine savunmada tek bir mükemmel güvenlik aracı yeterlidir.",
         "answer": false,
-        "explain": "Hiçbir araç mükemmel değildir. Birden fazla katman birbirinin açıklarını kapatır."
+        "explain": "Hiçbir araç mükemmel değildir. Birden fazla katman birbirinin açıklarını kapatır.",
+        "hint": "Temel fikri hatırla: \"Savunma katmanları\"."
       },
       {
         "type": "match",
@@ -740,7 +781,8 @@
           "Dizüstü bilgisayarda iki çıkartma"
         ],
         "answer": 0,
-        "explain": "Güvenlik duvarı saldırıları engeller; biri geçerse yedekler toparlanmana yardım eder."
+        "explain": "Güvenlik duvarı saldırıları engeller; biri geçerse yedekler toparlanmana yardım eder.",
+        "hint": "Temel fikri hatırla: \"Zaten bildiğin katmanlar\"."
       }
     ],
     "ethics": [
@@ -758,7 +800,8 @@
         "type": "tf",
         "statement": "Bir şeyi bozmadığın sürece okulunun ağını güvenliğini kontrol etmek için taramak sorun değildir.",
         "answer": false,
-        "explain": "Yazılı izin olmadan, iyi niyetli olsan bile yasa dışıdır."
+        "explain": "Yazılı izin olmadan, iyi niyetli olsan bile yasa dışıdır.",
+        "hint": "Temel fikri hatırla: \"Önce izin\"."
       },
       {
         "type": "mc",
@@ -769,7 +812,8 @@
           "Notlarını değiştirmek için kullanmak"
         ],
         "answer": 0,
-        "explain": "Gizli bildirim, sahibinin açığı kimse kötüye kullanmadan kapatmasını sağlar."
+        "explain": "Gizli bildirim, sahibinin açığı kimse kötüye kullanmadan kapatmasını sağlar.",
+        "hint": "Temel fikri hatırla: \"Önce izin\"."
       },
       {
         "type": "fill",
@@ -780,7 +824,8 @@
           "ödeme"
         ],
         "answer": 0,
-        "explain": "Yazılı izin, etik hackerlığı suçtan ayıran şeydir."
+        "explain": "Yazılı izin, etik hackerlığı suçtan ayıran şeydir.",
+        "hint": "Temel fikri hatırla: \"Önce izin\"."
       },
       {
         "type": "mc",
@@ -791,7 +836,8 @@
           "Yakalanmamanın yollarını"
         ],
         "answer": 0,
-        "explain": "Testten önce herkesin kabul ettiği net sınırlar koyar."
+        "explain": "Testten önce herkesin kabul ettiği net sınırlar koyar.",
+        "hint": "Temel fikri hatırla: \"Angajman kuralları\"."
       },
       {
         "type": "scenario",
@@ -813,11 +859,438 @@
             "correct": false,
             "outcome": "Birinin bir hesaba saldırmasına yardım etmek de suçtur. Etik hackerlar sadece izinle test eder."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Angajman kuralları\"."
       }
     ]
   },
   "threat": {
+    "moveit": [
+      {
+        "type": "info",
+        "title": "MOVEit Transfer: Tek Bir SQL Enjeksiyonu, 2.700+ Kurumda İhlal",
+        "text": "Mayıs 2023’te Cl0p fidye yazılımı grubu, bankalar, devlet kurumları, üniversiteler ve havayollarının kullandığı MOVEit Transfer sunucusundaki sıfır gün SQL enjeksiyonu açığını (CVE-2023-34362) istismar etti. 90 milyondan fazla kişinin verisi çalındı."
+      },
+      {
+        "type": "info",
+        "title": "Nasıl girdiler? (Web / Ağ İstismarı)",
+        "text": "MOVEit doğrudan internete HTTPS üzerinden açıktı. Saldırganlar özel hazırlanmış HTTP istekleriyle veritabanına SQL komutları enjekte etti, yönetici oturumu açtı ve sunucudaki tüm dosyaları sessizce indirmek için küçük bir web kabuğu (LEMURLOOT) yerleştirdi."
+      },
+      {
+        "type": "info",
+        "title": "Savunmacılar bunu nasıl durdurur?",
+        "text": "Kullanıcı girdisinin kod gibi çalışmaması için parametreli SQL sorguları kullanın, dosya aktarım sunucularını VPN/izin listesi arkasına alın, web klasörlerini beklenmeyen dosyalara karşı izleyin ve acil yamaları saatler içinde uygulayın."
+      },
+      {
+        "type": "mc",
+        "question": "MOVEit Transfer ihlalindeki asıl giriş noktası neydi?",
+        "hint": "Web Uygulama Güvenliği ünitesindeki veritabanı açığını düşün.",
+        "options": [
+          "İnternete açık bir web sunucusundaki sıfır gün SQL enjeksiyonu açığı",
+          "Otoparka bırakılan virüslü bir USB bellek",
+          "Ofis lobisindeki zayıf bir Wi-Fi parolası"
+        ],
+        "answer": 0,
+        "explain": "Cl0p, doğrudan HTTPS üzerinden erişilebilen CVE-2023-34362 SQL enjeksiyonu zafiyetini kullandı."
+      },
+      {
+        "type": "tf",
+        "statement": "Bir dosya aktarım sunucusunu IP izin listesi olmadan doğrudan internete açmak sıfır gün saldırısının etkisini büyütür.",
+        "hint": "Giriş ve API uç noktalarına kimlerin ulaşabileceğini düşün.",
+        "answer": true,
+        "explain": "Erişimi bilinen iş ortakları veya VPN ile sınırlamak toplu istismar riskini büyük ölçüde azaltır."
+      },
+      {
+        "type": "mc",
+        "question": "Saldırganlar dosyaları çalmak için ele geçirilen MOVEit sunucularına ne yerleştirdi?",
+        "hint": "Web sunucusu klasörüne gizlenmiş küçük bir betikti.",
+        "options": [
+          "Verileri sessizce dışarı aktaran bir web kabuğu (LEMURLOOT)",
+          "Klavyeye takılı bir donanım tuş kaydedici",
+          "Sahte bir tarayıcı eklentisi"
+        ],
+        "answer": 0,
+        "explain": "SQL enjeksiyonuyla veritabanını ele geçirdikten sonra dosyaları indirmek için gizli bir web kabuğu bıraktılar."
+      },
+      {
+        "type": "scenario",
+        "story": "Şirketin internete açık bir dosya aktarım aracı kullanıyor ve üretici az önce acil bir sıfır gün SQLi uyarısı yayınladı.",
+        "question": "Yama kurulmadan önce en güvenli acil adım nedir?",
+        "choices": [
+          {
+            "text": "Yama yapılıp web kabuğu kontrolü bitene kadar güvenlik duvarında genel HTTP/HTTPS erişimini kapat",
+            "correct": true,
+            "outcome": "Doğru. İnternet erişimini kesmek otomatik tarayıcıları anında durdurur."
+          },
+          {
+            "text": "Kullanıcılar etkilenmesin diye hafta sonu bakım penceresini bekle",
+            "correct": false,
+            "outcome": "Toplu istismar genellikle duyurudan birkaç saat sonra başlar."
+          },
+          {
+            "text": "Çalışanlardan masaüstü duvar kâğıtlarını değiştirmelerini iste",
+            "correct": false,
+            "outcome": "Bunun açık web sunucusuna hiçbir faydası yoktur."
+          }
+        ],
+        "hint": "Temel fikri hatırla: \"Savunmacılar bunu nasıl durdurur?\"."
+      }
+    ],
+    "changehealth": [
+      {
+        "type": "info",
+        "title": "Change Healthcare: Eksik MFA Ülke Çapında Hastane Ödemelerini Durdurdu",
+        "text": "Şubat 2024’te ALPHV/BlackCat fidye yazılımı grubu, milyarlarca sağlık sigortası işlemini yürüten Change Healthcare’i felç etti. Eczaneler reçete doğrulayamadı, hastaneler haftalarca ödeme alamadı."
+      },
+      {
+        "type": "info",
+        "title": "Nasıl girdiler? (Çalıntı Kimlik / MFA Yok)",
+        "text": "Karmaşık bir sıfır gün açığına gerek yoktu. Saldırganlar, çok faktörlü kimlik doğrulamanın (MFA) açık OLMADIĞI bir Citrix uzaktan erişim portalı için çalıntı şifre satın aldı. Giriş yaptılar, 9 gün ağı taradılar, veri çaldılar ve fidye yazılımını çalıştırdılar."
+      },
+      {
+        "type": "info",
+        "title": "Savunmacılar bunu nasıl durdurur?",
+        "text": "İstisnasız tüm uzaktan erişim portallarında kimlik avına dayanıklı MFA zorunlu tutun, sızıntı listelerindeki parolaları sıfırlayın ve eski sunucuları kritik sistemlerden izole edin."
+      },
+      {
+        "type": "mc",
+        "question": "Saldırganlar Change Healthcare ağına ilk olarak nasıl girdi?",
+        "hint": "Uzaktan erişim sunucusunda temel bir hesap koruması eksikti.",
+        "options": [
+          "MFA olmayan bir Citrix uzaktan erişim portalına çalıntı bilgilerle giriş yaparak",
+          "Bir uydu bağlantısını kırarak",
+          "Bir eczane kasasına USB kablosu takarak"
+        ],
+        "answer": 0,
+        "explain": "O Citrix portalında MFA etkin olmadığı için çalıntı giriş bilgileri doğrudan çalıştı."
+      },
+      {
+        "type": "tf",
+        "statement": "MFA olmadan bırakılan tek bir uzaktan erişim portalı bile tüm kurumu tehlikeye atabilir.",
+        "hint": "Saldırganlar için tek bir korumasız kapı yeterlidir.",
+        "answer": true,
+        "explain": "Tek bir korumasız portaldan içeri giren saldırganlar iç ağda yanal hareket edebilir."
+      },
+      {
+        "type": "mc",
+        "question": "Saldırganlar fidye yazılımını başlatmadan önce ağın içinde ne kadar kaldı?",
+        "hint": "Sistemleri haritalamak ve veri çalmak için bir haftadan fazla zamanları oldu.",
+        "options": [
+          "Yaklaşık 9 gün",
+          "30 saniye",
+          "2 yıl"
+        ],
+        "answer": 0,
+        "explain": "Şifrelemeye başlamadan önce yaklaşık 9 gün boyunca ağda kalıp veri çıkardılar."
+      },
+      {
+        "type": "scenario",
+        "story": "Hâlâ MFA olmadan sadece kullanıcı adı ve parola kabul eden eski bir yüklenici VPN portalı fark ettin.",
+        "question": "Ne yapmalısın?",
+        "choices": [
+          {
+            "text": "Hemen MFA’yı zorunlu kıl (ya da açılana kadar portalı kapat) ve son giriş kayıtlarını incele",
+            "correct": true,
+            "outcome": "Doğru. MFA açığını kapatıp logları incelemek sessiz erişimi engeller."
+          },
+          {
+            "text": "Sadece birkaç kişi kullanıyor diye dokunma",
+            "correct": false,
+            "outcome": "Eski portallar saldırganların en sevdiği giriş kapısıdır."
+          },
+          {
+            "text": "Parolayı 1 karakter uzatıp MFA’yı geç",
+            "correct": false,
+            "outcome": "Çalıntı parolalar uzunluk kuralını aşar; MFA şarttır."
+          }
+        ],
+        "hint": "Temel fikri hatırla: \"Savunmacılar bunu nasıl durdurur?\"."
+      }
+    ],
+    "xzutils": [
+      {
+        "type": "info",
+        "title": "XZ Utils Arka Kapısı: Dünya Çapında Linux Sunucularını Kurtaran 500 ms Gecikme",
+        "text": "Mart 2024’te mühendis Andres Freund, PostgreSQL testleri sırasında SSH girişlerinin normalden yarım saniye daha uzun sürdüğünü fark etti. Bu küçük gecikmeyi incelemek, Linux dağıtımlarında kullanılan XZ Utils kütüphanesindeki gizli bir arka kapıyı ortaya çıkardı."
+      },
+      {
+        "type": "info",
+        "title": "Nasıl girdiler? (Açık Kaynak Tedarik Zinciri)",
+        "text": "\"Jia Tan\" takma adlı saldırgan iki yıldan fazla süre boyunca güven kazanarak yardımcı bakımcı oldu. Karartılmış ikili yükü test dosyalarına gizleyerek yalnızca sürüm arşivlerinde devreye giren bir SSH kimlik doğrulama atlatması ekledi."
+      },
+      {
+        "type": "info",
+        "title": "Savunmacılar bunu nasıl durdurur?",
+        "text": "Hazır arşivler yerine doğrudan açık Git kaynağından tekrarlanabilir derlemeler kullanın, kritik açık kaynak geliştiricilerini destekleyin, çoklu kod incelemesi uygulayın ve tuhaf performans anomalilerini araştırın."
+      },
+      {
+        "type": "mc",
+        "question": "XZ Utils arka kapısı kararlı Linux sürümlerine ulaşmadan önce nasıl fark edildi?",
+        "hint": "Bir mühendis performans testi yapıyordu.",
+        "options": [
+          "Bir mühendis SSH girişlerindeki 500 ms’lik yavaşlamayı araştırdı",
+          "Ekranda fidye notu belirdi",
+          "Güvenlik duvarı bir USB belleği engelledi"
+        ],
+        "answer": 0,
+        "explain": "Andres Freund, SSH girişindeki olağan dışı 500 ms gecikmenin izini sürerek arka kapıyı buldu."
+      },
+      {
+        "type": "tf",
+        "statement": "Tedarik zinciri saldırganları bazen zararlı kod eklemeden önce bir açık kaynak projede yıllarca güven inşa edebilir.",
+        "hint": "Jia Tan’ın nasıl yardımcı bakımcı olduğunu düşün.",
+        "answer": true,
+        "explain": "Gönüllü geliştiricilere yönelik uzun vadeli sosyal mühendislik ciddi bir tedarik zinciri riskidir."
+      },
+      {
+        "type": "mc",
+        "question": "Saldırgan XZ Utils arka kapı yükünü nereye gizledi?",
+        "hint": "Normal kaynak kodu satırlarında açıkça görünmüyordu.",
+        "options": [
+          "Yalnızca sürüm arşivlerinde etkinleşen ikili test dosyalarının içine",
+          "README başlığına",
+          "Web sitesindeki bir PNG logoya"
+        ],
+        "answer": 0,
+        "explain": "Gizlenmiş yük ikili test dosyalarında tutulup sürüm derleme betiğine bağlanmıştı."
+      },
+      {
+        "type": "scenario",
+        "story": "Tanınmayan yeni bir katılımcı, yorgun tek bir geliştiriciye popüler bir kütüphanenin sürüm yetkilerini devretmesi için baskı yapıyor.",
+        "question": "En sağlıklı güvenlik yaklaşımı nedir?",
+        "choices": [
+          {
+            "text": "Yayın anahtarlarını vermeden önce bağımsız kod incelemesi, tekrarlanabilir derleme ve ortak yönetim şartı koy",
+            "correct": true,
+            "outcome": "Doğru. Çoklu inceleme ve tekrarlanabilir derlemeler gizli arka kapıları çok zorlaştırır."
+          },
+          {
+            "text": "Zaman kazanmak için tüm imza anahtarlarını hemen devret",
+            "correct": false,
+            "outcome": "Acele yetki devri klasik bir tedarik zinciri riskidir."
+          },
+          {
+            "text": "Tüm yazılım güncellemelerini sonsuza kadar durdur",
+            "correct": false,
+            "outcome": "Güncellememek bilinen açıkları kapatmanı engeller."
+          }
+        ],
+        "hint": "Temel fikri hatırla: \"Savunmacılar bunu nasıl durdurur?\"."
+      }
+    ],
+    "mgm": [
+      {
+        "type": "info",
+        "title": "MGM Resorts: 10 Dakikalık Destek Hattı Telefonu 100 Milyon Dolara Mal Oldu",
+        "text": "Eylül 2023’te saldırganlar Las Vegas’taki MGM otellerinin oda kartlarını, rezervasyonlarını ve sistemlerini günlerce devre dışı bırakarak yaklaşık 100 milyon dolar zarara yol açtı."
+      },
+      {
+        "type": "info",
+        "title": "Nasıl girdiler? (Sesli Sosyal Mühendislik / Vishing)",
+        "text": "Scattered Spider grubu LinkedIn’den bir çalışan buldu, BT destek hattını arayıp o çalışan gibi davrandı ve yaklaşık 10 dakikada parolayı ve MFA’yı sıfırlattı — hiçbir zararlı yazılım veya yazılım açığı kullanmadan."
+      },
+      {
+        "type": "info",
+        "title": "Savunmacılar bunu nasıl durdurur?",
+        "text": "MFA sıfırlamadan önce görüntülü kimlik doğrulaması veya yönetici onayı gibi sıkı kanal dışı doğrulama zorunlu kılın ve destek ekibini aciliyet baskısına karşı eğitin."
+      },
+      {
+        "type": "mc",
+        "question": "Scattered Spider, MGM Resorts’a nasıl sızdı?",
+        "hint": "Telefon görüşmesi ve herkese açık profil bilgisi kullandılar.",
+        "options": [
+          "LinkedIn’de buldukları bir çalışanı taklit edip BT destek hattından MFA sıfırlatarak",
+          "Sunucu odasına pencereden girerek",
+          "Bozuk bir yazıcı sürücüsü göndererek"
+        ],
+        "answer": 0,
+        "explain": "10 dakikalık bir telefon (vishing) görüşmesiyle destek hattını MFA sıfırlamaya ikna ettiler."
+      },
+      {
+        "type": "tf",
+        "statement": "BT destek hattı sıkı kimlik doğrulaması yapmadan sıfırlarsa güçlü MFA bile aşılabilir.",
+        "hint": "Güvenlik, kurtarma yolu kadar güçlüdür.",
+        "answer": true,
+        "explain": "Hesap kurtarma ve destek sıfırlama süreçleri sosyal mühendislerin birincil hedefidir."
+      },
+      {
+        "type": "mc",
+        "question": "Destek hattı üzerinden MFA sıfırlama dolandırıcılığını en iyi hangi önlem durdurur?",
+        "hint": "Arayanın gerçekten o kişi olduğunu nasıl kanıtlarsın?",
+        "options": [
+          "Görüntülü kimlik kontrolü veya kayıtlı numaradan geri arama gibi kanal dışı doğrulama",
+          "Sadece ad ve departman sormak",
+          "Arayanları bekletmemek için MFA’yı hızlıca sıfırlamak"
+        ],
+        "answer": 0,
+        "explain": "Ad ve unvan LinkedIn’de herkese açıktır; gerçek doğrulama bağımsız kontrol gerektirir."
+      },
+      {
+        "type": "scenario",
+        "story": "Bir okulun BT desteğindesin. Müdür olduğunu söyleyen biri telefonunu kaybettiğini ve acil toplantı öncesi hemen MFA sıfırlamanı istiyor.",
+        "question": "Ne yaparsın?",
+        "choices": [
+          {
+            "text": "MFA’ya dokunmadan önce resmî numaradan geri arayarak veya yüz yüze / görüntülü kimlik kontrolüyle doğrula",
+            "correct": true,
+            "outcome": "Doğru. Aciliyet klasik baskı taktiğidir; her zaman bağımsız doğrula."
+          },
+          {
+            "text": "Stresli göründüğü için hemen MFA’yı sıfırla",
+            "correct": false,
+            "outcome": "Acil otorite baskısı vishing saldırılarının temel yöntemidir."
+          },
+          {
+            "text": "Kişisel e-postasına geçici parola gönder",
+            "correct": false,
+            "outcome": "Doğrulanmamış adreslere asla erişim gönderilmez."
+          }
+        ],
+        "hint": "Temel fikri hatırla: \"Savunmacılar bunu nasıl durdurur?\"."
+      }
+    ],
+    "solarwinds": [
+      {
+        "type": "info",
+        "title": "SolarWinds Orion: Dijital İmzalı Resmî Güncelleme Truva Atına Dönüştü",
+        "text": "Aralık 2020’de ortaya çıkan saldırıda SolarWinds’in derleme sunucusuna sızan saldırganlar, resmî Orion güncellemelerine SUNBURST arka kapısını ekledi. Devlet kurumları dahil yaklaşık 18.000 kuruluş güncellemeyi indirdi."
+      },
+      {
+        "type": "info",
+        "title": "Nasıl girdiler? (Derleme Hattı / Tedarik Zinciri)",
+        "text": "Zararlı kod derlemeden ÖNCE eklendiği için SolarWinds’in kendi sistemi bu zararlı DLL’yi geçerli dijital sertifikayla imzaladı. Antivirüsler ve yöneticiler güncellemeye tamamen güvendi."
+      },
+      {
+        "type": "info",
+        "title": "Savunmacılar bunu nasıl durdurur?",
+        "text": "CI/CD derleme hatlarını sıkı erişim kontrolleriyle koruyun, iç izleme sunucularının dışa çıkış (egress) internet erişimini kısıtlayın ve olağan dışı DNS sinyallerini izleyin."
+      },
+      {
+        "type": "mc",
+        "question": "18.000 kuruluş zararlı SolarWinds güncellemesine neden güvendi?",
+        "hint": "Saldırgan yazılımı imzalanmadan ÖNCE zehirledi.",
+        "options": [
+          "Resmî güncelleme sunucusundan ve SolarWinds’in gerçek dijital imzasıyla geldi",
+          "Spam e-postayla geldi",
+          "Torrent sitesinden indirildi"
+        ],
+        "answer": 0,
+        "explain": "Derleme hattının ele geçirilmesi zararlı yazılımın gerçek imzayı almasını sağladı."
+      },
+      {
+        "type": "tf",
+        "statement": "Geçerli bir dijital imza dosyayı kimin imzaladığını gösterir, ancak üreticinin derleme sunucusunun hiç ele geçirilmediğini garanti etmez.",
+        "hint": "Dijital imzanın tam olarak neyi doğruladığını düşün.",
+        "answer": true,
+        "explain": "İmzalı yazılımlarda bile çıkış filtrelemesi ve derinlemesine savunma şarttır."
+      },
+      {
+        "type": "mc",
+        "question": "Ele geçirilmiş bir iç izleme sunucusunu yakalamaya hangi ağ savunması yardım eder?",
+        "hint": "İç izleme sunucusunun bilinmeyen dış alan adlarına bağlanması gerekir mi?",
+        "options": [
+          "Dışa çıkış (egress) güvenlik duvarı filtrelemesi ve DNS anomali izleme",
+          "Tüm güvenlik duvarlarını kapatmak",
+          "İzleme aracına her yerde yönetici yetkisi vermek"
+        ],
+        "answer": 0,
+        "explain": "Gereksiz dış bağlantıları engellemek komuta-kontrol iletişimini keser."
+      },
+      {
+        "type": "scenario",
+        "story": "Normalde internete hiç çıkmayan bir iç sunucunun yeni kayıtlı bir alan adına şifreli DNS istekleri gönderdiğini gördün.",
+        "question": "Ne yapmalısın?",
+        "choices": [
+          {
+            "text": "Dış alan adını engelle, sunucuyu izole et ve son güncellemeleri ile çalışan süreçleri incele",
+            "correct": true,
+            "outcome": "Doğru. Beklenmeyen dış sinyaller tedarik zinciri ihlalinin klasik işaretidir."
+          },
+          {
+            "text": "Tüm yazılımlar dijital imzalı olduğu için görmezden gel",
+            "correct": false,
+            "outcome": "SolarWinds, imzalı güncellemelerin de zehirlenebileceğini gösterdi."
+          },
+          {
+            "text": "Gürültüyü azaltmak için DNS kayıtlarını kapat",
+            "correct": false,
+            "outcome": "Görünürlüğü kapatmak savunmayı kör eder."
+          }
+        ],
+        "hint": "Temel fikri hatırla: \"Savunmacılar bunu nasıl durdurur?\"."
+      }
+    ],
+    "stuxnet": [
+      {
+        "type": "info",
+        "title": "Stuxnet: İnternetsiz Ağı Virüslü USB Belleklerle Aşmak",
+        "text": "2010’da keşfedilen Stuxnet, fiziksel hasar vermek için tasarlanmış ilk büyük siber silahtı. İnternete hiç bağlı olmayan bir tesisteki Siemens endüstriyel PLC kontrolörlerini hedef aldı."
+      },
+      {
+        "type": "info",
+        "title": "Nasıl girdiler? (USB / İzole Ağ Zararlısı)",
+        "text": "Tesis ağı internete tamamen kapalı (air-gap) olduğu için saldırganlar yüklenici dizüstü bilgisayarlarını ve USB bellekleri enfekte etti. Bir USB bellek mühendislik bilgisayarına takıldığında Stuxnet dört Windows sıfır gün açığıyla yayıldı ve operatörlere normal değerler gösterirken santrifüj hızlarını gizlice bozdu."
+      },
+      {
+        "type": "info",
+        "title": "Savunmacılar bunu nasıl durdurur?",
+        "text": "Yetkisiz USB bağlantı noktalarını fiziksel ve yazılım politikasıyla kapatın, taşınabilir medyaları hassas alana girmeden önce özel tarama istasyonunda kontrol edin ve OT sistemlerini izleyin."
+      },
+      {
+        "type": "mc",
+        "question": "Stuxnet internet bağlantısı olmayan bir endüstriyel tesise nasıl ulaştı?",
+        "hint": "Mühendisler dosyaları fiziksel olarak içeri taşıdı.",
+        "options": [
+          "Mühendislik bilgisayarlarına takılan virüslü USB bellekler aracılığıyla",
+          "Herkese açık bir Wi-Fi noktasından",
+          "Bir sosyal medya parolasını tahmin ederek"
+        ],
+        "answer": 0,
+        "explain": "Taşınabilir USB bellekler izole ağ (air-gap) engelini fiziksel olarak aştı."
+      },
+      {
+        "type": "tf",
+        "statement": "Bir ağı internetten ayırmak (air-gap), zararlı yazılımların oraya asla ulaşamayacağını garanti eder.",
+        "hint": "USB bellekleri ve bakım bilgisayarlarını düşün.",
+        "answer": false,
+        "explain": "İzole ağlar USB bellekler, bakım dizüstüleri ve çevrimdışı güncellemelerle aşılabilir."
+      },
+      {
+        "type": "mc",
+        "question": "Operatörlerin Stuxnet’i fark etmesini özellikle ne zorlaştırdı?",
+        "hint": "İzleme ekranlarında ne görünüyordu?",
+        "options": [
+          "Makinelere gizlice zarar verirken ekranlarda normal sensör verileri gösterdi",
+          "Yüksek sesli alarm çaldı",
+          "İşletim sistemini hemen sildi"
+        ],
+        "answer": 0,
+        "explain": "Stuxnet sabotajı gizlemek için önceden kaydedilmiş normal verileri ekrana yansıttı."
+      },
+      {
+        "type": "scenario",
+        "story": "Ziyaretçi bir bakım mühendisi cebinden kişisel USB belleğini çıkarıp kılavuz kopyalamak için izole fabrika kontrol bilgisayarına takmak istiyor.",
+        "question": "Doğru tepki nedir?",
+        "choices": [
+          {
+            "text": "Kişisel USB’yi reddet; gereken dosyaları yalnızca onaylı medyayla özel tarama istasyonundan geçir",
+            "correct": true,
+            "outcome": "Doğru. Sıkı taşınabilir medya kontrolü izole OT sistemlerini korur."
+          },
+          {
+            "text": "İnternet olmadığı için hızlıca takmasına izin ver",
+            "correct": false,
+            "outcome": "Stuxnet’in izole ağı aşmasının tam yolu budur."
+          },
+          {
+            "text": "Bunun yerine fabrika bilgisayarını misafir Wi-Fi ağına bağla",
+            "correct": false,
+            "outcome": "OT kontrolörünü misafir ağına bağlamak riski katlar."
+          }
+        ],
+        "hint": "Temel fikri hatırla: \"Savunmacılar bunu nasıl durdurur?\"."
+      }
+    ],
     "smishing": [
       {
         "type": "info",
@@ -838,13 +1311,15 @@
           "Numaraya DUR yazarım"
         ],
         "answer": 0,
-        "explain": "Cevap vermek, suçlulara numaranın aktif olduğunu söyler. Resmi uygulamayı veya siteyi kendin kontrol et."
+        "explain": "Cevap vermek, suçlulara numaranın aktif olduğunu söyler. Resmi uygulamayı veya siteyi kendin kontrol et.",
+        "hint": "Temel fikri hatırla: \"Sahte kargo mesajları\"."
       },
       {
         "type": "tf",
         "statement": "Smishing, SMS yoluyla yapılan oltalama demektir.",
         "answer": true,
-        "explain": "SMS + phishing (oltalama) = smishing."
+        "explain": "SMS + phishing (oltalama) = smishing.",
+        "hint": "Temel fikri hatırla: \"Sahte kargo mesajları\"."
       },
       {
         "type": "mc",
@@ -855,7 +1330,8 @@
           "Resmi kargo uygulamasının içindeki bir mesaj"
         ],
         "answer": 0,
-        "explain": "Ödeme bilgisi isteyen bilinmeyen bağlantılar, klasik smishing işaretidir."
+        "explain": "Ödeme bilgisi isteyen bilinmeyen bağlantılar, klasik smishing işaretidir.",
+        "hint": "Temel fikri hatırla: \"Nasıl anlaşılır?\"."
       },
       {
         "type": "inspect",
@@ -912,13 +1388,15 @@
           "Gizli pencerede yaparım"
         ],
         "answer": 0,
-        "explain": "Gerçek CAPTCHA'lar bir kutuyu işaretlemeni ya da resim seçmeni ister, asla bir şey çalıştırmanı değil."
+        "explain": "Gerçek CAPTCHA'lar bir kutuyu işaretlemeni ya da resim seçmeni ister, asla bir şey çalıştırmanı değil.",
+        "hint": "Temel fikri hatırla: \"Sahte 'Ben robot değilim' kontrolleri\"."
       },
       {
         "type": "tf",
         "statement": "Gerçek bir CAPTCHA asla Çalıştır kutusunu ya da bir terminali açmanı istemez.",
         "answer": true,
-        "explain": "Bu istek tek başına bunun bir saldırı olduğunu anlamaya yeter."
+        "explain": "Bu istek tek başına bunun bir saldırı olduğunu anlamaya yeter.",
+        "hint": "Temel fikri hatırla: \"Sahte 'Ben robot değilim' kontrolleri\"."
       },
       {
         "type": "mc",
@@ -929,7 +1407,8 @@
           "Bütün CAPTCHA'ları kapatmak"
         ],
         "answer": 0,
-        "explain": "Sıradan kullanıcılar komut araçlarını başlatamazsa yapıştırılan komut başarısız olur."
+        "explain": "Sıradan kullanıcılar komut araçlarını başlatamazsa yapıştırılan komut başarısız olur.",
+        "hint": "Temel fikri hatırla: \"Nasıl çalışır\"."
       },
       {
         "type": "scenario",
@@ -951,7 +1430,8 @@
             "correct": false,
             "outcome": "Bilgi hırsızları sessizce çalışır: beklemek onlara zaman kazandırır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Kimler etkileniyor\"."
       }
     ],
     "mfafatigue": [
@@ -979,13 +1459,15 @@
           "Telefonu kapatıp görmezden gelirim"
         ],
         "answer": 0,
-        "explain": "Başlatmadığın istekler, birinin parolana sahip olduğu anlamına gelir."
+        "explain": "Başlatmadığın istekler, birinin parolana sahip olduğu anlamına gelir.",
+        "hint": "Temel fikri hatırla: \"MFA yorgunluğu (bildirim bombardımanı)\"."
       },
       {
         "type": "tf",
         "statement": "Sayı eşleştirme (giriş ekranında gösterilen sayıyı yazmak), bildirim bombardımanını çok zorlaştırır.",
         "answer": true,
-        "explain": "Sayı saldırganın ekranında görünür ve kurbanda yoktur."
+        "explain": "Sayı saldırganın ekranında görünür ve kurbanda yoktur.",
+        "hint": "Temel fikri hatırla: \"MFA yorgunluğu (bildirim bombardımanı)\"."
       },
       {
         "type": "mc",
@@ -996,7 +1478,8 @@
           "Geceleri bildirimleri sessize almak"
         ],
         "answer": 0,
-        "explain": "Onayları bilinçli hale getir ve seli durdur."
+        "explain": "Onayları bilinçli hale getir ve seli durdur.",
+        "hint": "Temel fikri hatırla: \"Nasıl çalışır\"."
       },
       {
         "type": "scenario",
@@ -1018,7 +1501,8 @@
             "correct": false,
             "outcome": "MFA kodlarını asla kimseyle paylaşma."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Kimler etkileniyor\"."
       }
     ],
     "quishing": [
@@ -1046,13 +1530,15 @@
           "Tarayıp kart bilgilerini hızlıca yazmak"
         ],
         "answer": 0,
-        "explain": "Etiketler gerçek kodların üzerine yapıştırılabilir. Zaten güvendiğin bir ödeme yöntemini kullan."
+        "explain": "Etiketler gerçek kodların üzerine yapıştırılabilir. Zaten güvendiğin bir ödeme yöntemini kullan.",
+        "hint": "Temel fikri hatırla: \"QR kodlu oltalama (quishing)\"."
       },
       {
         "type": "tf",
         "statement": "Telefonun genellikle taranan bir QR bağlantısını açmadan önce adresi gösterir, böylece kontrol edebilirsin.",
         "answer": true,
-        "explain": "Normal bir bağlantıdaki gibi, dokunmadan önce alan adını oku."
+        "explain": "Normal bir bağlantıdaki gibi, dokunmadan önce alan adını oku.",
+        "hint": "Temel fikri hatırla: \"Nasıl çalışır\"."
       },
       {
         "type": "match",
@@ -1096,7 +1582,8 @@
             "correct": false,
             "outcome": "Bu, saldırıyı yayar."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Kimler etkileniyor\"."
       }
     ]
   },
@@ -1126,13 +1613,15 @@
           "Sana ücretsiz bir hediye göndermek"
         ],
         "answer": 0,
-        "explain": "Oltalama her zaman senden bir şey ister: bir parola, bir kod, kart bilgileri ya da para."
+        "explain": "Oltalama her zaman senden bir şey ister: bir parola, bir kod, kart bilgileri ya da para.",
+        "hint": "Temel fikri hatırla: \"Oltalama nedir?\"."
       },
       {
         "type": "tf",
         "statement": "Oltalama mesajları sadece e-postayla gelir.",
         "answer": false,
-        "explain": "Kısa mesajla, telefon aramasıyla, sosyal medyadan ve QR kodlarıyla da gelirler."
+        "explain": "Kısa mesajla, telefon aramasıyla, sosyal medyadan ve QR kodlarıyla da gelirler.",
+        "hint": "Temel fikri hatırla: \"Oltalama nedir?\"."
       },
       {
         "type": "fill",
@@ -1143,7 +1632,8 @@
           "spoofing"
         ],
         "answer": 0,
-        "explain": "Ses (voice) + oltalama (phishing) = vishing."
+        "explain": "Ses (voice) + oltalama (phishing) = vishing.",
+        "hint": "Temel fikri hatırla: \"Birçok biçim, tek bir hile\"."
       },
       {
         "type": "mc",
@@ -1154,7 +1644,8 @@
           "Bir yazılım güncellemesi"
         ],
         "answer": 0,
-        "explain": "Gerçek kurumlar parolanı asla e-postayla istemez."
+        "explain": "Gerçek kurumlar parolanı asla e-postayla istemez.",
+        "hint": "Temel fikri hatırla: \"Birçok biçim, tek bir hile\"."
       },
       {
         "type": "inspect",
@@ -1221,13 +1712,15 @@
           "https://mybank-secure.com"
         ],
         "answer": 0,
-        "explain": "Sadece ilki ilk \"/\" işaretinden önce mybank.com ile bitiyor. Diğerleri verify-user.net ve mybank-secure.com'a ait."
+        "explain": "Sadece ilki ilk \"/\" işaretinden önce mybank.com ile bitiyor. Diğerleri verify-user.net ve mybank-secure.com'a ait.",
+        "hint": "Temel fikri hatırla: \"Gerçek sahibi bul\"."
       },
       {
         "type": "tf",
         "statement": "Asma kilit simgesi (HTTPS), bir web sitesinin gerçek ve güvenli olduğunu kanıtlar.",
         "answer": false,
-        "explain": "Asma kilit sadece bağlantının şifreli olduğunu gösterir. Dolandırıcı sitelerde de asma kilit olabilir."
+        "explain": "Asma kilit sadece bağlantının şifreli olduğunu gösterir. Dolandırıcı sitelerde de asma kilit olabilir.",
+        "hint": "Temel fikri hatırla: \"Gerçek sahibi bul\"."
       },
       {
         "type": "mc",
@@ -1238,7 +1731,8 @@
           "amazon.de"
         ],
         "answer": 0,
-        "explain": "Yan yana \"rn\" harfleri neredeyse \"m\" gibi görünür."
+        "explain": "Yan yana \"rn\" harfleri neredeyse \"m\" gibi görünür.",
+        "hint": "Temel fikri hatırla: \"Tıklamadan önce kontrol et\"."
       },
       {
         "type": "fill",
@@ -1249,7 +1743,8 @@
           "sallayabilirsin"
         ],
         "answer": 0,
-        "explain": "Basılı tutmak, bağlantıyı açmadan gerçek adresi gösterir."
+        "explain": "Basılı tutmak, bağlantıyı açmadan gerçek adresi gösterir.",
+        "hint": "Temel fikri hatırla: \"Tıklamadan önce kontrol et\"."
       }
     ],
     "pressure": [
@@ -1299,13 +1794,15 @@
           "Arkadaşlarıma iletirim"
         ],
         "answer": 0,
-        "explain": "Resmî siteye kendin gitmek sahte bağlantıyı tamamen devre dışı bırakır."
+        "explain": "Resmî siteye kendin gitmek sahte bağlantıyı tamamen devre dışı bırakır.",
+        "hint": "Temel fikri hatırla: \"Baskı bir tehlike işaretidir\"."
       },
       {
         "type": "tf",
         "statement": "Bilgisayarları hacklemek yerine insanları manipüle etmeye sosyal mühendislik denir.",
         "answer": true,
-        "explain": "Sosyal mühendislik teknolojiye değil, insanların güvenine saldırır."
+        "explain": "Sosyal mühendislik teknolojiye değil, insanların güvenine saldırır.",
+        "hint": "Temel fikri hatırla: \"Baskı bir tehlike işaretidir\"."
       },
       {
         "type": "mc",
@@ -1316,7 +1813,8 @@
           "Banka bilgilerimi gönderirim"
         ],
         "answer": 0,
-        "explain": "Dolandırıcılar çoğu zaman \"yeni numara\" bahanesiyle arkadaş ya da aile gibi davranır."
+        "explain": "Dolandırıcılar çoğu zaman \"yeni numara\" bahanesiyle arkadaş ya da aile gibi davranır.",
+        "hint": "Temel fikri hatırla: \"Yavaşla\"."
       },
       {
         "type": "scenario",
@@ -1338,7 +1836,8 @@
             "correct": false,
             "outcome": "Dolandırıcı sadece \"Evet, acele et!\" der. Cevap yazmak sadece dolandırıcıya ulaşır; başka bir yolla kontrol et."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Yavaşla\"."
       }
     ],
     "calls": [
@@ -1356,7 +1855,8 @@
         "type": "tf",
         "statement": "Arayan numara bankanın gerçek numarası görünüyorsa arama mutlaka gerçektir.",
         "answer": false,
-        "explain": "Arayan numara taklit edilebilir. Buna spoofing (sahtecilik) denir."
+        "explain": "Arayan numara taklit edilebilir. Buna spoofing (sahtecilik) denir.",
+        "hint": "Temel fikri hatırla: \"Sahte destek aramaları\"."
       },
       {
         "type": "mc",
@@ -1367,7 +1867,8 @@
           "Onun yerine parolamı veririm"
         ],
         "answer": 0,
-        "explain": "Uzaktan erişim uygulamaları dolandırıcının bilgisayarını kontrol etmesini sağlar."
+        "explain": "Uzaktan erişim uygulamaları dolandırıcının bilgisayarını kontrol etmesini sağlar.",
+        "hint": "Temel fikri hatırla: \"Sahte destek aramaları\"."
       },
       {
         "type": "fill",
@@ -1378,7 +1879,8 @@
           "yamalama"
         ],
         "answer": 0,
-        "explain": "Spoofing, bir arama ya da mesajı başka birinden geliyormuş gibi gösterir."
+        "explain": "Spoofing, bir arama ya da mesajı başka birinden geliyormuş gibi gösterir.",
+        "hint": "Temel fikri hatırla: \"Altın kurallar\"."
       },
       {
         "type": "mc",
@@ -1389,7 +1891,8 @@
           "Adresimi biliyorsa güvenirim"
         ],
         "answer": 0,
-        "explain": "Zaten güvendiğin bir numarayı aramak, gerçekten bankanla konuştuğun anlamına gelir."
+        "explain": "Zaten güvendiğin bir numarayı aramak, gerçekten bankanla konuştuğun anlamına gelir.",
+        "hint": "Temel fikri hatırla: \"Altın kurallar\"."
       }
     ],
     "clicked": [
@@ -1412,13 +1915,15 @@
           "E-postayı silip unuturum"
         ],
         "answer": 0,
-        "explain": "Hızlıca değiştirmek, saldırgan kullanmadan önce onu dışarıda bırakır."
+        "explain": "Hızlıca değiştirmek, saldırgan kullanmadan önce onu dışarıda bırakır.",
+        "hint": "Temel fikri hatırla: \"Herkesin başına gelebilir\"."
       },
       {
         "type": "tf",
         "statement": "Okulunun BT ekibine ya da güvendiğin bir yetişkine söylemek başkalarını da korumaya yardım eder.",
         "answer": true,
-        "explain": "Başkalarını uyarabilir ve dolandırıcılığı engelleyebilirler."
+        "explain": "Başkalarını uyarabilir ve dolandırıcılığı engelleyebilirler.",
+        "hint": "Temel fikri hatırla: \"Herkesin başına gelebilir\"."
       },
       {
         "type": "match",
@@ -1451,7 +1956,8 @@
           "Önemli değildir"
         ],
         "answer": 0,
-        "explain": "Bildirimler, e-posta sağlayıcılarının ve kurumların dolandırıcılığı engellemesine yardım eder."
+        "explain": "Bildirimler, e-posta sağlayıcılarının ve kurumların dolandırıcılığı engellemesine yardım eder.",
+        "hint": "Temel fikri hatırla: \"Ne yapmalı\"."
       }
     ],
     "lab": [
@@ -1468,7 +1974,8 @@
           "Güvenli"
         ],
         "answer": 0,
-        "explain": "Taklit bir gönderen (\"l\" yerine \"1\") ve aciliyet, klasik oltalama işaretleridir."
+        "explain": "Taklit bir gönderen (\"l\" yerine \"1\") ve aciliyet, klasik oltalama işaretleridir.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "mc",
@@ -1478,7 +1985,8 @@
           "Oltalama"
         ],
         "answer": 0,
-        "explain": "Beklenen bir mesaj, resmî uygulamadan geliyor ve hiçbir şey istemiyor."
+        "explain": "Beklenen bir mesaj, resmî uygulamadan geliyor ve hiçbir şey istemiyor.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "mc",
@@ -1488,7 +1996,8 @@
           "Güvenli"
         ],
         "answer": 0,
-        "explain": "Gerçek olamayacak kadar iyi ve banka bilgisi istiyor."
+        "explain": "Gerçek olamayacak kadar iyi ve banka bilgisi istiyor.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "mc",
@@ -1499,7 +2008,8 @@
           "Herkese iletmek"
         ],
         "answer": 0,
-        "explain": "Hesaplar da hacklenir. Beklenmedik ekler önce kontrol edilmelidir."
+        "explain": "Hesaplar da hacklenir. Beklenmedik ekler önce kontrol edilmelidir.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "match",
@@ -1585,13 +2095,15 @@
           "Saldırganların internetini yavaşlatırlar"
         ],
         "answer": 0,
-        "explain": "Bir zayıflık herkesçe bilindiğinde saldırganlar onu güncellenmemiş cihazlarda dener."
+        "explain": "Bir zayıflık herkesçe bilindiğinde saldırganlar onu güncellenmemiş cihazlarda dener.",
+        "hint": "Temel fikri hatırla: \"Güncellemeler açıkları kapatır\"."
       },
       {
         "type": "tf",
         "statement": "Bir cihaz düzgün çalışıyorsa güncellemelerini görmezden gelebilirsin.",
         "answer": false,
-        "explain": "Bir cihaz kusursuz çalışıp yine de tehlikeli güvenlik açıklarına sahip olabilir."
+        "explain": "Bir cihaz kusursuz çalışıp yine de tehlikeli güvenlik açıklarına sahip olabilir.",
+        "hint": "Temel fikri hatırla: \"Güncellemeler açıkları kapatır\"."
       },
       {
         "type": "mc",
@@ -1602,7 +2114,8 @@
           "Güncellemeleri kapatmak"
         ],
         "answer": 0,
-        "explain": "Birçok güncelleme seni ancak yeniden başlatmadan sonra korur."
+        "explain": "Birçok güncelleme seni ancak yeniden başlatmadan sonra korur.",
+        "hint": "Temel fikri hatırla: \"Otomatik güncellemeleri aç\"."
       },
       {
         "type": "fill",
@@ -1613,7 +2126,8 @@
           "piksel"
         ],
         "answer": 0,
-        "explain": "Tıpkı kıyafetindeki bir deliğe dikilen yama gibi."
+        "explain": "Tıpkı kıyafetindeki bir deliğe dikilen yama gibi.",
+        "hint": "Temel fikri hatırla: \"Otomatik güncellemeleri aç\"."
       }
     ],
     "locks": [
@@ -1636,13 +2150,15 @@
           "Güçlü bir yedek PIN'li parmak izi"
         ],
         "answer": 0,
-        "explain": "1234, herkesin ilk deneyeceği PIN'lerden biridir."
+        "explain": "1234, herkesin ilk deneyeceği PIN'lerden biridir.",
+        "hint": "Temel fikri hatırla: \"Ön kapıyı kilitle\"."
       },
       {
         "type": "tf",
         "statement": "Telefonunu bir dakika sonra otomatik kilitlenecek şekilde ayarlamak güvenliği artırır.",
         "answer": true,
-        "explain": "Kilidi açık bırakılan bir cihaz yakındaki herkese açıktır."
+        "explain": "Kilidi açık bırakılan bir cihaz yakındaki herkese açıktır.",
+        "hint": "Temel fikri hatırla: \"Ön kapıyı kilitle\"."
       },
       {
         "type": "mc",
@@ -1653,7 +2169,8 @@
           "Sesi açmak"
         ],
         "answer": 0,
-        "explain": "Birinin mesajları okuması ya da göndermesi için bir dakika yeterlidir."
+        "explain": "Birinin mesajları okuması ya da göndermesi için bir dakika yeterlidir.",
+        "hint": "Temel fikri hatırla: \"Güçlü yap\"."
       },
       {
         "type": "fill",
@@ -1664,7 +2181,8 @@
           "onarabilir"
         ],
         "answer": 0,
-        "explain": "Kaybolan bir telefonu uzaktan silmek verilerini yanlış ellerden uzak tutar."
+        "explain": "Kaybolan bir telefonu uzaktan silmek verilerini yanlış ellerden uzak tutar.",
+        "hint": "Temel fikri hatırla: \"Güçlü yap\"."
       }
     ],
     "wifi": [
@@ -1687,13 +2205,15 @@
           "\"Bank_Secure\" adlı bir ağ"
         ],
         "answer": 0,
-        "explain": "Mobil veri etrafındaki yabancılarla paylaşılmaz."
+        "explain": "Mobil veri etrafındaki yabancılarla paylaşılmaz.",
+        "hint": "Temel fikri hatırla: \"Halka açık Wi-Fi\"."
       },
       {
         "type": "tf",
         "statement": "Herkes güvenilir görünen bir adla Wi-Fi erişim noktası oluşturabilir.",
         "answer": true,
-        "explain": "Bir ağın adı, onu kimin işlettiği hakkında hiçbir şey kanıtlamaz."
+        "explain": "Bir ağın adı, onu kimin işlettiği hakkında hiçbir şey kanıtlamaz.",
+        "hint": "Temel fikri hatırla: \"Halka açık Wi-Fi\"."
       },
       {
         "type": "fill",
@@ -1704,7 +2224,8 @@
           "GPS"
         ],
         "answer": 0,
-        "explain": "VPN, Sanal Özel Ağ (Virtual Private Network) demektir."
+        "explain": "VPN, Sanal Özel Ağ (Virtual Private Network) demektir.",
+        "hint": "Temel fikri hatırla: \"Yolda güvende kal\"."
       },
       {
         "type": "mc",
@@ -1715,7 +2236,8 @@
           "Modemin varsayılan parolası"
         ],
         "answer": 0,
-        "explain": "Varsayılan parolalar çoğu zaman her modem modeli için internette yayımlanmıştır."
+        "explain": "Varsayılan parolalar çoğu zaman her modem modeli için internette yayımlanmıştır.",
+        "hint": "Temel fikri hatırla: \"Yolda güvende kal\"."
       }
     ],
     "backups": [
@@ -1761,13 +2283,15 @@
           "Bilgisayarı yeniden başlatmak"
         ],
         "answer": 0,
-        "explain": "Bir yedekle dosyalarını geri yükleyebilirsin. Ödemek, onları geri alacağını garanti etmez."
+        "explain": "Bir yedekle dosyalarını geri yükleyebilirsin. Ödemek, onları geri alacağını garanti etmez.",
+        "hint": "Temel fikri hatırla: \"Yedekler günü kurtarır\"."
       },
       {
         "type": "tf",
         "statement": "Sürekli takılı duran bir USB diskteki yedek fidye yazılımından güvendedir.",
         "answer": false,
-        "explain": "Fidye yazılımı bağlı diskleri de kilitleyebilir. Yedek disklerini kullandıktan sonra çıkar."
+        "explain": "Fidye yazılımı bağlı diskleri de kilitleyebilir. Yedek disklerini kullandıktan sonra çıkar.",
+        "hint": "Temel fikri hatırla: \"Yedekler günü kurtarır\"."
       },
       {
         "type": "mc",
@@ -1778,7 +2302,8 @@
           "Hiçbir zaman"
         ],
         "answer": 0,
-        "explain": "Otomatik yedekler asla unutmaman demektir."
+        "explain": "Otomatik yedekler asla unutmaman demektir.",
+        "hint": "Temel fikri hatırla: \"3-2-1 kuralı\"."
       }
     ],
     "apps": [
@@ -1801,13 +2326,15 @@
           "Arkadaşlarıma tavsiye ederim"
         ],
         "answer": 0,
-        "explain": "Bir el feneri uygulamasının kişilerine ya da mikrofonuna ihtiyaç duyması için hiçbir neden yok."
+        "explain": "Bir el feneri uygulamasının kişilerine ya da mikrofonuna ihtiyaç duyması için hiçbir neden yok.",
+        "hint": "Temel fikri hatırla: \"Güvenilir mağazalardan uygulamalar\"."
       },
       {
         "type": "tf",
         "statement": "Resmî mağazalardaki uygulamalar her zaman %100 güvenlidir.",
         "answer": false,
-        "explain": "Çok daha güvenlidirler ama kötü uygulamalar bazen içeri sızar. Yorumları ve izinleri kontrol et."
+        "explain": "Çok daha güvenlidirler ama kötü uygulamalar bazen içeri sızar. Yorumları ve izinleri kontrol et.",
+        "hint": "Temel fikri hatırla: \"Güvenilir mağazalardan uygulamalar\"."
       },
       {
         "type": "mc",
@@ -1818,7 +2345,8 @@
           "Mikrofon"
         ],
         "answer": 0,
-        "explain": "Bir haritanın nerede olduğunu bilmesi gerekir."
+        "explain": "Bir haritanın nerede olduğunu bilmesi gerekir.",
+        "hint": "Temel fikri hatırla: \"İzinleri kontrol et\"."
       },
       {
         "type": "fill",
@@ -1829,7 +2357,8 @@
           "hardware"
         ],
         "answer": 0,
-        "explain": "Malware = kötü amaçlı (malicious) yazılım (software)."
+        "explain": "Malware = kötü amaçlı (malicious) yazılım (software).",
+        "hint": "Temel fikri hatırla: \"İzinleri kontrol et\"."
       }
     ],
     "lost": [
@@ -1852,13 +2381,15 @@
           "PIN'imle birlikte paylaşım yaparım"
         ],
         "answer": 0,
-        "explain": "Hızlıca kilitlemek hesaplarını ve verilerini korur."
+        "explain": "Hızlıca kilitlemek hesaplarını ve verilerini korur.",
+        "hint": "Temel fikri hatırla: \"Telefonunu mu kaybettin?\"."
       },
       {
         "type": "tf",
         "statement": "Güçlü bir ekran kilidi ve şifrelemeyle, telefonu bulan biri verilerini kolayca okuyamaz.",
         "answer": true,
-        "explain": "Modern telefonlar ekran kilidi ayarlandığında verileri şifreler."
+        "explain": "Modern telefonlar ekran kilidi ayarlandığında verileri şifreler.",
+        "hint": "Temel fikri hatırla: \"Telefonunu mu kaybettin?\"."
       },
       {
         "type": "match",
@@ -1902,7 +2433,8 @@
             "correct": false,
             "outcome": "Önce paranı koru, alışveriş sonra."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Olmadan önce\"."
       }
     ]
   },
@@ -1927,7 +2459,8 @@
           "Ağ kabloları için kutular"
         ],
         "answer": 0,
-        "explain": "Büyük mesajlar paketlere bölünür ve diğer uçta yeniden birleştirilir."
+        "explain": "Büyük mesajlar paketlere bölünür ve diğer uçta yeniden birleştirilir.",
+        "hint": "Temel fikri hatırla: \"Veri paketler halinde taşınır\"."
       },
       {
         "type": "fill",
@@ -1938,13 +2471,15 @@
           "ev"
         ],
         "answer": 0,
-        "explain": "IP, İnternet Protokolü (Internet Protocol) demektir."
+        "explain": "IP, İnternet Protokolü (Internet Protocol) demektir.",
+        "hint": "Temel fikri hatırla: \"Veri paketler halinde taşınır\"."
       },
       {
         "type": "tf",
         "statement": "İnternetteki veri genellikle senden web sitesine tek bir kabloyla gider.",
         "answer": false,
-        "explain": "Paketler yolda birçok yönlendiriciden ve ağdan geçer."
+        "explain": "Paketler yolda birçok yönlendiriciden ve ağdan geçer.",
+        "hint": "Temel fikri hatırla: \"IP adresleri\"."
       },
       {
         "type": "match",
@@ -2022,13 +2557,15 @@
           "3306"
         ],
         "answer": 0,
-        "explain": "HTTPS varsayılan olarak 443 portunu kullanır."
+        "explain": "HTTPS varsayılan olarak 443 portunu kullanır.",
+        "hint": "Temel fikri hatırla: \"Portlar kapılardır\"."
       },
       {
         "type": "tf",
         "statement": "İhtiyacın olmayan portları kapatmak saldırı yüzeyini küçültür.",
         "answer": true,
-        "explain": "Daha az açık kapı, daha az giriş yolu demektir."
+        "explain": "Daha az açık kapı, daha az giriş yolu demektir.",
+        "hint": "Temel fikri hatırla: \"Portlar kapılardır\"."
       },
       {
         "type": "mc",
@@ -2039,7 +2576,8 @@
           "Veritabanları port kullanmaz"
         ],
         "answer": 0,
-        "explain": "Veritabanına sadece ona ihtiyacı olan sistemler ulaşabilmeli."
+        "explain": "Veritabanına sadece ona ihtiyacı olan sistemler ulaşabilmeli.",
+        "hint": "Temel fikri hatırla: \"Açık portlar = saldırı yüzeyi\"."
       },
       {
         "type": "spot",
@@ -2086,13 +2624,15 @@
           "İnterneti hızlandırır"
         ],
         "answer": 0,
-        "explain": "Bir güvenlik duvarı hangi bağlantılara izin verildiğini kontrol eder."
+        "explain": "Bir güvenlik duvarı hangi bağlantılara izin verildiğini kontrol eder.",
+        "hint": "Temel fikri hatırla: \"Güvenlik duvarı nedir?\"."
       },
       {
         "type": "tf",
         "statement": "Güvenlik duvarı kuralları yukarıdan aşağıya kontrol edilir ve ilk eşleşme karar verir.",
         "answer": true,
-        "explain": "Kuralların sırasının bu kadar önemli olmasının nedeni budur."
+        "explain": "Kuralların sırasının bu kadar önemli olmasının nedeni budur.",
+        "hint": "Temel fikri hatırla: \"Güvenlik duvarı nedir?\"."
       },
       {
         "type": "fill",
@@ -2103,7 +2643,8 @@
           "silme"
         ],
         "answer": 0,
-        "explain": "Varsayılan ret en güvenli başlangıç noktasıdır."
+        "explain": "Varsayılan ret en güvenli başlangıç noktasıdır.",
+        "hint": "Temel fikri hatırla: \"Kurallar nasıl çalışır\"."
       },
       {
         "type": "mc",
@@ -2114,7 +2655,8 @@
           "Sadece geceleri"
         ],
         "answer": 0,
-        "explain": "Önce kural 1 eşleşir ve izin verir. Engelleme kuralı izin kuralının üstünde olmalı."
+        "explain": "Önce kural 1 eşleşir ve izin verir. Engelleme kuralı izin kuralının üstünde olmalı.",
+        "hint": "Temel fikri hatırla: \"Kurallar nasıl çalışır\"."
       },
       {
         "type": "build",
@@ -2154,13 +2696,15 @@
           "Müdürün dizüstü bilgisayarına"
         ],
         "answer": 0,
-        "explain": "DMZ, internete bakan sunucuları iç sistemlerden uzak tutar."
+        "explain": "DMZ, internete bakan sunucuları iç sistemlerden uzak tutar.",
+        "hint": "Temel fikri hatırla: \"Her şey aynı odada değil\"."
       },
       {
         "type": "tf",
         "statement": "Akıllı televizyonları ve kameraları ayrı bir ağa koymak, biri hacklenirse zararı sınırlar.",
         "answer": true,
-        "explain": "Kendi bölümündeki hacklenmiş bir kamera dizüstü bilgisayarlarına ulaşamaz."
+        "explain": "Kendi bölümündeki hacklenmiş bir kamera dizüstü bilgisayarlarına ulaşamaz.",
+        "hint": "Temel fikri hatırla: \"Her şey aynı odada değil\"."
       },
       {
         "type": "fill",
@@ -2171,7 +2715,8 @@
           "DNS"
         ],
         "answer": 0,
-        "explain": "DMZ, silahsızlandırılmış bölge (demilitarised zone) demektir."
+        "explain": "DMZ, silahsızlandırılmış bölge (demilitarised zone) demektir.",
+        "hint": "Temel fikri hatırla: \"DMZ\"."
       },
       {
         "type": "scenario",
@@ -2193,7 +2738,8 @@
             "correct": false,
             "outcome": "Hız, zararlı yazılımın yayılmasını durdurmaz."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"DMZ\"."
       }
     ],
     "ids": [
@@ -2233,7 +2779,8 @@
         "type": "tf",
         "statement": "Yanlış pozitif, aslında zararsız olan bir şey hakkındaki alarmdır.",
         "answer": true,
-        "explain": "Çok fazla yanlış pozitif insanların alarmları görmezden gelmesine yol açar, bu yüzden kuralların ayarlanması gerekir."
+        "explain": "Çok fazla yanlış pozitif insanların alarmları görmezden gelmesine yol açar, bu yüzden kuralların ayarlanması gerekir.",
+        "hint": "Temel fikri hatırla: \"Ağlar için bir hırsız alarmı\"."
       },
       {
         "type": "mc",
@@ -2244,7 +2791,8 @@
           "Normal, yapacak bir şey yok"
         ],
         "answer": 0,
-        "explain": "Kural zararsız trafikte tetikleniyor, bu yüzden düzeltilmeli."
+        "explain": "Kural zararsız trafikte tetikleniyor, bu yüzden düzeltilmeli.",
+        "hint": "Temel fikri hatırla: \"Ağlar için bir hırsız alarmı\"."
       },
       {
         "type": "scenario",
@@ -2266,7 +2814,8 @@
             "correct": false,
             "outcome": "Daha fazla gürültü sorunu büyütür."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"İmzalar ve anomaliler\"."
       }
     ],
     "wifisec": [
@@ -2289,13 +2838,15 @@
           "Adı gizlenmiş açık bir ağ"
         ],
         "answer": 0,
-        "explain": "İnsanları dışarıda tutan, güçlü bir parolayla güçlü şifrelemedir."
+        "explain": "İnsanları dışarıda tutan, güçlü bir parolayla güçlü şifrelemedir.",
+        "hint": "Temel fikri hatırla: \"Wi-Fi şifrelemesi\"."
       },
       {
         "type": "tf",
         "statement": "Wi-Fi ağının adını gizlemek saldırganları dışarıda tutmaya yeter.",
         "answer": false,
-        "explain": "Gizli adlar ücretsiz araçlarla kolayca bulunur. Önemli olan şifrelemedir."
+        "explain": "Gizli adlar ücretsiz araçlarla kolayca bulunur. Önemli olan şifrelemedir.",
+        "hint": "Temel fikri hatırla: \"Wi-Fi şifrelemesi\"."
       },
       {
         "type": "fill",
@@ -2306,7 +2857,8 @@
           "çerez"
         ],
         "answer": 0,
-        "explain": "Kötü ikiz: tam olarak gerçek ağa benzer."
+        "explain": "Kötü ikiz: tam olarak gerçek ağa benzer.",
+        "hint": "Temel fikri hatırla: \"Kötü ikizler\"."
       },
       {
         "type": "scenario",
@@ -2328,7 +2880,8 @@
             "correct": false,
             "outcome": "Bu riskini ikiye katlar."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Kötü ikizler\"."
       }
     ],
     "attacks": [
@@ -2373,13 +2926,15 @@
           "IP adresini gizler"
         ],
         "answer": 0,
-        "explain": "Şifreleme ve sertifika kontrolleri, arada biri olsa bile içeriği korur."
+        "explain": "Şifreleme ve sertifika kontrolleri, arada biri olsa bile içeriği korur.",
+        "hint": "Temel fikri hatırla: \"Ortadaki adam\"."
       },
       {
         "type": "tf",
         "statement": "Bir DDoS saldırısı esas olarak parola çalmak için kullanılır.",
         "answer": false,
-        "explain": "Bir DDoS bir hizmeti kullanılamaz hale getirir. Tek başına veri çalmaz."
+        "explain": "Bir DDoS bir hizmeti kullanılamaz hale getirir. Tek başına veri çalmaz.",
+        "hint": "Temel fikri hatırla: \"Hizmet engelleme\"."
       },
       {
         "type": "spot",
@@ -2443,13 +2998,15 @@
           "Seni her türlü dolandırıcılıktan"
         ],
         "answer": 0,
-        "explain": "HTTPS yoldaki veriyi korur, sitenin onunla ne yaptığını değil."
+        "explain": "HTTPS yoldaki veriyi korur, sitenin onunla ne yaptığını değil.",
+        "hint": "Temel fikri hatırla: \"İstemciler ve sunucular\"."
       },
       {
         "type": "tf",
         "statement": "Bir web sunucusu aynı anda sadece bir ziyaretçiyle ilgilenebilir.",
         "answer": false,
-        "explain": "Sunucular aynı anda birçok isteği karşılar."
+        "explain": "Sunucular aynı anda birçok isteği karşılar.",
+        "hint": "Temel fikri hatırla: \"İstemciler ve sunucular\"."
       },
       {
         "type": "fill",
@@ -2460,7 +3017,8 @@
           "virüs"
         ],
         "answer": 0,
-        "explain": "İstek ve yanıt: web'in temel konuşması."
+        "explain": "İstek ve yanıt: web'in temel konuşması.",
+        "hint": "Temel fikri hatırla: \"HTTPS\"."
       }
     ],
     "databases": [
@@ -2483,7 +3041,8 @@
           "Bütün veritabanını"
         ],
         "answer": 0,
-        "explain": "Her satır bir kayıttır; her sütun bir tür bilgidir."
+        "explain": "Her satır bir kayıttır; her sütun bir tür bilgidir.",
+        "hint": "Temel fikri hatırla: \"Uygulamalar veriyi nerede tutar\"."
       },
       {
         "type": "fill",
@@ -2494,13 +3053,15 @@
           "piksellerde"
         ],
         "answer": 0,
-        "explain": "Tablolar çoğu veritabanının temel yapı taşıdır."
+        "explain": "Tablolar çoğu veritabanının temel yapı taşıdır.",
+        "hint": "Temel fikri hatırla: \"Uygulamalar veriyi nerede tutar\"."
       },
       {
         "type": "tf",
         "statement": "Parolalar kurtarılabilsin diye düz metin olarak saklanmalıdır.",
         "answer": false,
-        "explain": "Bir sızıntının onları ortaya çıkarmaması için hash olarak saklanmalıdırlar."
+        "explain": "Bir sızıntının onları ortaya çıkarmaması için hash olarak saklanmalıdırlar.",
+        "hint": "Temel fikri hatırla: \"Örnek bir tablo\"."
       },
       {
         "type": "match",
@@ -2545,7 +3106,8 @@
           "Yeni bir tablo oluşturur"
         ],
         "answer": 0,
-        "explain": "WHERE olmadığı için her satırın email sütununu döndürür."
+        "explain": "WHERE olmadığı için her satırın email sütununu döndürür.",
+        "hint": "Temel fikri hatırla: \"SQL veritabanlarıyla konuşur\"."
       },
       {
         "type": "fill",
@@ -2556,7 +3118,8 @@
           "WHO"
         ],
         "answer": 0,
-        "explain": "WHERE satırları filtreler."
+        "explain": "WHERE satırları filtreler.",
+        "hint": "Temel fikri hatırla: \"SQL veritabanlarıyla konuşur\"."
       },
       {
         "type": "match",
@@ -2584,7 +3147,8 @@
         "type": "tf",
         "statement": "SQL'de 'sam' gibi metin değerleri tırnak içine yazılır.",
         "answer": true,
-        "explain": "Tırnaklar metnin nerede başlayıp bittiğini gösterir. Bu ayrıntı bir sonraki derste önemli."
+        "explain": "Tırnaklar metnin nerede başlayıp bittiğini gösterir. Bu ayrıntı bir sonraki derste önemli.",
+        "hint": "Temel fikri hatırla: \"Anahtar kelimeler\"."
       },
       {
         "type": "build",
@@ -2643,13 +3207,15 @@
           "SQL'i hızlıca yüklemenin bir yolu"
         ],
         "answer": 0,
-        "explain": "Saldırganın girdisi sorgunun bir parçası gibi işlenir."
+        "explain": "Saldırganın girdisi sorgunun bir parçası gibi işlenir.",
+        "hint": "Temel fikri hatırla: \"Girdi koda dönüştüğünde\"."
       },
       {
         "type": "tf",
         "statement": "SQL enjeksiyonu, kullanıcı girdisi doğrudan bir SQL sorgusuna karıştırıldığında olur.",
         "answer": true,
-        "explain": "Veriyle kodu karıştırmak asıl nedendir."
+        "explain": "Veriyle kodu karıştırmak asıl nedendir.",
+        "hint": "Temel fikri hatırla: \"Girdi koda dönüştüğünde\"."
       },
       {
         "type": "mc",
@@ -2660,7 +3226,8 @@
           "Sunucuyu kapatır"
         ],
         "answer": 0,
-        "explain": "'1'='1' her zaman doğrudur, bu yüzden kontrol her kullanıcı için geçer."
+        "explain": "'1'='1' her zaman doğrudur, bu yüzden kontrol her kullanıcı için geçer.",
+        "hint": "Temel fikri hatırla: \"Klasik hile\"."
       },
       {
         "type": "fill",
@@ -2671,7 +3238,8 @@
           "kahve"
         ],
         "answer": 0,
-        "explain": "Angajman kurallarını hatırla: önce yazılı izin."
+        "explain": "Angajman kurallarını hatırla: önce yazılı izin.",
+        "hint": "Temel fikri hatırla: \"Klasik hile\"."
       },
       {
         "type": "spot",
@@ -2711,7 +3279,8 @@
           "Daha uzun bir yönetici parolası"
         ],
         "answer": 0,
-        "explain": "Girdiyi SQL kodundan ayrı tutarlar."
+        "explain": "Girdiyi SQL kodundan ayrı tutarlar.",
+        "hint": "Temel fikri hatırla: \"Kodu ve veriyi ayrı tut\"."
       },
       {
         "type": "match",
@@ -2739,7 +3308,8 @@
         "type": "tf",
         "statement": "Birkaç tehlikeli karakteri silmek bütün SQL enjeksiyonlarını durdurmaya yeter.",
         "answer": false,
-        "explain": "Saldırganlar filtrelerin etrafından dolaşmanın yollarını bulur. Asıl sorunu parametreli sorgular çözer."
+        "explain": "Saldırganlar filtrelerin etrafından dolaşmanın yollarını bulur. Asıl sorunu parametreli sorgular çözer.",
+        "hint": "Temel fikri hatırla: \"Kodu ve veriyi ayrı tut\"."
       },
       {
         "type": "mc",
@@ -2750,7 +3320,8 @@
           "Yönetici parolasını bilir"
         ],
         "answer": 0,
-        "explain": "Hesap kötüye kullanılırsa zarar küçük kalır."
+        "explain": "Hesap kötüye kullanılırsa zarar küçük kalır.",
+        "hint": "Temel fikri hatırla: \"Daha fazla katman\"."
       },
       {
         "type": "build",
@@ -2791,13 +3362,15 @@
           "Sunucu çok yavaş"
         ],
         "answer": 0,
-        "explain": "Tarayıcı yorumu bir betik olarak çalıştırdı, yani site girdiyi metin olarak işlemiyor."
+        "explain": "Tarayıcı yorumu bir betik olarak çalıştırdı, yani site girdiyi metin olarak işlemiyor.",
+        "hint": "Temel fikri hatırla: \"Siteler arası betik çalıştırma\"."
       },
       {
         "type": "tf",
         "statement": "XSS, web sitesinin ziyaretçilerine kendi tarayıcıları üzerinden saldırır.",
         "answer": true,
-        "explain": "Sunucu saldırganın betiğini teslim eder ama betik kurbanların tarayıcısında çalışır."
+        "explain": "Sunucu saldırganın betiğini teslim eder ama betik kurbanların tarayıcısında çalışır.",
+        "hint": "Temel fikri hatırla: \"Siteler arası betik çalıştırma\"."
       },
       {
         "type": "spot",
@@ -2822,7 +3395,8 @@
           "alert"
         ],
         "answer": 0,
-        "explain": "textContent her zaman düz metin gösterir."
+        "explain": "textContent her zaman düz metin gösterir.",
+        "hint": "Temel fikri hatırla: \"Çözüm\"."
       }
     ],
     "auth": [
@@ -2845,13 +3419,15 @@
           "Parolayı güvenle saklar"
         ],
         "answer": 0,
-        "explain": "HttpOnly, çerezi JavaScript'ten gizler."
+        "explain": "HttpOnly, çerezi JavaScript'ten gizler.",
+        "hint": "Temel fikri hatırla: \"Oturumlar\"."
       },
       {
         "type": "tf",
         "statement": "Bir giriş sayfası sınırsız parola denemesine izin vermelidir.",
         "answer": false,
-        "explain": "İstek sınırları ve kilitlemeler parola tahminini yavaşlatır."
+        "explain": "İstek sınırları ve kilitlemeler parola tahminini yavaşlatır.",
+        "hint": "Temel fikri hatırla: \"Oturumlar\"."
       },
       {
         "type": "match",
@@ -2895,7 +3471,8 @@
             "correct": false,
             "outcome": "Bu, kütüphane bilgisayarındaki oturuma dokunmaz."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Oturumları korumak\"."
       }
     ],
     "access": [
@@ -2918,13 +3495,15 @@
           "Daha uzun bir adres kullanmalıydı"
         ],
         "answer": 0,
-        "explain": "Her istek gizlenmek yerine sunucuda kontrol edilmelidir."
+        "explain": "Her istek gizlenmek yerine sunucuda kontrol edilmelidir.",
+        "hint": "Temel fikri hatırla: \"Kim neyi görebilir\"."
       },
       {
         "type": "tf",
         "statement": "Menüdeki yönetici düğmesini gizlemek yönetici sayfasını korumaya yeter.",
         "answer": false,
-        "explain": "Herkes adresi yazabilir. Sunucu her istek için yetkileri kontrol etmelidir."
+        "explain": "Herkes adresi yazabilir. Sunucu her istek için yetkileri kontrol etmelidir.",
+        "hint": "Temel fikri hatırla: \"Kim neyi görebilir\"."
       },
       {
         "type": "fill",
@@ -2935,7 +3514,8 @@
           "tasarımı"
         ],
         "answer": 0,
-        "explain": "A01:2021, Bozuk Erişim Kontrolüdür (Broken Access Control)."
+        "explain": "A01:2021, Bozuk Erişim Kontrolüdür (Broken Access Control).",
+        "hint": "Temel fikri hatırla: \"IDOR\"."
       },
       {
         "type": "scenario",
@@ -2957,7 +3537,8 @@
             "correct": false,
             "outcome": "Bu, mağaza düzeltemeden her müşteriyi riske atar."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"IDOR\"."
       }
     ],
     "headers": [
@@ -2997,7 +3578,8 @@
         "type": "tf",
         "statement": "Ziyaretçilere kod ve veritabanı adları içeren tam hata mesajları göstermek saldırganlara yardım eder.",
         "answer": true,
-        "explain": "Sistemin nasıl kurulduğunu ortaya çıkarırlar. Basit bir mesaj göster ve ayrıntıları gizlice kaydet."
+        "explain": "Sistemin nasıl kurulduğunu ortaya çıkarırlar. Basit bir mesaj göster ve ayrıntıları gizlice kaydet.",
+        "hint": "Temel fikri hatırla: \"Güvenli ayarlar\"."
       },
       {
         "type": "mc",
@@ -3008,7 +3590,8 @@
           "Sunucu taraflı istek sahteciliği"
         ],
         "answer": 0,
-        "explain": "Varsayılan kimlik bilgileri klasik bir yanlış yapılandırmadır."
+        "explain": "Varsayılan kimlik bilgileri klasik bir yanlış yapılandırmadır.",
+        "hint": "Temel fikri hatırla: \"Güvenli ayarlar\"."
       },
       {
         "type": "scenario",
@@ -3030,7 +3613,8 @@
             "correct": false,
             "outcome": "O zaman kimse neyin bozulduğunu bulamaz."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Güvenlik başlıkları\"."
       }
     ]
   },
@@ -3067,7 +3651,8 @@
         "type": "tf",
         "statement": "WPA3, WPA2'den daha yeni ve daha güçlü bir Wi-Fi güvenliğidir.",
         "answer": true,
-        "explain": "Modemin ve cihazların destekliyorsa WPA3, desteklemiyorsa WPA2 kullan."
+        "explain": "Modemin ve cihazların destekliyorsa WPA3, desteklemiyorsa WPA2 kullan.",
+        "hint": "Temel fikri hatırla: \"Modemin ön kapındır\"."
       },
       {
         "type": "fill",
@@ -3078,7 +3663,8 @@
           "hardware"
         ],
         "answer": 0,
-        "explain": "Firmware güncellemeleri modemin kendisindeki güvenlik açıklarını kapatır."
+        "explain": "Firmware güncellemeleri modemin kendisindeki güvenlik açıklarını kapatır.",
+        "hint": "Temel fikri hatırla: \"Üç hızlı düzeltme\"."
       },
       {
         "type": "scenario",
@@ -3100,7 +3686,8 @@
             "correct": false,
             "outcome": "Bu, zayıf ve görünen parolayı düzeltmez."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Üç hızlı düzeltme\"."
       }
     ],
     "vpn": [
@@ -3123,13 +3710,15 @@
           "Zayıf bir parolayı güçlendirmek için"
         ],
         "answer": 0,
-        "explain": "Yabancılarla paylaşılan ağlarda trafiğini korur."
+        "explain": "Yabancılarla paylaşılan ağlarda trafiğini korur.",
+        "hint": "Temel fikri hatırla: \"Sade dille VPN\"."
       },
       {
         "type": "tf",
         "statement": "Bir VPN seni zararlı yazılım indirmekten korur.",
         "answer": false,
-        "explain": "Bir VPN sadece bağlantıyı korur. Zararlı bir dosya yine zararlıdır."
+        "explain": "Bir VPN sadece bağlantıyı korur. Zararlı bir dosya yine zararlıdır.",
+        "hint": "Temel fikri hatırla: \"Sade dille VPN\"."
       },
       {
         "type": "match",
@@ -3162,7 +3751,8 @@
           "Okulunun ya da işyerinin VPN'i"
         ],
         "answer": 0,
-        "explain": "Para ödemiyorsan ürün senin verin olabilir."
+        "explain": "Para ödemiyorsan ürün senin verin olabilir.",
+        "hint": "Temel fikri hatırla: \"VPN'in yapmadıkları\"."
       }
     ],
     "smarthome": [
@@ -3185,13 +3775,15 @@
           "Misafir ağları parola gerektirmediği için"
         ],
         "answer": 0,
-        "explain": "Onları ayrı tutmak, biri hacklenirse zararı sınırlar."
+        "explain": "Onları ayrı tutmak, biri hacklenirse zararı sınırlar.",
+        "hint": "Temel fikri hatırla: \"Akıllı cihazlar da bilgisayardır\"."
       },
       {
         "type": "tf",
         "statement": "Varsayılan parolası \"admin\" olan akıllı bir kamera internette yabancılar tarafından bulunup izlenebilir.",
         "answer": true,
-        "explain": "Varsayılan parolalı açık kameraları listeleyen web siteleri var."
+        "explain": "Varsayılan parolalı açık kameraları listeleyen web siteleri var.",
+        "hint": "Temel fikri hatırla: \"Akıllı cihazlar da bilgisayardır\"."
       },
       {
         "type": "fill",
@@ -3202,7 +3794,8 @@
           "yayın"
         ],
         "answer": 0,
-        "explain": "Bölümleme, bir ağı ayrı parçalara ayırmak demektir."
+        "explain": "Bölümleme, bir ağı ayrı parçalara ayırmak demektir.",
+        "hint": "Temel fikri hatırla: \"Kontrol altında tut\"."
       },
       {
         "type": "mc",
@@ -3213,7 +3806,8 @@
           "Uzun ve benzersiz bir parola"
         ],
         "answer": 0,
-        "explain": "Uzaktan erişim artı varsayılan parola, açık bir kapıdır."
+        "explain": "Uzaktan erişim artı varsayılan parola, açık bir kapıdır.",
+        "hint": "Temel fikri hatırla: \"Kontrol altında tut\"."
       }
     ],
     "sharing": [
@@ -3236,13 +3830,15 @@
           "Fark etmez"
         ],
         "answer": 0,
-        "explain": "\"Herkes\" seçeneğinde herhangi bir yolcu sana dosya gönderebilir."
+        "explain": "\"Herkes\" seçeneğinde herhangi bir yolcu sana dosya gönderebilir.",
+        "hint": "Temel fikri hatırla: \"Paylaşım ayarları\"."
       },
       {
         "type": "tf",
         "statement": "Trende bir yabancıdan dosya kabul etmek ücretsiz müzik almanın güvenli bir yoludur.",
         "answer": false,
-        "explain": "Yabancılardan gelen beklenmedik dosyalar zararlı ya da rahatsız edici olabilir."
+        "explain": "Yabancılardan gelen beklenmedik dosyalar zararlı ya da rahatsız edici olabilir.",
+        "hint": "Temel fikri hatırla: \"Paylaşım ayarları\"."
       },
       {
         "type": "scenario",
@@ -3264,7 +3860,8 @@
             "correct": false,
             "outcome": "Bir gün için bile olsa ağdaki yabancılar cihazını görebilir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Güvenli varsayılanlar\"."
       },
       {
         "type": "fill",
@@ -3275,7 +3872,8 @@
           "güncellemeleri"
         ],
         "answer": 0,
-        "explain": "Açık bırakılan Bluetooth, yakındaki cihazların seni bulmasını sağlar."
+        "explain": "Açık bırakılan Bluetooth, yakındaki cihazların seni bulmasını sağlar.",
+        "hint": "Temel fikri hatırla: \"Güvenli varsayılanlar\"."
       }
     ]
   },
@@ -3307,7 +3905,8 @@
         "type": "tf",
         "statement": "Adres çubuğundaki asma kilit bir internet mağazasının dürüst olduğunu kanıtlar.",
         "answer": false,
-        "explain": "Asma kilit sadece bağlantının şifreli olduğunu gösterir. Dolandırıcı mağazalarda da asma kilit olur."
+        "explain": "Asma kilit sadece bağlantının şifreli olduğunu gösterir. Dolandırıcı mağazalarda da asma kilit olur.",
+        "hint": "Temel fikri hatırla: \"Sahte mağazalar\"."
       },
       {
         "type": "mc",
@@ -3318,7 +3917,8 @@
           "Hediye kartları"
         ],
         "answer": 0,
-        "explain": "Kartla yapılan ödemelere genellikle itiraz edilip iade alınabilir."
+        "explain": "Kartla yapılan ödemelere genellikle itiraz edilip iade alınabilir.",
+        "hint": "Temel fikri hatırla: \"Almadan önce kontrol et\"."
       },
       {
         "type": "inspect",
@@ -3373,13 +3973,15 @@
           "PIN'in sadece yarısını veririm"
         ],
         "answer": 0,
-        "explain": "Bankan dahil hiç kimsenin PIN'ine ihtiyacı yoktur."
+        "explain": "Bankan dahil hiç kimsenin PIN'ine ihtiyacı yoktur.",
+        "hint": "Temel fikri hatırla: \"Kart bilgilerin bir anahtardır\"."
       },
       {
         "type": "tf",
         "statement": "Ne olduğunu görmek için başlatmadığın bir ödemeyi bile banka uygulamanda onaylamalısın.",
         "answer": false,
-        "explain": "Onaylamak parayı gönderir. Başlatmadığın bir şeyi asla onaylama."
+        "explain": "Onaylamak parayı gönderir. Başlatmadığın bir şeyi asla onaylama.",
+        "hint": "Temel fikri hatırla: \"Kart bilgilerin bir anahtardır\"."
       },
       {
         "type": "match",
@@ -3423,7 +4025,8 @@
             "correct": false,
             "outcome": "Reddetmek daha iyi ve bankanın bilgilerinin sızdığını bilmesi gerekiyor."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Ek koruma\"."
       }
     ],
     "breach": [
@@ -3457,7 +4060,8 @@
         "type": "tf",
         "statement": "Bir sızıntıdan sonra suçlular senin hakkında gerçek bilgiler içeren oltalama e-postaları gönderebilir.",
         "answer": true,
-        "explain": "Sızan bilgiler mesajlarını daha ikna edici yapar."
+        "explain": "Sızan bilgiler mesajlarını daha ikna edici yapar.",
+        "hint": "Temel fikri hatırla: \"Bir şirketin verileri sızdığında\"."
       },
       {
         "type": "mc",
@@ -3468,7 +4072,8 @@
           "Mağazaya katıldığın tarih"
         ],
         "answer": 0,
-        "explain": "Tekrar kullanılan bir parola diğer hesaplarını açar."
+        "explain": "Tekrar kullanılan bir parola diğer hesaplarını açar.",
+        "hint": "Temel fikri hatırla: \"Bir şirketin verileri sızdığında\"."
       },
       {
         "type": "mc",
@@ -3479,7 +4084,8 @@
           "Yeni parolamla cevap yazmak"
         ],
         "answer": 0,
-        "explain": "Dolandırıcılar sızıntı e-postalarını taklit eder. Siteye kendin gitmek sahte bağlantılardan korur."
+        "explain": "Dolandırıcılar sızıntı e-postalarını taklit eder. Siteye kendin gitmek sahte bağlantılardan korur.",
+        "hint": "Temel fikri hatırla: \"Sızıntı kontrol listen\"."
       }
     ],
     "identity": [
@@ -3502,13 +4108,15 @@
           "Ayakkabı numaran"
         ],
         "answer": 0,
-        "explain": "Bir kimlik kopyası, suçluların sen gibi davranmak için tam da ihtiyaç duyduğu şeydir."
+        "explain": "Bir kimlik kopyası, suçluların sen gibi davranmak için tam da ihtiyaç duyduğu şeydir.",
+        "hint": "Temel fikri hatırla: \"Kimlik hırsızlığı\"."
       },
       {
         "type": "tf",
         "statement": "Kredi dondurma, kimsenin senin adına yeni kredi açmasına izin vermez.",
         "answer": true,
-        "explain": "Dosyan dondurulmuşken kredi verenler onu kontrol edemez, bu yüzden yeni krediyi reddederler."
+        "explain": "Dosyan dondurulmuşken kredi verenler onu kontrol edemez, bu yüzden yeni krediyi reddederler.",
+        "hint": "Temel fikri hatırla: \"Kimlik hırsızlığı\"."
       },
       {
         "type": "mc",
@@ -3519,7 +4127,8 @@
           "Görmezden gelirim"
         ],
         "answer": 0,
-        "explain": "Hızlı davranmak zararı sınırlar ve soruşturmayı başlatır."
+        "explain": "Hızlı davranmak zararı sınırlar ve soruşturmayı başlatır.",
+        "hint": "Temel fikri hatırla: \"Uyarı işaretleri ve toparlanma\"."
       },
       {
         "type": "scenario",
@@ -3541,7 +4150,8 @@
             "correct": false,
             "outcome": "Adın, numaran ve doğum tarihin dolandırıcılık için yine yeterli."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Uyarı işaretleri ve toparlanma\"."
       }
     ],
     "freeze": [
@@ -3564,13 +4174,15 @@
           "E-posta almayı"
         ],
         "answer": 0,
-        "explain": "Mevcut kartlarını yine kullanabilirsin."
+        "explain": "Mevcut kartlarını yine kullanabilirsin.",
+        "hint": "Temel fikri hatırla: \"Hırsızlar borç almadan dondur\"."
       },
       {
         "type": "tf",
         "statement": "Banka hesap özetlerini her ay kontrol etmek kimlik hırsızlığını erken fark etmeye yardım eder.",
         "answer": true,
-        "explain": "Küçük, bilinmeyen ödemeler çoğu zaman ilk işarettir."
+        "explain": "Küçük, bilinmeyen ödemeler çoğu zaman ilk işarettir.",
+        "hint": "Temel fikri hatırla: \"Hırsızlar borç almadan dondur\"."
       },
       {
         "type": "fill",
@@ -3581,7 +4193,8 @@
           "uçak modunu"
         ],
         "answer": 0,
-        "explain": "Anlık bildirimler dakikalar içinde tepki vermeni sağlar."
+        "explain": "Anlık bildirimler dakikalar içinde tepki vermeni sağlar.",
+        "hint": "Temel fikri hatırla: \"Dondurmanın olmadığı yerlerde\"."
       },
       {
         "type": "scenario",
@@ -3603,7 +4216,8 @@
             "correct": false,
             "outcome": "Kimlik hırsızları için en değerli şey kimlik kartıdır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Dondurmanın olmadığı yerlerde\"."
       }
     ]
   },
@@ -3628,13 +4242,15 @@
           "Çok takipçisi olan herkes"
         ],
         "answer": 0,
-        "explain": "Gizli bir hesap yabancıları dışarıda tutar."
+        "explain": "Gizli bir hesap yabancıları dışarıda tutar.",
+        "hint": "Temel fikri hatırla: \"Gizlilik ayarları\"."
       },
       {
         "type": "tf",
         "statement": "Gizli bir hesapta yabancılar gönderilerini göremez.",
         "answer": true,
-        "explain": "Onları sadece onayladığın takipçiler görebilir."
+        "explain": "Onları sadece onayladığın takipçiler görebilir.",
+        "hint": "Temel fikri hatırla: \"Gizlilik ayarları\"."
       },
       {
         "type": "match",
@@ -3667,7 +4283,8 @@
           "İzin verir ve arkadaşlarımla paylaşırım"
         ],
         "answer": 0,
-        "explain": "Eğlenceli testler kişisel veri toplamanın popüler bir yoludur."
+        "explain": "Eğlenceli testler kişisel veri toplamanın popüler bir yoludur.",
+        "hint": "Temel fikri hatırla: \"Bir gizlilik kontrolü yap\"."
       }
     ],
     "oversharing": [
@@ -3719,7 +4336,8 @@
         "type": "tf",
         "statement": "Tatil fotoğraflarını eve döndükten sonra paylaşmak daha güvenlidir.",
         "answer": true,
-        "explain": "O zaman sen yokken evin boş olduğunu kimse bilmez."
+        "explain": "O zaman sen yokken evin boş olduğunu kimse bilmez.",
+        "hint": "Temel fikri hatırla: \"Neler paylaşılmamalı\"."
       },
       {
         "type": "mc",
@@ -3730,7 +4348,8 @@
           "Uzun bir parola cümlesi"
         ],
         "answer": 0,
-        "explain": "Evcil hayvanlar birçok fotoğrafın yıldızıdır. Parola yöneticinde saklanan uydurma cevaplar kullan."
+        "explain": "Evcil hayvanlar birçok fotoğrafın yıldızıdır. Parola yöneticinde saklanan uydurma cevaplar kullan.",
+        "hint": "Temel fikri hatırla: \"Neler paylaşılmamalı\"."
       },
       {
         "type": "fill",
@@ -3741,7 +4360,8 @@
           "renk"
         ],
         "answer": 0,
-        "explain": "Birçok telefon fotoğrafların içine GPS konumunu kaydeder."
+        "explain": "Birçok telefon fotoğrafların içine GPS konumunu kaydeder.",
+        "hint": "Temel fikri hatırla: \"Paylaşmadan önce düşün\"."
       }
     ],
     "seniors": [
@@ -3775,7 +4395,8 @@
             "correct": false,
             "outcome": "Dolandırıcılar çalıntı ya da yapay zekâyla üretilmiş fotoğraflar gönderebilir. Bilinen numarayı aramak daha güvenli."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Yaşlı akrabaları hedefleyen dolandırıcılıklar\"."
       },
       {
         "type": "mc",
@@ -3786,13 +4407,15 @@
           "Banka hesaplarına giriş yapmaya"
         ],
         "answer": 0,
-        "explain": "Bir dolandırıcı aile parolasını bilmez."
+        "explain": "Bir dolandırıcı aile parolasını bilmez.",
+        "hint": "Temel fikri hatırla: \"Yaşlı akrabaları hedefleyen dolandırıcılıklar\"."
       },
       {
         "type": "tf",
         "statement": "\"Bilgisayarınıza virüs bulaştı, hemen bu numarayı arayın\" diyen bir açılır pencere neredeyse her zaman dolandırıcılıktır.",
         "answer": true,
-        "explain": "Gerçek güvenlik yazılımları bir numarayı aramanı istemez."
+        "explain": "Gerçek güvenlik yazılımları bir numarayı aramanı istemez.",
+        "hint": "Temel fikri hatırla: \"Güvende kalmalarına yardım et\"."
       },
       {
         "type": "mc",
@@ -3803,7 +4426,8 @@
           "Sadece düzelttikten sonra öde"
         ],
         "answer": 0,
-        "explain": "Uzaktan erişim dolandırıcının bilgisayarın kontrolünü ele geçirmesini sağlar."
+        "explain": "Uzaktan erişim dolandırıcının bilgisayarın kontrolünü ele geçirmesini sağlar.",
+        "hint": "Temel fikri hatırla: \"Güvende kalmalarına yardım et\"."
       }
     ],
     "kids": [
@@ -3826,13 +4450,15 @@
           "Görmezden gelmek, herkesin başına gelir"
         ],
         "answer": 0,
-        "explain": "Çocuklar cezadan korkarsa sana anlatmayı bırakır."
+        "explain": "Çocuklar cezadan korkarsa sana anlatmayı bırakır.",
+        "hint": "Temel fikri hatırla: \"Çocuklarla konuşmak\"."
       },
       {
         "type": "tf",
         "statement": "Çocuklar internette korkutucu bir şeyi anlattıkları için cezalandırılmayacaklarını bilmelidir.",
         "answer": true,
-        "explain": "Bu, önemli olduğunda seninle konuşmaya devam etmelerini sağlar."
+        "explain": "Bu, önemli olduğunda seninle konuşmaya devam etmelerini sağlar.",
+        "hint": "Temel fikri hatırla: \"Çocuklarla konuşmak\"."
       },
       {
         "type": "match",
@@ -3876,7 +4502,8 @@
             "correct": false,
             "outcome": "Kontrolsüz satın almalar büyük olabilir ve iadesi zordur."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Yardımcı araçlar\"."
       }
     ]
   },
@@ -3901,13 +4528,15 @@
           "Fare kullanılan tek sistemdir"
         ],
         "answer": 0,
-        "explain": "Kullanamadığın şeyi savunamazsın."
+        "explain": "Kullanamadığın şeyi savunamazsın.",
+        "hint": "Temel fikri hatırla: \"İnterneti Linux çalıştırır\"."
       },
       {
         "type": "tf",
         "statement": "Terminal, tıklamak yerine komut yazdığın yerdir.",
         "answer": true,
-        "explain": "Her komut bir metin satırıdır."
+        "explain": "Her komut bir metin satırıdır.",
+        "hint": "Temel fikri hatırla: \"İnterneti Linux çalıştırır\"."
       },
       {
         "type": "match",
@@ -3940,7 +4569,8 @@
           "yönlendirici"
         ],
         "answer": 0,
-        "explain": "Bash, Linux'taki en yaygın kabuktur (shell)."
+        "explain": "Bash, Linux'taki en yaygın kabuktur (shell).",
+        "hint": "Temel fikri hatırla: \"Terminal\"."
       }
     ],
     "files": [
@@ -3983,7 +4613,8 @@
         "type": "tf",
         "statement": "/ klasörü bütün Linux klasör ağacının en üstüdür.",
         "answer": true,
-        "explain": "Geri kalan her şey /'nin altında bir yerde durur."
+        "explain": "Geri kalan her şey /'nin altında bir yerde durur.",
+        "hint": "Temel fikri hatırla: \"Klasörler / ile başlar\"."
       },
       {
         "type": "mc",
@@ -3994,7 +4625,8 @@
           "Web sitelerinin listesini"
         ],
         "answer": 0,
-        "explain": "-l, \"uzun\" (long) liste demektir."
+        "explain": "-l, \"uzun\" (long) liste demektir.",
+        "hint": "Temel fikri hatırla: \"Etrafta dolaşmak\"."
       }
     ],
     "permissions": [
@@ -4029,7 +4661,8 @@
           "sadece grubun"
         ],
         "answer": 0,
-        "explain": "Sahip için 6 (rw-), grup için 0 ve diğerleri için 0."
+        "explain": "Sahip için 6 (rw-), grup için 0 ve diğerleri için 0.",
+        "hint": "Temel fikri hatırla: \"İzinleri okumak\"."
       },
       {
         "type": "match",
@@ -4091,13 +4724,15 @@
           "Herkese açık yapmak"
         ],
         "answer": 0,
-        "explain": "Kullanılmayan her servis savunulması gereken bir kapı daha demektir."
+        "explain": "Kullanılmayan her servis savunulması gereken bir kapı daha demektir.",
+        "hint": "Temel fikri hatırla: \"Süreçler ve servisler\"."
       },
       {
         "type": "tf",
         "statement": "Servis, arka planda çalışmaya devam eden bir programdır.",
         "answer": true,
-        "explain": "Web sunucuları, veritabanları ve SSH servis olarak çalışır."
+        "explain": "Web sunucuları, veritabanları ve SSH servis olarak çalışır.",
+        "hint": "Temel fikri hatırla: \"Süreçler ve servisler\"."
       },
       {
         "type": "spot",
@@ -4125,7 +4760,8 @@
           "chmod 600"
         ],
         "answer": 0,
-        "explain": "ps, \"süreç durumu\" (process status) demektir."
+        "explain": "ps, \"süreç durumu\" (process status) demektir.",
+        "hint": "Temel fikri hatırla: \"Neyin çalıştığını kontrol etmek\"."
       }
     ],
     "logs": [
@@ -4148,7 +4784,8 @@
           "/tmp"
         ],
         "answer": 0,
-        "explain": "\"var\", kayıtlar gibi sık değişen dosyaları tutar."
+        "explain": "\"var\", kayıtlar gibi sık değişen dosyaları tutar.",
+        "hint": "Temel fikri hatırla: \"Kayıtlar hikâyeyi anlatır\"."
       },
       {
         "type": "fill",
@@ -4159,7 +4796,8 @@
           "notes.txt"
         ],
         "answer": 0,
-        "explain": "auth = kimlik doğrulama (authentication)."
+        "explain": "auth = kimlik doğrulama (authentication).",
+        "hint": "Temel fikri hatırla: \"Kayıtlar hikâyeyi anlatır\"."
       },
       {
         "type": "spot",
@@ -4182,7 +4820,8 @@
         "type": "tf",
         "statement": "Kayıtlar sadece bir olaydan sonra önemlidir, bu yüzden onları her gün silmek sorun değildir.",
         "answer": false,
-        "explain": "Kayıtlar olmadan ne olduğunu bulamazsın."
+        "explain": "Kayıtlar olmadan ne olduğunu bulamazsın.",
+        "hint": "Temel fikri hatırla: \"Bir kayıt satırını okumak\"."
       }
     ],
     "hardening": [
@@ -4205,13 +4844,15 @@
           "rm -rf /"
         ],
         "answer": 0,
-        "explain": "apt update listeyi yeniler; apt upgrade yeni sürümleri yükler. Diğer ikisi tehlikelidir."
+        "explain": "apt update listeyi yeniler; apt upgrade yeni sürümleri yükler. Diğer ikisi tehlikelidir.",
+        "hint": "Temel fikri hatırla: \"Sıkılaştırma\"."
       },
       {
         "type": "tf",
         "statement": "Çalışan her fazladan servis, bir saldırganın girmeyi deneyebileceği bir şey daha demektir.",
         "answer": true,
-        "explain": "Daha az servis, daha küçük bir saldırı yüzeyi demektir."
+        "explain": "Daha az servis, daha küçük bir saldırı yüzeyi demektir.",
+        "hint": "Temel fikri hatırla: \"Sıkılaştırma\"."
       },
       {
         "type": "match",
@@ -4244,7 +4885,8 @@
           "cat"
         ],
         "answer": 0,
-        "explain": "sudo tek bir komut için yönetici yetkisi verir ve işlem kaydedilir."
+        "explain": "sudo tek bir komut için yönetici yetkisi verir ve işlem kaydedilir.",
+        "hint": "Temel fikri hatırla: \"Linux'ta en az yetki\"."
       }
     ],
     "windows": [
@@ -4289,13 +4931,15 @@
           "Windows güncelleme yüklüyor"
         ],
         "answer": 0,
-        "explain": "4625 başarısız bir oturum açmadır. Dakikalar içinde yüzlercesi parola tahmini saldırısını düşündürür."
+        "explain": "4625 başarısız bir oturum açmadır. Dakikalar içinde yüzlercesi parola tahmini saldırısını düşündürür.",
+        "hint": "Temel fikri hatırla: \"Savunucular için Windows\"."
       },
       {
         "type": "tf",
         "statement": "Günlük kullanıcılar yerel Yöneticiler grubunun üyesi olmamalıdır.",
         "answer": true,
-        "explain": "En az yetki: normal kullanıcı olarak çalışan zararlı yazılım çok daha az zarar verebilir."
+        "explain": "En az yetki: normal kullanıcı olarak çalışan zararlı yazılım çok daha az zarar verebilir.",
+        "hint": "Temel fikri hatırla: \"Savunucular için Windows\"."
       },
       {
         "type": "scenario",
@@ -4317,7 +4961,8 @@
             "correct": false,
             "outcome": "Yönetici parolalarını asla paylaşma."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Olay kayıtları\"."
       }
     ]
   },
@@ -4342,13 +4987,15 @@
           "Aynı kalır"
         ],
         "answer": 0,
-        "explain": "Bu \"çığ etkisi\" kurcalamayı fark etmeyi kolaylaştırır."
+        "explain": "Bu \"çığ etkisi\" kurcalamayı fark etmeyi kolaylaştırır.",
+        "hint": "Temel fikri hatırla: \"Veri için bir parmak izi\"."
       },
       {
         "type": "tf",
         "statement": "Bir hash'i geri çevirerek orijinal dosyayı elde edebilirsin.",
         "answer": false,
-        "explain": "Hash'leme tek yönlüdür."
+        "explain": "Hash'leme tek yönlüdür.",
+        "hint": "Temel fikri hatırla: \"Veri için bir parmak izi\"."
       },
       {
         "type": "fill",
@@ -4359,7 +5006,8 @@
           "ağ"
         ],
         "answer": 0,
-        "explain": "SHA = Güvenli Hash Algoritması (Secure Hash Algorithm)."
+        "explain": "SHA = Güvenli Hash Algoritması (Secure Hash Algorithm).",
+        "hint": "Temel fikri hatırla: \"Hash'ler bütünlüğü kontrol eder\"."
       },
       {
         "type": "mc",
@@ -4370,7 +5018,8 @@
           "Hash'ler hiç eşleşmez, boş ver"
         ],
         "answer": 0,
-        "explain": "Eşleşmemesi, yayıncının çıkardığı dosya olmadığı anlamına gelir."
+        "explain": "Eşleşmemesi, yayıncının çıkardığı dosya olmadığı anlamına gelir.",
+        "hint": "Temel fikri hatırla: \"Hash'ler bütünlüğü kontrol eder\"."
       }
     ],
     "storing": [
@@ -4393,13 +5042,15 @@
           "Parolanın şifresi sonra çözülebilsin diye"
         ],
         "answer": 0,
-        "explain": "Tuzlar, saldırganların birçok hesabı aynı anda kırmasını engeller."
+        "explain": "Tuzlar, saldırganların birçok hesabı aynı anda kırmasını engeller.",
+        "hint": "Temel fikri hatırla: \"Parolaları asla düz saklama\"."
       },
       {
         "type": "tf",
         "statement": "Parolaları saklamak için çok hızlı hash fonksiyonları en iyi seçimdir.",
         "answer": false,
-        "explain": "Senin için hızlı olan, milyarlarca tahmin deneyen bir saldırgan için de hızlıdır."
+        "explain": "Senin için hızlı olan, milyarlarca tahmin deneyen bir saldırgan için de hızlıdır.",
+        "hint": "Temel fikri hatırla: \"Parolaları asla düz saklama\"."
       },
       {
         "type": "match",
@@ -4443,7 +5094,8 @@
             "correct": false,
             "outcome": "Bu, paspasın altına anahtar koymak gibidir. Parolalar şifrelenmemeli, hash'lenmelidir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Tuz ve yavaş hash'ler\"."
       }
     ],
     "symmetric": [
@@ -4466,13 +5118,15 @@
           "Hiç anahtar kullanmaz"
         ],
         "answer": 0,
-        "explain": "Simetrik = iki tarafta da aynı anahtar."
+        "explain": "Simetrik = iki tarafta da aynı anahtar.",
+        "hint": "Temel fikri hatırla: \"İkisi için tek anahtar\"."
       },
       {
         "type": "tf",
         "statement": "AES yaygın olarak kullanılan bir simetrik şifreleme standardıdır.",
         "answer": true,
-        "explain": "AES; Wi-Fi'ı, diskleri, mesajlaşma uygulamalarını ve HTTPS trafiğini korur."
+        "explain": "AES; Wi-Fi'ı, diskleri, mesajlaşma uygulamalarını ve HTTPS trafiğini korur.",
+        "hint": "Temel fikri hatırla: \"İkisi için tek anahtar\"."
       },
       {
         "type": "fill",
@@ -4483,7 +5137,8 @@
           "sıkıştırma"
         ],
         "answer": 0,
-        "explain": "Şifre çözme geri dönüş yoludur."
+        "explain": "Şifre çözme geri dönüş yoludur.",
+        "hint": "Temel fikri hatırla: \"Anahtar sorunu\"."
       },
       {
         "type": "mc",
@@ -4494,7 +5149,8 @@
           "Sadece Linux'ta çalışması"
         ],
         "answer": 0,
-        "explain": "Anahtarı ele geçiren her şeyi okuyabilir."
+        "explain": "Anahtarı ele geçiren her şeyi okuyabilir.",
+        "hint": "Temel fikri hatırla: \"Anahtar sorunu\"."
       }
     ],
     "publickey": [
@@ -4517,13 +5173,15 @@
           "Ziyaret ettiğin web sitelerinde"
         ],
         "answer": 0,
-        "explain": "Başkasında olursa sen gibi davranabilir."
+        "explain": "Başkasında olursa sen gibi davranabilir.",
+        "hint": "Temel fikri hatırla: \"İki anahtar\"."
       },
       {
         "type": "tf",
         "statement": "Açık anahtarınla kilitlenen bir mesaj özel anahtarınla açılabilir.",
         "answer": true,
-        "explain": "İnsanlar sana sırları tam da böyle gönderir."
+        "explain": "İnsanlar sana sırları tam da böyle gönderir.",
+        "hint": "Temel fikri hatırla: \"İki anahtar\"."
       },
       {
         "type": "match",
@@ -4556,7 +5214,8 @@
           "Tarayıcılar açık anahtarları saklayamaz"
         ],
         "answer": 0,
-        "explain": "Açık anahtar matematiği yavaştır; sadece anahtarı paylaşmak için kullanılır."
+        "explain": "Açık anahtar matematiği yavaştır; sadece anahtarı paylaşmak için kullanılır.",
+        "hint": "Temel fikri hatırla: \"HTTPS onu nasıl kullanır\"."
       }
     ],
     "certificates": [
@@ -4579,13 +5238,15 @@
           "Web sitesinde hiç hata olmadığını"
         ],
         "answer": 0,
-        "explain": "İyi niyeti değil, kimliği kanıtlar."
+        "explain": "İyi niyeti değil, kimliği kanıtlar.",
+        "hint": "Temel fikri hatırla: \"Bu anahtar kimin?\"."
       },
       {
         "type": "tf",
         "statement": "Süresi dolmuş ya da uyuşmayan bir sertifika için tarayıcı uyarısı seni durdurmalıdır.",
         "answer": true,
-        "explain": "Biri bağlantıyı dinliyor olabilir."
+        "explain": "Biri bağlantıyı dinliyor olabilir.",
+        "hint": "Temel fikri hatırla: \"Bu anahtar kimin?\"."
       },
       {
         "type": "fill",
@@ -4596,7 +5257,8 @@
           "Antivirüsü"
         ],
         "answer": 0,
-        "explain": "CA = Sertifika Otoritesi (Certificate Authority)."
+        "explain": "CA = Sertifika Otoritesi (Certificate Authority).",
+        "hint": "Temel fikri hatırla: \"Dijital imzalar\"."
       },
       {
         "type": "mc",
@@ -4607,7 +5269,8 @@
           "Hiçbir şey"
         ],
         "answer": 0,
-        "explain": "Bir sertifika sadece verildiği adla birebir aynı ad için geçerlidir."
+        "explain": "Bir sertifika sadece verildiği adla birebir aynı ad için geçerlidir.",
+        "hint": "Temel fikri hatırla: \"Dijital imzalar\"."
       }
     ],
     "whycrypto": [
@@ -4648,13 +5311,15 @@
           "Daha hızlı indirme"
         ],
         "answer": 0,
-        "explain": "İmza onu kimin yaptığını ve kimsenin değiştirmediğini kanıtlar."
+        "explain": "İmza onu kimin yaptığını ve kimsenin değiştirmediğini kanıtlar.",
+        "hint": "Temel fikri hatırla: \"Üç görev\"."
       },
       {
         "type": "tf",
         "statement": "Uçtan uca şifrelemede mesajlaşma şirketi bile mesajlarını okuyamaz.",
         "answer": true,
-        "explain": "Anahtarlar sadece iki uçtaki cihazlarda bulunur."
+        "explain": "Anahtarlar sadece iki uçtaki cihazlarda bulunur.",
+        "hint": "Temel fikri hatırla: \"Üç görev\"."
       },
       {
         "type": "fill",
@@ -4665,7 +5330,8 @@
           "rengini"
         ],
         "answer": 0,
-        "explain": "Hash'ler her değişikliği fark ettiği için bütünlüğü kontrol eder."
+        "explain": "Hash'ler her değişikliği fark ettiği için bütünlüğü kontrol eder.",
+        "hint": "Temel fikri hatırla: \"Her yerde\"."
       }
     ],
     "mistakes": [
@@ -4688,13 +5354,15 @@
           "Anahtarı koda yazılmış DES"
         ],
         "answer": 0,
-        "explain": "Modern bir standart artı doğru anahtar saklama."
+        "explain": "Modern bir standart artı doğru anahtar saklama.",
+        "hint": "Temel fikri hatırla: \"Kendin icat etme\"."
       },
       {
         "type": "tf",
         "statement": "MD5 parolaları saklamak için hâlâ iyi bir seçimdir.",
         "answer": false,
-        "explain": "MD5 hızlıdır ve kırılmıştır. Parolalar bcrypt ya da Argon2 gibi yavaş ve tuzlu hash'ler ister."
+        "explain": "MD5 hızlıdır ve kırılmıştır. Parolalar bcrypt ya da Argon2 gibi yavaş ve tuzlu hash'ler ister.",
+        "hint": "Temel fikri hatırla: \"Anahtarlar ve eski algoritmalar\"."
       },
       {
         "type": "spot",
@@ -4762,13 +5430,15 @@
           "Güvenlik duvarı bir taramayı engelliyor"
         ],
         "answer": 0,
-        "explain": "Çalınan bir dizüstü bilgisayardaki veriler artık yanlış ellerde olabilir."
+        "explain": "Çalınan bir dizüstü bilgisayardaki veriler artık yanlış ellerde olabilir.",
+        "hint": "Temel fikri hatırla: \"Olay nedir?\"."
       },
       {
         "type": "tf",
         "statement": "Her başarısız giriş bir güvenlik olayıdır.",
         "answer": false,
-        "explain": "İnsanlar parolalarını sürekli yanlış yazar. Önemli olan başarısızlıklardaki bir örüntüdür."
+        "explain": "İnsanlar parolalarını sürekli yanlış yazar. Önemli olan başarısızlıklardaki bir örüntüdür.",
+        "hint": "Temel fikri hatırla: \"Olay nedir?\"."
       },
       {
         "type": "match",
@@ -4801,7 +5471,8 @@
           "Hiçbirini"
         ],
         "answer": 0,
-        "explain": "Kilitlenen dosyalar kullanılamaz: erişilebilirlik gider."
+        "explain": "Kilitlenen dosyalar kullanılamaz: erişilebilirlik gider.",
+        "hint": "Temel fikri hatırla: \"Olay mı, vaka mı?\"."
       }
     ],
     "lifecycle": [
@@ -4835,13 +5506,15 @@
           "Değerlendirme"
         ],
         "answer": 0,
-        "explain": "Planlar, yedekler ve eğitim önce gelir."
+        "explain": "Planlar, yedekler ve eğitim önce gelir.",
+        "hint": "Temel fikri hatırla: \"Olay müdahalesi yaşam döngüsü\"."
       },
       {
         "type": "tf",
         "statement": "Bir olaydan sonraki değerlendirme suçlanacak birini bulmakla ilgilidir.",
         "answer": false,
-        "explain": "İyi değerlendirmeler \"suçlamasızdır\": süreci düzeltirler, böylece insanlar sorunları açıkça bildirir."
+        "explain": "İyi değerlendirmeler \"suçlamasızdır\": süreci düzeltirler, böylece insanlar sorunları açıkça bildirir.",
+        "hint": "Temel fikri hatırla: \"Olay müdahalesi yaşam döngüsü\"."
       },
       {
         "type": "fill",
@@ -4852,7 +5525,8 @@
           "hazırlık"
         ],
         "answer": 0,
-        "explain": "Önce sınırla, sonra tehdidi ortadan kaldır."
+        "explain": "Önce sınırla, sonra tehdidi ortadan kaldır.",
+        "hint": "Temel fikri hatırla: \"Plan neden önemli\"."
       }
     ],
     "triage": [
@@ -4875,13 +5549,15 @@
           "Toneri azalan bir yazıcı"
         ],
         "answer": 0,
-        "explain": "Şu anda yayılıyor ve herkesi etkiliyor."
+        "explain": "Şu anda yayılıyor ve herkesi etkiliyor.",
+        "hint": "Temel fikri hatırla: \"Önceliklendirme\"."
       },
       {
         "type": "tf",
         "statement": "Önceliklendirme, alarmları geliş sırasına göre ele almak demektir.",
         "answer": false,
-        "explain": "Sırayı geliş zamanı değil, etki belirler."
+        "explain": "Sırayı geliş zamanı değil, etki belirler.",
+        "hint": "Temel fikri hatırla: \"Önceliklendirme\"."
       },
       {
         "type": "match",
@@ -4925,7 +5601,8 @@
             "correct": false,
             "outcome": "Beklemek saldırgana zaman kazandırır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Ciddiyeti değerlendirmek\"."
       }
     ],
     "readlogs": [
@@ -4965,7 +5642,8 @@
           "Bir kullanıcının kendi parolasını değiştirmesi"
         ],
         "answer": 0,
-        "explain": "Bu, işe yaramış bir kaba kuvvet saldırısıdır."
+        "explain": "Bu, işe yaramış bir kaba kuvvet saldırısıdır.",
+        "hint": "Temel fikri hatırla: \"Hikâyeyi bulmak\"."
       },
       {
         "type": "order",
@@ -4982,7 +5660,8 @@
         "type": "tf",
         "statement": "Farklı sistemlerin kayıtları aynı saat dilimini kullanmalı, yoksa zaman çizelgesi karışır.",
         "answer": true,
-        "explain": "Bu yüzden birçok ekip her şeyi UTC olarak kaydeder."
+        "explain": "Bu yüzden birçok ekip her şeyi UTC olarak kaydeder.",
+        "hint": "Temel fikri hatırla: \"Bir zaman çizelgesi oluştur\"."
       }
     ],
     "contain": [
@@ -5016,7 +5695,8 @@
             "correct": false,
             "outcome": "Yarına kadar paylaşılan diskler de kilitlenmiş olabilir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Sınırlama kararları\"."
       },
       {
         "type": "mc",
@@ -5027,13 +5707,15 @@
           "Saldırgana bir uyarı göndermek"
         ],
         "answer": 0,
-        "explain": "Bu, saldırganı dışarı atar ve geri gelmesini engeller."
+        "explain": "Bu, saldırganı dışarı atar ve geri gelmesini engeller.",
+        "hint": "Temel fikri hatırla: \"Sınırlama kararları\"."
       },
       {
         "type": "tf",
         "statement": "Enfekte bir bilgisayarı hemen silmek her zaman en iyi ilk adımdır.",
         "answer": false,
-        "explain": "Önce izole et. Çok erken silmek ihtiyaç duyduğun kanıtları yok eder."
+        "explain": "Önce izole et. Çok erken silmek ihtiyaç duyduğun kanıtları yok eder.",
+        "hint": "Temel fikri hatırla: \"Kanıtları sakla\"."
       },
       {
         "type": "match",
@@ -5078,13 +5760,15 @@
           "Hiçbir zaman"
         ],
         "answer": 0,
-        "explain": "GDPR'nin 33. maddesi 72 saat kuralını belirler."
+        "explain": "GDPR'nin 33. maddesi 72 saat kuralını belirler.",
+        "hint": "Temel fikri hatırla: \"Doğru kişilere söyle\"."
       },
       {
         "type": "tf",
         "statement": "Bir olay sırasında herkes bilsin diye sosyal medyada güncelleme paylaş.",
         "answer": false,
-        "explain": "İletişim, belirlenmiş kişiler ve kanallar üzerinden yapılır."
+        "explain": "İletişim, belirlenmiş kişiler ve kanallar üzerinden yapılır.",
+        "hint": "Temel fikri hatırla: \"Doğru kişilere söyle\"."
       },
       {
         "type": "order",
@@ -5118,7 +5802,8 @@
             "correct": false,
             "outcome": "Yalan söylemek sonra işleri çok daha kötüleştirir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Şirketin dışında\"."
       }
     ],
     "review": [
@@ -5141,13 +5826,15 @@
           "Kaydı hızla kapatmak"
         ],
         "answer": 0,
-        "explain": "Değerlendirmeler öğrenmek ve düzeltmekle ilgilidir."
+        "explain": "Değerlendirmeler öğrenmek ve düzeltmekle ilgilidir.",
+        "hint": "Temel fikri hatırla: \"Suçlama, öğren\"."
       },
       {
         "type": "tf",
         "statement": "Suçlamasız bir değerlendirme, hiç kimsenin bir şeyi düzeltmekten sorumlu olmadığı anlamına gelir.",
         "answer": false,
-        "explain": "Geçmiş için suçlama yok, ama her eylemin yine bir sorumlusu var."
+        "explain": "Geçmiş için suçlama yok, ama her eylemin yine bir sorumlusu var.",
+        "hint": "Temel fikri hatırla: \"Suçlama, öğren\"."
       },
       {
         "type": "fill",
@@ -5158,7 +5845,8 @@
           "parolası"
         ],
         "answer": 0,
-        "explain": "Sorumlusu olmayan eylemler unutulur."
+        "explain": "Sorumlusu olmayan eylemler unutulur.",
+        "hint": "Temel fikri hatırla: \"Dersleri eyleme dönüştür\"."
       },
       {
         "type": "scenario",
@@ -5180,7 +5868,8 @@
             "correct": false,
             "outcome": "Aynı açık başka bir yerde de olabilir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Dersleri eyleme dönüştür\"."
       }
     ]
   },
@@ -5205,13 +5894,15 @@
           "Virüsleri engeller"
         ],
         "answer": 0,
-        "explain": "DNS bir sorgulama hizmetidir: ad girer, IP adresi çıkar."
+        "explain": "DNS bir sorgulama hizmetidir: ad girer, IP adresi çıkar.",
+        "hint": "Temel fikri hatırla: \"İnternetin telefon rehberi\"."
       },
       {
         "type": "tf",
         "statement": "Bir saldırgan bir DNS cevabını değiştirirse, doğru adı yazmış olsan bile tarayıcın sahte bir siteye gönderilebilir.",
         "answer": true,
-        "explain": "Buna DNS sahteciliği denir. HTTPS sertifikaları bunu fark etmene yardım eder, çünkü sahte site gerçek olduğunu kanıtlayamaz."
+        "explain": "Buna DNS sahteciliği denir. HTTPS sertifikaları bunu fark etmene yardım eder, çünkü sahte site gerçek olduğunu kanıtlayamaz.",
+        "hint": "Temel fikri hatırla: \"İnternetin telefon rehberi\"."
       },
       {
         "type": "fill",
@@ -5222,7 +5913,8 @@
           "yazdırma"
         ],
         "answer": 0,
-        "explain": "DNS sunucuları ad sorgularını cevaplar."
+        "explain": "DNS sunucuları ad sorgularını cevaplar.",
+        "hint": "Temel fikri hatırla: \"Bir sorgu nasıl çalışır\"."
       },
       {
         "type": "scenario",
@@ -5244,7 +5936,8 @@
             "correct": false,
             "outcome": "Bu, parolanı sahte bir siteye teslim edebilir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Bir sorgu nasıl çalışır\"."
       }
     ],
     "http": [
@@ -5289,13 +5982,15 @@
           "DELETE"
         ],
         "answer": 0,
-        "explain": "POST veriyi isteğin gövdesinde gönderir. GET onu adrese koyardı; orada kayıtlara ve geçmişe düşebilir."
+        "explain": "POST veriyi isteğin gövdesinde gönderir. GET onu adrese koyardı; orada kayıtlara ve geçmişe düşebilir.",
+        "hint": "Temel fikri hatırla: \"İstekler ve yanıtlar\"."
       },
       {
         "type": "tf",
         "statement": "Düz HTTP (S olmadan) ile gönderilen veri ağ yolundaki herkes tarafından okunabilir.",
         "answer": true,
-        "explain": "Düz HTTP şifreli değildir. Girişlerin HTTPS kullanması bu yüzden zorunludur."
+        "explain": "Düz HTTP şifreli değildir. Girişlerin HTTPS kullanması bu yüzden zorunludur.",
+        "hint": "Temel fikri hatırla: \"Durum kodları\"."
       },
       {
         "type": "spot",
@@ -5331,7 +6026,8 @@
         "type": "tf",
         "statement": "Adres çubuğundaki asma kilit web sitesinin dürüst olduğunu kanıtlar.",
         "answer": false,
-        "explain": "Sadece bağlantının o alan adına şifreli olduğunu kanıtlar. Her zaman alan adının kendisini kontrol et."
+        "explain": "Sadece bağlantının o alan adına şifreli olduğunu kanıtlar. Her zaman alan adının kendisini kontrol et.",
+        "hint": "Temel fikri hatırla: \"HTTPS = HTTP + TLS\"."
       },
       {
         "type": "mc",
@@ -5342,7 +6038,8 @@
           "Bilgisayarını virüslerden"
         ],
         "answer": 0,
-        "explain": "TLS taşınan veriyi korur. Sunucuları ya da bilgisayarları temizlemez."
+        "explain": "TLS taşınan veriyi korur. Sunucuları ya da bilgisayarları temizlemez.",
+        "hint": "Temel fikri hatırla: \"HTTPS = HTTP + TLS\"."
       },
       {
         "type": "order",
@@ -5376,7 +6073,8 @@
             "correct": false,
             "outcome": "Hız işe yaramaz: uyarı, bağlantıya güvenilemeyeceği anlamına gelir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Asma kilit ne anlama gelir\"."
       }
     ],
     "urls": [
@@ -5399,7 +6097,8 @@
           "İkisi birlikte"
         ],
         "answer": 0,
-        "explain": "Kayıtlı alan adı secure-login.net. paypal.com sadece seçtikleri bir alt alan adı."
+        "explain": "Kayıtlı alan adı secure-login.net. paypal.com sadece seçtikleri bir alt alan adı.",
+        "hint": "Temel fikri hatırla: \"Bir web adresinin parçaları\"."
       },
       {
         "type": "match",
@@ -5427,7 +6126,8 @@
         "type": "tf",
         "statement": "https://example.com@evil.test/login adresinde tarayıcı evil.test'e gider.",
         "answer": true,
-        "explain": "@ işaretinden önceki her şey kullanıcı adı olarak işlenir. Gerçek ana bilgisayar evil.test."
+        "explain": "@ işaretinden önceki her şey kullanıcı adı olarak işlenir. Gerçek ana bilgisayar evil.test.",
+        "hint": "Temel fikri hatırla: \"Gerçekte kime ait\"."
       },
       {
         "type": "build",
@@ -5488,13 +6188,15 @@
           "Sadece reklam yazılımı"
         ],
         "answer": 0,
-        "explain": "Faydalı gibi davrandı (truva atı) ve yazılanları kaydediyor (tuş kaydedici)."
+        "explain": "Faydalı gibi davrandı (truva atı) ve yazılanları kaydediyor (tuş kaydedici).",
+        "hint": "Temel fikri hatırla: \"Zararlı yazılım\"."
       },
       {
         "type": "tf",
         "statement": "Bir solucanın yayılabilmesi için önce bir kişinin onu açması gerekir.",
         "answer": false,
-        "explain": "Solucanlar kendi kendine, çoğu zaman güncellenmemiş sistemler üzerinden yayılır."
+        "explain": "Solucanlar kendi kendine, çoğu zaman güncellenmemiş sistemler üzerinden yayılır.",
+        "hint": "Temel fikri hatırla: \"Zararlı yazılım\"."
       },
       {
         "type": "fill",
@@ -5505,7 +6207,8 @@
           "tarayıcı"
         ],
         "answer": 0,
-        "explain": "Tuş kaydediciler parolaları ve mesajları çalmak için kullanılır."
+        "explain": "Tuş kaydediciler parolaları ve mesajları çalmak için kullanılır.",
+        "hint": "Temel fikri hatırla: \"Diğer aileler\"."
       }
     ],
     "infection": [
@@ -5528,13 +6231,15 @@
           "Bütün ekibe iletirim"
         ],
         "answer": 0,
-        "explain": "Makroları etkinleştirmek, zararlı yazılımın başlamasının klasik bir yoludur."
+        "explain": "Makroları etkinleştirmek, zararlı yazılımın başlamasının klasik bir yoludur.",
+        "hint": "Temel fikri hatırla: \"Giriş yolları\"."
       },
       {
         "type": "tf",
         "statement": "İnternetten ulaşılabilen güncellenmemiş bir yazılım, kimse bir şeye tıklamadan enfekte olabilir.",
         "answer": true,
-        "explain": "İnternete açık sistemleri hızla güncellemek bu yüzden çok önemlidir."
+        "explain": "İnternete açık sistemleri hızla güncellemek bu yüzden çok önemlidir.",
+        "hint": "Temel fikri hatırla: \"Giriş yolları\"."
       },
       {
         "type": "order",
@@ -5568,7 +6273,8 @@
             "correct": false,
             "outcome": "Artık ev bilgisayarın da risk altında."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Riski azalt\"."
       }
     ],
     "ransomware": [
@@ -5596,13 +6302,15 @@
           "Hızlıca ödemek"
         ],
         "answer": 0,
-        "explain": "İyi yedeklerle saldırganlara muhtaç olmadan geri yükleyebilirsin."
+        "explain": "İyi yedeklerle saldırganlara muhtaç olmadan geri yükleyebilirsin.",
+        "hint": "Temel fikri hatırla: \"Fidye yazılımı\"."
       },
       {
         "type": "tf",
         "statement": "Fidyeyi ödemek dosyalarını her zaman geri getirir.",
         "answer": false,
-        "explain": "Suçlular her zaman çalışan anahtarlar vermez ve ödemek daha fazla saldırıyı finanse eder."
+        "explain": "Suçlular her zaman çalışan anahtarlar vermez ve ödemek daha fazla saldırıyı finanse eder.",
+        "hint": "Temel fikri hatırla: \"Fidye yazılımı\"."
       },
       {
         "type": "fill",
@@ -5613,7 +6321,8 @@
           "şifreleme"
         ],
         "answer": 0,
-        "explain": "İki tehdit: dosya yok ve veriler yayımlanıyor."
+        "explain": "İki tehdit: dosya yok ve veriler yayımlanıyor.",
+        "hint": "Temel fikri hatırla: \"Önleme\"."
       },
       {
         "type": "scenario",
@@ -5635,7 +6344,8 @@
             "correct": false,
             "outcome": "Asla kendi başına ödeme: şirket ve polis karar vermeli."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Önleme\"."
       }
     ],
     "botnets": [
@@ -5658,13 +6368,15 @@
           "Her zaman kapalıdırlar"
         ],
         "answer": 0,
-        "explain": "Ele geçirmesi kolaydır ve sahipleri nadiren kontrol eder."
+        "explain": "Ele geçirmesi kolaydır ve sahipleri nadiren kontrol eder.",
+        "hint": "Temel fikri hatırla: \"Botnetler\"."
       },
       {
         "type": "tf",
         "statement": "Cihazın sen fark etmeden bir botnetin parçası olabilir.",
         "answer": true,
-        "explain": "Botlar, sahibi onları temizlemesin diye sessiz kalmaya çalışır."
+        "explain": "Botlar, sahibi onları temizlemesin diye sessiz kalmaya çalışır.",
+        "hint": "Temel fikri hatırla: \"Botnetler\"."
       },
       {
         "type": "match",
@@ -5708,7 +6420,8 @@
             "correct": false,
             "outcome": "Daha fazla hız sadece botnete daha fazla güç verir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Ne için kullanılırlar\"."
       }
     ],
     "intel": [
@@ -5753,13 +6466,15 @@
           "Ofisin çalışma saatleri"
         ],
         "answer": 0,
-        "explain": "Saldırgan IP'leri, alan adları ve dosya hash'leri tipik IOC'lerdir."
+        "explain": "Saldırgan IP'leri, alan adları ve dosya hash'leri tipik IOC'lerdir.",
+        "hint": "Temel fikri hatırla: \"İhlal göstergeleri\"."
       },
       {
         "type": "tf",
         "statement": "9.8'lik bir CVSS puanı açığın kritik olduğu anlamına gelir.",
         "answer": true,
-        "explain": "9.0 ile 10.0 arasındaki puanlar kritik sayılır."
+        "explain": "9.0 ile 10.0 arasındaki puanlar kritik sayılır.",
+        "hint": "Temel fikri hatırla: \"İhlal göstergeleri\"."
       },
       {
         "type": "fill",
@@ -5770,7 +6485,8 @@
           "URL"
         ],
         "answer": 0,
-        "explain": "CVE, Yaygın Güvenlik Açıkları ve Maruziyetler (Common Vulnerabilities and Exposures) demektir."
+        "explain": "CVE, Yaygın Güvenlik Açıkları ve Maruziyetler (Common Vulnerabilities and Exposures) demektir.",
+        "hint": "Temel fikri hatırla: \"CVE ve CVSS\"."
       }
     ],
     "advisory": [
@@ -5793,13 +6509,15 @@
           "Yıllık güncellemeyi beklerim"
         ],
         "answer": 0,
-        "explain": "Etkileniyorsun, kritik ve saldırganlar onu kullanıyor: acilen yama yap."
+        "explain": "Etkileniyorsun, kritik ve saldırganlar onu kullanıyor: acilen yama yap.",
+        "hint": "Temel fikri hatırla: \"Güvenlik bültenleri\"."
       },
       {
         "type": "tf",
         "statement": "Aktif olarak istismar ediliyor, saldırganların açığı şimdiden kullandığı anlamına gelir.",
         "answer": true,
-        "explain": "Bu, onu yama listesinin en üstüne taşır."
+        "explain": "Bu, onu yama listesinin en üstüne taşır.",
+        "hint": "Temel fikri hatırla: \"Güvenlik bültenleri\"."
       },
       {
         "type": "order",
@@ -5833,7 +6551,8 @@
             "correct": false,
             "outcome": "Güvenlik duvarları açıklı yazılımları düzeltmez."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Bu sırayla oku\"."
       }
     ]
   },
@@ -5880,13 +6599,15 @@
           "Yetkilendirmedir"
         ],
         "answer": 0,
-        "explain": "İki farklı türde kanıt onu çok faktörlü yapar."
+        "explain": "İki farklı türde kanıt onu çok faktörlü yapar.",
+        "hint": "Temel fikri hatırla: \"Üç A\"."
       },
       {
         "type": "tf",
         "statement": "Bir parola ve bir güvenlik sorusu iki farklı türde kanıttır.",
         "answer": false,
-        "explain": "İkisi de bildiğin bir şeydir, yani gerçek MFA değildir."
+        "explain": "İkisi de bildiğin bir şeydir, yani gerçek MFA değildir.",
+        "hint": "Temel fikri hatırla: \"Üç A\"."
       },
       {
         "type": "scenario",
@@ -5908,7 +6629,8 @@
             "correct": false,
             "outcome": "Herkes yine tek bir kimliği paylaşırdı."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Kanıt türleri\"."
       }
     ],
     "leastpriv": [
@@ -5936,13 +6658,15 @@
           "Destek artı Finans ve İK'yı"
         ],
         "answer": 0,
-        "explain": "Tam olarak işin gerektirdiği kadarı, fazlası değil."
+        "explain": "Tam olarak işin gerektirdiği kadarı, fazlası değil.",
+        "hint": "Temel fikri hatırla: \"En az yetki\"."
       },
       {
         "type": "tf",
         "statement": "Rol tabanlı erişim kontrolü kimin neyi yapabildiğini görmeyi kolaylaştırır.",
         "answer": true,
-        "explain": "Yüzlerce tekil yetki yerine bir avuç rolü kontrol edersin."
+        "explain": "Yüzlerce tekil yetki yerine bir avuç rolü kontrol edersin.",
+        "hint": "Temel fikri hatırla: \"En az yetki\"."
       },
       {
         "type": "fill",
@@ -5953,7 +6677,8 @@
           "parola"
         ],
         "answer": 0,
-        "explain": "En az yetki ilkesi."
+        "explain": "En az yetki ilkesi.",
+        "hint": "Temel fikri hatırla: \"Roller (RBAC)\"."
       },
       {
         "type": "scenario",
@@ -5975,7 +6700,8 @@
             "correct": false,
             "outcome": "Bu, sorunu yayar."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Roller (RBAC)\"."
       }
     ],
     "sso": [
@@ -5998,13 +6724,15 @@
           "Bütün posta kutuna erişimi"
         ],
         "answer": 0,
-        "explain": "Kimlik sağlayıcı parolanı kontrol eder ve uygulamaya bir belirteç verir."
+        "explain": "Kimlik sağlayıcı parolanı kontrol eder ve uygulamaya bir belirteç verir.",
+        "hint": "Temel fikri hatırla: \"Tek oturum açma\"."
       },
       {
         "type": "tf",
         "statement": "SSO'da tek ana hesabı MFA ile korumak birçok uygulamayı aynı anda korur.",
         "answer": true,
-        "explain": "Tek güçlü giriş arkasındaki her şeyi korur, bu yüzden güçlü olmalıdır."
+        "explain": "Tek güçlü giriş arkasındaki her şeyi korur, bu yüzden güçlü olmalıdır.",
+        "hint": "Temel fikri hatırla: \"Tek oturum açma\"."
       },
       {
         "type": "match",
@@ -6048,7 +6776,8 @@
             "correct": false,
             "outcome": "Uygulama sen hatırlamadan e-postalarını kopyalayabilir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"OAuth ve OpenID Connect\"."
       }
     ],
     "privileged": [
@@ -6071,13 +6800,15 @@
           "Ekip sohbetinde"
         ],
         "answer": 0,
-        "explain": "Kod ve sohbet kopyalanıp paylaşılır; bir gizli bilgi yöneticisi onu kimin okuyabileceğini kontrol eder."
+        "explain": "Kod ve sohbet kopyalanıp paylaşılır; bir gizli bilgi yöneticisi onu kimin okuyabileceğini kontrol eder.",
+        "hint": "Temel fikri hatırla: \"Krallığın anahtarları\"."
       },
       {
         "type": "tf",
         "statement": "Yöneticiler e-postalarını okumak ve internette gezinmek için yönetici hesaplarını kullanmalıdır.",
         "answer": false,
-        "explain": "O zaman tek bir oltalama tıklaması tam kontrolü teslim ederdi. Günlük işler için normal bir hesap kullan."
+        "explain": "O zaman tek bir oltalama tıklaması tam kontrolü teslim ederdi. Günlük işler için normal bir hesap kullan.",
+        "hint": "Temel fikri hatırla: \"Krallığın anahtarları\"."
       },
       {
         "type": "spot",
@@ -6115,7 +6846,8 @@
             "correct": false,
             "outcome": "Otomatik tarayıcılar çok hızlı fark eder."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Gizli bilgiler\"."
       }
     ],
     "jml": [
@@ -6138,13 +6870,15 @@
           "Her şey kaldırılmalı"
         ],
         "answer": 0,
-        "explain": "Görev değiştirenler yeni rolün erişimini alır ve eskisini kaybeder."
+        "explain": "Görev değiştirenler yeni rolün erişimini alır ve eskisini kaybeder.",
+        "hint": "Temel fikri hatırla: \"İşe giren, görev değiştiren, ayrılan\"."
       },
       {
         "type": "tf",
         "statement": "Ayrılan birinin hesabı ne olur ne olmaz diye birkaç ay açık kalmalıdır.",
         "answer": false,
-        "explain": "Son gün devre dışı bırak. Paylaşılan dosyalar önce ekibe taşınabilir."
+        "explain": "Son gün devre dışı bırak. Paylaşılan dosyalar önce ekibe taşınabilir.",
+        "hint": "Temel fikri hatırla: \"İşe giren, görev değiştiren, ayrılan\"."
       },
       {
         "type": "order",
@@ -6167,7 +6901,8 @@
           "sızıntısı"
         ],
         "answer": 0,
-        "explain": "Düzenli erişim incelemeleri yetki birikmesini durdurur."
+        "explain": "Düzenli erişim incelemeleri yetki birikmesini durdurur.",
+        "hint": "Temel fikri hatırla: \"Neden ters gider\"."
       }
     ],
     "zerotrust": [
@@ -6190,13 +6925,15 @@
           "Bütün şirket için tek bir ortak parola"
         ],
         "answer": 0,
-        "explain": "Konum tek başına asla güven sağlamaz."
+        "explain": "Konum tek başına asla güven sağlamaz.",
+        "hint": "Temel fikri hatırla: \"Asla güvenme, her zaman doğrula\"."
       },
       {
         "type": "tf",
         "statement": "Sıfır güvende ofis ağına bağlı olmak her sunucuya ulaşmak için yeterlidir.",
         "answer": false,
-        "explain": "Her sunucu her isteği kendisi kontrol eder."
+        "explain": "Her sunucu her isteği kendisi kontrol eder.",
+        "hint": "Temel fikri hatırla: \"Asla güvenme, her zaman doğrula\"."
       },
       {
         "type": "match",
@@ -6240,7 +6977,8 @@
             "correct": false,
             "outcome": "Sözler kontrol değildir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Uygulamada\"."
       }
     ]
   },
@@ -6265,7 +7003,8 @@
           "Bütün müşterilere e-posta atmak"
         ],
         "answer": 0,
-        "explain": "Önce gerçekler ve kanıtlar. Şimdi silmek ipuçlarını yok edebilir."
+        "explain": "Önce gerçekler ve kanıtlar. Şimdi silmek ipuçlarını yok edebilir.",
+        "hint": "Temel fikri hatırla: \"Brifing\"."
       },
       {
         "type": "scenario",
@@ -6287,13 +7026,15 @@
             "correct": false,
             "outcome": "Tedarikçiler şimdiden sahte banka bilgileri alıyor."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Brifing\"."
       },
       {
         "type": "tf",
         "statement": "Tedarikçilere e-postayla yeni bir banka hesabı kullanmalarını söylemek tipik bir iş e-postası ele geçirme hilesidir.",
         "answer": true,
-        "explain": "Saldırganlar mesaj güvenilir görünsün diye gerçek bir posta kutusu kullanır."
+        "explain": "Saldırganlar mesaj güvenilir görünsün diye gerçek bir posta kutusu kullanır.",
+        "hint": "Temel fikri hatırla: \"Görevin\"."
       },
       {
         "type": "order",
@@ -6381,13 +7122,15 @@
           "Spamleri silmek için"
         ],
         "answer": 0,
-        "explain": "Lena cevapları hiç görmezse sahte banka bilgilerini fark etmez."
+        "explain": "Lena cevapları hiç görmezse sahte banka bilgilerini fark etmez.",
+        "hint": "Temel fikri hatırla: \"E-posta\"."
       },
       {
         "type": "tf",
         "statement": "Aynı e-postayı alan diğer çalışanlar da etkilenmiş olabilir.",
         "answer": true,
-        "explain": "Başka kimin aldığını ve kimin tıkladığını kontrol et."
+        "explain": "Başka kimin aldığını ve kimin tıkladığını kontrol et.",
+        "hint": "Temel fikri hatırla: \"Kayıtlar\"."
       }
     ],
     "containment": [
@@ -6432,7 +7175,8 @@
           "Daha hızlı bir dizüstü bilgisayar"
         ],
         "answer": 0,
-        "explain": "Çalınmış bir parola tek başına artık giriş yapmaya yetmez."
+        "explain": "Çalınmış bir parola tek başına artık giriş yapmaya yetmez.",
+        "hint": "Temel fikri hatırla: \"Saldırganı durdur\"."
       },
       {
         "type": "scenario",
@@ -6454,13 +7198,15 @@
             "correct": false,
             "outcome": "Bu sadece onları uyarır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Saldırganı durdur\"."
       },
       {
         "type": "tf",
         "statement": "Her şey düzeldikten sonra kayıtları silmek iyi bir uygulamadır.",
         "answer": false,
-        "explain": "Onları sakla: rapor, banka ve polis için kanıttırlar."
+        "explain": "Onları sakla: rapor, banka ve polis için kanıttırlar.",
+        "hint": "Temel fikri hatırla: \"Nedeni düzelt\"."
       }
     ]
   },
@@ -6485,13 +7231,15 @@
           "Bütün ağı kapatmalı"
         ],
         "answer": 0,
-        "explain": "Tanınmayan cihazlar, iç sistemlerden uzakta, yalnızca ihtiyaç duydukları erişimi alır."
+        "explain": "Tanınmayan cihazlar, iç sistemlerden uzakta, yalnızca ihtiyaç duydukları erişimi alır.",
+        "hint": "Temel fikri hatırla: \"Kim bağlanabilir?\"."
       },
       {
         "type": "tf",
         "statement": "Güvenli bir web ağ geçidi, bilinen zararlı yazılım içeren bir indirmeyi dizüstü bilgisayara ulaşmadan engelleyebilir.",
         "answer": true,
-        "explain": "Web trafiğini taramak onun ana görevlerinden biridir."
+        "explain": "Web trafiğini taramak onun ana görevlerinden biridir.",
+        "hint": "Temel fikri hatırla: \"Kim bağlanabilir?\"."
       },
       {
         "type": "match",
@@ -6535,7 +7283,8 @@
             "correct": false,
             "outcome": "Fazla sert: sadece güncellemeye ihtiyacı var."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Proxy'ler ve web ağ geçitleri\"."
       }
     ],
     "dnssec": [
@@ -6558,13 +7307,15 @@
           "Web sitelerinin daha hızlı yüklenmesi"
         ],
         "answer": 0,
-        "explain": "DNSSEC gerçeklikle ilgilidir. Soruyu gizlemek HTTPS veya TLS üzerinden DNS'in işidir."
+        "explain": "DNSSEC gerçeklikle ilgilidir. Soruyu gizlemek HTTPS veya TLS üzerinden DNS'in işidir.",
+        "hint": "Temel fikri hatırla: \"Saldırganlar DNS'i neden sever?\"."
       },
       {
         "type": "tf",
         "statement": "Önbellek zehirlemede sahte bir cevap çözümleyicide saklanır ve sonra birçok kullanıcıya verilir.",
         "answer": true,
-        "explain": "Bu yüzden zehirlenmiş tek bir çözümleyici bütün bir ağı etkileyebilir."
+        "explain": "Bu yüzden zehirlenmiş tek bir çözümleyici bütün bir ağı etkileyebilir.",
+        "hint": "Temel fikri hatırla: \"Saldırganlar DNS'i neden sever?\"."
       },
       {
         "type": "match",
@@ -6608,7 +7359,8 @@
             "correct": false,
             "outcome": "Alan adı ele geçirme gerçek ve yaygın bir saldırıdır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Savunmalar\"."
       }
     ],
     "ddos": [
@@ -6631,13 +7383,15 @@
           "DDoS trafiği her zaman şifrelidir"
         ],
         "answer": 0,
-        "explain": "“Dağıtık”, çok sayıda kaynak demektir; genellikle bir botnet."
+        "explain": "“Dağıtık”, çok sayıda kaynak demektir; genellikle bir botnet.",
+        "hint": "Temel fikri hatırla: \"Çok fazla trafik\"."
       },
       {
         "type": "tf",
         "statement": "Hız sınırlama, tek bir kullanıcının ya da adresin belirli bir sürede yalnızca belirli sayıda istek gönderebilmesi demektir.",
         "answer": true,
-        "explain": "Tek bir kaynağın bütün hizmeti tüketmesini önler."
+        "explain": "Tek bir kaynağın bütün hizmeti tüketmesini önler.",
+        "hint": "Temel fikri hatırla: \"Çok fazla trafik\"."
       },
       {
         "type": "fill",
@@ -6648,7 +7402,8 @@
           "yazdırma"
         ],
         "answer": 0,
-        "explain": "Temizleme merkezleri trafiği arındırır ve yalnızca gerçek istekleri iletir."
+        "explain": "Temizleme merkezleri trafiği arındırır ve yalnızca gerçek istekleri iletir.",
+        "hint": "Temel fikri hatırla: \"Çevrimiçi kalmak\"."
       },
       {
         "type": "scenario",
@@ -6670,7 +7425,8 @@
             "correct": false,
             "outcome": "Bu işe yaramaz ve onlara ilgi gösterir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Çevrimiçi kalmak\"."
       }
     ],
     "deception": [
@@ -6693,13 +7449,15 @@
           "Saldırganlar bal küplerini göremez"
         ],
         "answer": 0,
-        "explain": "Bir yeme yapılan her bağlantı, tasarım gereği olağan dışıdır."
+        "explain": "Bir yeme yapılan her bağlantı, tasarım gereği olağan dışıdır.",
+        "hint": "Temel fikri hatırla: \"Akışı izlemek\"."
       },
       {
         "type": "tf",
         "statement": "Gecenin ortasında bilinmeyen bir sunucuya yapılan büyük bir yükleme, veri sızdırmanın bir işareti olabilir.",
         "answer": true,
-        "explain": "Olağan dışı miktar, saat ve hedef bir arada daha yakından bakmayı hak eder."
+        "explain": "Olağan dışı miktar, saat ve hedef bir arada daha yakından bakmayı hak eder.",
+        "hint": "Temel fikri hatırla: \"Akışı izlemek\"."
       },
       {
         "type": "match",
@@ -6743,7 +7501,8 @@
             "correct": false,
             "outcome": "O sadece işini yaptı."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Bal küpleri\"."
       }
     ]
   },
@@ -6768,13 +7527,15 @@
           "Hiçbir zaman: testler her şeyi bulur"
         ],
         "answer": 0,
-        "explain": "Erkenden bir saldırgan gibi düşünmek daha güvenli bir tasarım şekillendirir."
+        "explain": "Erkenden bir saldırgan gibi düşünmek daha güvenli bir tasarım şekillendirir.",
+        "hint": "Temel fikri hatırla: \"Baştan itibaren güvenlik\"."
       },
       {
         "type": "tf",
         "statement": "“Sola kaydırmak”, güvenlik kontrollerini geliştirmenin daha erken aşamalarında yapmak demektir.",
         "answer": true,
-        "explain": "Bir açık ne kadar erken bulunursa düzeltmesi o kadar ucuzdur."
+        "explain": "Bir açık ne kadar erken bulunursa düzeltmesi o kadar ucuzdur.",
+        "hint": "Temel fikri hatırla: \"Baştan itibaren güvenlik\"."
       },
       {
         "type": "order",
@@ -6808,7 +7569,8 @@
             "correct": false,
             "outcome": "Özellikler güvenli hâle getirilebilir; vazgeçmek gerekmez."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Sola kaydır\"."
       }
     ],
     "testing": [
@@ -6831,13 +7593,15 @@
           "Bir parola testi"
         ],
         "answer": 0,
-        "explain": "Yazılım bileşen analizi, bağımlılıkları bilinen zafiyet listeleriyle karşılaştırır."
+        "explain": "Yazılım bileşen analizi, bağımlılıkları bilinen zafiyet listeleriyle karşılaştırır.",
+        "hint": "Temel fikri hatırla: \"Üç tür test\"."
       },
       {
         "type": "tf",
         "statement": "DAST için uygulamanın çalışıyor olması gerekir.",
         "answer": true,
-        "explain": "Uygulamayı dışarıdan, gerçek arayüzü üzerinden test eder."
+        "explain": "Uygulamayı dışarıdan, gerçek arayüzü üzerinden test eder.",
+        "hint": "Temel fikri hatırla: \"Üç tür test\"."
       },
       {
         "type": "match",
@@ -6881,7 +7645,8 @@
             "correct": false,
             "outcome": "Aktif olarak istismar edilen açıklar hızlı eylem gerektirir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Birlikte kullanmak\"."
       }
     ],
     "api": [
@@ -6904,13 +7669,15 @@
           "Daha uzun bir URL"
         ],
         "answer": 0,
-        "explain": "API, siparişin çağıran kişiye ait olduğunu kontrol etmelidir (bu açığa BOLA ya da IDOR denir)."
+        "explain": "API, siparişin çağıran kişiye ait olduğunu kontrol etmelidir (bu açığa BOLA ya da IDOR denir).",
+        "hint": "Temel fikri hatırla: \"Her yerde API'ler\"."
       },
       {
         "type": "tf",
         "statement": "Bir sunucu, doğru görünüyorsa bir JWT'ye imzasını kontrol etmeden güvenebilir.",
         "answer": false,
-        "explain": "İmza kontrolü olmadan herkes kendi jetonunu yazabilir."
+        "explain": "İmza kontrolü olmadan herkes kendi jetonunu yazabilir.",
+        "hint": "Temel fikri hatırla: \"Her yerde API'ler\"."
       },
       {
         "type": "match",
@@ -6954,7 +7721,8 @@
             "correct": false,
             "outcome": "OAuth, uygulamaların parolana hiç ihtiyaç duymaması için vardır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"OAuth ve JWT\"."
       }
     ],
     "memory": [
@@ -6977,13 +7745,15 @@
           "Bir parola çok kısadır"
         ],
         "answer": 0,
-        "explain": "Fazla veri yakındaki belleğin üzerine yazar; bunu bir saldırgan kontrol edebilir."
+        "explain": "Fazla veri yakındaki belleğin üzerine yazar; bunu bir saldırgan kontrol edebilir.",
+        "hint": "Temel fikri hatırla: \"Bellek ters gidince\"."
       },
       {
         "type": "tf",
         "statement": "Rust, birçok bellek güvenliği hatasını derleme sırasında önlemek için tasarlanmıştır.",
         "answer": true,
-        "explain": "Derleyicisi birçok güvensiz bellek kalıbını reddeder."
+        "explain": "Derleyicisi birçok güvensiz bellek kalıbını reddeder.",
+        "hint": "Temel fikri hatırla: \"Bellek ters gidince\"."
       },
       {
         "type": "fill",
@@ -6994,7 +7764,8 @@
           "özgür"
         ],
         "answer": 0,
-        "explain": "Bellek güvenli diller bütün hata sınıflarını ortadan kaldırır."
+        "explain": "Bellek güvenli diller bütün hata sınıflarını ortadan kaldırır.",
+        "hint": "Temel fikri hatırla: \"Tasarımdan güvenli\"."
       },
       {
         "type": "scenario",
@@ -7016,7 +7787,8 @@
             "correct": false,
             "outcome": "Dil seçimi bütün hata sınıflarını önler ya da onlara izin verir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Tasarımdan güvenli\"."
       }
     ]
   },
@@ -7041,13 +7813,15 @@
           "Hiç kimse"
         ],
         "answer": 0,
-        "explain": "Hizmet sağlayıcı, IdP'den gelen imzalı beyana güvenir."
+        "explain": "Hizmet sağlayıcı, IdP'den gelen imzalı beyana güvenir.",
+        "hint": "Temel fikri hatırla: \"Tek kimlik, birçok kurum\"."
       },
       {
         "type": "tf",
         "statement": "OpenID Connect, OAuth 2.0'ın üzerine kuruludur.",
         "answer": true,
-        "explain": "OIDC, OAuth'un erişim devrine kimliği (kullanıcının kim olduğunu) ekler."
+        "explain": "OIDC, OAuth'un erişim devrine kimliği (kullanıcının kim olduğunu) ekler.",
+        "hint": "Temel fikri hatırla: \"Tek kimlik, birçok kurum\"."
       },
       {
         "type": "match",
@@ -7091,7 +7865,8 @@
             "correct": false,
             "outcome": "Kurumlar arasında asla parola verisi paylaşma."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"SAML ve OIDC\"."
       }
     ],
     "directory": [
@@ -7114,13 +7889,15 @@
           "Ağa hiçbir zaman bağlı değildir"
         ],
         "answer": 0,
-        "explain": "Etki alanı yöneticisi hakları her bilgisayarı ve hesabı açabilir."
+        "explain": "Etki alanı yöneticisi hakları her bilgisayarı ve hesabı açabilir.",
+        "hint": "Temel fikri hatırla: \"Şirketin telefon rehberi\"."
       },
       {
         "type": "tf",
         "statement": "Bir kullanıcının “Domain Admins” grubuna eklenmesi izlenmeli ve uyarı üretmelidir.",
         "answer": true,
-        "explain": "Güçlü gruplardaki değişiklikler klasik bir saldırı işaretidir."
+        "explain": "Güçlü gruplardaki değişiklikler klasik bir saldırı işaretidir.",
+        "hint": "Temel fikri hatırla: \"Şirketin telefon rehberi\"."
       },
       {
         "type": "match",
@@ -7164,7 +7941,8 @@
             "correct": false,
             "outcome": "Bir saldırgan için yine çalışırlar."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Gözde bir hedef\"."
       }
     ],
     "abac": [
@@ -7187,13 +7965,15 @@
           "Sadece patronun erişimi var"
         ],
         "answer": 0,
-        "explain": "Kullanıcı, kaynak ve cihaz özniteliklerini birleştirir."
+        "explain": "Kullanıcı, kaynak ve cihaz özniteliklerini birleştirir.",
+        "hint": "Temel fikri hatırla: \"Roller\"."
       },
       {
         "type": "tf",
         "statement": "RBAC izinleri rollere verir ve kullanıcılar bu rolleri alır.",
         "answer": true,
-        "explain": "Bir kullanıcının işi değişince rolleri de değişir."
+        "explain": "Bir kullanıcının işi değişince rolleri de değişir.",
+        "hint": "Temel fikri hatırla: \"Roller\"."
       },
       {
         "type": "match",
@@ -7237,7 +8017,8 @@
             "correct": false,
             "outcome": "Ortak girişler hesap verebilirliği ortadan kaldırır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Öznitelikler\"."
       }
     ],
     "itdr": [
@@ -7260,13 +8041,15 @@
           "Parola sıfırlama"
         ],
         "answer": 0,
-        "explain": "Kimse o kadar hızlı seyahat edemez, yani girişlerden biri büyük ihtimalle bir saldırgan."
+        "explain": "Kimse o kadar hızlı seyahat edemez, yani girişlerden biri büyük ihtimalle bir saldırgan.",
+        "hint": "Temel fikri hatırla: \"Yeni çevre kimliktir\"."
       },
       {
         "type": "tf",
         "statement": "Yalnızca parolayı sıfırlamak yeterlidir, çünkü zaten açık olan oturumları da sonlandırır.",
         "answer": false,
-        "explain": "Aktif oturumlar ve jetonlar da iptal edilmelidir."
+        "explain": "Aktif oturumlar ve jetonlar da iptal edilmelidir.",
+        "hint": "Temel fikri hatırla: \"Yeni çevre kimliktir\"."
       },
       {
         "type": "match",
@@ -7310,7 +8093,8 @@
             "correct": false,
             "outcome": "Bu, hesabı saldırgana teslim eder."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Müdahale\"."
       }
     ]
   },
@@ -7335,13 +8119,15 @@
           "Hiç kimse, kovalar her zaman gizlidir"
         ],
         "answer": 0,
-        "explain": "Ayarlar ve veri her zaman müşterinin payıdır."
+        "explain": "Ayarlar ve veri her zaman müşterinin payıdır.",
+        "hint": "Temel fikri hatırla: \"Neyi kim korur?\"."
       },
       {
         "type": "tf",
         "statement": "IaaS sanal makinelerinde işletim sistemini yamamaktan müşteri sorumludur.",
         "answer": true,
-        "explain": "Donanımı sağlayıcı çalıştırır; misafir sistem senindir."
+        "explain": "Donanımı sağlayıcı çalıştırır; misafir sistem senindir.",
+        "hint": "Temel fikri hatırla: \"Neyi kim korur?\"."
       },
       {
         "type": "match",
@@ -7385,7 +8171,8 @@
             "correct": false,
             "outcome": "Sorumluluk paylaşılır, ortadan kalkmaz."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"IaaS, PaaS, SaaS\"."
       }
     ],
     "posture": [
@@ -7408,13 +8195,15 @@
           "Yavaş internet bağlantılarına"
         ],
         "answer": 0,
-        "explain": "Ayarları güvenlik temel çizgileriyle karşılaştırır ve uyarı verir."
+        "explain": "Ayarları güvenlik temel çizgileriyle karşılaştırır ve uyarı verir.",
+        "hint": "Temel fikri hatırla: \"Yanlış yapılandırma\"."
       },
       {
         "type": "tf",
         "statement": "Bulut veri ihlallerinin çoğu, sağlayıcının kendi güvenliğinin kırılmasından değil yanlış yapılandırmadan kaynaklanır.",
         "answer": true,
-        "explain": "Müşteri tarafındaki ayarlar en yaygın zayıf noktadır."
+        "explain": "Müşteri tarafındaki ayarlar en yaygın zayıf noktadır.",
+        "hint": "Temel fikri hatırla: \"Yanlış yapılandırma\"."
       },
       {
         "type": "match",
@@ -7458,7 +8247,8 @@
             "correct": false,
             "outcome": "Bu, işletmenin ihtiyaç duyduğu veriyi yok eder."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"CSPM ve CASB\"."
       }
     ],
     "iac": [
@@ -7481,13 +8271,15 @@
           "Parola ihtiyacını ortadan kaldırır"
         ],
         "answer": 0,
-        "explain": "Sorunlar üretimde değil, dosyada yakalanır."
+        "explain": "Sorunlar üretimde değil, dosyada yakalanır.",
+        "hint": "Temel fikri hatırla: \"Kod olarak altyapı\"."
       },
       {
         "type": "tf",
         "statement": "Bir veritabanı parolasını doğrudan bir Terraform dosyasına yazmak, depo gizliyse güvenlidir.",
         "answer": false,
-        "explain": "Gizli depolar da sızar. Bir gizli bilgi yöneticisi kullan."
+        "explain": "Gizli depolar da sızar. Bir gizli bilgi yöneticisi kullan.",
+        "hint": "Temel fikri hatırla: \"Kod olarak altyapı\"."
       },
       {
         "type": "fill",
@@ -7498,7 +8290,8 @@
           "donanım"
         ],
         "answer": 0,
-        "explain": "Altyapı kod dosyalarında tanımlanır."
+        "explain": "Altyapı kod dosyalarında tanımlanır.",
+        "hint": "Temel fikri hatırla: \"Kurmadan önce tara\"."
       },
       {
         "type": "scenario",
@@ -7520,7 +8313,8 @@
             "correct": false,
             "outcome": "Sadece bir ayarın değişmesi gerekiyor."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Kurmadan önce tara\"."
       }
     ],
     "containers": [
@@ -7543,13 +8337,15 @@
           "Rengini değiştirmek için"
         ],
         "answer": 0,
-        "explain": "İmaj her kütüphaneyi üretime taşır."
+        "explain": "İmaj her kütüphaneyi üretime taşır.",
+        "hint": "Temel fikri hatırla: \"Konteynerler ve imajlar\"."
       },
       {
         "type": "tf",
         "statement": "Konteynerleri root kullanıcıyla çalıştırmak önerilen varsayılandır.",
         "answer": false,
-        "explain": "Root olmayan bir kullanıcı, konteynere sızılırsa zararı sınırlar."
+        "explain": "Root olmayan bir kullanıcı, konteynere sızılırsa zararı sınırlar.",
+        "hint": "Temel fikri hatırla: \"Konteynerler ve imajlar\"."
       },
       {
         "type": "match",
@@ -7593,7 +8389,8 @@
             "correct": false,
             "outcome": "Bu imajın tam olarak ihtiyacı tarama."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Sıkılaştırma\"."
       }
     ]
   },
@@ -7618,13 +8415,15 @@
           "Daha hızlı bir dizüstü bilgisayar"
         ],
         "answer": 0,
-        "explain": "DLP hassas veri kalıplarını tanır ve engeller ya da uyarır."
+        "explain": "DLP hassas veri kalıplarını tanır ve engeller ya da uyarır.",
+        "hint": "Temel fikri hatırla: \"Verini tanı\"."
       },
       {
         "type": "tf",
         "statement": "Sınıflandırma etiketleri, veriyi kimin görebileceğine ve nasıl korunması gerektiğine karar vermeye yardım eder.",
         "answer": true,
-        "explain": "Çok gizli veri, herkese açık veriden daha güçlü kontroller ister."
+        "explain": "Çok gizli veri, herkese açık veriden daha güçlü kontroller ister.",
+        "hint": "Temel fikri hatırla: \"Verini tanı\"."
       },
       {
         "type": "match",
@@ -7668,7 +8467,8 @@
             "correct": false,
             "outcome": "Daha fazla alan hiçbir şeyi korumaz."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Veri kaybı önleme\"."
       }
     ],
     "tokenization": [
@@ -7691,13 +8491,15 @@
           "Bir güvenlik duvarı kuralı"
         ],
         "answer": 0,
-        "explain": "Maskeleme, değerin çoğunu ona ihtiyacı olmayan kişilerden gizler."
+        "explain": "Maskeleme, değerin çoğunu ona ihtiyacı olmayan kişilerden gizler.",
+        "hint": "Temel fikri hatırla: \"Durağan ve aktarımdaki veride şifreleme\"."
       },
       {
         "type": "tf",
         "statement": "Bir jetonun orijinal değerle matematiksel bir bağı yoktur, bu yüzden kasa olmadan “şifresi çözülemez”.",
         "answer": true,
-        "explain": "Bu yüzden çalınan jetonlar saldırganlar için değersizdir."
+        "explain": "Bu yüzden çalınan jetonlar saldırganlar için değersizdir.",
+        "hint": "Temel fikri hatırla: \"Durağan ve aktarımdaki veride şifreleme\"."
       },
       {
         "type": "match",
@@ -7741,7 +8543,8 @@
             "correct": false,
             "outcome": "E-posta güvenli bir saklama yeri değildir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Tokenizasyon ve maskeleme\"."
       }
     ],
     "kms": [
@@ -7764,13 +8567,15 @@
           "Kaynak kodda bir yorum satırında"
         ],
         "answer": 0,
-        "explain": "Verinin yanında saklanan bir anahtar hiçbir şeyi korumaz."
+        "explain": "Verinin yanında saklanan bir anahtar hiçbir şeyi korumaz.",
+        "hint": "Temel fikri hatırla: \"Her şey anahtarda\"."
       },
       {
         "type": "tf",
         "statement": "Bir anahtarı döndürmek onu yenisiyle değiştirmek demektir.",
         "answer": true,
-        "explain": "Döndürme, sızan tek bir anahtarın açığa çıkarabileceği veriyi sınırlar."
+        "explain": "Döndürme, sızan tek bir anahtarın açığa çıkarabileceği veriyi sınırlar.",
+        "hint": "Temel fikri hatırla: \"Her şey anahtarda\"."
       },
       {
         "type": "fill",
@@ -7781,7 +8586,8 @@
           "API"
         ],
         "answer": 0,
-        "explain": "Bir donanım güvenlik modülü anahtarların asla açık hâlde dışarı çıkmasına izin vermez."
+        "explain": "Bir donanım güvenlik modülü anahtarların asla açık hâlde dışarı çıkmasına izin vermez.",
+        "hint": "Temel fikri hatırla: \"Döndürme ve ayrım\"."
       },
       {
         "type": "scenario",
@@ -7803,7 +8609,8 @@
             "correct": false,
             "outcome": "Bir hafta boyunca herkese açıktı: sızmış say."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Döndürme ve ayrım\"."
       }
     ],
     "postquantum": [
@@ -7826,13 +8633,15 @@
           "Eski yedekleri silmek"
         ],
         "answer": 0,
-        "explain": "Uzun ömürlü sırlar, kuantum bilgisayarlar var olmadan önce bile risk altındadır."
+        "explain": "Uzun ömürlü sırlar, kuantum bilgisayarlar var olmadan önce bile risk altındadır.",
+        "hint": "Temel fikri hatırla: \"Kuantum tehdidi\"."
       },
       {
         "type": "tf",
         "statement": "Kuantum bilgisayarlar esas olarak RSA gibi açık anahtarlı algoritmaları tehdit eder.",
         "answer": true,
-        "explain": "AES gibi simetrik algoritmalar çok daha az etkilenir; daha uzun anahtarlar yeterlidir."
+        "explain": "AES gibi simetrik algoritmalar çok daha az etkilenir; daha uzun anahtarlar yeterlidir.",
+        "hint": "Temel fikri hatırla: \"Kuantum tehdidi\"."
       },
       {
         "type": "match",
@@ -7876,7 +8685,8 @@
             "correct": false,
             "outcome": "Bu, bugünkü bütün korumayı kaldırır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Hazırlanmak\"."
       }
     ]
   },
@@ -7901,13 +8711,15 @@
           "Riski görmezden gelmek"
         ],
         "answer": 0,
-        "explain": "Mali etkinin bir kısmı sigortacıya geçer."
+        "explain": "Mali etkinin bir kısmı sigortacıya geçer.",
+        "hint": "Temel fikri hatırla: \"Risklerle düşünmek\"."
       },
       {
         "type": "tf",
         "statement": "Risk kaydı riskleri, puanlarını ve sahiplerini kaydeder.",
         "answer": true,
-        "explain": "Her riskin ondan sorumlu bir sahibi olmalıdır."
+        "explain": "Her riskin ondan sorumlu bir sahibi olmalıdır.",
+        "hint": "Temel fikri hatırla: \"Risklerle düşünmek\"."
       },
       {
         "type": "match",
@@ -7951,7 +8763,8 @@
             "correct": false,
             "outcome": "Bu riski çok daha büyütür."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Dört seçenek\"."
       }
     ],
     "frameworks": [
@@ -7974,13 +8787,15 @@
           "Bir güvenlik duvarı türünü"
         ],
         "answer": 0,
-        "explain": "Tek bir ürünle değil, güvenliği sürekli yönetmekle ilgilidir."
+        "explain": "Tek bir ürünle değil, güvenliği sürekli yönetmekle ilgilidir.",
+        "hint": "Temel fikri hatırla: \"ISO/IEC 27001\"."
       },
       {
         "type": "tf",
         "statement": "Yönet (Govern), NIST CSF 2.0'ın altı işlevinden biridir.",
         "answer": true,
-        "explain": "Yönet, 2024'teki 2.0 sürümüyle eklendi."
+        "explain": "Yönet, 2024'teki 2.0 sürümüyle eklendi.",
+        "hint": "Temel fikri hatırla: \"ISO/IEC 27001\"."
       },
       {
         "type": "order",
@@ -8014,7 +8829,8 @@
             "correct": false,
             "outcome": "Parolaları asla, kimseyle paylaşma."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"NIST Siber Güvenlik Çerçevesi\"."
       }
     ],
     "privacy": [
@@ -8037,13 +8853,15 @@
           "Hiçbir zaman"
         ],
         "answer": 0,
-        "explain": "Süre, kurumun ihlalden haberdar olduğu anda başlar."
+        "explain": "Süre, kurumun ihlalden haberdar olduğu anda başlar.",
+        "hint": "Temel fikri hatırla: \"GDPR\"."
       },
       {
         "type": "tf",
         "statement": "PCI DSS, ödeme kartı verisini saklayan, işleyen veya ileten kurumlar için geçerlidir.",
         "answer": true,
-        "explain": "Büyük kart markaları tarafından belirlenir."
+        "explain": "Büyük kart markaları tarafından belirlenir.",
+        "hint": "Temel fikri hatırla: \"GDPR\"."
       },
       {
         "type": "match",
@@ -8087,7 +8905,8 @@
             "correct": false,
             "outcome": "Hukuki dayanak ve açık rıza olmadan olmaz."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Sektör kuralları\"."
       }
     ],
     "continuity": [
@@ -8110,13 +8929,15 @@
           "MFA"
         ],
         "answer": 0,
-        "explain": "Kurtarma süresi hedefi hizmetin ne kadar hızlı dönmesi gerektiğini belirler."
+        "explain": "Kurtarma süresi hedefi hizmetin ne kadar hızlı dönmesi gerektiğini belirler.",
+        "hint": "Temel fikri hatırla: \"Devam etmek\"."
       },
       {
         "type": "tf",
         "statement": "1 saatlik bir RPO, en fazla yaklaşık bir saatlik veri kaybının kabul edilebilir olduğu anlamına gelir.",
         "answer": true,
-        "explain": "O zaman yedekler en az saatte bir alınmalıdır."
+        "explain": "O zaman yedekler en az saatte bir alınmalıdır.",
+        "hint": "Temel fikri hatırla: \"Devam etmek\"."
       },
       {
         "type": "match",
@@ -8160,7 +8981,8 @@
             "correct": false,
             "outcome": "Sorun depolama boyutu değil."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"BT'yi kurtarmak\"."
       }
     ],
     "audits": [
@@ -8183,13 +9005,15 @@
           "Sadece kâğıt tedarikçileri için gerekir"
         ],
         "answer": 0,
-        "explain": "Birçok büyük ihlal erişimi olan bir tedarikçide başladı."
+        "explain": "Birçok büyük ihlal erişimi olan bir tedarikçide başladı.",
+        "hint": "Temel fikri hatırla: \"Politikalar\"."
       },
       {
         "type": "tf",
         "statement": "Bir denetim yalnızca insanların söylediklerine değil, kanıta dayanmalıdır.",
         "answer": true,
-        "explain": "Denetçiler kayıtlara, ayarlara ve belgelere bakar."
+        "explain": "Denetçiler kayıtlara, ayarlara ve belgelere bakar.",
+        "hint": "Temel fikri hatırla: \"Politikalar\"."
       },
       {
         "type": "fill",
@@ -8200,7 +9024,8 @@
           "kutusu"
         ],
         "answer": 0,
-        "explain": "Saldırgan şirketler arasındaki güveni kullanır."
+        "explain": "Saldırgan şirketler arasındaki güveni kullanır.",
+        "hint": "Temel fikri hatırla: \"Denetimler ve tedarikçiler\"."
       },
       {
         "type": "scenario",
@@ -8222,7 +9047,8 @@
             "correct": false,
             "outcome": "Yönetici parolalarını asla paylaşma."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Denetimler ve tedarikçiler\"."
       }
     ]
   },
@@ -8247,13 +9073,15 @@
           "Bütün antivirüs yazılımlarının yerini almak"
         ],
         "answer": 0,
-        "explain": "Birçok kayıt kaynağını bir araya getirir, böylece kalıplar görünür olur."
+        "explain": "Birçok kayıt kaynağını bir araya getirir, böylece kalıplar görünür olur.",
+        "hint": "Temel fikri hatırla: \"SIEM\"."
       },
       {
         "type": "tf",
         "statement": "EDR, enfekte bir dizüstü bilgisayarı analistlerin erişimine açık tutarken ağdan yalıtabilir.",
         "answer": true,
-        "explain": "Yalıtım yayılmayı durdurur ama kanıtı korur."
+        "explain": "Yalıtım yayılmayı durdurur ama kanıtı korur.",
+        "hint": "Temel fikri hatırla: \"SIEM\"."
       },
       {
         "type": "match",
@@ -8297,7 +9125,8 @@
             "correct": false,
             "outcome": "Saldırganın harekete geçmek için bir haftası olur."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"SOAR, EDR ve XDR\"."
       }
     ],
     "hunting": [
@@ -8320,13 +9149,15 @@
           "Bir uyarı bekleyerek"
         ],
         "answer": 0,
-        "explain": "Avcılık proaktiftir: bir uyarı çıkmadan önce aramaya gidersin."
+        "explain": "Avcılık proaktiftir: bir uyarı çıkmadan önce aramaya gidersin.",
+        "hint": "Temel fikri hatırla: \"Uyarıların kaçırdığını aramak\"."
       },
       {
         "type": "tf",
         "statement": "MITRE ATT&CK, saldırgan taktik ve tekniklerinin herkese açık bir bilgi tabanıdır.",
         "answer": true,
-        "explain": "Savunanlara saldırgan davranışı için ortak bir dil verir."
+        "explain": "Savunanlara saldırgan davranışı için ortak bir dil verir.",
+        "hint": "Temel fikri hatırla: \"Uyarıların kaçırdığını aramak\"."
       },
       {
         "type": "match",
@@ -8370,7 +9201,8 @@
             "correct": false,
             "outcome": "Avcılık, uyarılar bir şeyleri kaçırabildiği için vardır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Tehdit istihbaratını kullanmak\"."
       }
     ],
     "forensics": [
@@ -8393,13 +9225,15 @@
           "Bilgisayarı hızlandırır"
         ],
         "answer": 0,
-        "explain": "Çalışan zararlı yazılım, anahtarlar ve bağlantılar yalnızca bellekte olabilir."
+        "explain": "Çalışan zararlı yazılım, anahtarlar ve bağlantılar yalnızca bellekte olabilir.",
+        "hint": "Temel fikri hatırla: \"Önce kanıt\"."
       },
       {
         "type": "tf",
         "statement": "Bir disk imajının hash'i, kopyanın değiştirilmediğini kanıtlayabilir.",
         "answer": true,
-        "explain": "Tek bir bitlik bile bir değişiklik farklı bir hash verir."
+        "explain": "Tek bir bitlik bile bir değişiklik farklı bir hash verir.",
+        "hint": "Temel fikri hatırla: \"Önce kanıt\"."
       },
       {
         "type": "order",
@@ -8432,7 +9266,8 @@
             "correct": false,
             "outcome": "Bu zaman damgalarını değiştirir ve kanıtı bozar."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Sıra ve delil zinciri\"."
       }
     ],
     "vulnmgmt": [
@@ -8455,13 +9290,15 @@
           "İntranette bir yazım hatası"
         ],
         "answer": 0,
-        "explain": "Ciddiyet, aktif istismar ve açıklık hepsi onu gösteriyor."
+        "explain": "Ciddiyet, aktif istismar ve açıklık hepsi onu gösteriyor.",
+        "hint": "Temel fikri hatırla: \"Bul, düzelt, tekrarla\"."
       },
       {
         "type": "tf",
         "statement": "Test eden iyi niyetliyse sızma testi sahibinin izni olmadan yapılabilir.",
         "answer": false,
-        "explain": "İzin ve yazılı bir kapsam her zaman gereklidir."
+        "explain": "İzin ve yazılı bir kapsam her zaman gereklidir.",
+        "hint": "Temel fikri hatırla: \"Bul, düzelt, tekrarla\"."
       },
       {
         "type": "match",
@@ -8505,7 +9342,8 @@
             "correct": false,
             "outcome": "Düzenli, önceliklendirilmiş düzeltmeler her hafta riski azaltır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Sızma testi\"."
       }
     ],
     "teams": [
@@ -8528,13 +9366,15 @@
           "Sonuçlara kimse bakmaz"
         ],
         "answer": 0,
-        "explain": "Amaç kazanmak değil, birlikte öğrenmektir."
+        "explain": "Amaç kazanmak değil, birlikte öğrenmektir.",
+        "hint": "Temel fikri hatırla: \"Kırmızı, mavi ve mor\"."
       },
       {
         "type": "tf",
         "statement": "Masa başı tatbikat, bir olay müdahale planını test etmek için uydurma bir senaryo kullanır.",
         "answer": true,
-        "explain": "Genelde bir masa etrafında yapılan güvenli bir provadır."
+        "explain": "Genelde bir masa etrafında yapılan güvenli bir provadır.",
+        "hint": "Temel fikri hatırla: \"Kırmızı, mavi ve mor\"."
       },
       {
         "type": "match",
@@ -8578,7 +9418,8 @@
             "correct": false,
             "outcome": "Boşlukların düzeltilmesi için bilinmesi gerekir."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Gerçek olmadan önce pratik\"."
       }
     ]
   },
@@ -8603,13 +9444,15 @@
           "Veri yedekleme"
         ],
         "answer": 0,
-        "explain": "Saldırgan, modelin işlediği içeriğe talimatlar gizler."
+        "explain": "Saldırgan, modelin işlediği içeriğe talimatlar gizler.",
+        "hint": "Temel fikri hatırla: \"Yapay zekâya saldırmak\"."
       },
       {
         "type": "tf",
         "statement": "Veri zehirleme, bir modelin eğitim verisine manipüle edilmiş örnekler sokmak demektir.",
         "answer": true,
-        "explain": "Zehirlenmiş bir model gizli yanlış davranışlar öğrenebilir."
+        "explain": "Zehirlenmiş bir model gizli yanlış davranışlar öğrenebilir.",
+        "hint": "Temel fikri hatırla: \"Yapay zekâya saldırmak\"."
       },
       {
         "type": "match",
@@ -8653,7 +9496,8 @@
             "correct": false,
             "outcome": "Bu özel bilgileri sızdırır."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Yapay zekâyı savunmak\"."
       }
     ],
     "iot": [
@@ -8676,13 +9520,15 @@
           "Sahiplerine rüşvet vererek"
         ],
         "answer": 0,
-        "explain": "Birçok cihaz hâlâ fabrika kullanıcı adlarını ve parolalarını kullanıyordu."
+        "explain": "Birçok cihaz hâlâ fabrika kullanıcı adlarını ve parolalarını kullanıyordu.",
+        "hint": "Temel fikri hatırla: \"Küçük cihazlar, büyük riskler\"."
       },
       {
         "type": "tf",
         "statement": "IoT cihazlarını ayrı bir ağ bölümüne koymak, biri hacklenirse saldırganın ulaşabileceği yerleri sınırlar.",
         "answer": true,
-        "explain": "Bölümleme zararı sınırlar."
+        "explain": "Bölümleme zararı sınırlar.",
+        "hint": "Temel fikri hatırla: \"Küçük cihazlar, büyük riskler\"."
       },
       {
         "type": "fill",
@@ -8693,7 +9539,8 @@
           "çalma listesi"
         ],
         "answer": 0,
-        "explain": "Firmware güncellemeleri cihazdaki güvenlik açıklarını kapatır."
+        "explain": "Firmware güncellemeleri cihazdaki güvenlik açıklarını kapatır.",
+        "hint": "Temel fikri hatırla: \"IoT'yi güvenli hâle getirmek\"."
       },
       {
         "type": "scenario",
@@ -8715,7 +9562,8 @@
             "correct": false,
             "outcome": "Bu onu herkese açık yapar."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"IoT'yi güvenli hâle getirmek\"."
       }
     ],
     "ot": [
@@ -8738,13 +9586,15 @@
           "Her zaman yenidirler"
         ],
         "answer": 0,
-        "explain": "Yama için bir tesisi durdurmanın gerçek maliyetleri ve güvenlik kontrolleri vardır."
+        "explain": "Yama için bir tesisi durdurmanın gerçek maliyetleri ve güvenlik kontrolleri vardır.",
+        "hint": "Temel fikri hatırla: \"Bilgisayarlar fiziksel dünyayı hareket ettirince\"."
       },
       {
         "type": "tf",
         "statement": "PLC, fiziksel makineleri çalıştırıp durdurabilen endüstriyel bir kontrolördür.",
         "answer": true,
-        "explain": "Programlanabilir mantık denetleyicileri motorları, vanaları ve pompaları sürer."
+        "explain": "Programlanabilir mantık denetleyicileri motorları, vanaları ve pompaları sürer.",
+        "hint": "Temel fikri hatırla: \"Bilgisayarlar fiziksel dünyayı hareket ettirince\"."
       },
       {
         "type": "match",
@@ -8788,7 +9638,8 @@
             "correct": false,
             "outcome": "Ortak hesaplar kişi bazında izlenemez ya da iptal edilemez."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Önce güvenlik\"."
       }
     ],
     "blockchain": [
@@ -8811,13 +9662,15 @@
           "Akıllı sözleşmeler hiçbir değer tutamaz"
         ],
         "answer": 0,
-        "explain": "Bir hata, kimse tepki veremeden istismar edilebilir."
+        "explain": "Bir hata, kimse tepki veremeden istismar edilebilir.",
+        "hint": "Temel fikri hatırla: \"Para tutan kod\"."
       },
       {
         "type": "tf",
         "statement": "Yeniden giriş saldırısında saldırgan, sözleşme kayıtlarını güncellemeden önce sözleşmeyi tekrar çağırır.",
         "answer": true,
-        "explain": "2016'daki ünlü DAO saldırısı bu açığı kullandı."
+        "explain": "2016'daki ünlü DAO saldırısı bu açığı kullandı.",
+        "hint": "Temel fikri hatırla: \"Para tutan kod\"."
       },
       {
         "type": "match",
@@ -8861,7 +9714,8 @@
             "correct": false,
             "outcome": "Saldırganlar yayınlanmış sözleşmeleri zaten analiz eder."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Yaygın açıklar\"."
       }
     ],
     "insider": [
@@ -8884,13 +9738,15 @@
           "Parola yöneticisi istemek"
         ],
         "answer": 0,
-        "explain": "Ayrılık döneminde olağan dışı veri kullanımı bilinen bir uyarı işaretidir."
+        "explain": "Ayrılık döneminde olağan dışı veri kullanımı bilinen bir uyarı işaretidir.",
+        "hint": "Temel fikri hatırla: \"İçeriden gelen tehditler\"."
       },
       {
         "type": "tf",
         "statement": "İçeriden kaynaklanan olayların çoğu kötü niyetten değil, dikkatsiz hatalardan kaynaklanır.",
         "answer": true,
-        "explain": "Eğitim ve iyi süreçler bunların çoğunu önler."
+        "explain": "Eğitim ve iyi süreçler bunların çoğunu önler.",
+        "hint": "Temel fikri hatırla: \"İçeriden gelen tehditler\"."
       },
       {
         "type": "match",
@@ -8934,7 +9790,8 @@
             "correct": false,
             "outcome": "Bu kanıtı gizler ve hiçbir şeyi düzeltmez."
           }
-        ]
+        ],
+        "hint": "Temel fikri hatırla: \"Riski azaltmak\"."
       }
     ]
   }

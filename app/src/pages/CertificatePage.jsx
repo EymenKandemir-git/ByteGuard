@@ -2,6 +2,7 @@
 // It has a certificate ID made from the name, track and date. There is no
 // server, so it can't be checked online yet; the page says so honestly.
 import { ArrowLeft, Printer } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import Mascot from '../components/Mascot.jsx'
 import { primaryButton } from '../components/ui.jsx'
@@ -22,14 +23,20 @@ export default function CertificatePage() {
   const { t, language, formatDate } = useI18n()
   const progress = useProgress()
   const track = TRACKS.find((item) => item.id === trackId)
+  const earned = Boolean(track && track.units.every((unit) => isUnitComplete(unit, progress.completed)))
+  const today = dayKey()
+  const savedDate = progress.certDates?.[trackId]
+  const date = savedDate ?? today
+  useEffect(() => {
+    if (earned && !savedDate) {
+      progress.update({ certDates: { ...(progress.certDates ?? {}), [trackId]: today } })
+    }
+  }, [earned, savedDate, trackId, today]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!track) return <Navigate to="/profile" replace />
-
-  const earned = track.units.every((unit) => isUnitComplete(unit, progress.completed))
-  const date = dayKey()
   const name = progress.name.trim()
   // A refresher is due when the last one is more than a year old (or never done).
   const last = progress.refreshers?.[trackId]
-  const refresherDue = !last || (new Date(`${date}T12:00:00`) - new Date(`${last}T12:00:00`)) / 86400000 > 365
+  const refresherDue = !last || (new Date(`${today}T12:00:00`) - new Date(`${last}T12:00:00`)) / 86400000 > 365
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">

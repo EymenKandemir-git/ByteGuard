@@ -3,7 +3,7 @@ import { Router } from 'express'
 import { BYTE_ACCESSORIES, BYTE_COLORS } from '../../../app/src/shared/byte/render.js'
 import { db, transaction } from '../db.js'
 import { checkEconomy } from '../lib/economy.js'
-import { checkXp, extraKey } from '../lib/xp.js'
+import { MAX_COMPLETED, MAX_EXTRAS, checkXp, extraKey } from '../lib/xp.js'
 import { requireUser } from '../middleware/auth.js'
 
 const r = Router()
@@ -25,7 +25,13 @@ r.put('/me/state', (req, res) => {
   const sent = req.body?.state
   if (!sent || typeof sent !== 'object' || Array.isArray(sent)) return res.status(400).json({ error: 'validation' })
   const raw = Array.isArray(sent.completed) ? sent.completed : []
-  const keys = raw.filter((k) => typeof k === 'string' && k.length < 100).slice(0, 5000)
+  const keys = [...new Set(raw.filter((k) => typeof k === 'string' && k.length < 100).slice(0, MAX_COMPLETED))]
+  const extras = [...new Set((Array.isArray(sent.extras) ? sent.extras : []).filter((id) => typeof id === 'string' && id.length < 100).slice(0, MAX_EXTRAS))]
+  const normalized = {
+    ...sent,
+    ...(sent.completed !== undefined ? { completed: keys } : {}),
+    ...(sent.extras !== undefined ? { extras } : {}),
+  }
   // baseVersion: the version of the account this copy was built on. If another
   // device saved in between, the save is refused (409) with the newer copy, so
   // the website can combine both instead of overwriting the other device's work.
@@ -42,7 +48,7 @@ r.put('/me/state', (req, res) => {
     // Gems and shop items (lib/economy.js) and XP (lib/xp.js) are checked
     // against the last save.
     const before = prev ? JSON.parse(prev.data) : null
-    const checked = checkEconomy(req.user.id, before, sent)
+    const checked = checkEconomy(req.user.id, before, normalized)
     const checkedXp = checkXp(req.user.id, before, checked.state)
     s = checkedXp.state
     if (checked.corrected) corrected = { gems: s.gems, owned: s.owned, equipped: s.equipped }
@@ -68,14 +74,16 @@ r.put('/me/state', (req, res) => {
     // completed_steps is the server's own list of what already gave first-time
     // XP (lib/xp.js). Starting over (Settings > Reset: 0 XP, nothing finished)
     // empties it, so the lessons can be earned again.
-    const extras = (Array.isArray(s.extras) ? s.extras : []).filter((id) => typeof id === 'string' && id.length < 100).slice(0, 500)
     if (num(s.xp) === 0 && keys.length === 0 && extras.length === 0) db.prepare('DELETE FROM completed_steps WHERE user_id = ?').run(req.user.id)
     const insert = db.prepare('INSERT OR IGNORE INTO completed_steps (user_id, step_key) VALUES (?, ?)')
     for (const key of keys) insert.run(req.user.id, key)
     for (const id of extras) insert.run(req.user.id, extraKey(id))
     // The checked shop items and look also go to the Byte tables.
     const unlock = db.prepare('INSERT OR IGNORE INTO byte_unlocks (user_id, item_id, kind) VALUES (?, ?, ?)')
-    for (const id of s.owned) unlock.run(req.user.id, id, kindOf(id))
+    for (const id of s.owned) {
+      const kind = kindOf(id)
+      if (kind) unlock.run(req.user.id, id, kind)
+    }
     db.prepare(
       `INSERT INTO byte_profile (user_id, color, accessory, updated_at) VALUES (?, ?, ?, ?)
        ON CONFLICT(user_id) DO UPDATE SET color = excluded.color, accessory = excluded.accessory, updated_at = excluded.updated_at`,

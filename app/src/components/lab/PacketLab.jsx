@@ -17,6 +17,15 @@ const PROTOCOL_COLORS = {
   TCP: 'bg-slate-400/15 text-slate-200',
 }
 
+function shuffledOrder(length) {
+  const arr = Array.from({ length }, (_, i) => i)
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+
 export default function PacketLab({ finish, exitTo }) {
   const { t } = useI18n()
   const navigate = useNavigate()
@@ -27,6 +36,7 @@ export default function PacketLab({ finish, exitTo }) {
   const [protocol, setProtocol] = useState('all')
   const [query, setQuery] = useState('')
   const [solved, setSolved] = useState([])
+  const [order] = useState(() => Object.fromEntries(QUESTIONS.map((q) => [q.id, shuffledOrder(q.options.length)])))
   const [picked, setPicked] = useState({})
   const [wrong, setWrong] = useState({})
   const [mistakes, setMistakes] = useState(0)
@@ -84,7 +94,8 @@ export default function PacketLab({ finish, exitTo }) {
                   {i + 1}. {t(`packetLab.questions.${question.id}.q`)}
                 </h2>
                 <div className="mt-3 grid gap-2" role="radiogroup">
-                  {question.options.map((option, index) => {
+                  {(order[question.id] ?? question.options.map((_, idx) => idx)).map((index) => {
+                    const option = question.options[index]
                     const isPicked = picked[question.id] === index
                     return (
                       <button

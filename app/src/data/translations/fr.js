@@ -73,6 +73,14 @@ export default {
     ['Facturation StreamBox <billing@stream-billing-update.test>', 'Votre paiement a échoué. Mettez à jour votre carte sous 24 heures, sinon vous perdrez l’accès.', 'Un domaine de facturation bizarre et une menace avec date limite.'],
     ['Lettre de l’école <news@school.example.test>', 'La journée sportive a lieu le 12 juin. Apportez de l’eau et de la crème solaire !', 'Une nouvelle attendue qui ne demande rien.'],
     ['Application sociale', 'Quelqu’un a essayé de se connecter à votre compte. Si ce n’était pas vous, confirmez votre mot de passe ici : social-login-check.test', 'Les vraies applications ne te demandent jamais de confirmer ton mot de passe via un lien.'],
+    ["Stationnement Ville","Amende de 45 € impayée. Payez sous 2 heures sur city-park-fine.test.","Amende urgente avec lien imitateur (smishing/quishing classique)."],
+    ["CloudDocs Share <notify@clouddocs-oauth.test>","Alex a partagé « Salaires_2026.pdf ». Connectez-vous avec Google et accordez l’accès complet à votre messagerie.","Phishing OAuth : lire un PDF ne demande jamais l’accès complet à la boîte mail."],
+    ["Exploitation IT <it@school.example.test>","Maintenance prévue : le Wi-Fi redémarrera dimanche de 02h00 à 02h30. Aucune action requise.","Avis attendu du domaine officiel, sans lien ni demande d’identifiants."],
+    ["DocuSign Facturation <docs@docusign-invoice-pay.test>","Votre document « Facture #8841 » est prêt. Ouvrez le fichier HTML joint et connectez-vous.","Faux domaine et pièce jointe HTML demandant une connexion."],
+    ["Note vocale (inconnu)","Urgent de la Direction Financière : je monte dans l’avion, virez 4 800 € tout de suite sans m’appeler.","Urgence, secret et contournement de vérification — fraude au président / voix IA."],
+    ["Coffre Mots de Passe <security@vault.example.test>","Nouvelle connexion depuis Firefox sur Linux (Bruxelles). Si c’était vous, ignorez ce message ; sinon ouvrez l’appli Vault.","Alerte informative renvoyant vers l’application officielle, sans lien de mot de passe."],
+    ["GitHub Sécurité <alerts@github-token-renew.test>","Votre jeton d’accès expire dans 1 heure ! Collez votre jeton actuel ici pour le renouveler.","Domaine usurpé demandant un jeton secret — les vrais services ne font jamais cela."],
+    ["Récupération de compte <noreply@account.example.test>","Petit rappel : vérifiez que vos codes de récupération sont conservés hors ligne en lieu sûr.","Rappel utile du domaine officiel sans lien ni collecte de données."],
   ],
 
   ctf: {

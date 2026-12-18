@@ -1,0 +1,590 @@
+{
+  "ctf": {
+    "base64": {
+      "hints": [
+        "Fíjate en que los caracteres son A-Z, a-z, 0-9 y termina con el relleno \"==\".",
+        "Pega la cadena en la Caja de herramientas y pulsa \"Base64 → text\"."
+      ],
+      "writeup": "1. Copia la cadena de note.txt.\n2. El relleno final \"==\" es un signo clásico de codificación Base64.\n3. Pégala en la Caja de herramientas y pulsa \"Base64 → text\" para revelar la bandera directamente."
+    },
+    "caesar": {
+      "hints": [
+        "Todas las banderas empiezan por \"BG{\". Compara \"EJ{\" con \"BG{\" para hallar el desplazamiento.",
+        "La E está 3 letras después de la B, y la J está 3 letras después de la G. Usa César −3 en la Caja de herramientas."
+      ],
+      "writeup": "1. Compara el prefijo \"EJ{\" con el prefijo conocido de las banderas \"BG{\".\n2. E → B es un desplazamiento de −3 (y J → G también es −3).\n3. Pega el texto de la postal en la Caja de herramientas, ajusta el desplazamiento César a 3 y pulsa \"Caesar −3\"."
+    },
+    "source": {
+      "hints": [
+        "Lo que ves en una página web es solo una parte del archivo HTML enviado a tu navegador.",
+        "Pulsa \"Ver código fuente\" en la tarjeta de vista previa e inspecciona el comentario HTML."
+      ],
+      "writeup": "1. Pulsa \"Ver código fuente\" en el artefacto de la página de NovaCart.\n2. Lee la línea 6: un comentario HTML (`<!-- ... -->`) filtra la bandera de prueba olvidada por un desarrollador."
+    },
+    "metadata": {
+      "hints": [
+        "Revisa el campo EXIF UserComment: las parejas de 0-9 y a-f representan bytes ASCII en hexadecimal.",
+        "Copia los bytes hexadecimales de UserComment en la Caja de herramientas y pulsa \"Hex → text\"."
+      ],
+      "writeup": "1. Inspecciona la tabla de metadatos EXIF y localiza la fila UserComment.\n2. Observa que 0x42 = \"B\", 0x47 = \"G\", 0x7b = \"{\".\n3. Pega toda la cadena hexadecimal en la Caja de herramientas y pulsa \"Hex → text\"."
+    },
+    "osint": {
+      "hints": [
+        "Se mencionan dos mascotas: asegúrate de elegir la PRIMERA mascota, no el cachorro nuevo.",
+        "Envuelve el nombre del hámster en minúsculas dentro de BG{...}."
+      ],
+      "writeup": "1. Revisa las publicaciones públicas de Sam en busca de detalles personales.\n2. La publicación de recuerdos nombra explícitamente a la primera mascota: un hámster llamado Pixel (Biscuit es el cachorro nuevo).\n3. Da formato a la bandera en minúsculas: BG{pixel}."
+    },
+    "hash": {
+      "hints": [
+        "Como no hay sal (salt), calcular el hash de la palabra correcta produce exactamente el mismo resumen de 64 caracteres.",
+        "Prueba cada palabra de la lista usando el botón \"SHA-256\" de la Caja de herramientas hasta que el resultado empiece por \"a941a4...\"."
+      ],
+      "writeup": "1. Copia palabras de la lista en la Caja de herramientas y calcula su hash con SHA-256.\n2. \"sunshine\" genera el hash a941a4c4fd0c01cddef61b8be963bf4c1e2b0811c037ce3f1835fddf6ef6c223.\n3. Envuelve la contraseña descifrada como BG{sunshine}."
+    },
+    "jwt": {
+      "title": "El token de sesión sin firma",
+      "story": "Una API devolvió este token Bearer tras un inicio de sesión de invitado. Los desarrolladores asumieron que los JWT ocultan su contenido: inspecciona el token para descubrir qué metieron dentro por accidente.",
+      "hint": "Los JWT tienen tres partes en Base64URL separadas por puntos. Prueba \"JWT decode\" en la Caja de herramientas y luego fíjate bien en debug_note.",
+      "hints": [
+        "Pega el token completo en la Caja de herramientas y pulsa \"JWT decode\".",
+        "Dentro de la carga útil JSON decodificada, mira el campo \"debug_note\": está codificado en Base64.",
+        "Decodifica el valor de \"debug_note\" con \"Base64 → text\" para obtener la bandera."
+      ],
+      "lesson": "Los JWT estándar (JWS) están firmados, NO cifrados: cualquiera que tenga un token puede decodificar su cabecera y su carga útil. Nunca guardes secretos en los claims de un JWT y nunca aceptes alg: \"none\".",
+      "writeup": "1. Pega el token en la Caja de herramientas y pulsa \"JWT decode\".\n2. Fíjate en la cabecera {\"alg\":\"none\"} y en el claim de la carga útil \"debug_note\": \"Qkd7and0X3BheWxvYWRzX2FyZV9yZWFkYWJsZX0=\".\n3. Pega esa cadena Base64 en la Caja de herramientas y pulsa \"Base64 → text\" para obtener la bandera.",
+      "label": "Authorization: Bearer (cabecera interceptada)"
+    },
+    "urllog": {
+      "title": "Registro de proxy sospechoso",
+      "story": "Un proxy web registró una extraña petición GET que intentaba burlar un filtro básico de palabras clave. Decodifica el parámetro de consulta exfiltrado para recuperar la bandera.",
+      "hint": "Fíjate en las secuencias \"%25\" del parámetro diag. ¡%25 es la codificación URL del propio \"%\"!",
+      "hints": [
+        "Extrae únicamente el valor después de \"diag=\" de la fila Request.",
+        "Pulsa \"URL decode\" una vez: observa que el resultado aún contiene \"%42%47%7B...\".",
+        "Pulsa \"Usar resultado\" y presiona \"URL decode\" por segunda vez."
+      ],
+      "lesson": "Los atacantes usan doble codificación URL (%25xx) para burlar filtros ingenuos que decodifican una sola vez mientras un servicio posterior vuelve a decodificar.",
+      "writeup": "1. Copia el valor de consulta diag que empieza por %2542%2547...\n2. Ejecuta \"URL decode\" en la Caja de herramientas: %25 se convierte en %, dejando %42%47%7B...\n3. Pasa el resultado de nuevo a la entrada y ejecuta \"URL decode\" una segunda vez para revelar la bandera.",
+      "label": "edge-proxy-access.log"
+    },
+    "xorpkt": {
+      "title": "Baliza XOR de un solo byte",
+      "story": "Tu IDS capturó una baliza saliente de malware codificada en bytes hexadecimales. Cada byte se combinó con XOR usando la misma clave secreta de un solo byte. Recupera la bandera oculta.",
+      "hint": "¡Ataque de texto plano conocido! La bandera empieza por \"B\" (ASCII 0x42). ¿Qué byte único al hacer XOR con 0x68 da 0x42?",
+      "hints": [
+        "Las banderas empiezan por \"B\" = 0x42 (66). El primer byte del texto cifrado es 0x68 (104).",
+        "Calcula 0x68 XOR 0x42 = 0x2a (que equivale a \"*\" en ASCII).",
+        "Pega el hexadecimal en la Caja de herramientas, introduce \"0x2a\" (o \"*\") en el campo Clave XOR y pulsa \"XOR hex\"."
+      ],
+      "lesson": "XOR con una clave corta repetida se rompe al instante mediante un ataque de texto plano conocido: conocer siquiera un carácter (\"B\") expone el byte de la clave.",
+      "writeup": "1. Como toda bandera de ByteGuard empieza por \"BG{\", el primer byte en claro es \"B\" (0x42).\n2. Al aplicar XOR entre el primer byte cifrado (0x68) y 0x42 se obtiene el byte clave 0x2a (ASCII \"*\").\n3. Verifícalo con el byte 2: 0x6d ^ 0x2a = 0x47 (\"G\").\n4. Pega todo el hexadecimal en la Caja de herramientas, fija la Clave XOR en 0x2a y ejecuta \"XOR hex\".",
+      "label": "beacon-capture.hex"
+    },
+    "revcheck": {
+      "title": "El validador de licencias",
+      "story": "Recuperaste un fragmento de un validador de licencias del lado del cliente. Invierte los pasos exactos que aplica la función para encontrar la bandera aceptada.",
+      "hint": "Deshaz la cadena de transformación en orden inverso: Paso 3 → Paso 2 → Paso 1.",
+      "hints": [
+        "Empieza desde TARGET y deshaz el Paso 3 usando \"Binary → text\" en la Caja de herramientas.",
+        "ROT13 es su propio inverso: devuelve el resultado a la entrada y pulsa \"ROT13\".",
+        "Por último, deshaz el Paso 1 pulsando \"Reverse\" para volver a ordenar los caracteres."
+      ],
+      "lesson": "Invertir una cadena de transformación funciona hacia atrás desde la salida objetivo. Las comprobaciones de licencia del lado del cliente siempre pueden leerse e invertirse.",
+      "writeup": "1. Copia TARGET en la Caja de herramientas y pulsa \"Binary → text\" → `}lenavo_gbe_rferire{TO`.\n2. Pulsa \"Usar resultado\" y luego \"ROT13\" → `}yranib_tor_esrever{GB`.\n3. Pulsa \"Usar resultado\" y luego \"Reverse\" → la bandera válida `BG{...}`.",
+      "label": "validator.js (descompilado)"
+    },
+    "onion": {
+      "title": "El retransmisor de cuatro capas",
+      "story": "Los cazadores de amenazas interceptaron un mensaje ofuscado envuelto en cuatro codificaciones consecutivas. Pela cada capa una a una hasta que aparezca la bandera en texto plano.",
+      "hint": "¡Fíjate en \"%20\" entre parejas hexadecimales! Usa el botón \"Usar resultado\" de la Caja de herramientas para encadenar decodificadores limpiamente.",
+      "hints": [
+        "La capa 1 es codificación URL (%20 = espacio). La capa 2 son pares hexadecimales.",
+        "Tras URL decode → Hex → text, la cadena termina en \"=\" — ¡eso es Base64!",
+        "La última capa empieza por \"IN{\". Compara I→B y N→G: ambas retroceden 7 posiciones (Caesar −7)."
+      ],
+      "lesson": "La ofuscación por capas frena una inspección superficial, pero identificar la firma de cada codificación (%xx, pares hex, \"=\" de Base64, desplazamientos de letras) permite a un analista pelar cualquier pila de forma sistemática.",
+      "writeup": "1. Capa 1 (URL decode): convierte `%20` en espacios, exponiendo bytes hexadecimales.\n2. Capa 2 (Hex → text): produce `SU57d2xsc19sY2x5Zl9zaGZseX0=`.\n3. Capa 3 (Base64 → text): produce `IN{wlls_lclyf_shfly}`.\n4. Capa 4 (Caesar −7, ya que I→B y N→G): revela la bandera final `BG{...}`.",
+      "label": "relay-drop.dat"
+    },
+    "chain": {
+      "title": "Operación Nightfall",
+      "story": "El equipo de respuesta a incidentes extrajo dos artefactos de un servidor de pruebas comprometido: un JWT de servicio y una carga útil hexadecimal cifrada. Correlaciona ambos artefactos para descifrar el secreto robado.",
+      "hint": "Decodifica primero el JWT para extraer la clave XOR repetida y luego aplícala a la carga útil hexadecimal.",
+      "hints": [
+        "Pega vault-token.jwt en la Caja de herramientas y pulsa \"JWT decode\".",
+        "Localiza el claim \"xor_key\" en la carga útil JSON decodificada (¡distingue mayúsculas y minúsculas!).",
+        "Pega exfil-payload.hex en la entrada de la Caja de herramientas, escribe la xor_key exacta en la casilla de Clave XOR y pulsa \"XOR hex\"."
+      ],
+      "lesson": "Las investigaciones reales rara vez terminan en un solo artefacto: atacantes y servicios mal configurados filtran claves en tokens, registros o configuraciones que desbloquean otras cargas cifradas.",
+      "writeup": "1. Pega `vault-token.jwt` en la Caja de herramientas y ejecuta \"JWT decode\".\n2. Lee el claim de la carga útil: `\"xor_key\": \"K3Y\"`.\n3. Pega `exfil-payload.hex` en la entrada de la Caja de herramientas, fija la Clave XOR en `K3Y` y pulsa \"XOR hex\" para descifrar la bandera.",
+      "label": "nightfall-evidence.bundle"
+    }
+  },
+  "cheatSheets": [
+    {
+      "id": "http",
+      "title": "HTTP y cabeceras de seguridad",
+      "sections": [
+        {
+          "title": "Familias de códigos de estado",
+          "rows": [
+            [
+              "200 / 201 / 204",
+              "OK, Created, No Content — la petición tuvo éxito."
+            ],
+            [
+              "301 / 302",
+              "Redirección permanente o temporal a otra URL."
+            ],
+            [
+              "401 Unauthorized",
+              "Sin sesión iniciada (credenciales ausentes o no válidas)."
+            ],
+            [
+              "403 Forbidden",
+              "Sesión iniciada, pero sin permiso para acceder a este recurso."
+            ],
+            [
+              "404 / 429",
+              "No encontrado / Demasiadas peticiones (límite de tasa alcanzado)."
+            ],
+            [
+              "500 / 502 / 503",
+              "Error del servidor, puerta de enlace incorrecta o servicio no disponible."
+            ]
+          ]
+        },
+        {
+          "title": "Cabeceras de seguridad imprescindibles",
+          "rows": [
+            [
+              "Content-Security-Policy",
+              "Restringe desde dónde pueden cargarse scripts, estilos y marcos (bloquea XSS)."
+            ],
+            [
+              "Strict-Transport-Security",
+              "Obliga a los navegadores a usar únicamente HTTPS (HSTS)."
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff impide que los navegadores adivinen tipos MIME ejecutables."
+            ],
+            [
+              "X-Frame-Options",
+              "DENY o SAMEORIGIN previene el clickjacking en iframes ocultos."
+            ],
+            [
+              "Set-Cookie flags",
+              "HttpOnly + Secure + SameSite=Lax/Strict protegen las cookies de sesión."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crypto",
+      "title": "Criptografía y hashing",
+      "sections": [
+        {
+          "title": "Primitivas fundamentales",
+          "rows": [
+            [
+              "Symmetric (AES-GCM)",
+              "La misma clave secreta cifra y descifra. Rápida para grandes volúmenes de datos."
+            ],
+            [
+              "Asymmetric (RSA / ECDSA)",
+              "La clave pública cifra o verifica; la clave privada descifra o firma."
+            ],
+            [
+              "Hash (SHA-256)",
+              "Huella unidireccional para comprobar integridad — no es reversible."
+            ],
+            [
+              "Password KDF (Argon2 / scrypt)",
+              "Hashes con sal deliberadamente lentos para almacenar contraseñas de forma segura."
+            ],
+            [
+              "HMAC",
+              "Hash con clave que demuestra tanto la integridad como la autenticidad del mensaje."
+            ]
+          ]
+        },
+        {
+          "title": "Errores comunes que evitar",
+          "rows": [
+            [
+              "Base64 / Hex != cifrado",
+              "La codificación solo cambia el formato; cualquiera puede revertirla al instante."
+            ],
+            [
+              "MD5 & SHA-1",
+              "Rotos para seguridad y firmas; nunca los uses para contraseñas."
+            ],
+            [
+              "Reutilizar nonces / IV",
+              "Rompe la confidencialidad en cifrados de flujo y modos GCM."
+            ],
+            [
+              "Claves escritas en código",
+              "Guarda las claves en un KMS o gestor de secretos, nunca en el código fuente."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Triaje en Windows y PowerShell",
+      "sections": [
+        {
+          "title": "IDs de eventos de Windows clave",
+          "rows": [
+            [
+              "4624 / 4625",
+              "Inicio de sesión correcto / fallido (vigila Logon Type 3 y 10)."
+            ],
+            [
+              "4672",
+              "Privilegios especiales asignados a un nuevo inicio de sesión (sesión de administrador)."
+            ],
+            [
+              "4688 / Sysmon 1",
+              "Nuevo proceso creado (activa la auditoría de línea de comandos)."
+            ],
+            [
+              "4720 / 4732",
+              "Nuevo usuario local o de dominio creado / Añadido a un grupo privilegiado."
+            ],
+            [
+              "7045 / 4698",
+              "Nuevo servicio instalado / Nueva tarea programada (persistencia)."
+            ]
+          ]
+        },
+        {
+          "title": "Comandos rápidos de triaje en PowerShell",
+          "rows": [
+            [
+              "Get-NetTCPConnection",
+              "Lista las conexiones TCP activas y los ID de proceso propietarios."
+            ],
+            [
+              "Get-Process | Sort CPU -Desc",
+              "Detecta procesos en ejecución inusuales o con alto consumo de recursos."
+            ],
+            [
+              "Get-LocalGroupMember Administrators",
+              "Verifica quién tiene derechos de administrador local en el equipo."
+            ],
+            [
+              "Get-ScheduledTask",
+              "Inspecciona tareas programadas en busca de persistencia del atacante."
+            ],
+            [
+              "Get-FileHash file -Algorithm SHA256",
+              "Calcula el hash de un archivo sospechoso para contrastarlo con inteligencia de amenazas."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Redes, CIDR y DNS",
+      "sections": [
+        {
+          "title": "Rangos IP privados y CIDR",
+          "rows": [
+            [
+              "10.0.0.0/8",
+              "Redes privadas grandes (16,7 millones de direcciones)."
+            ],
+            [
+              "172.16.0.0/12",
+              "Redes privadas medianas (172.16.x.x – 172.31.x.x)."
+            ],
+            [
+              "192.168.0.0/16",
+              "Redes locales domésticas y de pequeña oficina (65.536 direcciones)."
+            ],
+            [
+              "/24  (255.255.255.0)",
+              "254 hosts utilizables — subred estándar de oficina."
+            ],
+            [
+              "/32",
+              "Una única dirección IP exacta (ideal para listas estrictas de cortafuegos)."
+            ]
+          ]
+        },
+        {
+          "title": "Registros DNS y de confianza de correo",
+          "rows": [
+            [
+              "A / AAAA",
+              "Asocia un nombre de dominio con una dirección IPv4 / IPv6."
+            ],
+            [
+              "MX",
+              "Especifica los servidores de correo que reciben mensajes para un dominio."
+            ],
+            [
+              "SPF (TXT)",
+              "Enumera los servidores autorizados para enviar correo en nombre de tu dominio."
+            ],
+            [
+              "DKIM (TXT)",
+              "Firma criptográficamente los correos salientes para demostrar su integridad."
+            ],
+            [
+              "DMARC (TXT)",
+              "Indica a los receptores poner en cuarentena o rechazar correo suplantado (p=reject)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Seguridad en la nube e IAM",
+      "sections": [
+        {
+          "title": "Buenas prácticas de IAM",
+          "rows": [
+            [
+              "Bloquear root",
+              "Activa MFA por hardware en root y nunca lo uses para el trabajo diario."
+            ],
+            [
+              "Mínimo privilegio",
+              "Concede solo las acciones y recursos exactos que necesita un rol."
+            ],
+            [
+              "Tokens de corta duración",
+              "Prefiere roles IAM o federación OIDC frente a claves estáticas de larga duración."
+            ],
+            [
+              "Separar cuentas",
+              "Aísla los entornos de desarrollo, preproducción y producción."
+            ]
+          ]
+        },
+        {
+          "title": "Almacenamiento y monitorización",
+          "rows": [
+            [
+              "Bloquear buckets públicos",
+              "Activa \"Block Public Access\" en toda la cuenta por defecto."
+            ],
+            [
+              "Cifrado en reposo y tránsito",
+              "Exige TLS y cifrado KMS para bases de datos y almacenamiento."
+            ],
+            [
+              "Registros de auditoría activos",
+              "Activa CloudTrail / Activity Logs en todas las regiones."
+            ],
+            [
+              "Alarmas de facturación",
+              "Los picos de coste suelen delatar el cryptojacking antes que otras alertas."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sqli_xss",
+      "title": "Ataques web y código seguro",
+      "sections": [
+        {
+          "title": "Inyección SQL y XSS",
+          "rows": [
+            [
+              "Causa raíz de SQLi",
+              "Concatenar entrada no fiable del usuario directamente en cadenas SQL."
+            ],
+            [
+              "Solución para SQLi",
+              "Usa siempre consultas parametrizadas / sentencias preparadas."
+            ],
+            [
+              "XSS almacenado / reflejado",
+              "Entrada no fiable renderizada como HTML/JS dentro del navegador de una víctima."
+            ],
+            [
+              "Solución para XSS",
+              "Escapa la salida según el contexto (textContent) y aplica una CSP estricta."
+            ]
+          ]
+        },
+        {
+          "title": "Seguridad de acceso y peticiones",
+          "rows": [
+            [
+              "IDOR / BOLA",
+              "Cambiar /orders/101 por /orders/102 expone los datos de otro usuario."
+            ],
+            [
+              "Solución para IDOR",
+              "Verifica la propiedad del recurso en el servidor en cada llamada a la API."
+            ],
+            [
+              "Solución para CSRF",
+              "Usa cookies SameSite junto con tokens anti-CSRF en cambios de estado."
+            ],
+            [
+              "Solución para SSRF",
+              "Usa listas blancas de hosts salientes y bloquea las IP de metadatos de nube (169.254.169.254)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soc_logs",
+      "title": "Triaje de registros y caza en SOC",
+      "sections": [
+        {
+          "title": "Comandos rápidos para análisis de registros",
+          "rows": [
+            [
+              "grep -i \"failed\" auth.log | wc -l",
+              "Cuenta inicios de sesión fallidos para detectar ráfagas de fuerza bruta."
+            ],
+            [
+              "awk '{print $1}' access.log | sort | uniq -c | sort -nr | head",
+              "Principales IP de origen que atacan o consultan un servidor web."
+            ],
+            [
+              "grep -E \"401|403|500\" access.log",
+              "Filtra fallos de autenticación y errores del servidor."
+            ],
+            [
+              "journalctl -u ssh --since \"1 hour ago\"",
+              "Inspecciona la actividad reciente de SSH en equipos Linux con systemd."
+            ]
+          ]
+        },
+        {
+          "title": "Triaje de alertas de alta señal",
+          "rows": [
+            [
+              "1. Verifica el contexto",
+              "¿Quién es el usuario? ¿El equipo es crítico? ¿Había algún cambio programado?"
+            ],
+            [
+              "2. Pivota sobre indicadores",
+              "Busca la misma IP, hash o cuenta en EDR, DNS e IAM."
+            ],
+            [
+              "3. Revisa la persistencia",
+              "Busca cuentas nuevas, reglas de buzón, tareas programadas o claves."
+            ],
+            [
+              "4. Escala con claridad",
+              "Registra marcas de tiempo (UTC), activos afectados y medidas adoptadas."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devsecops",
+      "title": "Git, Docker y DevSecOps",
+      "sections": [
+        {
+          "title": "Higiene de secretos y código",
+          "rows": [
+            [
+              ".env in .gitignore",
+              "Nunca subas secretos, claves de API ni certificados privados a Git."
+            ],
+            [
+              "Revoca primero",
+              "Si una clave llega a un repositorio público, rótala de inmediato — no te limites a borrar commits."
+            ],
+            [
+              "Escaneo pre-commit",
+              "Activa el escaneo de secretos y la protección de push en los repositorios."
+            ],
+            [
+              "Fija dependencias",
+              "Guarda los lockfiles en el repo y escanea paquetes con regularidad (SCA / SBOM)."
+            ]
+          ]
+        },
+        {
+          "title": "Endurecimiento de contenedores",
+          "rows": [
+            [
+              "Non-root USER",
+              "Ejecuta los contenedores como usuario sin privilegios root dentro del Dockerfile."
+            ],
+            [
+              "Imágenes base mínimas",
+              "Usa imágenes slim o distroless para reducir la superficie de ataque."
+            ],
+            [
+              "Read-only rootfs",
+              "Monta los sistemas de archivos del contenedor en solo lectura siempre que sea posible."
+            ],
+            [
+              "No Docker socket mount",
+              "Nunca expongas /var/run/docker.sock a cargas de trabajo no fiables."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai_sec",
+      "title": "Seguridad en IA y LLM",
+      "sections": [
+        {
+          "title": "Patrones clave de amenaza en IA",
+          "rows": [
+            [
+              "Inyección de prompts",
+              "Texto no fiable engaña a un LLM para que ignore reglas o use mal sus herramientas."
+            ],
+            [
+              "Fuga de datos sensibles",
+              "Código confidencial o datos personales pegados en herramientas de IA de consumo pueden conservarse."
+            ],
+            [
+              "Agencia excesiva",
+              "Agentes de IA con permisos amplios de escritura o administración provocan un gran radio de impacto."
+            ],
+            [
+              "Envenenamiento de datos / modelos",
+              "Datos de entrenamiento manipulados introducen puertas traseras ocultas o sesgos."
+            ]
+          ]
+        },
+        {
+          "title": "Barreras prácticas para IA",
+          "rows": [
+            [
+              "Herramientas de mínimo privilegio",
+              "Da a los agentes permisos acotados y de solo lectura por defecto."
+            ],
+            [
+              "Humano en el bucle",
+              "Exige confirmación del usuario antes de enviar correos, pagos o realizar escrituras."
+            ],
+            [
+              "Entorno aprobado",
+              "Ofrece IA empresarial sin retención de datos y avisos DLP para la plantilla."
+            ],
+            [
+              "Valida las salidas",
+              "Trata las salidas del LLM como entrada no fiable de usuario antes de renderizarlas o ejecutarlas."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

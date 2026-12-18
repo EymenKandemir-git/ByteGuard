@@ -27,6 +27,10 @@ export function readCookie(req, name) {
 // carry JSON. The cookie is also SameSite=Lax.
 export function originGuard(req, res, next) {
   if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return next()
+  const fetchSite = req.headers['sec-fetch-site']
+  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'same-site' && fetchSite !== 'none') {
+    return res.status(403).json({ error: 'bad_origin' })
+  }
   const origin = req.headers.origin
   if (origin && !allowed.has(origin)) return res.status(403).json({ error: 'bad_origin' })
   const hasBody = Number(req.headers['content-length'] ?? 0) > 0 || req.headers['transfer-encoding'] !== undefined

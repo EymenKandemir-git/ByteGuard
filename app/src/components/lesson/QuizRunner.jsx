@@ -45,8 +45,9 @@ export function QuestionView({ item, onAnswer, buttonLabel }) {
   // Number keys pick a choice; Enter submits.
   useEffect(() => {
     function onKey(event) {
-      if (event.target.closest?.('input, textarea')) return
+      if (event.target.closest?.('input, textarea, select')) return
       if (event.key === 'Enter') {
+        if (event.target.tagName === 'BUTTON' && event.target.dataset.footer !== 'true') return
         event.preventDefault()
         submit()
       }
@@ -56,7 +57,7 @@ export function QuestionView({ item, onAnswer, buttonLabel }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const props = { item, value, onChange: setValue, revealed: false, glossary: false }
   return (

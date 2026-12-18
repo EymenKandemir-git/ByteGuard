@@ -15,25 +15,62 @@ export const CHALLENGE_BONUS_XP = 100 // extra the first time a lab is done in c
 export const REPEAT_XP_PER_DAY = 1000
 
 // "Threat of the Week" archive, newest first (the first one is this week's).
-// skill = the lesson that teaches the defence.
+// skill = the lesson that teaches the defence; vector = how the attacker got in.
 export const THREATS = [
-  { id: 'clickfix', week: '2026-11-23', skill: 'malware/infection' },
-  { id: 'mfafatigue', week: '2026-11-16', skill: 'accounts/mfa' },
-  { id: 'quishing', week: '2026-11-09', skill: 'scams/links' },
-  { id: 'smishing', week: '2026-11-02', skill: 'scams/phishing' },
+  { id: 'moveit', week: '2026-12-07', year: 2023, vector: 'web', skill: 'webapps/injection' },
+  { id: 'changehealth', week: '2026-11-30', year: 2024, vector: 'identity', skill: 'accounts/mfa' },
+  { id: 'xzutils', week: '2026-11-26', year: 2024, vector: 'supplyChain', skill: 'appsec/sdlc' },
+  { id: 'mgm', week: '2026-11-24', year: 2023, vector: 'social', skill: 'scams/calls' },
+  { id: 'solarwinds', week: '2026-11-20', year: 2020, vector: 'supplyChain', skill: 'malware/infection' },
+  { id: 'stuxnet', week: '2026-11-18', year: 2010, vector: 'usb', skill: 'emerging/ot' },
+  { id: 'clickfix', week: '2026-11-23', year: 2025, vector: 'malware', skill: 'malware/infection' },
+  { id: 'mfafatigue', week: '2026-11-16', year: 2022, vector: 'identity', skill: 'accounts/mfa' },
+  { id: 'quishing', week: '2026-11-09', year: 2024, vector: 'social', skill: 'scams/links' },
+  { id: 'smishing', week: '2026-11-02', year: 2024, vector: 'social', skill: 'scams/phishing' },
 ]
-// Points (= XP) for each Mini-CTF flag (the stories are in data/ctf.js).
-export const CTF_POINTS = { base64: 50, caesar: 50, source: 50, metadata: 75, osint: 75, hash: 100 }
+// Points (= XP) for each official Mini-CTF flag (the stories are in data/ctf.js).
+export const CTF_POINTS = {
+  base64: 50,
+  caesar: 50,
+  source: 50,
+  metadata: 75,
+  osint: 75,
+  hash: 100,
+  jwt: 150,
+  urllog: 150,
+  xorpkt: 200,
+  revcheck: 200,
+  onion: 300,
+  chain: 300,
+}
+// CTF Score points by difficulty tier (used for the Team Leaderboard & Community Hub).
+export const CTF_TIER_POINTS = { easy: 100, medium: 250, hard: 500, very_hard: 1000 }
+export const CTF_OFFICIAL_TIERS = {
+  base64: 'easy',
+  caesar: 'easy',
+  source: 'easy',
+  metadata: 'easy',
+  osint: 'easy',
+  hash: 'easy',
+  jwt: 'medium',
+  urllog: 'medium',
+  xorpkt: 'hard',
+  revcheck: 'hard',
+  onion: 'very_hard',
+  chain: 'very_hard',
+}
 // Extra labs outside the learning path (data/extras.js lists them for the pages).
-export const EXTRA_LAB_IDS = ['cloud', 'code']
+export const EXTRA_LAB_IDS = ['cloud', 'code', 'cracker']
 
 // The most XP a finish can give the first time. kind: 'step' for a key like
 // "accounts/reuse" or "threat/clickfix", 'extra' for "lab/cloud" or "ctf/base64".
 // 0 means "not a real activity".
 export function firstTimeXp(kind, id) {
-  const [a, b] = String(id).split('/')
+  const parts = String(id).split('/')
+  if (parts.length !== 2) return 0
+  const [a, b] = parts
   if (kind === 'extra') {
-    if (a === 'ctf') return CTF_POINTS[b] ?? 0
+    if (a === 'ctf') return Object.hasOwn(CTF_POINTS, b) ? CTF_POINTS[b] : 0
     if (a === 'lab' && EXTRA_LAB_IDS.includes(b)) return STEP_XP.lab + CHALLENGE_BONUS_XP + PERFECT_BONUS_XP
     return 0
   }

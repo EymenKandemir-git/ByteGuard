@@ -3,7 +3,7 @@
 // rank crown, XP and streak; it opens Profile & Certificates); language,
 // install, notifications, theme and log-out on the right. The notifications
 // list opens downwards from here. (It used to be the footer.)
-import { Crown, Download, LogOut, Moon, Sun } from 'lucide-react'
+import { Crown, Download, LogOut, Moon, Search, Sun } from 'lucide-react'
 import { Link } from 'react-router'
 import { Part } from '../../admin/Part.jsx'
 import { useAuth } from '../../auth/AuthProvider.jsx'
@@ -75,6 +75,18 @@ export default function TopBar({ theme, onToggleTheme }) {
         <ProfileCard />
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+            className={`${iconButton} gap-1.5 text-[12.5px] font-semibold sm:w-auto sm:px-3`}
+            aria-label={t('palette.button')}
+            title={`${t('palette.button')} (Ctrl+K)`}
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">{t('palette.button')}</span>
+            <kbd className="hidden rounded border border-line-strong bg-page px-1.5 py-0.5 font-mono text-[10px] text-muted md:inline">Ctrl K</kbd>
+          </button>
+
           <Part id="layout.language">
             <label className="contents">
               <span className="sr-only">{t('header.language')}</span>

@@ -2,7 +2,7 @@
 // links the path view also has), the board, the chosen step and a Byte tip.
 import { BookOpen, FastForward } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { withStatus } from '../data/units.js'
 import { themeOf } from '../data/unitThemes.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
@@ -16,6 +16,7 @@ const linkClass =
 
 export default function CircuitUnit({ unit }) {
   const { t } = useI18n()
+  const navigate = useNavigate()
   const { completed, unlockAll } = useProgress()
   const steps = useMemo(() => withStatus(unit, completed, unlockAll), [unit, completed, unlockAll])
   const [selectedId, setSelectedId] = useState(null)
@@ -58,7 +59,13 @@ export default function CircuitUnit({ unit }) {
           )}
         </div>
       </div>
-      <CircuitTrack unitId={unit.id} steps={steps} selectedId={selected.id} onSelect={(s) => setSelectedId(s.id)} />
+      <CircuitTrack
+        unitId={unit.id}
+        steps={steps}
+        selectedId={selected.id}
+        onSelect={(s) => setSelectedId(s.id)}
+        onStart={(s) => navigate(`/lesson/${unit.id}/${s.id}`)}
+      />
       <div className="grid gap-4 xl:grid-cols-[1.45fr_1fr]">
         <ModuleBrief unit={unit} step={selected} index={steps.indexOf(selected)} />
         <ByteTip start={unit.number - 1} />

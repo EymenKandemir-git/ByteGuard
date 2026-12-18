@@ -12,11 +12,7 @@ import { useSettings } from '../../settings.jsx'
 import { play } from '../../sound.js'
 import { primaryButton } from '../ui.jsx'
 import { FinishScreen, TopBar } from '../lesson/LessonPlayer.jsx'
-
-async function sha256(text) {
-  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
-  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')
-}
+import { sha256 } from '../../shared/sha256.js'
 
 // The pretend installer. Two mirrors serve a changed copy.
 const REAL_FILE = 'ByteGuard Setup v2.1\n[program files]\n[license]'
@@ -27,10 +23,10 @@ const DOWNLOADS = [
 ]
 // Certificates seen when visiting https://shop.example.test
 const CERTS = [
-  { id: 'ok', name: 'shop.example.test', issuer: 'Example Trust CA', valid: '2026-03-01 → 2027-03-01', bad: false },
+  { id: 'ok', name: 'shop.example.test', issuer: 'Example Trust CA', valid: '2026-03-01 → 2028-03-01', bad: false },
   { id: 'expired', name: 'shop.example.test', issuer: 'Example Trust CA', valid: '2024-01-10 → 2025-01-10', bad: true },
-  { id: 'mismatch', name: 'shop-example.test', issuer: 'Example Trust CA', valid: '2026-05-02 → 2027-05-02', bad: true },
-  { id: 'unknown', name: 'shop.example.test', issuer: 'Totally Real Certs Ltd (not trusted)', valid: '2026-06-01 → 2027-06-01', bad: true },
+  { id: 'mismatch', name: 'shop-example.test', issuer: 'Example Trust CA', valid: '2026-05-02 → 2028-05-02', bad: true },
+  { id: 'unknown', name: 'shop.example.test', issuer: 'Totally Real Certs Ltd (untrusted)', valid: '2026-06-01 → 2028-06-01', bad: true },
 ]
 const MISSIONS = ['avalanche', 'download', 'certs']
 
@@ -80,17 +76,18 @@ export default function HashLab({ finish, exitTo }) {
   }, [])
   useEffect(() => {
     let current = true
-    sha256(text).then((hash) => current && setTextHash(hash))
+    sha256(text).then((hash) => {
+      if (!current) return
+      setTextHash(hash)
+      if (mission === 0 && originalHash && hash !== originalHash && !passed) {
+        setPassed(true)
+        play('correct', sound)
+      }
+    })
     return () => {
       current = false
     }
-  }, [text])
-  useEffect(() => {
-    if (mission === 0 && textHash && originalHash && textHash !== originalHash && !passed) {
-      setPassed(true)
-      play('correct', sound)
-    }
-  }, [mission, textHash, originalHash, passed, sound])
+  }, [text, mission, originalHash, passed, sound])
 
   async function compute(id) {
     const file = DOWNLOADS.find((item) => item.id === id)

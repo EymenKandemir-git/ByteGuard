@@ -11,11 +11,15 @@
 // XP is checked in the same way by lib/xp.js. What neither can stop: someone
 // who fakes the answers of a lesson still gets that lesson's rewards once (see
 // "Known limits" in the README).
+import { BYTE_ACCESSORIES, BYTE_COLORS } from '../../../app/src/shared/byte/render.js'
 import { TRACKS } from '../../../app/src/shared/course.js'
+import { validDay } from '../../../app/src/shared/crisis.js'
 import { COSMETIC_PRICES, DAILY_QUESTS, QUEST_REWARDS, WEEKLY_QUESTS } from '../../../app/src/shared/economy.js'
 import { db } from '../db.js'
 
 const UNITS = TRACKS.flatMap((track) => track.units)
+const COLORS = new Set(Object.keys(BYTE_COLORS))
+const ACCESSORIES = new Set(BYTE_ACCESSORIES)
 // Most gems quests can pay in one day (all daily and weekly quests).
 export const QUEST_GEMS_PER_DAY = [...DAILY_QUESTS, ...WEEKLY_QUESTS].reduce((sum, id) => sum + QUEST_REWARDS[id], 0)
 const HISTORY_DAYS_COUNTED = 120
@@ -30,7 +34,7 @@ function chestGems() {
   try {
     const row = db.prepare("SELECT value FROM site_settings WHERE key = 'admin'").get()
     const value = row ? JSON.parse(row.value)?.rules?.unitChestGems : undefined
-    return Number.isFinite(value) ? Math.max(0, Math.min(1000, value)) : 50
+    return Number.isFinite(value) ? Math.max(0, Math.min(1000, Math.trunc(value))) : 50
   } catch {
     return 50
   }
@@ -44,12 +48,18 @@ const completeUnits = (completed) => {
 // prev: the last saved state (null for the first save). next: the new state.
 // Returns { state, corrected } where state is safe to store.
 export function checkEconomy(userId, prev, next) {
-  const owned = [...new Set(['teal', 'none', ...list(next.owned).filter((id) => id in COSMETIC_PRICES)])]
-  const prevOwned = new Set(prev ? list(prev.owned) : ['teal', 'none'])
+  const owned = [...new Set(['teal', 'none', ...list(next.owned).filter((id) => Object.hasOwn(COSMETIC_PRICES, id))])]
+  const prevOwned = new Set(prev ? list(prev.owned).filter((id) => Object.hasOwn(COSMETIC_PRICES, id)) : ['teal', 'none'])
   const bought = owned.filter((id) => !prevOwned.has(id))
   const cost = bought.reduce((sum, id) => sum + COSMETIC_PRICES[id], 0)
 
-  const chestsBefore = new Set(prev ? completeUnits(list(prev.completed)) : [])
+  // Check prior unit chests against both prev.completed AND server-authoritative completed_steps,
+  // so removing a completed unit and re-adding it can never pay a unit chest twice.
+  const serverDone = db
+    .prepare('SELECT step_key FROM completed_steps WHERE user_id = ?')
+    .all(userId)
+    .map((row) => row.step_key)
+  const chestsBefore = new Set([...(prev ? completeUnits(list(prev.completed)) : []), ...completeUnits(serverDone)])
   const newChests = completeUnits(list(next.completed)).filter((id) => !chestsBefore.has(id)).length
   const chestAllowance = newChests * chestGems()
 
@@ -57,9 +67,11 @@ export function checkEconomy(userId, prev, next) {
   const ledger = db.prepare('SELECT earned FROM gem_ledger WHERE user_id = ? AND day = ?').get(userId, day)
   let questAllowance = Math.max(0, QUEST_GEMS_PER_DAY - (ledger?.earned ?? 0))
   // First save of an account: the progress was made before signing up, so the
-  // quests of every day in its history may have paid out.
+  // quests of every active day in its history may have paid out.
   if (!prev) {
-    const days = Math.min(HISTORY_DAYS_COUNTED, Object.keys(next.history && typeof next.history === 'object' ? next.history : {}).length)
+    const rawHist = next.history && typeof next.history === 'object' && !Array.isArray(next.history) ? next.history : {}
+    const activeDays = Object.entries(rawHist).filter(([d, v]) => validDay(d) && int(v) > 0).length
+    const days = Math.min(HISTORY_DAYS_COUNTED, activeDays)
     questAllowance = Math.max(questAllowance, days * QUEST_GEMS_PER_DAY)
   }
 
@@ -87,11 +99,13 @@ export function checkEconomy(userId, prev, next) {
   }
 
   const ownedSet = new Set(keepOwned)
+  const eqColor = next.equipped?.color
+  const eqAcc = next.equipped?.accessory
   const equipped = {
-    color: ownedSet.has(next.equipped?.color) ? next.equipped.color : 'teal',
-    accessory: ownedSet.has(next.equipped?.accessory) ? next.equipped.accessory : 'none',
+    color: COLORS.has(eqColor) && ownedSet.has(eqColor) ? eqColor : 'teal',
+    accessory: ACCESSORIES.has(eqAcc) && ownedSet.has(eqAcc) ? eqAcc : 'none',
   }
   const corrected =
-    gems !== claimed || keepOwned.length !== list(next.owned).length || equipped.color !== next.equipped?.color || equipped.accessory !== next.equipped?.accessory
+    gems !== claimed || keepOwned.length !== list(next.owned).length || equipped.color !== eqColor || equipped.accessory !== eqAcc
   return { state: { ...next, gems, owned: keepOwned, equipped }, corrected }
 }

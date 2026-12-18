@@ -90,24 +90,30 @@ export function useServerStatus() {
 
 // Changes are sent half a second after the last edit (typing makes many).
 let saveTimer
+async function sendAdminConfig() {
+  if (!API_ENABLED) return
+  const { pinHash: _pin, ...rest } = config
+  try {
+    const res = await fetch('/api/admin/config', {
+      method: 'PUT',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ config: rest }),
+    })
+    setStatus(res.ok ? 'saved' : res.status === 401 || res.status === 403 ? 'notAdmin' : 'error')
+  } catch {
+    setStatus('error')
+  }
+}
 function saveToServer() {
   if (!API_ENABLED) return
   clearTimeout(saveTimer)
   setStatus('saving')
-  saveTimer = setTimeout(async () => {
-    const { pinHash: _pin, ...rest } = config
-    try {
-      const res = await fetch('/api/admin/config', {
-        method: 'PUT',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ config: rest }),
-      })
-      setStatus(res.ok ? 'saved' : res.status === 401 || res.status === 403 ? 'notAdmin' : 'error')
-    } catch {
-      setStatus('error')
-    }
-  }, 500)
+  saveTimer = setTimeout(sendAdminConfig, 500)
+}
+export async function flushAdminSave() {
+  clearTimeout(saveTimer)
+  await sendAdminConfig()
 }
 
 // When the app opens: download the settings every visitor should see.

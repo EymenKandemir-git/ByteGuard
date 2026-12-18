@@ -314,11 +314,15 @@ test('weekly league: a real table, private names, capped XP, moving up', async (
   const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
   const today = key(now)
   const [ada, bo] = [await newLearner('leagueada'), await newLearner('leaguebo')]
-  // Ada shows her name; Bo keeps his private. Bo's first save brings 5 days of
-  // history (so the XP check allows 5000), all of it today: the league counts 2000.
+  // Ada shows her name; Bo keeps his private. Bo completes many real steps today
+  // (worth > 2000 XP), so the XP check accepts them, while the league caps today at 2000.
   await call('/me/state', { method: 'PUT', cookie: ada, body: { state: { xp: 120, leagueName: true, history: { [today]: 120 } } } })
-  const old = { '2026-01-01': 0, '2026-01-02': 0, '2026-01-03': 0, '2026-01-04': 0 }
-  await call('/me/state', { method: 'PUT', cookie: bo, body: { state: { xp: 5000, history: { ...old, [today]: 5000 } } } })
+  const boSteps = [
+    'accounts/reuse', 'accounts/passphrases', 'accounts/managers', 'accounts/mfa', 'accounts/recovery', 'accounts/lab', 'accounts/checkpoint',
+    'scams/phishing', 'scams/links', 'scams/pressure', 'scams/calls', 'scams/clicked', 'scams/lab', 'scams/checkpoint',
+    'devices/updates', 'devices/locks', 'devices/wifi', 'devices/backups', 'devices/apps', 'devices/lost', 'devices/checkpoint',
+  ]
+  await call('/me/state', { method: 'PUT', cookie: bo, body: { state: { xp: 2500, completed: boSteps, history: { [today]: 2500 } } } })
   await call('/arena/league', { cookie: bo }) // a learner joins the week's league by opening it
   const seen = (await call('/arena/league', { cookie: ada })).data
   const fromBo = (await call('/arena/league', { cookie: bo })).data
@@ -533,4 +537,200 @@ test('live duels: friend rooms show the name, and leaving the page gives the win
   await call('/live/leave', { method: 'POST', cookie: host, body: {} })
   assert.equal((await call(`/live/rooms/${again.data.code}/join`, { method: 'POST', cookie: guest, body: {} })).status, 404)
   sh.close()
+})
+
+test('security hardening: anti-cheat bypasses, privacy leak, and PWA cookie isolation', async () => {
+  const me = await newLearner('sechard')
+  const look = { gems: 0, owned: ['teal', 'none'], equipped: { color: 'teal', accessory: 'none' } }
+  const save = async (state) => (await call('/me/state', { method: 'PUT', cookie: me, body: { state: { ...look, ...state } } })).data
+  const todayStr = new Date().toISOString().slice(0, 10)
+
+  // 1. Prototype keys (ctf/toString) and trailing path segments (accounts/lab/1) give 0 first-time XP.
+  const proto = await save({ xp: 99999, extras: ['ctf/toString'], completed: ['accounts/lab/1', 'accounts/lab/2'], history: { [todayStr]: 99999 } })
+  assert.ok(proto.corrected, 'prototype/segment bypass must be corrected')
+  assert.equal(proto.corrected.xp, 1000)
+
+  // 2. Numeric strings and future dates in history are sanitized (never saved verbatim).
+  const strHist = await save({ xp: 1000, history: { [todayStr]: '999999', '2099-01-01': 50000 } })
+  assert.ok(strHist.corrected, 'string/future history must be corrected')
+  assert.equal(strHist.corrected.history['2099-01-01'], undefined)
+  assert.equal(typeof strHist.corrected.history[todayStr], 'number')
+
+  // 3. Prototype keys in owned (toString) do not crash or bypass gem checks.
+  const ownProto = await save({ xp: 1000, gems: 9999, owned: ['teal', 'none', 'toString'] })
+  assert.ok(ownProto.corrected)
+  assert.ok(!ownProto.corrected.owned.includes('toString'))
+
+  // 4. Unit chests cannot be farmed by clearing completed and re-adding the same unit.
+  const fullUnit = ['accounts/reuse', 'accounts/passphrases', 'accounts/managers', 'accounts/mfa', 'accounts/recovery', 'accounts/lab', 'accounts/checkpoint']
+  const firstChest = await save({ xp: 1000, gems: 270, completed: fullUnit })
+  const gemsAfterFirst = firstChest.corrected?.gems ?? 270
+  await save({ xp: 1000, gems: gemsAfterFirst, completed: [] })
+  const farmAttempt = await save({ xp: 1000, gems: gemsAfterFirst + 50, completed: fullUnit })
+  assert.ok(farmAttempt.corrected, 're-completing same unit must not pay chest gems again')
+  assert.equal(farmAttempt.corrected.gems, gemsAfterFirst)
+
+  // 5. Anonymous random ghost never exposes row.id (preventing display_name lookup).
+  const ghost = (await call('/arena/duels/ghost', { cookie: me })).data.ghost
+  if (ghost) {
+    assert.equal(ghost.id, null)
+    assert.equal(ghost.name, null)
+  }
+
+  // 6. PWA icon never attaches Set-Cookie even when called with a session cookie.
+  const iconRes = await fetch(`${base}/pwa/icon/192.png?c=teal&a=none`, { headers: { Cookie: me } })
+  assert.equal(iconRes.status, 200)
+  assert.equal(iconRes.headers.get('set-cookie'), null)
+})
+
+test('CTF teams: 10-member hard cap, join requests, captain controls, and deduplicated scoring', async () => {
+  const cap = await newLearner('ctfcap')
+  const created = await call('/ctf/teams', {
+    method: 'POST',
+    cookie: cap,
+    body: { name: 'Blue Owls', tag: 'OWL', emblem: 'shield', bio: 'Defending the perimeter' },
+  })
+  assert.equal(created.status, 201)
+  const teamId = created.data.team.id
+  const inviteCode = created.data.team.inviteCode
+  assert.equal(created.data.team.myRole, 'captain')
+  assert.equal(created.data.team.memberCount, 1)
+
+  // Duplicate team name/tag rejected.
+  const dup = await call('/ctf/teams', { method: 'POST', cookie: await newLearner('ctfdup'), body: { name: 'blue owls', tag: 'NEW' } })
+  assert.equal(dup.status, 409)
+
+  // Add 8 members via invite code (total 9) and 1 via join request (total 10).
+  const mates = []
+  for (let i = 1; i <= 8; i++) {
+    const c = await newLearner(`ctfmate${i}`)
+    const joined = await call('/ctf/teams/join', { method: 'POST', cookie: c, body: { inviteCode } })
+    assert.equal(joined.status, 200)
+    mates.push(c)
+  }
+  const reqUser = await newLearner('ctfreq')
+  assert.equal((await call(`/ctf/teams/${teamId}/request`, { method: 'POST', cookie: reqUser, body: { message: 'Let me in!' } })).status, 201)
+  const teamBefore = (await call('/ctf/teams', { cookie: cap })).data.myTeam
+  assert.equal(teamBefore.requests.length, 1)
+  const reqId = teamBefore.requests[0].id
+  const accepted = await call(`/ctf/teams/${teamId}/requests/${reqId}`, { method: 'POST', cookie: cap, body: { action: 'accept' } })
+  assert.equal(accepted.status, 200)
+  assert.equal(accepted.data.team.memberCount, 10)
+
+  // 11th member MUST be rejected by the 10-member hard cap (both via invite code and join request).
+  const eleventh = await newLearner('ctf11')
+  const fullJoin = await call('/ctf/teams/join', { method: 'POST', cookie: eleventh, body: { inviteCode } })
+  assert.equal(fullJoin.status, 409)
+  assert.equal(fullJoin.data.error, 'team_full')
+  const fullReq = await call(`/ctf/teams/${teamId}/request`, { method: 'POST', cookie: eleventh, body: {} })
+  assert.equal(fullReq.status, 409)
+
+  // Deduplicated team scoring: Captain + Mate 1 both solve official "jwt" (250 pts), Mate 2 solves "onion" (1000 pts).
+  // Team score must be 250 + 1000 = 1250 (NOT 1500!).
+  assert.equal((await call('/ctf/official/jwt/solve', { method: 'POST', cookie: cap, body: {} })).status, 200)
+  assert.equal((await call('/ctf/official/jwt/solve', { method: 'POST', cookie: mates[0], body: {} })).status, 200)
+  assert.equal((await call('/ctf/official/onion/solve', { method: 'POST', cookie: mates[1], body: {} })).status, 200)
+  const board = (await call('/ctf/teams', { cookie: cap })).data
+  assert.equal(board.myTeam.score, 1250)
+  assert.equal(board.myTeam.uniqueFlags, 2)
+
+  // Promote Mate 1 to co_leader, then kick Mate 2.
+  const mate1Id = board.myTeam.members.find((m) => m.displayName === 'ctfmate1').userId
+  const mate2Id = board.myTeam.members.find((m) => m.displayName === 'ctfmate2').userId
+  const promo = await call(`/ctf/teams/${teamId}/members/${mate1Id}/role`, { method: 'POST', cookie: cap, body: { role: 'co_leader' } })
+  assert.equal(promo.status, 200)
+  const kicked = await call(`/ctf/teams/${teamId}/members/${mate2Id}`, { method: 'DELETE', cookie: mates[0] })
+  assert.equal(kicked.status, 200)
+  assert.equal(kicked.data.team.memberCount, 9)
+})
+
+test('CTF community hub: proof-of-solve gate, salted flag check, rate limit, voting & moderation', async () => {
+  const author = await newLearner('ctfauthor')
+  const basePayload = {
+    title: 'Hexed Signal',
+    category: 'crypto',
+    difficulty: 'medium',
+    description: 'Decode this hex signal to reveal the secret internal flag.',
+    hints: [{ text: 'Try Hex to text.', cost: 20 }],
+    artifact: { kind: 'text', label: 'signal.hex', content: '42 47 7b 74 65 73 74 5f 66 6c 61 67 7d' },
+    flag: 'BG{test_flag}',
+    dryRunFlag: 'BG{wrong_dry_run}',
+    authorWriteup: 'Paste the hex into the toolbox and click Hex to text to reveal BG{test_flag}.',
+  }
+
+  // Dry-run mismatch rejected.
+  const badDry = await call('/ctf/community', { method: 'POST', cookie: author, body: basePayload })
+  assert.equal(badDry.status, 400)
+  assert.equal(badDry.data.error, 'dry_run_mismatch')
+
+  // Short/missing writeup rejected.
+  const badWriteup = await call('/ctf/community', {
+    method: 'POST',
+    cookie: author,
+    body: { ...basePayload, dryRunFlag: 'BG{test_flag}', authorWriteup: 'too short' },
+  })
+  assert.equal(badWriteup.status, 400)
+  assert.equal(badWriteup.data.error, 'writeup_required')
+
+  // Valid publish succeeds with status "unverified".
+  const pub = await call('/ctf/community', { method: 'POST', cookie: author, body: { ...basePayload, dryRunFlag: 'BG{test_flag}' } })
+  assert.equal(pub.status, 201)
+  const cid = pub.data.challenge.id
+  assert.equal(pub.data.challenge.status, 'unverified')
+  assert.equal(pub.data.challenge.flag_hash, undefined)
+
+  // Another learner cannot see authorWriteup before solving, and cannot vote before solving.
+  const s1 = await newLearner('ctfsolver1')
+  const listBefore = (await call('/ctf/community', { cookie: s1 })).data.challenges.find((c) => c.id === cid)
+  assert.equal(listBefore.authorWriteup, null)
+  assert.equal((await call(`/ctf/community/${cid}/feedback`, { method: 'POST', cookie: s1, body: { vote: 1 } })).status, 403)
+
+  // Server-side rate limit: 5 wrong attempts allowed, 6th returns 429.
+  for (let i = 0; i < 5; i++) {
+    const wrong = await call(`/ctf/community/${cid}/submit`, { method: 'POST', cookie: s1, body: { flag: 'BG{nope}' } })
+    assert.equal(wrong.status, 200)
+    assert.equal(wrong.data.correct, false)
+  }
+  const limited = await call(`/ctf/community/${cid}/submit`, { method: 'POST', cookie: s1, body: { flag: 'BG{test_flag}' } })
+  assert.equal(limited.status, 429)
+  assert.equal(limited.data.error, 'rate_limited')
+
+  // Three fresh solvers solve + upvote -> auto-promotes to "verified" and unlocks writeup.
+  const solvers = [await newLearner('ctfsv1'), await newLearner('ctfsv2'), await newLearner('ctfsv3')]
+  let lastFb
+  for (const sc of solvers) {
+    const ok = await call(`/ctf/community/${cid}/submit`, { method: 'POST', cookie: sc, body: { flag: 'bg{TEST_FLAG}', hintsUsed: 1 } })
+    assert.equal(ok.status, 200)
+    assert.equal(ok.data.correct, true)
+    assert.equal(ok.data.pointsAwarded, 230) // 250 - 20 hint cost
+    assert.match(ok.data.authorWriteup, /Hex to text/)
+    lastFb = await call(`/ctf/community/${cid}/feedback`, { method: 'POST', cookie: sc, body: { vote: 1 } })
+    assert.equal(lastFb.status, 200)
+  }
+  assert.equal(lastFb.data.status, 'verified')
+
+  // Three broken reports -> auto-quarantines to "under_review".
+  for (const sc of solvers) {
+    lastFb = await call(`/ctf/community/${cid}/feedback`, { method: 'POST', cookie: sc, body: { reported: true, reason: 'broken' } })
+  }
+  assert.equal(lastFb.data.status, 'under_review')
+
+  // Admin can re-verify.
+  const { db } = await import('../src/db.js')
+  const modCookie = await newLearner('ctfmod')
+  db.prepare("UPDATE users SET role = 'admin' WHERE display_name = 'ctfmod'").run()
+  const mod = await call(`/ctf/community/${cid}/status`, { method: 'POST', cookie: modCookie, body: { status: 'verified' } })
+  assert.equal(mod.status, 200)
+  assert.equal(mod.data.status, 'verified')
+
+  // Security headers & no-store on CTF endpoints + Sec-Fetch-Site cross-site rejection.
+  assert.equal(mod.res.headers.get('x-frame-options'), 'DENY')
+  assert.equal(mod.res.headers.get('referrer-policy'), 'same-origin')
+  assert.equal(mod.res.headers.get('cache-control'), 'no-store')
+  const csrf = await fetch(`${base}/ctf/teams`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: modCookie, 'Sec-Fetch-Site': 'cross-site' },
+    body: JSON.stringify({ name: 'Evil', tag: 'EVL' }),
+  })
+  assert.equal(csrf.status, 403)
 })

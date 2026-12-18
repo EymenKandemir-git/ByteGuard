@@ -1,5 +1,6 @@
 // The menu items, shown as pill links in the top menu (Header.jsx).
-import { Award, BookA, Compass, Dumbbell, FileText, Flag, Gem, Map, NotebookPen, Puzzle, Radar, Settings, Siren, Swords, Terminal, Trophy } from 'lucide-react'
+// Profile (/profile) is intentionally omitted so it is accessed via the profile picture in TopBar.jsx.
+import { BookA, Compass, Dumbbell, FileText, Flag, Gem, Map, NotebookPen, Puzzle, Radar, Settings, Siren, Swords, Terminal, Trophy } from 'lucide-react'
 
 export const NAV_ITEMS = [
   { id: 'learn', path: '/learn', icon: Compass },
@@ -15,14 +16,13 @@ export const NAV_ITEMS = [
   { id: 'cheatsheets', path: '/cheatsheets', icon: FileText },
   { id: 'leagues', path: '/leagues', icon: Trophy },
   { id: 'shop', path: '/shop', icon: Gem },
-  { id: 'profile', path: '/profile', icon: Award },
   { id: 'glossary', path: '/glossary', icon: BookA },
   { id: 'settings', path: '/settings', icon: Settings },
 ]
 
 // Pages that are not in the menu, and the menu item they belong to
 // (so the "Section" pill in the top bar still names something sensible).
-const SECTION_OF = { rules: 'learn', guidebook: 'learn', certificate: 'profile', live: 'duels' }
+const SECTION_OF = { rules: 'learn', guidebook: 'learn', profile: 'profile', certificate: 'profile', live: 'duels' }
 
 // Which menu item the address belongs to, e.g. "/threat/phishing" -> threat.
 export function sectionFor(pathname) {

@@ -48,6 +48,7 @@ export default function RolesLab({ finish, exitTo }) {
   const progress = useProgress()
   const { sound } = useSettings()
   const [roles, setRoles] = useState(() => Object.fromEntries(PEOPLE.map((person) => [person.id, 'admin'])))
+  const [touched, setTouched] = useState(false)
   const [mistakes, setMistakes] = useState(0)
   const [summary, setSummary] = useState(null)
 
@@ -57,8 +58,9 @@ export default function RolesLab({ finish, exitTo }) {
   const allDone = okCount === PEOPLE.length
 
   function setRole(person, role) {
+    setTouched(true)
     const result = check(person, role)
-    if (result === 'missing') {
+    if (result === 'missing' || (finish.challenge && result === 'tooMuch')) {
       play('wrong', sound)
       setMistakes((n) => n + 1)
     } else if (result === 'ok') {
@@ -68,7 +70,7 @@ export default function RolesLab({ finish, exitTo }) {
   }
 
   function quit() {
-    if (okCount === 0 || window.confirm(t('lesson.quitConfirm'))) navigate(exitTo)
+    if (!touched || window.confirm(t('lesson.quitConfirm'))) navigate(exitTo)
   }
 
   if (summary) {

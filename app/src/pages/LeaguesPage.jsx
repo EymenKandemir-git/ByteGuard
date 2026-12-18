@@ -1,8 +1,7 @@
-// /leagues  this week's league, Red vs Blue, and the daily and weekly quests.
+// /leagues  this week's league, and the daily and weekly quests.
 import { Check, Gem, Trophy } from 'lucide-react'
 import { Part } from '../admin/Part.jsx'
 import LeagueCard from '../components/LeagueCard.jsx'
-import TeamsCard from '../components/TeamsCard.jsx'
 import { Card, PageHeader, ProgressBar } from '../components/ui.jsx'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { getDailyQuests, getWeeklyQuests, useProgress } from '../progress.jsx'
@@ -21,11 +20,8 @@ export default function LeaguesPage() {
         <LeagueCard />
       </Part>
 
-      <Part id="leagues.teams">
-        <TeamsCard />
-      </Part>
-
-      <Part id="leagues.quests">
+      <div className="space-y-6">
+        <Part id="leagues.quests">
       <Card className="p-5">
         <h2 className="font-display text-lg font-extrabold">{t('leagues.questsTitle')}</h2>
         <ul className="mt-4 space-y-5">
@@ -92,6 +88,7 @@ export default function LeaguesPage() {
         <p className="mt-5 text-xs text-muted">{t('leagues.weeklyNote')}</p>
       </Card>
       </Part>
+      </div>
     </div>
   )
 }

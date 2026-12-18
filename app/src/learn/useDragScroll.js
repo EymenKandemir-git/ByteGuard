@@ -26,9 +26,15 @@ export function useDragScroll() {
     },
     onPointerUp() {
       drag.current.active = false
+      // Reset after the synchronous click event fires so mouse-drag clicks stay
+      // suppressed, while subsequent keyboard Enter/Space activation works.
+      setTimeout(() => {
+        drag.current.moved = false
+      }, 0)
     },
     onPointerLeave() {
       drag.current.active = false
+      drag.current.moved = false
     },
   }
 

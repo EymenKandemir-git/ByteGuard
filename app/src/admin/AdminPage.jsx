@@ -38,7 +38,7 @@ import { useProgress } from '../progress.jsx'
 import { deleteReport, loadReports, setReportResolved } from '../reports.js'
 import { Announcement } from './Part.jsx'
 import { ADMIN_PAGES } from './registry.js'
-import { RULE_DEFAULTS, getConfig, isPageOn, isPartOn, isUnitOn, resetConfig, rule, setConfig, sha256, useAdmin, useServerStatus } from './store.js'
+import { RULE_DEFAULTS, flushAdminSave, getConfig, isPageOn, isPartOn, isUnitOn, resetConfig, rule, setConfig, sha256, useAdmin, useServerStatus } from './store.js'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import { API_ENABLED } from '../config.js'
 
@@ -292,6 +292,7 @@ function TextsSection() {
             <p className="mt-0.5 text-sm text-muted">{value}</p>
             <div className="mt-2 flex gap-2">
               <input
+                key={`${lang}-${key}-${changed[key] ?? ''}`}
                 defaultValue={changed[key] ?? ''}
                 placeholder={t('admin.texts.placeholder')}
                 onBlur={(e) => e.target.value.trim() !== (changed[key] ?? '') && save(key, e.target.value.trim() ? e.target.value : null)}
@@ -315,7 +316,7 @@ function TextsSection() {
 function RulesSection() {
   const { t } = useI18n()
   const [values, setValues] = useState(() => Object.fromEntries(Object.keys(RULE_DEFAULTS).map((name) => [name, rule(name)])))
-  function save(event) {
+  async function save(event) {
     event.preventDefault()
     const rules = {}
     for (const [name, value] of Object.entries(values)) {
@@ -323,6 +324,7 @@ function RulesSection() {
       if (Number.isFinite(number) && number > 0 && number !== RULE_DEFAULTS[name]) rules[name] = Math.round(number)
     }
     setConfig((c) => ({ ...c, rules }))
+    await flushAdminSave()
     window.location.reload() // rules are read when the app starts
   }
   return (
@@ -516,7 +518,7 @@ function BackupSection() {
     file.text().then((text) => {
       try {
         const data = JSON.parse(text)
-        if (typeof data !== 'object' || Array.isArray(data)) throw new Error('bad')
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('bad')
         setConfig((c) => ({ ...c, ...data, pinHash: c.pinHash }))
         setMessage(t('admin.backup.imported'))
       } catch {
@@ -550,7 +552,13 @@ function BackupSection() {
           <button
             type="button"
             className="btn-3d inline-flex items-center rounded-2xl border-alert/50 bg-white px-5 py-3 font-display text-sm font-extrabold text-alert dark:bg-card-dark"
-            onClick={() => window.confirm(t(API_ENABLED ? 'admin.backup.resetConfirmServer' : 'admin.backup.resetConfirm')) && (resetConfig(), sessionStorage.removeItem(UNLOCK_KEY), window.location.reload())}
+            onClick={async () => {
+              if (!window.confirm(t(API_ENABLED ? 'admin.backup.resetConfirmServer' : 'admin.backup.resetConfirm'))) return
+              resetConfig()
+              sessionStorage.removeItem(UNLOCK_KEY)
+              await flushAdminSave()
+              window.location.reload()
+            }}
           >
             {t('admin.backup.reset')}
           </button>

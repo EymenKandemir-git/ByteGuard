@@ -112,7 +112,7 @@ export default function TerminalLab({ finish, exitTo }) {
             {current && !finish.challenge && (
               <div className="mt-4">
                 <button type="button" onClick={hint} disabled={hintLevel >= 2} className="inline-flex items-center gap-1.5 rounded-lg bg-xp/15 px-3 py-1.5 text-sm font-bold text-xp-dark disabled:opacity-60 dark:text-xp">
-                  <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t('terminal.hint', { n: hintLevel + 1 })}
+                  <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t('terminal.hint', { n: Math.min(hintLevel + 1, 2) })}
                 </button>
                 {hintLevel >= 1 && <p className="mt-2 text-sm">{t(`terminal.hints.${current.id}.nudge`)}</p>}
                 {hintLevel >= 2 && <p className="mt-1 rounded-lg bg-midnight px-2 py-1 font-mono text-sm text-slate-100">{t(`terminal.hints.${current.id}.command`)}</p>}

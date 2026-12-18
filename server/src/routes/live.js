@@ -21,12 +21,16 @@ const LIMIT_MS = 2 * 60_000 // a duel ends after 2 minutes, finished or not
 const GRACE_MS = Number(process.env.LIVE_GRACE_MS ?? 15_000) // time to come back after the connection drops
 const KEEP_MS = 5 * 60_000 // a finished duel stays visible this long
 const MIN_GAP_MS = 300 // answers closer together than this are refused (nobody reads that fast)
+const MAX_STREAMS_PER_USER = 5
+const MAX_TOTAL_STREAMS = 500
 const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789' // no 0/O or 1/I/L, which look alike
 
 const players = new Map() // userId -> { name, status: 'queue' | 'room' | 'match', since, code, matchId }
 const streams = new Map() // userId -> the open event streams (a learner may have two tabs open)
 const rooms = new Map() // room code -> userId of the learner waiting in it
 const matches = new Map() // match id -> match
+const graceTimers = new Map() // userId -> reconnect forfeit timeout
+let totalStreams = 0
 let waiting = null // the learner waiting for a random opponent
 
 // ---------- What each learner sees ----------
@@ -37,6 +41,7 @@ function snapshot(userId) {
   if (p.status === 'queue') return { ...base, status: 'queue', since: p.since }
   if (p.status === 'room') return { ...base, status: 'room', code: p.code }
   const m = matches.get(p.matchId)
+  if (!m) return { ...base, status: 'idle' }
   const other = m.players.find((id) => id !== userId)
   return {
     ...base,
@@ -67,7 +72,9 @@ function push(userId) {
   const open = streams.get(userId)
   if (!open) return
   const data = `data: ${JSON.stringify(snapshot(userId))}\n\n`
-  for (const res of open) res.write(data)
+  for (const res of open) {
+    if (!res.writableEnded && !res.destroyed) res.write(data)
+  }
 }
 
 // ---------- Starting and ending a duel ----------
@@ -165,9 +172,13 @@ function gone(userId) {
   if (p.status === 'queue' || p.status === 'room') return leaveCurrent(userId)
   const m = matches.get(p.matchId)
   if (!m || m.done) return
-  setTimeout(() => {
+  clearTimeout(graceTimers.get(userId))
+  const timer = setTimeout(() => {
+    graceTimers.delete(userId)
     if (!streams.has(userId) && !m.done) finish(m, 'forfeit', userId)
-  }, GRACE_MS).unref()
+  }, GRACE_MS)
+  timer.unref()
+  graceTimers.set(userId, timer)
 }
 
 // ---------- Routes ----------
@@ -176,17 +187,25 @@ r.use(requireUser)
 
 r.get('/events', (req, res) => {
   const me = req.user.id
+  if (totalStreams >= MAX_TOTAL_STREAMS || (streams.get(me)?.size ?? 0) >= MAX_STREAMS_PER_USER) {
+    return res.status(429).json({ error: 'too_many_streams' })
+  }
+  clearTimeout(graceTimers.get(me))
+  graceTimers.delete(me)
   res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' })
   res.flushHeaders()
   if (!streams.has(me)) streams.set(me, new Set())
   streams.get(me).add(res)
+  totalStreams += 1
   push(me)
   // A small "still here" line every 20 seconds keeps the connection from being closed.
-  const ping = setInterval(() => res.write(': ping\n\n'), 20_000)
+  const ping = setInterval(() => {
+    if (!res.writableEnded && !res.destroyed) res.write(': ping\n\n')
+  }, 20_000)
   req.on('close', () => {
     clearInterval(ping)
     const open = streams.get(me)
-    open?.delete(res)
+    if (open?.delete(res)) totalStreams = Math.max(0, totalStreams - 1)
     if (open?.size === 0) {
       streams.delete(me)
       gone(me)
@@ -205,6 +224,9 @@ r.post('/queue', (req, res) => {
   if (other !== null && other !== me && players.get(other)?.status === 'queue' && streams.has(other)) {
     startMatch(other, players.get(other).name, me, req.user.displayName, false)
   } else {
+    if (other !== null && other !== me && players.get(other)?.status === 'queue' && !streams.has(other)) {
+      players.delete(other)
+    }
     players.set(me, { name: req.user.displayName, status: 'queue', since: Date.now() })
     waiting = me
     push(me)

@@ -69,6 +69,20 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
+  // If the app started offline, re-check the session automatically when back online.
+  useEffect(() => {
+    if (!API_ENABLED || !state.offline) return
+    const onOnline = () => {
+      api('/auth/me')
+        .then(({ user }) => {
+          if (claimProgress(user)) setState({ status: 'authenticated', user, offline: false })
+        })
+        .catch(() => {})
+    }
+    window.addEventListener('online', onOnline)
+    return () => window.removeEventListener('online', onOnline)
+  }, [state.offline])
+
   const value = useMemo(() => {
     const finish = ({ user, recoveryCode }) => {
       if (recoveryCode) {

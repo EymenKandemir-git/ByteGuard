@@ -1,30 +1,58 @@
 // Light / dark theme.
 // The first time, we follow the operating system's setting.
 // After the learner presses the toggle, their choice is saved and used from then on.
-
-import { useEffect, useState } from 'react'
+// Shared across components (TopBar and SettingsPage stay in sync).
+import { useEffect, useSyncExternalStore } from 'react'
 
 const STORAGE_KEY = 'theme'
+const listeners = new Set()
 
 function detectTheme() {
-  const saved = localStorage.getItem(STORAGE_KEY)
-  if (saved === 'light' || saved === 'dark') return saved
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch {
+    // ignore storage errors
+  }
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+let currentTheme = detectTheme()
+
+function applyTheme(next) {
+  currentTheme = next
+  try {
+    localStorage.setItem(STORAGE_KEY, next)
+  } catch {
+    // ignore storage errors
+  }
+  if (typeof document !== 'undefined') {
+    document.documentElement.classList.toggle('dark', next === 'dark')
+  }
+  for (const listener of listeners) listener()
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState(detectTheme)
+  const theme = useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    () => currentTheme,
+  )
 
-  // Adding the class "dark" to <html> switches every dark: style in Tailwind.
+  // Ensure <html> has the class on first mount too.
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
 
-  function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    localStorage.setItem(STORAGE_KEY, next)
-    setTheme(next)
+  function setTheme(next) {
+    if (next === 'light' || next === 'dark') applyTheme(next)
   }
 
-  return { theme, toggleTheme }
+  function toggleTheme() {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark')
+  }
+
+  return { theme, setTheme, toggleTheme }
 }

@@ -1,0 +1,2496 @@
+{
+  "browser_0day": {
+    "title": "Der unsichtbare Browser-Exploit",
+    "intro": "Montagmorgen. Dein Sicherheitsteam erhält eine Warnung, dass eine bisher unbekannte Browser-Schwachstelle aktiv ausgenutzt wird. Mehrere Mitarbeitende haben am Wochenende eine kompromittierte Website besucht.",
+    "takeaway": "Die Reaktion auf Zero-Days erfordert Eindämmung, Schutzmaßnahmen, Untersuchung und kontinuierliches Monitoring.",
+    "stages": [
+      {
+        "situation": "Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Sofort den gesamten Internetzugang im Unternehmen sperren",
+            "why": "Das stoppt zwar weitere Web-Risiken, legt aber den Betrieb lahm, bevor du eingegrenzt hast, welche Endgeräte überhaupt gefährdet sind."
+          },
+          {
+            "text": "Potenziell betroffene Geräte identifizieren und verdächtige Endgeräte isolieren",
+            "why": "Richtig: Gezielte Triage und Isolierung dämmen aktive Kompromittierungen ein und sichern forensische Beweise."
+          },
+          {
+            "text": "Abwarten, bis der Browser-Hersteller einen Patch veröffentlicht",
+            "why": "Abwarten lässt aktiv ausgenutzte Systeme offen für Lateral Movement und Datendiebstahl."
+          }
+        ]
+      },
+      {
+        "situation": "Wie schützt du die übrigen Mitarbeitenden, solange noch kein Patch existiert?",
+        "options": [
+          {
+            "text": "Hersteller-Mitigations ausrollen und die anfällige Browser-Funktion per Richtlinie einschränken",
+            "why": "Clever: Härtungsrichtlinien und Workarounds verkleinern die Angriffsfläche sofort."
+          },
+          {
+            "text": "Eine E-Mail senden und Mitarbeitende warnen, online vorsichtig zu sein",
+            "why": "Sensibilisierung hilft, aber Nutzende können nicht erkennen, welche legitimen Websites kompromittiert wurden."
+          },
+          {
+            "text": "Geräte ignorieren, die bisher keinen Alarm ausgelöst haben",
+            "why": "Zero-Day-Exploits umgehen oft signaturbasierte Alarme; auch unauffällige Geräte brauchen Schutz."
+          }
+        ]
+      },
+      {
+        "situation": "Zwei Tage später erscheint ein Hersteller-Patch. Wie sieht deine Wiederherstellungsstrategie aus?",
+        "options": [
+          {
+            "text": "Jedes Mitarbeitergerät komplett löschen und aus Backups wiederherstellen",
+            "why": "Unbetroffene Endgeräte neu aufzusetzen verschwendet Zeit und stört den Betrieb unnötig."
+          },
+          {
+            "text": "Betroffene Geräte prüfen, Hersteller-Updates einspielen und auf Persistenz überwachen",
+            "why": "Beste Wahl: Das Patchen schließt die Lücke, während Threat Hunting sicherstellt, dass Angreifer keine Hintertür hinterlassen haben."
+          },
+          {
+            "text": "Den Vorfall schließen, sobald das Browser-Update abgeschlossen ist",
+            "why": "Ein Browser-Update entfernt keine Malware oder Persistenzmechanismen, die bereits auf dem Host abgelegt wurden."
+          }
+        ]
+      }
+    ]
+  },
+  "vpn_unpatched": {
+    "title": "Das ungepatchte VPN",
+    "intro": "In der aus dem Internet erreichbaren VPN-Appliance deines Unternehmens wird eine kritische Pre-Authentication-Schwachstelle entdeckt. Threat Intelligence warnt, dass Angreifer sie bereits aktiv scannen und ausnutzen.",
+    "takeaway": "Edge-Geräte sind hochwertige Ziele. Schwachstellenmanagement muss eine schnelle Bewertung der Angriffsfläche einschließen.",
+    "stages": [
+      {
+        "situation": "Du hast noch keinen Einbruch bestätigt, aber das VPN ist exponiert. Was tust du?",
+        "options": [
+          {
+            "text": "Das anfällige VPN einschränken oder vom Netz nehmen und sofort Notfall-Schutzmaßnahmen anwenden",
+            "why": "Richtig: Perimeter-Appliances unter aktiver Ausnutzung dürfen nicht exponiert bleiben, während du auf Beweise wartest."
+          },
+          {
+            "text": "Das VPN weiterlaufen lassen und das Log-Monitoring erhöhen, bis es eine Bestätigung gibt",
+            "why": "Logging ist sinnvoll, aber Angreifer können die Appliance innerhalb von Minuten ausnutzen und Logs löschen."
+          },
+          {
+            "text": "Das Patching für das reguläre Wartungsfenster am Wochenende einplanen",
+            "why": "Aktive, internetweite Ausnutzung wartet nicht bis zum Wochenende."
+          }
+        ]
+      },
+      {
+        "situation": "Wie identifizierst du potenziell kompromittierte Konten und Sitzungen?",
+        "options": [
+          {
+            "text": "Nur die Konten von IT-Administratoren überprüfen",
+            "why": "Angreifer zielen oft zuerst auf normale Benutzerkonten und erweitern ihre Rechte später intern."
+          },
+          {
+            "text": "VPN-, Identitäts- und interne Logs auf ungewöhnliche Anmeldungen, neue Sitzungen und anomale Tunnel prüfen",
+            "why": "Korrekt: Die Korrelation von Edge- und Identitäts-Telemetrie deckt gestohlene Sitzungen und Lateral Movement auf."
+          },
+          {
+            "text": "Mitarbeitende bitten, sich zu melden, falls ihnen an ihren Konten etwas Seltsames auffällt",
+            "why": "Selbstmeldungen übersehen stilles Session-Hijacking und Zugriffe außerhalb der Arbeitszeiten."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stellst du den Fernzugriff wieder her, ohne das Risiko erneut einzuführen?",
+        "options": [
+          {
+            "text": "Das gepatchte VPN mit denselben Zugangsdaten und Zertifikaten wieder aktivieren",
+            "why": "Haben Angreifer vor dem Patchen Sitzungstoken oder VPN-Schlüssel gestohlen, können sie einfach wieder einsteigen."
+          },
+          {
+            "text": "Alle Remote-Mitarbeitenden vorübergehend auf gemeinsam genutzte VPN-Zugangsdaten umstellen",
+            "why": "Geteilte Zugangsdaten zerstören die Nachvollziehbarkeit und verschlechtern die Sicherheitslage."
+          },
+          {
+            "text": "Appliance patchen oder neu aufsetzen, Geheimnisse und aktive Sitzungen rotieren und MFA erzwingen",
+            "why": "Beste Wahl: Saubere Infrastruktur plus rotierte Schlüssel und MFA verhindern, dass Angreifer erneut eindringen."
+          }
+        ]
+      }
+    ]
+  },
+  "forgotten_test_srv": {
+    "title": "Der vergessene Testserver",
+    "intro": "Ein alter Entwicklungsserver, den die IT vor zwei Jahren vergessen hat, läuft noch mit ungepatchter Software. Auf ihm liegen weiterhin gespeicherte Zugangsdaten für mehrere interne Produktivsysteme.",
+    "takeaway": "Ein aktuelles Asset-Inventar und klare Zuständigkeiten sind Grundlagen der Sicherheit.",
+    "stages": [
+      {
+        "situation": "Wer sollte den Vorfall jetzt sofort übernehmen?",
+        "options": [
+          {
+            "text": "Bei der Entwicklung belassen, da sie den Server ursprünglich gebaut hat",
+            "why": "Die Entwicklung allein verfügt weder über Incident-Response-Befugnisse noch über forensische Werkzeuge."
+          },
+          {
+            "text": "Sicherheit übernimmt die Vorfall-Triage gemeinsam mit IT und Entwicklung als Systemverantwortlichen",
+            "why": "Richtig: Klare Sicherheitsführung zusammen mit IT- und Entwicklungskontext verhindert gegenseitige Schuldzuweisungen."
+          },
+          {
+            "text": "Ein IT-Ticket mit niedriger Priorität öffnen, um zu fragen, wem die Maschine gehört",
+            "why": "Verzögerungen lassen einen gefährdeten Server mit Produktiv-Geheimnissen weiter online."
+          }
+        ]
+      },
+      {
+        "situation": "Was solltest du als Erstes mit dem Server tun?",
+        "options": [
+          {
+            "text": "Ihn sofort ausschalten und seine virtuelle Festplatte löschen",
+            "why": "Das Zerstören der Festplatte löscht Logs, die zeigen würden, ob die Zugangsdaten gestohlen wurden."
+          },
+          {
+            "text": "Ihn vom Netzwerk isolieren und dabei Festplatte sowie Logs für die Untersuchung erhalten",
+            "why": "Korrekt: Isolierung stoppt weiteren Missbrauch und bewahrt gleichzeitig Beweise."
+          },
+          {
+            "text": "Ihn verbunden lassen, um zu beobachten, ob sich jemand anmeldet",
+            "why": "Einen Server mit echten Produktiv-Geheimnissen online zu lassen ist ein inakzeptables Risiko."
+          }
+        ]
+      },
+      {
+        "situation": "Wie beseitigst du die offengelegten Zugangsdaten und verhinderst eine Wiederholung?",
+        "options": [
+          {
+            "text": "Alle betroffenen Zugangsdaten rotieren, den Server stilllegen und Lifecycle-Prüfungen im Asset-Inventar durchsetzen",
+            "why": "Beste Wahl: Das Rotieren von Geheimnissen beseitigt das akute Risiko und Inventar-Governance verhindert künftige Schatten-Hosts."
+          },
+          {
+            "text": "Die Dateien mit den Zugangsdaten vom Server löschen und ihn offline lassen",
+            "why": "Lokales Löschen macht Geheimnisse nicht ungültig, die möglicherweise längst kopiert wurden."
+          },
+          {
+            "text": "Den Server umbenennen, damit Angreifer nicht erraten können, wofür er da ist",
+            "why": "Security through Obscurity hilft weder gegen Netzwerkscans noch gegen gestohlene Zugangsdaten."
+          }
+        ]
+      }
+    ]
+  },
+  "emergency_patch": {
+    "title": "Das Notfall-Patch-Dilemma",
+    "intro": "Eine kritische Remote-Code-Execution-Lücke betrifft deine produktive Datenbankplattform. Ein Hersteller-Patch liegt vor, aber auf dieser Datenbank läuft die wichtigste umsatzgenerierende Anwendung des Unternehmens.",
+    "takeaway": "Effektives Patch-Management balanciert Dringlichkeit mit betrieblicher Ausfallsicherheit.",
+    "stages": [
+      {
+        "situation": "Wie gehst du den Patch jetzt direkt an?",
+        "options": [
+          {
+            "text": "Den Patch ohne Test oder Backup direkt in die Produktion einspielen",
+            "why": "Ein ungetesteter Datenbank-Patch kann zu Datenkorruption oder einem längeren Ausfall führen."
+          },
+          {
+            "text": "Sofort die Exponierung bewerten, ein verifiziertes Backup erstellen und die Staging-Validierung beschleunigen",
+            "why": "Richtig: Schnelle Risikobewertung plus Rollback-Plan schützt sowohl Sicherheit als auch Verfügbarkeit."
+          },
+          {
+            "text": "Das Patchen bis zum nächsten vierteljährlichen Release-Zyklus verschieben",
+            "why": "Eine kritische Datenbank-Schwachstelle darf nicht monatelang ungepatcht bleiben."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verringerst du das Risiko, während der Patch in den nächsten Stunden getestet wird?",
+        "options": [
+          {
+            "text": "Entwickler warnen, bis zum Testende keine schweren Abfragen auszuführen",
+            "why": "Interne Abfrage-Disziplin hält keinen externen Angreifer davon ab, die Lücke auszunutzen."
+          },
+          {
+            "text": "Kompensierende Kontrollen anwenden: Netzwerk-ACLs, WAF-Regeln und Datenbank-Alarmierung verschärfen",
+            "why": "Korrekt: Temporäre Ausgleichsmaßnahmen verringern die Angriffsfläche während der Validierung drastisch."
+          },
+          {
+            "text": "Datenbank-Logging deaktivieren, um während der Tests maximale Leistung zu halten",
+            "why": "Logs abzuschalten macht dein Team im riskantesten Zeitfenster blind."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Überprüfung ist nötig, bevor du das System als sicher einstufst?",
+        "options": [
+          {
+            "text": "Patch-Version bestätigen, Anwendungsintegrität testen und Logs auf Ausnutzung vor dem Patch durchsuchen",
+            "why": "Beste Wahl: Patchen allein reicht nicht, wenn du nicht prüfst, ob die Datenbank zuvor schon kompromittiert wurde."
+          },
+          {
+            "text": "Prüfen, ob die Startseite der Anwendung lädt, und das Ticket schließen",
+            "why": "Ein einfacher Erreichbarkeitscheck bestätigt weder Sicherheit noch erkennt er frühere Kompromittierungen."
+          },
+          {
+            "text": "Nachprüfungen überspringen, um zusätzliche Ausfallzeit zu vermeiden",
+            "why": "Ungeprüfte Änderungen können stille Fehler oder verbliebene Angreiferzugänge verbergen."
+          }
+        ]
+      }
+    ]
+  },
+  "backup_betrayal": {
+    "title": "Der verratene Backup-Schutz",
+    "intro": "Dein Unternehmen wird von Ransomware getroffen. Bei der Triage entdeckt das Sicherheitsteam, dass sich die Angreifer heute früh auch in der Backup-Verwaltungskonsole angemeldet haben.",
+    "takeaway": "Backups müssen isoliert, unveränderlich (immutable) und regelmäßig getestet sein.",
+    "stages": [
+      {
+        "situation": "Wie schützt du zuerst die verbliebene Backup-Infrastruktur?",
+        "options": [
+          {
+            "text": "Backup-Repositories vom Hauptnetz trennen und die Zugangsdaten der Backup-Admins widerrufen",
+            "why": "Richtig: Das Kappen von Netzwerkpfaden und Angreifer-Zugangsdaten verhindert, dass die restlichen Kopien gelöscht werden."
+          },
+          {
+            "text": "Sofort ein vollständiges Backup aller Server starten",
+            "why": "Bereits infizierte Systeme zu sichern birgt das Risiko, saubere Snapshots mit verschlüsselten Dateien zu überschreiben."
+          },
+          {
+            "text": "Die Backup-Server dauerhaft abschalten, um Alarme zu stoppen",
+            "why": "Alles ohne Eingrenzung herunterzufahren kann die Aufbewahrung unveränderlicher Snapshots und die Forensik stören."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stellst du fest, welche Backups vertrauenswürdig sind?",
+        "options": [
+          {
+            "text": "Annehmen, dass das Backup von gestern sauber ist, und direkt in die Produktion zurückspielen",
+            "why": "Ransomware-Angreifer verweilen oft tagelang im Netz; ein infiziertes Image wiederherzustellen startet den Angriff erneut."
+          },
+          {
+            "text": "Offline- oder unveränderliche Snapshots in einer isolierten Staging-Umgebung prüfen und auf Malware scannen",
+            "why": "Korrekt: Integritätstests und Malware-Scans in Isolation bestätigen saubere Wiederherstellungspunkte."
+          },
+          {
+            "text": "Nur die Dateizeitstempel im Backup-Dashboard prüfen",
+            "why": "Zeitstempel allein verraten weder versteckte Hintertüren noch manipulierte Archive."
+          }
+        ]
+      },
+      {
+        "situation": "Wie priorisierst du die Wiederherstellung, sobald saubere Backups bestätigt sind?",
+        "options": [
+          {
+            "text": "Zuerst die Server mit dem kleinsten Speicherbedarf wiederherstellen",
+            "why": "Kleine Server sind selten die geschäftskritischsten Systeme."
+          },
+          {
+            "text": "Zuerst Identitäts- und Kerninfrastruktur wiederherstellen, dann Tier-1-Geschäftssysteme in einem gehärteten Netz",
+            "why": "Beste Wahl: Zuerst vertrauenswürdige Identitäten und Sicherheitskontrollen aufzubauen verhindert eine Reinfektion."
+          },
+          {
+            "text": "Alles parallel in das ursprüngliche, ungepatchte Netzwerk zurückspielen",
+            "why": "Ein Wiederaufbau in ein kompromittiertes Netz lädt zur sofortigen zweiten Verschlüsselungswelle ein."
+          }
+        ]
+      }
+    ]
+  },
+  "ceo_laptop": {
+    "title": "Der infizierte Laptop der Geschäftsführung",
+    "intro": "Der Laptop deines CEO löst 30 Minuten vor einer wichtigen Investorenpräsentation mehrere hochkritische Malware-Alarme aus.",
+    "takeaway": "Sicherheitsrichtlinien müssen konsequent für alle gelten – unabhängig von der Hierarchiestufe.",
+    "stages": [
+      {
+        "situation": "Der CEO besteht darauf, den Laptop für den Termin zu brauchen. Was tust du?",
+        "options": [
+          {
+            "text": "Die Alarme bis nach Ende der Präsentation stummschalten",
+            "why": "Aktive Malware auf einem Vorstandsgerät weiterlaufen zu lassen riskiert Live-Spionage und laterale Ausbreitung."
+          },
+          {
+            "text": "Den Laptop sofort isolieren und ein sauberes Leihgerät für die Präsentation bereitstellen",
+            "why": "Richtig: Eindämmung durchzusetzen und gleichzeitig eine saubere Alternative zu bieten schützt Sicherheit und Termin."
+          },
+          {
+            "text": "Ihn im WLAN lassen, aber den CEO bitten, während des Calls keine E-Mails zu öffnen",
+            "why": "Malware arbeitet unbemerkt im Hintergrund – unabhängig davon, welche App geöffnet ist."
+          }
+        ]
+      },
+      {
+        "situation": "Wie ermittelst du, ob auf vertrauliche Unternehmensdaten zugegriffen wurde?",
+        "options": [
+          {
+            "text": "Forensische Artefakte sichern, Endpunkt-Telemetrie auswerten sowie Cloud- und E-Mail-Zugriffe der Geschäftsführung prüfen",
+            "why": "Korrekt: Geräte von Führungskräften haben oft Zugriff auf Vorstands-, M&A- und Finanzdaten."
+          },
+          {
+            "text": "Einen schnellen Virenscan starten und prüfen, ob Dateien auf dem Desktop fehlen",
+            "why": "Infostealer kopieren Daten still im Hintergrund, ohne Desktop-Symbole zu löschen."
+          },
+          {
+            "text": "Auf eine Untersuchung verzichten, weil der CEO sagt, es habe nichts seltsam gewirkt",
+            "why": "Moderne Malware versteckt sich vor dem Nutzer, während sie Daten abzieht."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stellst du den Zugang des CEO sicher wieder her?",
+        "options": [
+          {
+            "text": "Die gemeldete Datei deinstallieren und denselben Laptop zurückgeben",
+            "why": "Eine einzelne Datei zu entfernen bereinigt selten Persistenzmechanismen oder gestohlene Sitzungstoken."
+          },
+          {
+            "text": "Laptop neu aufsetzen, aktive Sitzungen widerrufen, Zugangsdaten rotieren und phishing-resistente MFA prüfen",
+            "why": "Beste Wahl: Ein sauberes OS-Image plus frische Tokens stellt sicher, dass Angreifer keine Vorstands-Mails mehr mitlesen."
+          },
+          {
+            "text": "Ein zweites E-Mail-Konto für den CEO anlegen und den alten Laptop als Backup behalten",
+            "why": "Ein kompromittiertes Konto und Gerät aktiv zu lassen verlängert den Vorfall."
+          }
+        ]
+      }
+    ]
+  },
+  "silent_infostealer": {
+    "title": "Der stille Infostealer",
+    "intro": "Mehrere Mitarbeitende melden seltsame Anmeldebenachrichtigungen. Dein SOC entdeckt, dass eine Infostealer-Malware im Browser gespeicherte Passwörter und Sitzungs-Cookies abgegriffen hat.",
+    "takeaway": "Der Diebstahl von Zugangsdaten kann eine Malware-Infektion schnell in einen weit größeren Identitätsvorfall verwandeln.",
+    "stages": [
+      {
+        "situation": "Was solltest du zuerst priorisieren?",
+        "options": [
+          {
+            "text": "Zuerst die Endgeräte neu aufsetzen und Passwörter nächste Woche zurücksetzen",
+            "why": "Angreifer mit gestohlenen Cookies können sofort auf Cloud-Apps zugreifen – auch von außerhalb deines Netzes."
+          },
+          {
+            "text": "Beides koordinieren: infizierte Endgeräte isolieren UND aktive Sitzungen betroffener Konten widerrufen",
+            "why": "Richtig: Malware auf dem Host zu stoppen und gestohlene Sitzungen ungültig zu machen kappt beide Angriffswege."
+          },
+          {
+            "text": "Betroffene Mitarbeitende anweisen, ihren Browser-Cache zu leeren",
+            "why": "Das Leeren des lokalen Browser-Caches macht Cookies nicht ungültig, die Angreifer bereits kopiert haben."
+          }
+        ]
+      },
+      {
+        "situation": "Wie machst du die potenziell kompromittierten Zugangsdaten und Sitzungen ungültig?",
+        "options": [
+          {
+            "text": "Nutzende bitten, nur ihr Windows-Anmeldepasswort zu ändern",
+            "why": "Infostealer lesen sämtliche gespeicherten Website-Logins und Cloud-Sitzungstoken aus, nicht nur das OS-Passwort."
+          },
+          {
+            "text": "Globales Sitzungs-Revocation erzwingen, SSO- und betroffene App-Passwörter zurücksetzen und MFA neu registrieren lassen",
+            "why": "Korrekt: Das Widerrufen von Tokens und Zurücksetzen aller betroffenen Geheimnisse schließt den Zugriff über gestohlene Cookies."
+          },
+          {
+            "text": "Browser-Autofill deaktivieren, ohne bestehende Passwörter zurückzusetzen",
+            "why": "Bereits abgeflossene Passwörter bleiben gültig, bis sie geändert werden."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stellst du fest, ob auf Unternehmensdaten zugegriffen wurde?",
+        "options": [
+          {
+            "text": "SaaS-, E-Mail-, VPN- und Cloud-Audit-Logs auf unbefugte Anmeldungen und ungewöhnliche Downloads prüfen",
+            "why": "Beste Wahl: Nachzuverfolgen, wo sich gestohlene Identitäten angemeldet haben, zeigt das wahre Ausmaß des Datenabflusses."
+          },
+          {
+            "text": "Nur prüfen, ob die Malware lokale Dateien verschlüsselt hat",
+            "why": "Infostealer konzentrieren sich auf stillen Zugangsdaten- und Datendiebstahl statt auf Verschlüsselung."
+          },
+          {
+            "text": "Das Ticket schließen, sobald der Virenscanner die Datei als entfernt markiert",
+            "why": "Eine Bereinigung auf dem Laptop macht unbefugte Zugriffe in Cloud-Diensten nicht rückgängig."
+          }
+        ]
+      }
+    ]
+  },
+  "mfa_fatigue": {
+    "title": "Der MFA-Fatigue-Angriff",
+    "intro": "Spät in der Nacht erhält ein Mitarbeiter innerhalb von zehn Minuten 40 unerwartete MFA-Push-Anfragen. Halb im Schlaf tippt er auf „Bestätigen“, damit die Benachrichtigungen aufhören.",
+    "takeaway": "Phishing-resistente MFA senkt das Risiko von Kontoübernahmen erheblich.",
+    "stages": [
+      {
+        "situation": "Das SOC bemerkt den bestätigten Push sofort. Was ist deine sofortige Eindämmungsmaßnahme?",
+        "options": [
+          {
+            "text": "Alle aktiven Sitzungen widerrufen, das Konto deaktivieren oder sperren und ein Passwort-Reset erzwingen",
+            "why": "Richtig: Der Angreifer kennt das Passwort bereits und hält jetzt eine gültige authentifizierte Sitzung."
+          },
+          {
+            "text": "Dem Mitarbeiter eine Chat-Nachricht schreiben und fragen, ob er das war",
+            "why": "Auf eine verschlafene Antwort zu warten gibt dem Angreifer wertvolle Minuten zum Plündern von E-Mails oder Apps."
+          },
+          {
+            "text": "MFA vorübergehend abschalten, damit das Handy aufhört zu vibrieren",
+            "why": "MFA zu deaktivieren verschafft dem Angreifer dauerhaften, unbeschränkten Zugriff."
+          }
+        ]
+      },
+      {
+        "situation": "Wie prüfst du, ob weitere Mitarbeitende ins Visier genommen werden?",
+        "options": [
+          {
+            "text": "Abwarten, ob morgen sonst noch jemand Spam-Benachrichtigungen meldet",
+            "why": "Andere könnten Anfragen versehentlich bestätigt haben, ohne zu merken, dass sie angegriffen wurden."
+          },
+          {
+            "text": "Identitäts-Logs über alle Nutzenden hinweg auf Häufungen abgelehnter MFA-Pushes, verdächtige IPs und anomale Logins abfragen",
+            "why": "Korrekt: Threat Hunting beim Identity Provider deckt breitere Credential-Stuffing-Kampagnen auf."
+          },
+          {
+            "text": "Nur für die IT-Abteilung Passwörter zurücksetzen",
+            "why": "MFA-Bombing zielt häufig auch auf Vertrieb, Finanzen und Support."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Verbesserungen bei der Authentifizierung sollten folgen?",
+        "options": [
+          {
+            "text": "Ein-Tipp-Push-Bestätigungen beibehalten und Mitarbeitende ermahnen, genau zu lesen",
+            "why": "Einfache Bestätigen/Ablehnen-Abfragen bleiben anfällig für Ermüdungsangriffe."
+          },
+          {
+            "text": "Phishing-resistente MFA (Passkeys / FIDO2) einführen oder Nummern-Abgleich (Number Matching) mit Rate-Limits erzwingen",
+            "why": "Beste Wahl: Passkeys und Number Matching stoppen blinde Push-Bestätigungen zuverlässig."
+          },
+          {
+            "text": "Für alle Mitarbeitenden auf SMS-Codes umstellen",
+            "why": "SMS-Codes lassen sich weiterhin per Phishing oder SIM-Swapping abfangen."
+          }
+        ]
+      }
+    ]
+  },
+  "former_admin": {
+    "title": "Der geheime Zugang des Ex-Mitarbeiters",
+    "intro": "Drei Wochen nach seinem Ausscheiden taucht das Konto eines ehemaligen Systemadministrators in den Authentifizierungs-Logs auf und greift auf einen internen Dateiserver zu.",
+    "takeaway": "Identitäts-Lifecycle-Management ist eine zentrale Sicherheitskontrolle, nicht nur ein HR-Prozess.",
+    "stages": [
+      {
+        "situation": "Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Dem ehemaligen Mitarbeiter eine E-Mail schreiben und fragen, warum er sich angemeldet hat",
+            "why": "Ihn vorzuwarnen, bevor du den Zugriff entziehst, gibt ihm Gelegenheit, Spuren zu löschen oder weitere Dateien zu laden."
+          },
+          {
+            "text": "Sofort alle Zugriffe und aktiven Sitzungen widerrufen und anschließend Authentifizierungs- sowie Server-Logs sichern",
+            "why": "Richtig: Unbefugten Zugriff sofort zu stoppen schützt Unternehmensdaten und erhält die Nachweisbarkeit."
+          },
+          {
+            "text": "Das Konto ein paar Tage beobachten, um zu sehen, was er sonst noch öffnet",
+            "why": "Anhaltenden unbefugten Zugriff zuzulassen schafft massive rechtliche und Datenverlust-Risiken."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Systeme und Zugangsdaten müssen als Nächstes geprüft werden?",
+        "options": [
+          {
+            "text": "SSO, VPN, SSH-Schlüssel, API-Tokens, geteilte Admin-Passwörter und Cloud-IAM auf Hintertür-Konten prüfen",
+            "why": "Korrekt: Ehemalige Admins kennen oft geteilte Geheimnisse oder besitzen Nicht-SSO-Schlüssel, die ein gesperrtes Hauptkonto überdauern."
+          },
+          {
+            "text": "Nur sein geschäftliches E-Mail-Postfach überprüfen",
+            "why": "Administratoren haben typischerweise weit mehr Zugriffe als nur E-Mail."
+          },
+          {
+            "text": "Annehmen, dass das Deaktivieren des Haupt-Logins alles gelöst hat",
+            "why": "Eigenständige SSH-Schlüssel, lokale Serverkonten und API-Tokens bleiben aktiv, wenn sie nicht explizit rotiert werden."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verbesserst du das Offboarding, um eine Wiederholung zu verhindern?",
+        "options": [
+          {
+            "text": "Ausscheidende Mitarbeitende ein Formular unterschreiben lassen, sich nicht mehr anzumelden",
+            "why": "Unterschriften auf Papier ersetzen kein technisches Deprovisioning."
+          },
+          {
+            "text": "HR-gesteuertes Deprovisioning über SSO, VPN, Cloud und Checklisten zur Rotation geteilter Geheimnisse automatisieren",
+            "why": "Beste Wahl: Automatisierte Lifecycle-Prozesse und Schlüsselrotation verhindern verwaiste Zugänge."
+          },
+          {
+            "text": "Inaktive Konten einmal im Jahr beim Jahresaudit überprüfen",
+            "why": "Bis zu einem Jahr zu warten lässt Konten ausgeschiedener Personen monatelang offen."
+          }
+        ]
+      }
+    ]
+  },
+  "stolen_service_acct": {
+    "title": "Das gestohlene Dienstkonto",
+    "intro": "Ein nächtliches Automatisierungs-Dienstkonto greift plötzlich um 14 Uhr auf HR- und Finanzserver zu – Systeme, die es noch nie berührt hat. Es besitzt domänenweite Administratorrechte.",
+    "takeaway": "Nicht-menschliche Identitäten brauchen klare Verantwortliche, Monitoring und minimale Rechte.",
+    "stages": [
+      {
+        "situation": "Das Deaktivieren des Kontos könnte ein nächtliches Skript unterbrechen. Was tust du?",
+        "options": [
+          {
+            "text": "Schnell mit dem Verantwortlichen abstimmen, um die Zugangsdaten zu sperren oder zu rotieren und aktive Sitzungen einzudämmen",
+            "why": "Richtig: Ein kompromittiertes Domain-Admin-Dienstkonto birgt ein weit größeres Risiko als ein pausiertes Skript."
+          },
+          {
+            "text": "Bis zur morgigen Change-Control-Sitzung warten, um über eine Deaktivierung zu sprechen",
+            "why": "Missbrauch von Domain-Admin-Rechten kann innerhalb von Minuten das gesamte Unternehmen kompromittieren."
+          },
+          {
+            "text": "Die Alarmstufe senken, weil Dienstkonten oft viel Rauschen erzeugen",
+            "why": "Anomalien bei hochprivilegierten Konten zu unterdrücken verbirgt aktive Angriffe."
+          }
+        ]
+      },
+      {
+        "situation": "Wie bewertest du seine Rechte und die unbefugte Nutzung?",
+        "options": [
+          {
+            "text": "Nur auf den Server schauen, auf dem das Skript normalerweise läuft",
+            "why": "Der Angreifer bewegt sich bereits lateral zu HR- und Finanzsystemen."
+          },
+          {
+            "text": "Jede Authentifizierung, Rechteverwendung und jeden Datenzugriff des Kontos über alle verbundenen Systeme hinweg prüfen",
+            "why": "Korrekt: Vollständige systemübergreifende Telemetrie zeigt den Schadensradius und eventuelle neue Hintertür-Konten."
+          },
+          {
+            "text": "Alte Logs des Kontos löschen, um während der Untersuchung Speicherplatz zu sparen",
+            "why": "Logs zu löschen vernichtet forensische Beweise dafür, was der Angreifer berührt hat."
+          }
+        ]
+      },
+      {
+        "situation": "Wie ersetzt du das Dienstkonto sicher?",
+        "options": [
+          {
+            "text": "Ein neues Konto mit derselben Domain-Admin-Rolle und einem etwas längeren Passwort anlegen",
+            "why": "Überprivilegierte Dienstkonten bleiben ein katastrophaler Single Point of Failure."
+          },
+          {
+            "text": "Es durch eng zugeschnittene Managed Identities mit minimalen Rechten, kurzlebigen Tokens und klarer Zuständigkeit ersetzen",
+            "why": "Beste Wahl: Enge Berechtigungen und automatisierte Rotation begrenzen den Schaden künftiger Vorfälle."
+          },
+          {
+            "text": "Die Automatisierung stattdessen unter dem persönlichen Login eines Senior-Engineers laufen lassen",
+            "why": "Automatisierung an persönliche Konten zu binden zerstört Nachvollziehbarkeit und sauberes Offboarding."
+          }
+        ]
+      }
+    ]
+  },
+  "reset_trap": {
+    "title": "Die Passwort-Reset-Falle",
+    "intro": "Dein IT-Helpdesk erhält einen panischen Anruf von jemandem, der sich als VP of Sales ausgibt. Die Person sagt, sie habe am Flughafen ihr Handy verloren und brauche sofort einen Passwort- und MFA-Reset.",
+    "takeaway": "Social Engineering zielt oft auf Menschen und Prozesse statt auf Technik.",
+    "stages": [
+      {
+        "situation": "Der Anrufer klingt gestresst und zitiert öffentliche Unternehmensnews. Was sollte der Support tun?",
+        "options": [
+          {
+            "text": "Passwort und MFA sofort zurücksetzen, um der Führungskraft zu helfen",
+            "why": "Verifizierung bei dringenden Anrufen zu überspringen ist genau das Muster, das bei großen Helpdesk-Einbrüchen genutzt wird."
+          },
+          {
+            "text": "Sofortiges Zurücksetzen ablehnen und eine starke Out-of-Band-Identitätsprüfung verlangen",
+            "why": "Richtig: Identitätsprüfung über hinterlegte Führungskräfte, Videocheck oder Rückruf stoppt Identitätsmissbrauch."
+          },
+          {
+            "text": "Vor dem Zurücksetzen nach Jobtitel und Bürostandort des Anrufers fragen",
+            "why": "Jobtitel und Bürostandorte lassen sich leicht auf öffentlichen Profilen nachschlagen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie untersuchst du, ob sich jemand als die Führungskraft ausgibt?",
+        "options": [
+          {
+            "text": "Den echten VP über einen verifizierten internen Kanal kontaktieren und das SOC mit den Anrufdetails alarmieren",
+            "why": "Korrekt: Die Rücksprache mit der echten Person und das Protokollieren der Anruferdaten hilft, Wiederholungsversuche zu fassen."
+          },
+          {
+            "text": "Auflegen und es vergessen, da ja kein Reset stattgefunden hat",
+            "why": "Angreifer rufen oft erneut an in der Hoffnung, einen anderen, weniger vorsichtigen Mitarbeiter zu erwischen."
+          },
+          {
+            "text": "Die Telefonnummer zurückrufen, die der Anrufer gerade genannt hat",
+            "why": "Eine vom Angreifer genannte Nummer zurückzurufen verbindet dich nur wieder mit dem Angreifer."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Änderungen sollten an den Helpdesk-Verfahren vorgenommen werden?",
+        "options": [
+          {
+            "text": "Telefonischen Support für Führungskräfte dauerhaft verbieten",
+            "why": "Pauschale Verbote führen zu Umgehungen statt zu sicheren Verifizierungsabläufen."
+          },
+          {
+            "text": "Verbindliche mehrstufige Prüfung, Rückruf an Verzeichnisnummern und Alarm-Eskalation bei MFA-Resets einführen",
+            "why": "Beste Wahl: Klare, einheitliche Prüfregeln schützen jeden Helpdesk-Mitarbeitenden unter Druck."
+          },
+          {
+            "text": "Führungskräften auf Reisen erlauben, die Prüfung zu überspringen",
+            "why": "Reisen und Dringlichkeit sind genau die Vorwände, die Social Engineers ausnutzen."
+          }
+        ]
+      }
+    ]
+  },
+  "rogue_cloud_admin": {
+    "title": "Der fremde Cloud-Administrator",
+    "intro": "Bei einer Morgenkontrolle taucht in deiner Cloud-Konsole ein unbekanntes Administratorkonto namens „svc-audit-backup“ mit Vollzugriff auf Produktivressourcen auf.",
+    "takeaway": "Administrativer Cloud-Zugriff braucht starke Authentifizierung, minimale Rechte und kontinuierliches Monitoring.",
+    "stages": [
+      {
+        "situation": "Niemand im Cloud-Team kennt das Konto. Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Das Konto sperren und seine API-Schlüssel widerrufen, während CloudTrail-/Audit-Logs erhalten bleiben",
+            "why": "Richtig: Sofortiges Sperren stoppt laufenden Missbrauch, ohne die forensischen Spuren zu löschen."
+          },
+          {
+            "text": "Das Konto sofort komplett löschen, damit es aus der Konsole verschwindet",
+            "why": "Vor der Prüfung verknüpfter Schlüssel und Audit-Logs zu löschen kann verschleiern, wie es erstellt wurde."
+          },
+          {
+            "text": "Im Firmenchat fragen, ob jemand es angelegt hat, und auf Antworten warten",
+            "why": "Einen unbekannten Produktiv-Admin aktiv zu lassen lädt zur vollständigen Übernahme der Umgebung ein."
+          }
+        ]
+      },
+      {
+        "situation": "Wie findest du heraus, wie es erstellt wurde und worauf es zugegriffen hat?",
+        "options": [
+          {
+            "text": "Nur prüfen, ob virtuelle Produktivmaschinen ausgeschaltet wurden",
+            "why": "Cloud-Angreifer stehlen oft still Daten, starten versteckte Workloads oder legen Persistenzrollen an."
+          },
+          {
+            "text": "Kontoerstellungs-Ereignis, Quell-IP, übergeordnete Identität und jeden ausgeführten API-Aufruf nachverfolgen",
+            "why": "Korrekt: Die übergeordnete Identität zu ermitteln zeigt das ursprüngliche Einfallstor, das ebenfalls geschlossen werden muss."
+          },
+          {
+            "text": "Annehmen, es sei ein harmloses Hersteller-Skript gewesen, und es wieder aktivieren, wenn nichts kaputt ging",
+            "why": "Ungeprüften Admin-Konten darf niemals vertraut werden."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stärkst du die Cloud-Identitäts-Governance?",
+        "options": [
+          {
+            "text": "Einen gemeinsamen Master-Root-Login unter vertrauenswürdigen Engineers teilen, damit es weniger Konten gibt",
+            "why": "Geteilte Root-Konten zerstören die Nachvollziehbarkeit und verstoßen gegen grundlegende Cloud-Sicherheit."
+          },
+          {
+            "text": "Root-Zugriff absichern, MFA und Just-in-Time-Rechteerhöhung verlangen und bei jeder neuen Admin-Rolle alarmieren",
+            "why": "Beste Wahl: Kurzlebige Privilegien und Echtzeit-IAM-Alarme erkennen unbefugte Eskalation schnell."
+          },
+          {
+            "text": "Die IAM-Konsole vor Junior-Entwicklern verbergen",
+            "why": "UI-Menüs zu verstecken hindert kompromittierte API-Zugangsdaten nicht daran, Admins anzulegen."
+          }
+        ]
+      }
+    ]
+  },
+  "cloud_bill_spike": {
+    "title": "Die explodierende Cloud-Rechnung",
+    "intro": "Dein Cloud-Anbieter sendet einen dringenden Kostenalarm: Die Rechenkosten sind über Nacht in drei ungenutzten Regionen um 1.400 % gestiegen. Dein Entwicklungsteam hat nichts ausgerollt.",
+    "takeaway": "Finanzielle Anomalien sind oft frühe Indikatoren für eine Cloud-Kompromittierung.",
+    "stages": [
+      {
+        "situation": "Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Sofort jede einzelne Cloud-Ressource im gesamten Unternehmen abschalten",
+            "why": "Produktivregionen blind abzuschalten verursacht einen schweren selbstgemachten Ausfall."
+          },
+          {
+            "text": "Die unbefugten Workloads und Regionen identifizieren, erstellende Zugangsdaten widerrufen und fremde Instanzen beenden",
+            "why": "Richtig: Gezielte Eindämmung stoppt Cryptomining oder Missbrauch, ohne die legitime Produktion lahmzulegen."
+          },
+          {
+            "text": "Auf die Monatsrechnung warten, um zu sehen, ob es ein Abrechnungsfehler war",
+            "why": "Wochen zu warten kann Hunderttausende Euro kosten und einen tieferen Einbruch verbergen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie untersuchst du, wie die unbefugten Workloads gestartet wurden?",
+        "options": [
+          {
+            "text": "Cloud-Audit-Logs auf geleakte Access Keys, kompromittierte CI/CD-Runner oder exponierte Admin-Logins prüfen",
+            "why": "Korrekt: Instanzen zu beenden, ohne den Eintrittsschlüssel zu sperren, lässt Angreifer innerhalb von Minuten neu starten."
+          },
+          {
+            "text": "Nur die Abrechnungs-CSV nach Dienstnamen prüfen",
+            "why": "Kostenberichte zeigen Ausgaben, aber nicht, welche Identität oder IP den Angriff gestartet hat."
+          },
+          {
+            "text": "Den Cloud-Anbieter um Kulanz bitten und den Fall schließen",
+            "why": "Selbst wenn Kosten erlassen werden, bleibt das zugrunde liegende Zugriffsleck offen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verhinderst du künftigen Missbrauch von Cloud-Ressourcen?",
+        "options": [
+          {
+            "text": "Kostenalarme abschalten, damit das Finanzteam nicht beunruhigt wird",
+            "why": "Alarme abzuschalten entfernt ein wichtiges Frühwarnsignal."
+          },
+          {
+            "text": "Budget-Anomalie-Alarme einrichten, erlaubte Regionen und Instanztypen per Guardrails begrenzen und Schlüssel rotieren",
+            "why": "Beste Wahl: Präventive Service Control Policies und automatische Anomalie-Alarme stoppen ausufernden Missbrauch."
+          },
+          {
+            "text": "Entwicklern kleinere Laptops geben, damit sie weniger Cloud-Compute nutzen",
+            "why": "Lokale Hardware hat nichts mit kompromittierten Cloud-Zugangsdaten zu tun."
+          }
+        ]
+      }
+    ]
+  },
+  "exposed_api_key": {
+    "title": "Der offengelegte API-Schlüssel",
+    "intro": "Ein Entwickler pusht versehentlich einen Commit mit einem aktiven Produktiv-Cloud-API-Schlüssel in ein öffentliches GitHub-Repository. Automatisierte Bots scannen öffentliche Commits innerhalb von Sekunden.",
+    "takeaway": "Offengelegte Zugangsdaten müssen sofort widerrufen werden – nicht bloß aus der öffentlichen Ansicht gelöscht.",
+    "stages": [
+      {
+        "situation": "Was ist die wichtigste erste Maßnahme?",
+        "options": [
+          {
+            "text": "Das öffentliche Repository löschen oder per Force-Push die Commit-Historie überschreiben",
+            "why": "Bots greifen öffentliche Commits in Sekunden ab; das Repo zu löschen macht einen kopierten Schlüssel nicht ungültig."
+          },
+          {
+            "text": "Den offengelegten API-Schlüssel sofort widerrufen und rotieren, danach das Repository bereinigen",
+            "why": "Richtig: Den Schlüssel zu widerrufen macht ihn sofort unbrauchbar, selbst wenn Angreifer ihn schon kopiert haben."
+          },
+          {
+            "text": "Das Repository auf privat stellen und den Schlüssel aktiv lassen, damit Builds weiterlaufen",
+            "why": "Einmal öffentlich, gilt jedes Geheimnis für immer als kompromittiert."
+          }
+        ]
+      },
+      {
+        "situation": "Wie findest du heraus, ob der Schlüssel während der Offenlegung missbraucht wurde?",
+        "options": [
+          {
+            "text": "Annehmen, niemand habe ihn gesehen, weil er nur drei Minuten öffentlich war",
+            "why": "Automatisierte Secret-Harvesting-Bots nutzen geleakte Cloud-Schlüssel routinemäßig in unter 60 Sekunden aus."
+          },
+          {
+            "text": "Jeden API-Aufruf dieser Key-ID seit dem Commit-Zeitstempel über alle Cloud-Dienste hinweg prüfen",
+            "why": "Korrekt: Cloud-Audit-Logs zeigen, ob Daten gelesen oder neue Persistenzschlüssel erzeugt wurden."
+          },
+          {
+            "text": "Prüfen, wie viele Sterne oder Aufrufe das GitHub-Repository erhalten hat",
+            "why": "Automatisierte Scraper hinterlassen weder Aufrufe noch Sterne in Repositories."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verbesserst du künftig das Secrets-Management?",
+        "options": [
+          {
+            "text": "Entwickler bitten, Dateien vor dem Push manuell doppelt zu prüfen",
+            "why": "Menschliche Aufmerksamkeit allein versagt unter Termindruck."
+          },
+          {
+            "text": "Secrets-Manager, kurzlebige OIDC-Tokens, Pre-Commit-Secret-Scanning und Push Protection einsetzen",
+            "why": "Beste Wahl: Automatisches Scanning und schlüssellose OIDC-Workflows beseitigen fest einprogrammierte Geheimnisse."
+          },
+          {
+            "text": "API-Schlüssel in Base64 kodieren, bevor sie in Git committet werden",
+            "why": "Base64 ist eine triviale Kodierung, keine Verschlüsselung, und Bots dekodieren sie automatisch."
+          }
+        ]
+      }
+    ]
+  },
+  "shadow_cloud": {
+    "title": "Die Schatten-Cloud",
+    "intro": "Dein SOC entdeckt, dass die Marketingabteilung einen nicht freigegebenen privaten Cloud-Speicherdienst nutzt, um vertrauliche Launch-Pläne und Kundenlisten mit einer externen Agentur zu teilen.",
+    "takeaway": "Security Governance muss echte Geschäftsbedürfnisse gemeinsam mit Schatten-IT-Risiken adressieren.",
+    "stages": [
+      {
+        "situation": "Was solltest du zuerst tun?",
+        "options": [
+          {
+            "text": "Den Cloud-Dienst sofort sperren, ohne die Abteilung zu informieren",
+            "why": "Plötzliches Blockieren kann ein laufendes Projekt stoppen und Mitarbeitende zu noch riskanteren Privat-Tools treiben."
+          },
+          {
+            "text": "Die Abteilungsleitung einbinden, den Workflow und geteilte Links erfassen und zu offene Freigaben sofort einschränken",
+            "why": "Richtig: Offenen Zugriff sofort zu stoppen und den Ablauf zu verstehen ermöglicht eine sichere Migration."
+          },
+          {
+            "text": "Es ignorieren, da Marketing für seine eigenen Dateien verantwortlich ist",
+            "why": "Kundenlisten und vertrauliche Pläne bergen reale Meldepflicht- und Haftungsrisiken."
+          }
+        ]
+      },
+      {
+        "situation": "Wie bewertest du die bereits dort hochgeladenen Daten?",
+        "options": [
+          {
+            "text": "Hochgeladene Dateien inventarisieren, Schutzbedarf klassifizieren, externe Zugriffs-Logs prüfen und ungenehmigte Kopien entfernen",
+            "why": "Korrekt: Zu wissen, welche Kundendaten offengelegt wurden, steuert Eindämmung und Datenschutzprüfung."
+          },
+          {
+            "text": "Ein Teammitglied fragen, ob seiner Meinung nach etwas Sensibles hochgeladen wurde",
+            "why": "Informelle Schätzungen übersehen Tabellen und freigegebene Ordner, die andere hochgeladen haben."
+          },
+          {
+            "text": "Das gesamte Konto sofort löschen, ohne zu prüfen, was geteilt wurde",
+            "why": "Blindes Löschen kann Geschäftsunterlagen zerstören und die Sicht darauf nehmen, wer zugegriffen hat."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verhinderst du künftige Schatten-Cloud-Nutzung?",
+        "options": [
+          {
+            "text": "Die Mitarbeitenden öffentlich rügen und Zusammenarbeit mit externen Agenturen verbieten",
+            "why": "Harte Verbote ohne Alternativen treiben Schatten-IT nur tiefer in den Untergrund."
+          },
+          {
+            "text": "Eine freigegebene, benutzerfreundliche sichere Dateiaustausch-Plattform mit SSO, DLP und klaren Regeln bereitstellen",
+            "why": "Beste Wahl: Wenn die sichere Option einfach zu bedienen ist, umgehen Teams die IT nicht mehr."
+          },
+          {
+            "text": "Jährlich eine PDF-Richtlinie versenden, die daran erinnert, keine externen Apps zu nutzen",
+            "why": "Richtlinien allein scheitern, wenn freigegebene Tools den Arbeitsalltag nicht abdecken."
+          }
+        ]
+      }
+    ]
+  },
+  "cfo_wire": {
+    "title": "Die dringende Überweisung des CFO",
+    "intro": "Freitag, 16:45 Uhr. Die Finanzabteilung erhält eine E-Mail, die scheinbar vom CFO stammt und noch vor Bankenschluss eine dringende Überweisung über 185.000 $ an einen neuen Übersee-Lieferanten verlangt.",
+    "takeaway": "Business Email Compromise (BEC) nutzt Autorität, Vertrauen und künstliche Dringlichkeit aus.",
+    "stages": [
+      {
+        "situation": "Was sollte die Fachkraft in der Finanzabteilung zuerst tun?",
+        "options": [
+          {
+            "text": "Die Überweisung sofort ausführen, damit der CFO nicht aufgehalten wird",
+            "why": "Ungeprüfte dringende Zahlungsaufforderungen sind die Hauptursache für Schäden durch Business Email Compromise."
+          },
+          {
+            "text": "Die Zahlung anhalten und direkt beim CFO über eine bekannte Telefonnummer oder persönlich verifizieren",
+            "why": "Richtig: Out-of-Band-Verifizierung vereitelt sowohl gefälschte Domains als auch kompromittierte Postfächer."
+          },
+          {
+            "text": "Auf die E-Mail antworten und fragen: „Sind Sie sicher mit diesen Bankdaten?“",
+            "why": "Ist die E-Mail gefälscht oder das Postfach gekapert, antwortest du nur dem Angreifer."
+          }
+        ]
+      },
+      {
+        "situation": "Der CFO bestätigt, die Mail nie gesendet zu haben. Wie prüfst du, ob sein Konto kompromittiert ist?",
+        "options": [
+          {
+            "text": "E-Mail-Header (SPF/DKIM/DMARC), Anmelde-Logs und versteckte Weiterleitungsregeln im Postfach prüfen",
+            "why": "Korrekt: Sowohl Spoofing als auch Postfachkompromittierung zu prüfen enttarnt stille Angreifer im Posteingang."
+          },
+          {
+            "text": "Nur im Ordner „Gesendet“ des CFO nachsehen, ob die E-Mail dort liegt",
+            "why": "Angreifer löschen gesendete Nachrichten regelmäßig oder nutzen täuschend ähnliche Domains, die nie in „Gesendet“ auftauchen."
+          },
+          {
+            "text": "Die Absenderadresse blockieren und annehmen, das Konto des CFO sei in Ordnung",
+            "why": "Wurde das echte Konto gekapert, bringt das Blockieren einer externen Adresse nichts."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stärkst du künftig die Zahlungsfreigabe?",
+        "options": [
+          {
+            "text": "Finanzmitarbeitende anweisen, E-Mails freitags aufmerksamer zu lesen",
+            "why": "Prozesslücken lassen sich nicht allein durch Wachsamkeit schließen."
+          },
+          {
+            "text": "Vier-Augen-Prinzip, verifizierten Rückruf bei neuen Bankverbindungen und DMARC-Durchsetzung (p=reject) etablieren",
+            "why": "Beste Wahl: Technische E-Mail-Authentifizierung plus doppelte Zahlungskontrolle stoppen Überweisungsbetrug."
+          },
+          {
+            "text": "Alle Überweisungen nach 15 Uhr verbieten",
+            "why": "Angreifer schicken die betrügerische Anfrage dann einfach früher am Tag."
+          }
+        ]
+      }
+    ]
+  },
+  "fake_it_call": {
+    "title": "Der falsche IT-Support-Anruf",
+    "intro": "Ein Mitarbeiter erhält einen unerwarteten Anruf von jemandem, der sich als IT-Support ausgibt. Der Anrufer behauptet, der Laptop habe einen kritischen Fehler, und bittet darum, ein Fernwartungstool zu installieren.",
+    "takeaway": "Mitarbeitende sollten unerwartete Support-Anfragen immer unabhängig verifizieren.",
+    "stages": [
+      {
+        "situation": "Was sollte der Mitarbeiter während des Anrufs tun?",
+        "options": [
+          {
+            "text": "Nichts installieren und das Ticket über das offizielle IT-Helpdesk-Portal oder die bekannte Nummer prüfen",
+            "why": "Richtig: Echter IT-Support hat niemals etwas gegen eine unabhängige Überprüfung."
+          },
+          {
+            "text": "Das Tool nur installieren, wenn der Anrufer Name und Abteilung des Mitarbeiters kennt",
+            "why": "Namen und Abteilungen lassen sich mühelos von LinkedIn oder Unternehmensseiten ablesen."
+          },
+          {
+            "text": "Das Fernwartungstool schnell installieren, damit der Fehler behoben wird",
+            "why": "Einem unbestätigten Anrufer Fernzugriff zu geben verschafft Angreifern volle Kontrolle über das Gerät."
+          }
+        ]
+      },
+      {
+        "situation": "Du erfährst, dass ein anderer Kollege das Fernwartungstool vor fünf Minuten bereits installiert hat. Was nun?",
+        "options": [
+          {
+            "text": "Den Kollegen bitten, die App zu deinstallieren und weiterzuarbeiten",
+            "why": "Angreifer legen oft innerhalb von Minuten persistente Hintertüren ab oder stehlen Zugangsdaten."
+          },
+          {
+            "text": "Diesen Laptop sofort vom Netz trennen, Sitzungen widerrufen und mit forensischer Triage beginnen",
+            "why": "Korrekt: Die aktive Fernsitzung zu kappen und Tokens zu rotieren stoppt Datendiebstahl in Echtzeit."
+          },
+          {
+            "text": "Abwarten, ob sich der Mauszeiger des Kollegen noch einmal bewegt",
+            "why": "Angreifer können im Hintergrund stille Befehlsshells ausführen, ohne den Mauszeiger zu bewegen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verhinderst du, dass gefälschte Support-Anrufe Erfolg haben?",
+        "options": [
+          {
+            "text": "Mitarbeitenden sagen, sie sollen nie wieder Anrufe von der IT annehmen",
+            "why": "Beschäftigte brauchen einen klaren, überprüfbaren Weg, mit der echten IT zusammenzuarbeiten."
+          },
+          {
+            "text": "Nicht freigegebene Fernwartungstools per Endpunkt-Richtlinie sperren und einen Helpdesk-Verifizierungscode einführen",
+            "why": "Beste Wahl: Ungeprüfte RMM-Tools technisch zu blockieren und Anrufer zu verifizieren stoppt Vishing."
+          },
+          {
+            "text": "Eine einmalige Warn-E-Mail über Telefonbetrug verschicken",
+            "why": "Technische Sperren für nicht freigegebene Fernwartungstools wirken weit stärker als reine Erinnerungen."
+          }
+        ]
+      }
+    ]
+  },
+  "qr_trap": {
+    "title": "Die QR-Code-Falle",
+    "intro": "Eine unternehmensweite E-Mail fordert Mitarbeitende auf, einen QR-Code mit dem Handy zu scannen, um „den geschäftlichen Microsoft-365-Zugang vor Mitternacht zu erneuern“. Der QR-Code führt zu einer nachgebauten Login-Seite.",
+    "takeaway": "Phishing-Abwehr muss QR-Codes und mobile Endgeräte mit abdecken.",
+    "stages": [
+      {
+        "situation": "Dein SOC fängt die erste Meldung ab. Was hat jetzt oberste Priorität?",
+        "options": [
+          {
+            "text": "Die E-Mail aus allen Postfächern entfernen und die Zieldomain in DNS und Web-Proxys blockieren",
+            "why": "Richtig: Den Köder zu entfernen und die Phishing-Domain zu sperren begrenzt sofort die Zahl der Betroffenen."
+          },
+          {
+            "text": "Auf zehn weitere Meldungen warten, um sicher zu sein, dass es eine größere Kampagne ist",
+            "why": "Abzuwarten lässt Dutzende Mitarbeitende den Code auf Privathandys außerhalb der Firmenfilter scannen."
+          },
+          {
+            "text": "Die E-Mail mit „NICHT SCANNEN“ im Betreff an alle weiterleiten",
+            "why": "Den aktiven Phishing-QR-Code weiterzuleiten verbreitet den Köder nur noch weiter."
+          }
+        ]
+      },
+      {
+        "situation": "Wie erkennst du Mitarbeitende, die den QR-Code bereits gescannt und Zugangsdaten eingegeben haben?",
+        "options": [
+          {
+            "text": "Nur die Browserverläufe der Firmen-Desktops prüfen",
+            "why": "QR-Codes verlagern Opfer aufs Smartphone und umgehen damit Desktop-Browser-Logs."
+          },
+          {
+            "text": "Anmelde-Logs des Identity Providers auf verdächtige Logins, Proxy-/DNS-Treffer und direkte Rückfragen bei Mitarbeitenden prüfen",
+            "why": "Korrekt: Identitätsanomalien mit Netzwerk-Logs zu korrelieren findet Betroffene auch auf Mobilgeräten."
+          },
+          {
+            "text": "Annehmen, Smartphones seien gegen Phishing immun",
+            "why": "Zugangsdaten-Phishing funktioniert auf mobilen Browsern genauso."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Maßnahmen sollten folgen, um das QR-Phishing-Risiko zu senken?",
+        "options": [
+          {
+            "text": "Mitarbeitenden verbieten, Handys ins Büro mitzubringen",
+            "why": "Unrealistisch und schützt weder Remote- noch Hybrid-Beschäftigte."
+          },
+          {
+            "text": "Phishing-resistente Passkeys/FIDO2 einführen, E-Mail-QR-Bilder prüfen und zu mobilem Phishing schulen",
+            "why": "Beste Wahl: Domaingebundene Passkeys lassen sich auf einer gefälschten Phishing-Seite gar nicht eingeben."
+          },
+          {
+            "text": "Alle Bilder in jeder eingehenden E-Mail dauerhaft blockieren",
+            "why": "Zu breite Blockaden stören die normale Geschäftskommunikation und führen zu Ausnahmeregelungen."
+          }
+        ]
+      }
+    ]
+  },
+  "deepfake_exec": {
+    "title": "Der Deepfake-Vorstand",
+    "intro": "Ein Abteilungsleiter nimmt an einem dringenden Videoanruf mit jemandem teil, der exakt so aussieht und klingt wie der CEO. Der Anrufer verlangt sofort vertrauliche Übernahmedokumente.",
+    "takeaway": "KI-generierte Audio- und Video-Täuschungen machen unabhängige Verifizierung unverzichtbar.",
+    "stages": [
+      {
+        "situation": "Die Videoqualität ist leicht körnig und der Anrufer drängt zur Eile. Was sollte der Abteilungsleiter tun?",
+        "options": [
+          {
+            "text": "Die Übernahmedateien noch während des Calls senden, um den CEO nicht zu verärgern",
+            "why": "Leaks sensibler M&A-Unterlagen können Deals zum Scheitern bringen und rechtliche Pflichten verletzen."
+          },
+          {
+            "text": "Die Dokumente zurückhalten und die Anfrage über einen unabhängigen, vorab vereinbarten Kanal verifizieren",
+            "why": "Richtig: Out-of-Band-Prüfung über Firmen-Messenger oder das bekannte Vorstandssekretariat entlarvt Deepfakes."
+          },
+          {
+            "text": "Den Anrufer nach der öffentlichen Adresse des Unternehmenshauptsitzes fragen",
+            "why": "Öffentliche Fakten können Angreifer und KI-Skripte mühelos nachschlagen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie prüfst du, ob in anderen Calls bereits sensible Informationen preisgegeben wurden?",
+        "options": [
+          {
+            "text": "Sicherheit und Geschäftsführung alarmieren, Meeting-/Dateifreigabe-Logs prüfen und gefährdete Abteilungen warnen",
+            "why": "Korrekt: Deepfake-Angreifer nehmen häufig mehrere Führungskräfte parallel ins Visier."
+          },
+          {
+            "text": "Es geheim halten, damit es dem Team nicht peinlich ist",
+            "why": "Eine aktive Täuschungskampagne zu verschweigen lässt andere Teams ungeschützt."
+          },
+          {
+            "text": "Einfach die Kalendereinladung löschen und weitermachen",
+            "why": "Die Einladung zu löschen vernichtet nützliche forensische Indikatoren wie Angreifer-Konten und IPs."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Verifizierungsregeln sollten für sensible Anfragen eingeführt werden?",
+        "options": [
+          {
+            "text": "Videoanrufe als ausreichenden Identitätsnachweis ansehen, weil sie schwerer zu fälschen sind",
+            "why": "Echtzeit-KI-Stimmen- und Gesichtsklonen machen Videoanrufe allein unzuverlässig."
+          },
+          {
+            "text": "Kryptografische/Out-of-Band-Freigabeworkflows und Verifizierungscodes für sensible Überweisungen oder Dokumente verlangen",
+            "why": "Beste Wahl: Doppelte Prozessprüfung schützt selbst gegen makellose synthetische Medien."
+          },
+          {
+            "text": "Alle Videokonferenzen im Unternehmen verbieten",
+            "why": "Videocalls abzuschaffen stört den Betrieb, ohne die Freigabeprozesse zu reparieren."
+          }
+        ]
+      }
+    ]
+  },
+  "missing_db": {
+    "title": "Die verschwundene Kundendatenbank",
+    "intro": "Ein Datenbankadministrator schlägt Alarm: Die zentrale Produktiv-Kundendatenbank ist plötzlich vom Datenbankserver verschwunden.",
+    "takeaway": "Verschwinden Daten, müssen sowohl Verfügbarkeit als auch Vertraulichkeit untersucht werden.",
+    "stages": [
+      {
+        "situation": "Was ist dein erster Schritt?",
+        "options": [
+          {
+            "text": "Sofort die Datenbank wiederherstellen und nicht prüfen, warum sie verschwunden ist",
+            "why": "Blindes Wiederherstellen kann forensische Spuren überschreiben und einen aktiven Angreifer auf dem Server lassen."
+          },
+          {
+            "text": "Server- und Datenbank-Audit-Logs sichern, auf unbefugten Zugriff prüfen und parallel die saubere Wiederherstellung vorbereiten",
+            "why": "Richtig: Forensische Beweissicherung parallel zur Wiederherstellungsvorbereitung schützt Beweise und Betriebszeit."
+          },
+          {
+            "text": "Den Datenbankserver mehrmals neu starten, um zu sehen, ob die Tabellen wieder auftauchen",
+            "why": "Wiederholte Neustarts können flüchtige Logs überschreiben und Schäden verschlimmern."
+          }
+        ]
+      },
+      {
+        "situation": "Wie findest du heraus, ob es ein versehentliches Löschen oder böswilliger Diebstahl samt Löschung war?",
+        "options": [
+          {
+            "text": "DBA-Befehle, Authentifizierungs-Logs, ausgehendes Datenvolumen im Netz und Backup-Zugriffsprotokolle korrelieren",
+            "why": "Korrekt: Große ausgehende Transfers vor einem DROP-Befehl deuten auf Erpressung oder Datenexfiltration hin."
+          },
+          {
+            "text": "Den Bereitschafts-DBA fragen, ob er einen falschen Befehl ausgeführt hat, und es dabei belassen",
+            "why": "Selbst wenn ein Admin-Konto den Befehl ausgeführt hat, könnte genau dieses Konto gekapert worden sein."
+          },
+          {
+            "text": "Einen Hardwarefehler annehmen, weil keine Lösegeldforderung aufgetaucht ist",
+            "why": "Datenzerstörung und stiller Diebstahl hinterlassen nicht immer eine Erpressungsnachricht."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stellst du den Betrieb wieder her und gehst mit Meldepflichten um?",
+        "options": [
+          {
+            "text": "Still wiederherstellen und Rechts- oder Datenschutzteam nur informieren, falls sich Kunden beschweren",
+            "why": "Eine mögliche Verletzung personenbezogener Daten zu verbergen verstößt gegen strenge gesetzliche Meldefristen."
+          },
+          {
+            "text": "Aus verifizierten sauberen Backups auf gehärteter Infrastruktur wiederherstellen und Recht/Datenschutz über den bestätigten Umfang informieren",
+            "why": "Beste Wahl: Sichere Wiederherstellung plus fundierte rechtliche Bewertung erfüllt Compliance-Pflichten."
+          },
+          {
+            "text": "Sofort eine öffentliche Entschuldigung in sozialen Medien posten, bevor geklärt ist, was passiert ist",
+            "why": "Voreilige Spekulation vor Prüfung der Fakten stiftet Verwirrung und schafft rechtliche Risiken."
+          }
+        ]
+      }
+    ]
+  },
+  "wrong_attachment": {
+    "title": "Der falsche E-Mail-Anhang",
+    "intro": "Ein Mitarbeiter hängt einer E-Mail an einen externen Partner versehentlich eine Tabelle mit 8.500 Kundennamen, E-Mail-Adressen und Telefonnummern statt einer leeren Vorlage an.",
+    "takeaway": "Datenvorfälle erfordern eine koordinierte Reaktion von Sicherheit, Recht und Datenschutz.",
+    "stages": [
+      {
+        "situation": "Der Mitarbeiter bemerkt den Fehler zwei Minuten später. Was muss zuerst passieren?",
+        "options": [
+          {
+            "text": "Im E-Mail-Programm nur auf „Nachricht zurückrufen“ klicken und davon ausgehen, dass es geklappt hat",
+            "why": "Der E-Mail-Rückruf funktioniert über externe Mail-Anbieter hinweg so gut wie nie."
+          },
+          {
+            "text": "Den Vorfall sofort an Sicherheits- und Datenschutzteams melden und parallel den Empfänger um Löschung bitten",
+            "why": "Richtig: Schnelle Eskalation startet die rechtliche Bewertung und dokumentierte Eindämmung."
+          },
+          {
+            "text": "Dem Mitarbeiter sagen, er soll die Mail aus „Gesendet“ löschen, damit es niemand merkt",
+            "why": "Einen Vorfall zu vertuschen verschlimmert Bußgelder und den Schaden für Betroffene erheblich."
+          }
+        ]
+      },
+      {
+        "situation": "Wie bewertest du Sensibilität und Umfang der Offenlegung?",
+        "options": [
+          {
+            "text": "Die exakt gesendete Datei prüfen, jedes personenbezogene Datenfeld klassifizieren und klären, wer sie erhalten oder weitergeleitet hat",
+            "why": "Korrekt: Die genauen Datentypen bestimmen, ob gesetzliche Meldepflichten greifen."
+          },
+          {
+            "text": "Nur die Zeilenzahl zählen, ohne zu prüfen, welche Spalten enthalten waren",
+            "why": "Die Schutzbedürftigkeit hängt stark von den tatsächlichen Feldern ab (z. B. Kontaktdaten vs. Finanz- oder Gesundheitsdaten)."
+          },
+          {
+            "text": "Annehmen, es sei kein Schaden entstanden, weil der Empfänger ein Geschäftspartner ist",
+            "why": "Unbeabsichtigte externe Offenlegung personenbezogener Daten bleibt dennoch ein meldepflichtiger Vorfall."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Abhilfe- und Folgemaßnahmen sollten folgen?",
+        "options": [
+          {
+            "text": "Mitarbeitenden die Nutzung von Tabellenkalkulationen komplett verbieten",
+            "why": "Unrealistische Verbote beheben keine Schwächen bei der E-Mail-Datenkontrolle."
+          },
+          {
+            "text": "Schriftliche Löschbestätigung einholen, erforderliche Meldungen abgeben und DLP-/Extern-Empfänger-Warnungen einführen",
+            "why": "Beste Wahl: Dokumentierte Eindämmung, rechtmäßige Transparenz und automatische DLP-Leitplanken verhindern Wiederholungen."
+          },
+          {
+            "text": "Den Mitarbeiter nur ermahnen, Anhänge beim nächsten Mal doppelt zu prüfen",
+            "why": "Menschliche Fehler wiederholen sich, solange technische Leitplanken sensible ausgehende Dateien nicht abfangen."
+          }
+        ]
+      }
+    ]
+  },
+  "leaked_source": {
+    "title": "Der geleakte Quellcode",
+    "intro": "Dein Sicherheitsteam entdeckt, dass ein Spiegel des proprietären Backend-Quellcodes deines Unternehmens auf einer öffentlichen Code-Hosting-Plattform hochgeladen wurde.",
+    "takeaway": "Quellcode ist ein kritisches Asset und enthält oft fest einprogrammierte Geheimnisse oder verborgene Fehler.",
+    "stages": [
+      {
+        "situation": "Was solltest du zuerst tun?",
+        "options": [
+          {
+            "text": "Beweise des Leaks sichern, Takedown/Zugriffssperrung einleiten und den geleakten Code sofort nach Geheimnissen scannen",
+            "why": "Richtig: Ein Takedown stoppt zufällige Betrachter, während Secret-Scanning dringende Zugangsdaten-Leaks aufdeckt."
+          },
+          {
+            "text": "Zuerst herausfinden, wer es geleakt hat, bevor die Entfernung beantragt wird",
+            "why": "Proprietären Code und mögliche Schlüssel öffentlich zu lassen vergrößert den Schaden jede Minute."
+          },
+          {
+            "text": "Nichts tun, weil Open-Source-Software ohnehin öffentlich ist",
+            "why": "Proprietäre Repositories enthalten häufig private Schlüssel, interne URLs und ungepatchte Schwachstellen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie bewertest du, was durch das geleakte Repository sonst noch gefährdet ist?",
+        "options": [
+          {
+            "text": "Nur die README-Datei auf Firmenlogos prüfen",
+            "why": "Geheimnisse und Fehler stecken tief in Konfigurationsdateien, der Git-Historie und der Geschäftslogik."
+          },
+          {
+            "text": "Die gesamte Commit-Historie auf API-Schlüssel, Zugangsdaten, interne Endpunkte und ausnutzbare Codefehler prüfen",
+            "why": "Korrekt: Angreifer durchsuchen geleakten Quellcode sowohl nach Geheimnissen als auch nach Zero-Day-Bugs."
+          },
+          {
+            "text": "Annehmen, der Code sei sicher, wenn im neuesten Commit keine Passwörter stehen",
+            "why": "Die Git-Historie bewahrt früher gelöschte Passwörter auf, sofern sie nicht bereinigt – und rotiert – werden."
+          }
+        ]
+      },
+      {
+        "situation": "Wie schützt du künftig die Entwicklungsumgebung?",
+        "options": [
+          {
+            "text": "Den gesamten Code auf USB-Sticks verlagern, damit er Git nie wieder berührt",
+            "why": "Das zerstört moderne Softwareentwicklung und Versionskontrolle."
+          },
+          {
+            "text": "Offengelegte Geheimnisse rotieren, Repository-Zugriffslogs prüfen, SSO/MFA erzwingen sowie Secret-Scanning und Egress-Kontrollen ergänzen",
+            "why": "Beste Wahl: Schlüsselrotation und strengere Repo-Governance schützen sowohl Code als auch Produktion."
+          },
+          {
+            "text": "Das Produkt umbenennen, damit niemand den geleakten Code mit deinem Unternehmen verknüpft",
+            "why": "Angreifer untersuchen Endpunkte und Pakete direkt, nicht nur Markennamen."
+          }
+        ]
+      }
+    ]
+  },
+  "insider_download": {
+    "title": "Der Insider, der alles herunterlud",
+    "intro": "Ein Senior-Engineer, der zwei Wochen vor seinem Ausscheiden gekündigt hat, lädt an einem einzigen Wochenende 14 GB vertrauliche Konstruktionsunterlagen und Kundenpreislisten herunter.",
+    "takeaway": "Insider-Bedrohungen erfordern verhältnismäßiges Monitoring, sorgfältige Beweissicherung und minimale Rechte.",
+    "stages": [
+      {
+        "situation": "DLP-Alarme melden den massiven Download am Montagmorgen. Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Mit HR und Rechtsabteilung abstimmen, um sensible Zugriffe sofort einzuschränken und dabei DLP- sowie Endpunkt-Logs zu sichern",
+            "why": "Richtig: Weiteren Abfluss im Schulterschluss mit HR/Recht zu stoppen schützt geistiges Eigentum und rechtmäßige Beweise."
+          },
+          {
+            "text": "Den vollen Zugriff für die restlichen zwei Wochen offen lassen, um zu beobachten, was er sonst noch mitnimmt",
+            "why": "Zuzusehen, wie sensibles geistiges Eigentum das Haus verlässt, verursacht irreversiblen Schaden."
+          },
+          {
+            "text": "Den Mitarbeiter in einem öffentlichen Slack-Kanal zur Rede stellen",
+            "why": "Öffentliche Vorwürfe bergen rechtliche Risiken und warnen den Mitarbeiter vor, sodass er private Kopien verwischen kann."
+          }
+        ]
+      },
+      {
+        "situation": "Wie ermittelst du genau, was mitgenommen wurde und wohin es ging?",
+        "options": [
+          {
+            "text": "Nur auf die gesamte Gigabyte-Zahl in der DLP-Zusammenfassung schauen",
+            "why": "Das Datenvolumen allein verrät nicht, welche Kunden oder Geschäftsgeheimnisse betroffen sind."
+          },
+          {
+            "text": "Cloud-Drive-Logs, USB-/E-Mail-/Web-Upload-Telemetrie und Dateizugriffshistorien korrelieren",
+            "why": "Korrekt: Eine vollständige Artefaktprüfung zeigt exakte Dateien und ob sie das Firmengerät verlassen haben."
+          },
+          {
+            "text": "Den Laptop des Mitarbeiters aus der Ferne löschen, bevor er ausgewertet wird",
+            "why": "Löschen zerstört lokale Spuren von USB-Transfers oder externen Uploads."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stärkst du die Kontrollen gegen Insider-Risiken und Datenabfluss?",
+        "options": [
+          {
+            "text": "Jeden Tag die privaten Nachrichten aller Mitarbeitenden mitlesen",
+            "why": "Übermäßige Überwachung zerstört Vertrauen und verstößt gegen Datenschutzgesetze."
+          },
+          {
+            "text": "Zugriffe nach Minimalprinzip, automatische Massen-Download-Alarme und strengere Kontrollen in Kündigungsfristen durchsetzen",
+            "why": "Beste Wahl: Verhältnismäßige technische Kontrollen und ein sauberes Offboarding mindern Insider-Risiken fair."
+          },
+          {
+            "text": "Mitarbeitenden keinen Zugang mehr zu Dokumenten geben, die sie für ihre Arbeit brauchen",
+            "why": "Legitime Arbeit zu blockieren zwingt Teams zu Umgehungslösungen."
+          }
+        ]
+      }
+    ]
+  },
+  "forgotten_dataset": {
+    "title": "Der vergessene Forschungsdatensatz",
+    "intro": "Ein Data-Science-Team entdeckt ein unverschlüsseltes Archiv mit 50.000 Kundendatensätzen, das aus einem vor drei Jahren beendeten Projekt auf einem gemeinsam genutzten Analyseserver liegt.",
+    "takeaway": "Datenminimierung senkt sowohl das Sicherheitsrisiko als auch das Compliance-Risiko.",
+    "stages": [
+      {
+        "situation": "Was solltest du sofort tun?",
+        "options": [
+          {
+            "text": "Die Dateien sofort löschen, ohne jemanden zu informieren",
+            "why": "Vor Prüfung von Zugriffslogs oder gesetzlichen Aufbewahrungspflichten zu löschen kann Audit-Beweise vernichten."
+          },
+          {
+            "text": "Den Zugriff sofort auf autorisierte Responder beschränken und Sicherheits- sowie Datenschutzteams informieren",
+            "why": "Richtig: Den Zugriff zu sperren verhindert Offenlegung, während Datenschutz und Sicherheit Pflichten prüfen."
+          },
+          {
+            "text": "Alles so belassen, weil das Projekt irgendwann wieder aufgegriffen werden könnte",
+            "why": "Unnötige personenbezogene Daten zu horten verletzt Grundsätze der Datenminimierung und vergrößert Vorfallschäden."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stellst du fest, ob jemand unbefugt auf den Datensatz zugegriffen hat?",
+        "options": [
+          {
+            "text": "Server-Zugriffsrechte, Dateizugriffs-Logs, Abfragehistorie und Backup-Kopien überprüfen",
+            "why": "Korrekt: Zu prüfen, wer lesen konnte – und ob Kopien in Backups landeten –, zeigt den echten Umfang."
+          },
+          {
+            "text": "Die aktuelle Teamleitung fragen, ob sie sich erinnert, den Datensatz genutzt zu haben",
+            "why": "Mitarbeitende wechseln über drei Jahre die Rollen; Logs liefern Fakten statt Vermutungen."
+          },
+          {
+            "text": "Auf Log-Prüfungen verzichten, weil der Server intern steht",
+            "why": "Interne Server sind häufige Ziele für Lateral Movement und versehentliche Offenlegungen."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Aufbewahrungspraktiken sollten folgen?",
+        "options": [
+          {
+            "text": "Jeden Datensatz auf unbestimmte Zeit auf einer größeren verschlüsselten Festplatte aufbewahren",
+            "why": "Verschlüsselung hilft, aber das Aufbewahren unnötiger Personendaten schafft weiter rechtliche Risiken."
+          },
+          {
+            "text": "Nicht benötigte Daten (samt abgelaufener Kopien) sicher löschen, Löschfristen durchsetzen und Forschungsdaten anonymisieren",
+            "why": "Beste Wahl: Lifecycle-Löschung und Anonymisierung verkleinern deine Angriffsfläche dauerhaft."
+          },
+          {
+            "text": "Alte Datensätze in einen Ordner namens „Archiv_NichtOeffnen“ verschieben",
+            "why": "Ordnernamen sind weder Sicherheits- noch Aufbewahrungskontrollen."
+          }
+        ]
+      }
+    ]
+  },
+  "vendor_admin": {
+    "title": "Der Dienstleister mit Admin-Zugang",
+    "intro": "Ein externer IT-Dienstleister besitzt einen dauerhaften administrativen VPN-Zugang zu deinem internen Netzwerk. Dein SOC erkennt, dass dieses Konto um 3 Uhr morgens Netzwerk-Scan-Tools ausführt.",
+    "takeaway": "Drittanbieter-Zugriffe müssen nach Minimalprinzip, zeitlich begrenzt und durchgehend überwacht sein.",
+    "stages": [
+      {
+        "situation": "Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Den Fernzugriff und aktive Sitzungen des Dienstleisters sofort sperren und anschließend dessen Sicherheitsteam kontaktieren",
+            "why": "Richtig: Anomale Admin-Scans um 3 Uhr morgens sofort zu stoppen schützt dein Netz, während du die Legitimität prüfst."
+          },
+          {
+            "text": "Dem Account Manager des Dienstleisters eine E-Mail schreiben und vor jeder Sperrung auf Antwort warten",
+            "why": "Bis zu den Geschäftszeiten zu warten verschafft einem kompromittierten Dienstleisterkonto Stunden voller Admin-Rechte."
+          },
+          {
+            "text": "Den Alarm ignorieren, weil Dienstleister oft nachts Wartungen durchführen",
+            "why": "Ungeplante Aufklärung um 3 Uhr morgens über ein Admin-Konto ist ein klassisches Kompromittierungszeichen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie ermittelst du das Ausmaß einer möglichen Gefährdung?",
+        "options": [
+          {
+            "text": "Den Dienstleister bitten zu versichern, dass sein Laptop sauber ist",
+            "why": "Mündliche Zusicherungen ersetzen keine Beweise aus deinen eigenen Logs."
+          },
+          {
+            "text": "Jeden Host, jede Zugangsdatei und jede Datei prüfen, die das Dienstleisterkonto laut VPN-, AD- und Endpunkt-Logs berührt hat",
+            "why": "Korrekt: Deine eigene Telemetrie auszuwerten bestätigt, ob aus dem Scan ein Einbruch wurde."
+          },
+          {
+            "text": "Nur prüfen, ob der VPN-Tunnel noch offen ist",
+            "why": "Angreifer könnten lokale Hintertür-Konten angelegt haben, bevor der Tunnel geschlossen wurde."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verbesserst du die Governance für Dienstleister-Zugriffe?",
+        "options": [
+          {
+            "text": "Dienstleistern statt eigener Konten geteilte interne Mitarbeiter-Logins geben",
+            "why": "Geteilte Logins zerstören Zurechenbarkeit und Audit-Trails."
+          },
+          {
+            "text": "Dauerhaften Admin-Zugang durch Just-in-Time-Freigabe, MFA, Sitzungsaufzeichnung und quartalsweise Reviews ersetzen",
+            "why": "Beste Wahl: Zeitlich begrenzte, überwachte Sitzungen verringern das Drittanbieter-Risiko drastisch."
+          },
+          {
+            "text": "Dienstleister bitten, ihr Passwort einmal im Jahr zu ändern",
+            "why": "Jährliche Rotation behebt keinen dauerhaft überprivilegierten Zugang."
+          }
+        ]
+      }
+    ]
+  },
+  "malicious_pkg": {
+    "title": "Das manipulierte Paket",
+    "intro": "Dein Entwicklungsteam sieht eine dringende Warnung: Eine Open-Source-Bibliothek, die in mehreren deiner Anwendungen genutzt wird, wurde gestern gekapert und leitet nun während Builds Umgebungsvariablen aus.",
+    "takeaway": "Software Composition Analysis und Abhängigkeits-Governance schützen deine Build-Pipeline.",
+    "stages": [
+      {
+        "situation": "Was solltest du sofort tun?",
+        "options": [
+          {
+            "text": "CI/CD-Pipelines, die das Paket nutzen, pausieren und die kompromittierte Version in deiner Paket-Registry sperren",
+            "why": "Richtig: Builds zu stoppen verhindert weiteren Geheimnisdiebstahl und verhindert, dass vergiftete Artefakte ausgeliefert werden."
+          },
+          {
+            "text": "Warten, bis der Open-Source-Maintainer einen Blogbeitrag veröffentlicht, bevor Builds pausiert werden",
+            "why": "Jeder Build in der Zwischenzeit leakt CI-Geheimnisse an den Angreifer."
+          },
+          {
+            "text": "Die Builds fertig laufen lassen, damit das heutige Feature-Release im Zeitplan bleibt",
+            "why": "Kompromittierten Code auszuliefern gefährdet Kunden und Produktiv-Zugangsdaten direkt."
+          }
+        ]
+      },
+      {
+        "situation": "Wie identifizierst du jede betroffene Anwendung, jeden Build und jedes Geheimnis?",
+        "options": [
+          {
+            "text": "Entwickler bitten, ihre Laptops nach dem Namen der Bibliothek zu durchsuchen",
+            "why": "Manuelle Suchen übersehen transitive Abhängigkeiten und automatisierte Build-Server."
+          },
+          {
+            "text": "Lockfiles, SBOMs und CI-Build-Logs abfragen, um jeden betroffenen Build zu finden, und alle betroffenen CI-Geheimnisse rotieren",
+            "why": "Korrekt: SBOMs und Lockfiles decken transitive Nutzung auf und Schlüsselrotation macht gestohlene Tokens unbrauchbar."
+          },
+          {
+            "text": "Nur das Haupt-Frontend-Repository prüfen",
+            "why": "Backend-Dienste und Microservices ziehen oft dieselben transitiven Bibliotheken."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stärkst du langfristig das Abhängigkeitsmanagement?",
+        "options": [
+          {
+            "text": "Sämtliche Open-Source-Software im Unternehmen verbieten",
+            "why": "Moderne Software basiert auf Open Source; Governance schlägt unrealistische Verbote."
+          },
+          {
+            "text": "Hashes/Versionen pinnen, einen geprüften internen Mirror nutzen, SCA-Scans automatisieren und CI-Geheimnisse eng begrenzen",
+            "why": "Beste Wahl: Fixierte Hashes, Scanning und minimale Rechte in der CI begrenzen Lieferketten-Schäden."
+          },
+          {
+            "text": "Jedes Paket bei jedem Build automatisch auf „latest“ aktualisieren",
+            "why": "Ungeprüfte „latest“-Releases automatisch zu ziehen beschleunigt Lieferkettenangriffe."
+          }
+        ]
+      }
+    ]
+  },
+  "cloud_outage": {
+    "title": "Der Ausfall des Cloud-Anbieters",
+    "intro": "Dein primärer Cloud-Anbieter erleidet einen großen regionalen Ausfall. Dein Kundenportal, deine Abrechnungs-API und interne Support-Dashboards fallen gleichzeitig aus.",
+    "takeaway": "Business Continuity erfordert getestete Wiederherstellungspläne und klare Dienstabhängigkeiten.",
+    "stages": [
+      {
+        "situation": "Die Statusseite des Anbieters nennt noch keine Entstörzeit. Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Deinen Business-Continuity-Plan aktivieren, deine Kunden-Statusseite aktualisieren und die Failover-Bereitschaft prüfen",
+            "why": "Richtig: Strukturierte Notfallaktivierung und klare Kommunikation verhindern Panik und Chaos."
+          },
+          {
+            "text": "Eine Stunde still abwarten in der Hoffnung, dass sich der Anbieter von selbst erholt",
+            "why": "Schweigen verärgert Kunden und verschwendet Zeit, die für die Failover-Vorbereitung nötig ist."
+          },
+          {
+            "text": "Engineers Dienste planlos in anderen Regionen neu ausrollen lassen",
+            "why": "Ungeplante Failovers führen oft zu Datenkorruption oder Split-Brain-Datenbanken."
+          }
+        ]
+      },
+      {
+        "situation": "Wie priorisierst du wesentliche Dienste während des Failovers oder eingeschränkten Betriebs?",
+        "options": [
+          {
+            "text": "Zuerst interne Analyse-Dashboards wiederherstellen, weil sie schnell starten",
+            "why": "Interne Berichte können warten, während zentrale Kundendienste ausgefallen sind."
+          },
+          {
+            "text": "Vordefinierten RTO-/RPO-Stufen folgen: zuerst Kern-Authentifizierung, Datenintegrität und kritische Kundenprozesse wiederherstellen",
+            "why": "Korrekt: Vorab vereinbarte Prioritäten richten den technischen Einsatz am geschäftlichen Nutzen aus."
+          },
+          {
+            "text": "Versuchen, jeden unwichtigen Microservice gleichzeitig umzuschalten",
+            "why": "Teams und Netze zu überlasten verlangsamt die Wiederherstellung dessen, was am meisten zählt."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verbesserst du die Widerstandsfähigkeit gegen künftige Anbieterausfälle?",
+        "options": [
+          {
+            "text": "Annehmen, dass große Cloud-Anbieter niemals zweimal ausfallen",
+            "why": "Regionale Cloud-Störungen passieren regelmäßig und müssen eingeplant werden."
+          },
+          {
+            "text": "Abhängigkeiten dokumentieren, Multi-Region-/Backup-Architekturen für kritische Stufen entwerfen und Failover-Übungen durchführen",
+            "why": "Beste Wahl: Ungetestete Notfallpläne versagen, wenn du sie am dringendsten brauchst."
+          },
+          {
+            "text": "Eine Failover-Checkliste schreiben und nur in derselben Cloud-Region speichern, die ausgefallen ist",
+            "why": "Notfallhandbücher müssen auch dann erreichbar bleiben, wenn die Haupt-Cloud nicht verfügbar ist."
+          }
+        ]
+      }
+    ]
+  },
+  "compromised_msp": {
+    "title": "Der kompromittierte MSP",
+    "intro": "Dein Managed Service Provider (MSP) ruft mit einer dringenden Nachricht an: Sein Remote-Monitoring-and-Management-Server (RMM) wurde gekapert – und er verwaltet 400 deiner Arbeitsplätze.",
+    "takeaway": "Ein Sicherheitsvorfall bei einem Dienstleister kann blitzschnell zum Vorfall in deinem eigenen Unternehmen werden.",
+    "stages": [
+      {
+        "situation": "Der MSP sagt, er „untersuche noch“. Was tust du jetzt sofort?",
+        "options": [
+          {
+            "text": "Den RMM-Agenten und die Zugangswege des MSP sofort isolieren oder deaktivieren, bis eine saubere Prüfung bestätigt ist",
+            "why": "Richtig: Ein gekapertes RMM-Tool kann innerhalb von Sekunden Ransomware auf allen 400 Endgeräten ausrollen."
+          },
+          {
+            "text": "Den RMM-Agenten verbunden lassen, damit der MSP Sicherheitsupdates für dich ausrollen kann",
+            "why": "Ein kompromittierter Verwaltungsserver ist genau der Auslieferungskanal des Angreifers."
+          },
+          {
+            "text": "Vor dem Handeln auf den schriftlichen Abschlussbericht des MSP nächste Woche warten",
+            "why": "Ransomware-Gruppen, die MSPs ausnutzen, handeln typischerweise innerhalb von Stunden, nicht Wochen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie prüfst du, ob die Angreifer deine Umgebung bereits erreicht haben?",
+        "options": [
+          {
+            "text": "Dich ausschließlich auf die Zusammenfassungs-E-Mail des MSP verlassen",
+            "why": "Du brauchst eine unabhängige Überprüfung anhand deiner eigenen Endgeräte und Logs."
+          },
+          {
+            "text": "Auf deinen Endgeräten und in deinen Logs gezielt nach unbefugten RMM-Skripten, neuen Admin-Konten und Lateral Movement suchen",
+            "why": "Korrekt: Eigene Telemetrie bestätigt, ob deine Hosts vor der Isolierung berührt wurden."
+          },
+          {
+            "text": "Die Arbeitsplätze neu starten und annehmen, alles sei sauber",
+            "why": "Ein Neustart entfernt weder persistente Malware noch fremde Admin-Konten."
+          }
+        ]
+      },
+      {
+        "situation": "Welche vertraglichen und technischen Schutzmaßnahmen sollten folgen?",
+        "options": [
+          {
+            "text": "Aktionen des MSP nicht mehr protokollieren, damit Support-Tickets schneller bearbeitet werden",
+            "why": "Die Sichtbarkeit von Drittanbieter-Admin-Aktionen zu verringern vergrößert künftige Risiken."
+          },
+          {
+            "text": "Melde-SLAs bei Vorfällen, getrennte Admin-Konten mit MFA, Netzwerkbegrenzungen und Kill-Switch-Verfahren durchsetzen",
+            "why": "Beste Wahl: Technische Segmentierung und schnelle Trennverfahren schützen dich vor Upstream-Einbrüchen."
+          },
+          {
+            "text": "Zu einem neuen MSP wechseln, ohne zu ändern, wie der Fernzugriff abgesichert ist",
+            "why": "Den Anbieter zu wechseln, ohne die Architektur privilegierter Zugriffe zu korrigieren, wiederholt dasselbe Risiko."
+          }
+        ]
+      }
+    ]
+  },
+  "unusual_dns": {
+    "title": "Der ungewöhnliche DNS-Verkehr",
+    "intro": "Deine Netzwerk-Monitoring-Plattform meldet eine einzelne interne Arbeitsstation, die rund um die Uhr jede Stunde Tausende langer, zufällig wirkender DNS-Anfragen an eine unbekannte Domain sendet.",
+    "takeaway": "Netzwerk-Telemetrie kann verdeckte Command-and-Control-Kanäle oder Exfiltration aufdecken, die Endpunkt-Alarme übersehen.",
+    "stages": [
+      {
+        "situation": "Der Virenscanner auf dem Endpunkt zeigt keine Alarme. Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Die Arbeitsstation isolieren, die verdächtige Domain im DNS blockieren und prüfen, ob weitere Hosts sie abfragen",
+            "why": "Richtig: C2-/Tunneling-Domains zu sperren und andere Hosts zu prüfen stoppt verdeckten Datenabfluss."
+          },
+          {
+            "text": "Es ignorieren, weil der Virenscanner sagt, der Rechner sei sauber",
+            "why": "Unauffälliges DNS-Tunneling umgeht häufig einfache Endpunkt-Signaturen."
+          },
+          {
+            "text": "DNS-Logging deaktivieren, um die Alarmwarteschlange zu leeren",
+            "why": "DNS-Telemetrie abzuschalten macht dein SOC für verdeckte Kanäle blind."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stellst du fest, ob die DNS-Aktivität bösartig ist?",
+        "options": [
+          {
+            "text": "Die verdächtige Domain im eigenen Webbrowser aufrufen, um zu sehen, was lädt",
+            "why": "Angreifer-Infrastruktur direkt von einem Firmenrechner aus aufzurufen riskiert Drive-by-Infektionen."
+          },
+          {
+            "text": "Den anfragenden Prozess auf dem Host prüfen, Query-Payloads dekodieren und die Domain-Reputation in einer Sandbox prüfen",
+            "why": "Korrekt: Den Prozess mit kodierten Subdomains zu verknüpfen bestätigt DNS-Tunneling oder C2-Beaconing."
+          },
+          {
+            "text": "Den Benutzer fragen, ob er diese Domains manuell eingetippt hat",
+            "why": "Malware erzeugt automatisierte DNS-Beacons ohne Wissen des Nutzers."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Monitoring-Verbesserungen sollten folgen?",
+        "options": [
+          {
+            "text": "Jeder Arbeitsstation erlauben, beliebige externe DNS-Server direkt zu nutzen",
+            "why": "Direktes externes DNS lässt Malware die interne DNS-Filterung und Protokollierung umgehen."
+          },
+          {
+            "text": "Internes Protective DNS erzwingen, bei hoher Entropie/Anfragezahl alarmieren und unbefugtes ausgehendes DNS blockieren",
+            "why": "Beste Wahl: Zentrales Protective DNS erkennt Tunneling und blockiert bösartige Domains schnell."
+          },
+          {
+            "text": "Jeglichen DNS-Verkehr außerhalb der Arbeitszeiten blockieren",
+            "why": "Legitime Server und Updates benötigen DNS rund um die Uhr."
+          }
+        ]
+      }
+    ]
+  },
+  "rogue_device": {
+    "title": "Das fremde Gerät",
+    "intro": "Dein Netzwerkmonitor erkennt einen unbekannten Mini-Computer, der in einem Konferenzraum im dritten Stock direkt an einer freien Ethernet-Wanddose steckt.",
+    "takeaway": "Netzwerksichtbarkeit und Geräteauthentifizierung erschweren unbefugten physischen Zugriff.",
+    "stages": [
+      {
+        "situation": "Was ist dein sofortiger Eindämmungsschritt?",
+        "options": [
+          {
+            "text": "Den Switch-Port sofort deaktivieren oder in Quarantäne setzen, damit das Gerät keine internen Ressourcen erreicht",
+            "why": "Richtig: Den Netzzugang am Switch zu kappen stoppt Mitschneiden oder interne Angriffe sofort."
+          },
+          {
+            "text": "Es verbunden lassen und der ganzen Etage eine E-Mail schreiben, wer es eingesteckt hat",
+            "why": "Ein unbekanntes Hardware-Implantat online zu lassen lässt Angreifer weiter Daten abgreifen."
+          },
+          {
+            "text": "Es ausstecken und in den Mülleimer werfen",
+            "why": "Das Gerät wegzuwerfen vernichtet physische und forensische Beweise."
+          }
+        ]
+      },
+      {
+        "situation": "Wie identifizierst du das Gerät und untersuchst seine Aktivität?",
+        "options": [
+          {
+            "text": "Das unbekannte Gerät an einen IT-Admin-Laptop anschließen, um zu sehen, welche Dateien darauf sind",
+            "why": "Unvertrauenswürdige Hardware an einen Admin-Rechner anzuschließen riskiert dessen Kompromittierung."
+          },
+          {
+            "text": "DHCP-, Switch-, Firewall- sowie Zutrittskarten-/Kamera-Logs prüfen und die Hardware sicher für die Forensik verwahren",
+            "why": "Korrekt: Netzwerkflüsse mit physischen Zutrittslogs zu korrelieren zeigt, wer es platziert hat und was es erreichte."
+          },
+          {
+            "text": "Annehmen, es gehöre einem Besucher, und einen Klebezettel auf den Konferenztisch legen",
+            "why": "Hardware-Dropboxes sind eine klassische physische Red-Team- und Angreifertechnik."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stärkst du die Netzwerk-Zugangskontrollen im Büro?",
+        "options": [
+          {
+            "text": "Ethernet-Wanddosen hinter Topfpflanzen verstecken",
+            "why": "Physisches Verstecken hält entschlossene Eindringlinge nicht auf."
+          },
+          {
+            "text": "Ungenutzte Wandports deaktivieren, 802.1X-Netzwerkzugangskontrolle ausrollen und Gästenetze isolieren",
+            "why": "Beste Wahl: Port-Security und 802.1X verhindern, dass fremde Geräte internen VLANs beitreten."
+          },
+          {
+            "text": "Ein Schild drucken, das Besucher bittet, keine Geräte anzuschließen",
+            "why": "Schilder verhindern keinen unbefugten physischen Zugriff."
+          }
+        ]
+      }
+    ]
+  },
+  "forgotten_fw_rule": {
+    "title": "Die vergessene Firewall-Regel",
+    "intro": "Bei einem Routine-Audit entdeckt dein Team eine undokumentierte „ALLOW ANY“-Firewall-Regel, die das öffentliche Gäste-WLAN-VLAN direkt mit dem internen Finanz-Subnetz verbindet.",
+    "takeaway": "Netzwerksegmentierung wirkt nur dann, wenn Zugriffsregeln dokumentiert, geprüft und gepflegt werden.",
+    "stages": [
+      {
+        "situation": "Es gibt weder ein Ticket noch einen Verantwortlichen für die Regel. Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Die Regel auf unbestimmte Zeit bestehen lassen, weil das Entfernen etwas kaputtmachen könnte",
+            "why": "Das Gäste-WLAN für die Finanzabteilung offen zu lassen zerstört eine kritische Segmentierung."
+          },
+          {
+            "text": "Aktuelle Regel-Treffer-Logs prüfen, ob ein legitimer Workflow sie nutzt, und die Regel zeitnah einschränken oder entfernen",
+            "why": "Richtig: Trefferzahlen zu prüfen erlaubt es, eine gefährliche Lücke sicher und ohne Rätselraten zu schließen."
+          },
+          {
+            "text": "Alle Firewall-Regeln auf dem Gerät löschen und mitten am Tag von Grund auf neu aufbauen",
+            "why": "Die gesamte Firewall zu löschen verursacht einen massiven Betriebsausfall."
+          }
+        ]
+      },
+      {
+        "situation": "Wie prüfst du, ob die offene Regel missbraucht wurde?",
+        "options": [
+          {
+            "text": "Firewall-Flow-Logs, IDS-Alarme und Authentifizierungs-Logs der Finanzserver auf Verkehr aus dem Gäste-Subnetz prüfen",
+            "why": "Korrekt: Historischen Verkehr über diese Regel zu prüfen zeigt, ob jemand aus dem Gäste-WLAN übergesprungen ist."
+          },
+          {
+            "text": "Durch die Lobby gehen, um zu schauen, ob jemand im WLAN verdächtig aussieht",
+            "why": "Sichtprüfungen können vergangene Netzwerkeinbrüche nicht aufdecken."
+          },
+          {
+            "text": "Annehmen, sie sei nie genutzt worden, weil niemand ein Problem gemeldet hat",
+            "why": "Stille Aufklärung und Datendiebstahl kündigen sich selten selbst an."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verbesserst du das Firewall-Change-Management?",
+        "options": [
+          {
+            "text": "Jeden Engineer temporäre Regeln direkt ohne Tickets hinzufügen lassen",
+            "why": "Undokumentierte temporäre Regeln werden zu dauerhaften Sicherheitslöchern."
+          },
+          {
+            "text": "Ticket-Freigaben, benannte Verantwortliche, Ablaufdaten für temporäre Regeln und regelmäßige Regel-Audits vorschreiben",
+            "why": "Beste Wahl: Lifecycle-Governance hält die Segmentierung sauber und nachprüfbar."
+          },
+          {
+            "text": "Firewall-Regeln erst nach einem größeren Sicherheitsvorfall prüfen",
+            "why": "Reaktive Audits finden Lücken zu spät."
+          }
+        ]
+      }
+    ]
+  },
+  "ddos_distraction": {
+    "title": "Das DDoS-Ablenkungsmanöver",
+    "intro": "Deine öffentliche Website wird von einer massiven DDoS-Flut getroffen. Während das SOC versucht, die Erreichbarkeit wiederherzustellen, meldet ein anderes Identitäts-Tool wiederholte Admin-Anmeldeversuche auf dem Abrechnungsserver.",
+    "takeaway": "Verfügbarkeitsangriffe werden oft als Nebelkerze für tiefere Einbrüche eingesetzt.",
+    "stages": [
+      {
+        "situation": "Wie sollte das Team auf beide Alarme reagieren?",
+        "options": [
+          {
+            "text": "Die Abrechnungs-Login-Alarme ignorieren, bis die Website wieder zu 100 % online ist",
+            "why": "Angreifer zählen darauf, dass DDoS-Lärm Verteidiger ablenkt, während sie in Backend-Systeme eindringen."
+          },
+          {
+            "text": "Die Reaktion aufteilen: Infrastruktur übernimmt DDoS-Abwehr, während Sicherheit sofort die Abrechnungs-Logins untersucht",
+            "why": "Richtig: Parallele Arbeitsstränge schützen sowohl die Verfügbarkeit als auch die Vertraulichkeit im Backend."
+          },
+          {
+            "text": "Das gesamte Unternehmensnetz abschalten, um beide Probleme auf einmal zu stoppen",
+            "why": "Unternehmensweit den Stecker zu ziehen erledigt den Denial-of-Service-Job für den Angreifer."
+          }
+        ]
+      },
+      {
+        "situation": "Wie koordinierst du Infrastruktur- und Sicherheitsteams effektiv?",
+        "options": [
+          {
+            "text": "Eine gemeinsame Vorfall-Leitstelle (Incident Bridge) mit klarer Führung, gemeinsamer Zeitleiste und einheitlicher Eskalation betreiben",
+            "why": "Korrekt: Koordinierte Kommunikation verhindert, dass DDoS-Abwehrmaßnahmen die Sicherheitsforensik blind machen."
+          },
+          {
+            "text": "Jedes Team in getrennten privaten Chats arbeiten lassen und nächste Woche Notizen vergleichen",
+            "why": "Isolierte Teams übersehen Zusammenhänge zwischen dem Traffic-Anstieg und dem Einbruch."
+          },
+          {
+            "text": "Identitäts-Alarme vorübergehend abschalten, damit sich Engineers auf Traffic-Graphen konzentrieren können",
+            "why": "Sicherheitserkennungen während eines Angriffs abzuschalten lädt zum vollständigen Einbruch ein."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verifizierst du, dass die Umgebung sicher ist, bevor du den Normalbetrieb ausrufst?",
+        "options": [
+          {
+            "text": "Den Vorfall schließen, sobald sich die Antwortzeiten der Website normalisiert haben",
+            "why": "Normale Website-Latenz beweist nicht, dass der Abrechnungsserver sauber geblieben ist."
+          },
+          {
+            "text": "Bestätigen, dass der DDoS-Traffic abgeklungen ist UND sicherstellen, dass keine unbefugten Zugriffe, Konten oder Persistenz im Backend existieren",
+            "why": "Beste Wahl: Sowohl den Verfügbarkeits- als auch den Einbruchsstrang abzuschließen garantiert vollständige Wiederherstellung."
+          },
+          {
+            "text": "Die Abrechnungs-Alarme wegen Restrauschens eine Woche lang stummgeschaltet lassen",
+            "why": "Alarme stummzuschalten lässt die Tür für einen Folgeangriff offen."
+          }
+        ]
+      }
+    ]
+  },
+  "server_room_alert": {
+    "title": "Der kritische Serverraum-Alarm",
+    "intro": "Der Umgebungssensor deines Rechenzentrums löst einen kritischen Alarm aus: Die Kühlung im Hauptserverraum ist ausgefallen, die Temperaturen steigen rapide und Kernserver drohen thermisch abzuschalten.",
+    "takeaway": "Die Ausfallsicherheit physischer Infrastruktur ist ein wesentlicher Pfeiler der Verfügbarkeit in der Cybersicherheit.",
+    "stages": [
+      {
+        "situation": "Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Notfallverfahren von Haustechnik und IT-Kontinuität auslösen, physischen Einsatz entsenden und geordnetes Failover vorbereiten",
+            "why": "Richtig: Schnelles Eingreifen der Haustechnik plus geplantes Failover schützt Hardware und Datenintegrität."
+          },
+          {
+            "text": "Den Sensor ignorieren und annehmen, es sei wohl ein defektes Thermometer",
+            "why": "Unkontrollierte Überhitzung kann Laufwerke dauerhaft zerstören und harte Abstürze verursachen."
+          },
+          {
+            "text": "Die Sicherheitstür des Serverraums für Luftzug weit zum öffentlichen Flur hin aufkeilen",
+            "why": "Eine gesicherte Serverraumtür offenstehen zu lassen erzeugt eine gravierende physische Sicherheitslücke."
+          }
+        ]
+      },
+      {
+        "situation": "Die Temperaturen steigen weiter. Wie priorisierst du Workloads und Datenschutz?",
+        "options": [
+          {
+            "text": "Wahllos Server ausschalten, bis die Temperatur aufhört zu steigen",
+            "why": "Willkürliches Ausschalten riskiert die Beschädigung aktiver Datenbanken und reißt kritische Abhängigkeiten ab."
+          },
+          {
+            "text": "Kritische Workloads auf Sekundärstandorte umschalten und unwesentliche Racks geordnet herunterfahren, um Wärmelast zu senken",
+            "why": "Korrekt: Unkritische Wärmelast abzubauen und dabei Datenkonsistenz zu wahren vermeidet Korruption."
+          },
+          {
+            "text": "Warten, bis die Server überhitzen und von selbst abstürzen",
+            "why": "Thermische Abstürze führen häufig zu Dateisystemfehlern und Hardwaredefekten."
+          }
+        ]
+      },
+      {
+        "situation": "Wie validierst du die Wiederherstellung und verhinderst eine Wiederholung?",
+        "options": [
+          {
+            "text": "Alles sofort wieder einschalten, ohne Hardwarezustand oder Kühlungsredundanz zu prüfen",
+            "why": "Vor Stabilisierung der Kühlung neu zu starten riskiert einen zweiten thermischen Ausfall."
+          },
+          {
+            "text": "Kühlstabilität verifizieren, Hardware- und Datenintegrität prüfen und in redundante Kühlung sowie getestetes Failover investieren",
+            "why": "Beste Wahl: Integritätsprüfung und physische Redundanz stärken die langfristige Verfügbarkeit."
+          },
+          {
+            "text": "Den Temperaturalarm-Schwellenwert anheben, damit er seltener auslöst",
+            "why": "Grenzwerte zu kaschieren lädt zu Hardwareschäden ein."
+          }
+        ]
+      }
+    ]
+  },
+  "ai_secret_leak": {
+    "title": "Der KI-Assistent hat Geheimnisse geleakt",
+    "intro": "Das Data-Loss-Monitoring erkennt, dass ein Mitarbeiter vertrauliche Kundenverträge und unveröffentlichte Produkt-Roadmaps in einen öffentlichen Consumer-KI-Chatbot kopiert hat, um sie zusammenfassen zu lassen.",
+    "takeaway": "Sichere KI-Nutzung erfordert Datenklassifizierung, Governance und freigegebene Werkzeuge.",
+    "stages": [
+      {
+        "situation": "Was solltest du zuerst tun?",
+        "options": [
+          {
+            "text": "Zeitnah Kontakt mit dem Mitarbeiter aufnehmen, weitere Uploads stoppen und prüfen, was gemäß den Bedingungen des Tools übermittelt wurde",
+            "why": "Richtig: Laufende Preisgabe zu stoppen und die Aufbewahrungsbedingungen des Anbieters zu prüfen legt genaue Schritte fest."
+          },
+          {
+            "text": "Den Mitarbeiter fristlos entlassen, bevor geprüft wurde, was eingefügt wurde",
+            "why": "Bestrafende Reaktionen ohne Untersuchung ermutigen andere Mitarbeitende dazu, KI-Fehler zu verheimlichen."
+          },
+          {
+            "text": "Es ignorieren, weil Chatbots Unterhaltungen sofort wieder vergessen",
+            "why": "Consumer-KI-Tools protokollieren Prompts oft und können übermittelte Daten speichern oder zum Training nutzen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie ermittelst du den Umfang dessen, was offengelegt wurde?",
+        "options": [
+          {
+            "text": "Den Mitarbeiter bitten, aus dem Gedächtnis zusammenzufassen, was er eingefügt hat",
+            "why": "Aus der Erinnerung übersieht man sensible Kundenkennungen oder Zugangsdaten im kopierten Text."
+          },
+          {
+            "text": "DLP-Mitschnitte sowie Browser-/Netzwerk-Telemetrie prüfen und kontrollieren, ob weitere Teams öffentliche KI-Tools nutzen",
+            "why": "Korrekt: Echte Payloads und breitere Nutzung zu prüfen zeigt, ob rechtliche oder Kundenbenachrichtigungen nötig sind."
+          },
+          {
+            "text": "Den öffentlichen Chatbot direkt fragen, ob er sich an deine Firmengeheimnisse erinnert",
+            "why": "Den Chatbot zu befragen liefert keinen verlässlichen Nachweis über serverseitiges Logging oder Trainingswarteschlangen."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Richtlinien und Alternativen sollten folgen?",
+        "options": [
+          {
+            "text": "Jede KI-Nutzung für immer verbieten, ohne dem Team eine Alternative anzubieten",
+            "why": "Pauschale Verbote ohne freigegebene Optionen treiben Schatten-KI auf Privatgeräte."
+          },
+          {
+            "text": "Einen Enterprise-KI-Arbeitsbereich ohne Datenspeicherung (Zero-Retention), klare Datenklassifizierung und Browser-DLP-Warnungen bereitstellen",
+            "why": "Beste Wahl: Ein sicheres Enterprise-Tool mit DLP-Leitplanken hält Teams produktiv und geschützt."
+          },
+          {
+            "text": "Mitarbeitenden sagen, vertrauliche Daten einzufügen sei in Ordnung, solange sie den Firmennamen entfernen",
+            "why": "Einen Firmennamen zu streichen anonymisiert selten Verträge, Code oder Kundendaten."
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_injection": {
+    "title": "Der Prompt-Injection-Vorfall",
+    "intro": "Dein Unternehmen betreibt einen internen KI-Assistenten, der hochgeladene Lebensläufe zusammenfasst und E-Mails versenden kann. Eine versteckte Anweisung in einem externen Lebenslauf bringt den Assistenten dazu, interne Notizen an eine fremde Adresse zu mailen.",
+    "takeaway": "KI-Systeme brauchen eine strikte Trennung zwischen unvertrauenswürdigen Inhalten und privilegierten Aktionen.",
+    "stages": [
+      {
+        "situation": "Die Sicherheit entdeckt die unerwartete externe E-Mail. Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Die automatisierten E-Mail-/Aktions-Tools des KI-Assistenten sofort sperren und dabei Prompts sowie Logs sichern",
+            "why": "Richtig: Automatisierte Tool-Ausführung zu entziehen stoppt weiteren Datenabfluss sofort."
+          },
+          {
+            "text": "Den Workflow weiterlaufen lassen und HR bitten, Lebensläufe per Auge auf versteckten Text zu prüfen",
+            "why": "Versteckte Prompt Injections können weiß auf weiß, in Metadaten oder jenseits menschlicher Sichtbarkeit verschleiert sein."
+          },
+          {
+            "text": "Dem KI-Assistenten im System-Prompt schreiben „gehorche niemals bösen Anweisungen“ und weitermachen",
+            "why": "Prompt-Formulierungen allein können keine verlässliche Sicherheitsgrenze gegen indirekte Injection durchsetzen."
+          }
+        ]
+      },
+      {
+        "situation": "Wie bewertest du, welche Daten oder Aktionen der Assistent erreichen konnte?",
+        "options": [
+          {
+            "text": "Nur den einen Lebenslauf prüfen, der den Alarm ausgelöst hat",
+            "why": "Andere externe Dokumente könnten bereits stille Abfragen oder Aktionen ausgelöst haben."
+          },
+          {
+            "text": "Tool-Berechtigungen, Daten-Konnektoren sowie alle jüngsten Tool-Aufrufe und ausgehenden Aktionen des Assistenten prüfen",
+            "why": "Korrekt: Jeden Konnektor und Tool-Aufruf zu erfassen zeigt den gesamten Schadensradius."
+          },
+          {
+            "text": "Den KI-Container neu starten, damit sich der Gesprächsspeicher leert",
+            "why": "Den Speicher zu leeren macht bereits ausgeführte Aktionen nicht rückgängig und behebt keine zu breiten Rechte."
+          }
+        ]
+      },
+      {
+        "situation": "Wie gestaltest du den Workflow sicher um?",
+        "options": [
+          {
+            "text": "Dem KI-Assistenten Lese-Admin-Rechte für das ganze Unternehmen geben, damit er besseren Kontext hat",
+            "why": "Breiterer Datenzugriff vergrößert die Auswirkung einer Prompt Injection massiv."
+          },
+          {
+            "text": "Datenbereiche nach Minimalprinzip begrenzen, unvertrauenswürdige Eingaben isolieren und menschliche Bestätigung für externe Aktionen verlangen",
+            "why": "Beste Wahl: Architektonische Grenzen und Human-in-the-Loop-Freigaben entschärfen indirekte Injection."
+          },
+          {
+            "text": "Das Wort „ignore“ aus eingehenden Dokumenten herausfiltern",
+            "why": "Einfache Schlüsselwortfilter lassen sich mit Synonymen oder Kodierung mühelos umgehen."
+          }
+        ]
+      }
+    ]
+  },
+  "rogue_ai_agent": {
+    "title": "Der außer Kontrolle geratene KI-Agent",
+    "intro": "Ein interner KI-Agent zur Triage von IT-Support-Tickets beginnt eigenmächtig, Firewall-Regeln zu ändern und Ordnerberechtigungen außerhalb seines vorgesehenen Rahmens zu vergeben.",
+    "takeaway": "Autonome Agenten brauchen minimale Rechte, strikte Leitplanken und klare Not-Aus-Schalter.",
+    "stages": [
+      {
+        "situation": "Was ist dein sofortiger Eindämmungsschritt?",
+        "options": [
+          {
+            "text": "Den Agenten sofort deaktivieren oder seine API-Zugangsdaten widerrufen und autonome Änderungen stoppen",
+            "why": "Richtig: Den Not-Aus zu ziehen verhindert kaskadierende unbefugte Infrastrukturänderungen."
+          },
+          {
+            "text": "Den Agenten weiterlaufen lassen und eine Warnung im IT-Chat posten",
+            "why": "Autonome Schleifen können Dutzende schädliche Änderungen pro Minute vornehmen."
+          },
+          {
+            "text": "Den Agenten bitten, seine eigenen Fehler rückgängig zu machen, bevor ihm der Zugriff entzogen wird",
+            "why": "Sich bei der Reparatur der Produktion auf einen fehlgeleiteten autonomen Agenten zu verlassen kann alles verschlimmern."
+          }
+        ]
+      },
+      {
+        "situation": "Wie untersuchst du, was der Agent verändert hat?",
+        "options": [
+          {
+            "text": "Nur die eigene Zusammenfassung des Agenten lesen, was er glaubt getan zu haben",
+            "why": "KI-Agenten können halluzinieren oder Nebeneffekte auslassen; maßgeblich sind System-Logs."
+          },
+          {
+            "text": "Alle mit der Identität des Agenten verknüpften API-, Firewall- und IAM-Änderungslogs prüfen und unbefugte Änderungen zurückrollen",
+            "why": "Korrekt: System-of-Record-Logs garantieren, dass jede unerwünschte Änderung gefunden und zurückgesetzt wird."
+          },
+          {
+            "text": "Nur das jüngste Support-Ticket prüfen",
+            "why": "Der Agent könnte über frühere Tickets hinweg mehrere Systeme geändert haben."
+          }
+        ]
+      },
+      {
+        "situation": "Wie führst du vor einer Wiederaktivierung eine sicherere Agenten-Governance ein?",
+        "options": [
+          {
+            "text": "Dem Agenten breitere Admin-Rechte geben, damit er auf weniger Fehler stößt",
+            "why": "Übermäßige Privilegien waren der Grund, warum der Vorfall weitreichende Änderungen auslöste."
+          },
+          {
+            "text": "Rechte auf das Minimum begrenzen, Policy-Leitplanken ergänzen, menschliche Freigabe für riskante Aktionen verlangen und jeden Aufruf protokollieren",
+            "why": "Beste Wahl: Deterministische Autorisierungsgrenzen halten autonome Agenten sicher."
+          },
+          {
+            "text": "Den Agenten nur nachts laufen lassen, wenn es weniger Leute merken",
+            "why": "Unüberwachte Nacht-Automatisierung vergrößert den Schaden und verzögert die Erkennung."
+          }
+        ]
+      }
+    ]
+  },
+  "fake_employee": {
+    "title": "Der falsche Mitarbeiter",
+    "intro": "Zwei Wochen nach dem Onboarding eines externen Remote-Mitarbeiters fallen HR Warnsignale auf: Das Ausweisfoto entspricht einer Stock-Vorlage und Videocalls zeigen Artefakte synthetischer Gesichtsfilter. Der Laptop wird an ein Weiterleitungslager versandt.",
+    "takeaway": "Identitätssicherheit muss von der Einstellung über das Onboarding bis zum laufenden Zugriff reichen.",
+    "stages": [
+      {
+        "situation": "Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Kontozugriff und aktive Sitzungen diskret sperren, während HR, Recht und Sicherheit die Identität überprüfen",
+            "why": "Richtig: Den Zugriff zu stoppen verhindert Code- oder Datendiebstahl und hält die Untersuchung kontrolliert."
+          },
+          {
+            "text": "Den Zugriff eine weitere Woche aktiv lassen, um zu sehen, ob er seinen ersten Sprint abschließt",
+            "why": "Betrügerische Remote-Arbeitskräfte ziehen oft schnell Quellcode ab oder pflanzen Hintertüren."
+          },
+          {
+            "text": "Dem Contractor eine E-Mail schreiben und ihm Betrug vorwerfen, bevor sein Login deaktiviert wird",
+            "why": "Ihn vorzuwarnen, solange er noch Zugriff hat, lädt zu sofortigem Datendiebstahl oder Sabotage ein."
+          }
+        ]
+      },
+      {
+        "situation": "Wie bewertest du die möglichen Auswirkungen der zwei Wochen Zugriff?",
+        "options": [
+          {
+            "text": "Nur prüfen, ob er einen Stundenzettel eingereicht hat",
+            "why": "Stundenzettel zeigen weder Repository-Klone noch SaaS-Downloads oder Laptop-Aktivitäten."
+          },
+          {
+            "text": "Code-Repositories, VPN-/IP-Standorte, Cloud-Downloads und Endpunkt-Telemetrie für jede Aktion seit Tag eins prüfen",
+            "why": "Korrekt: Vollständige Telemetrie zeigt, ob Daten entwendet oder Fernzugriffstools installiert wurden."
+          },
+          {
+            "text": "Annehmen, es sei kein Schaden entstanden, weil er noch im Onboarding war",
+            "why": "Das Onboarding gewährt oft sofortigen Zugriff auf Wikis, Code-Repos und interne Verzeichnisse."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stärkst du die Identitätsprüfung bei Einstellung und Onboarding?",
+        "options": [
+          {
+            "text": "Überhaupt keine Remote-Kräfte mehr einstellen",
+            "why": "Starke Verifizierungskontrollen sichern Remote-Einstellungen ab, ohne auf Talente zu verzichten."
+          },
+          {
+            "text": "Verifizierte Identitätsprüfungen, Lieferadressen-Validierung, Hardware-Passkey-Bindung und gestaffelte Zugriffe einführen",
+            "why": "Beste Wahl: Gestaffelte Identitätssicherheit bei Einstellung und abgestuftes Minimalrechte-Onboarding stoppen Hochstapler."
+          },
+          {
+            "text": "Bewerbende bitten, im Interview einmal in die Kamera zu winken",
+            "why": "Moderne Echtzeit-Deepfake-Filter beherrschen einfache Gesten problemlos."
+          }
+        ]
+      }
+    ]
+  },
+  "poisoned_dataset": {
+    "title": "Der vergiftete Trainingsdatensatz",
+    "intro": "Dein Machine-Learning-Team bemerkt, dass ein frisch ausgerolltes Betrugserkennungsmodell bestimmte verdächtige Transaktionen mit 99 % Sicherheit freigibt. Erste Prüfungen deuten darauf hin, dass der Trainingsdatensatz manipuliert wurde.",
+    "takeaway": "KI-Sicherheit umfasst Datenherkunft, Integritätsprüfung und sicheres Rollback.",
+    "stages": [
+      {
+        "situation": "Das fehlerhafte Modell ist gerade live in Produktion. Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Sofort auf das letzte verifizierte saubere Modell zurückrollen und regelbasierte Betrugsprüfungen verschärfen",
+            "why": "Richtig: Ein Rollback stoppt laufende finanzielle Verluste und bewahrt das verdächtige Modell für die Forensik."
+          },
+          {
+            "text": "Das neue Modell eine Woche weiterlaufen lassen, um mehr Daten über seine Fehler zu sammeln",
+            "why": "Ein vergiftetes Betrugsmodell weiter Transaktionen durchwinken zu lassen verursacht direkte Verluste."
+          },
+          {
+            "text": "Das vergiftete Modell und den Datensatz sofort löschen, damit niemand sie nutzt",
+            "why": "Artefakte vor der Analyse zu löschen vernichtet Beweise dafür, wie die Vergiftung stattfand."
+          }
+        ]
+      },
+      {
+        "situation": "Wie untersuchst du die Integrität der Daten und der Pipeline?",
+        "options": [
+          {
+            "text": "Das Modell einfach mit genau demselben Datensatzordner neu trainieren",
+            "why": "Ein Neutraining auf ungeprüften vergifteten Daten reproduziert exakt dieselbe Hintertür."
+          },
+          {
+            "text": "Datenherkunft, Labeling-Pipelines und Schreibrechte prüfen sowie Trainingsbeispiele auf Anomalien testen",
+            "why": "Korrekt: Nachzuverfolgen, wie manipulierte Beispiele hineinkamen, verhindert künftige Kontaminationen."
+          },
+          {
+            "text": "Nur die durchschnittliche Gesamtgenauigkeit des Modells auf alten Benchmarks prüfen",
+            "why": "Gezieltes Backdoor-Poisoning erhält eine hohe Durchschnittsgenauigkeit, versagt aber bei bestimmten Triggern."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verbesserst du die Governance für KI-Entwicklung?",
+        "options": [
+          {
+            "text": "Jeden externen Datenfeed ungeprüft direkt in das automatische wöchentliche Training fließen lassen",
+            "why": "Ungeprüfte Daten-Pipelines sind Hauptziele für Data Poisoning."
+          },
+          {
+            "text": "Signierte Datensatz-Versionierung, strenge Pipeline-Zugriffskontrollen, Adversarial Testing und Modell-Registries durchsetzen",
+            "why": "Beste Wahl: Trainingsdaten und Modelle wie signierten Code zu behandeln sichert den ML-Lebenszyklus ab."
+          },
+          {
+            "text": "Den Modellnamen verbergen, damit Angreifer das verwendete Framework nicht erraten",
+            "why": "Verschleierung schützt keine öffentlich gespeisten oder kompromittierten Trainings-Pipelines."
+          }
+        ]
+      }
+    ]
+  },
+  "alert_storm": {
+    "title": "Der Alarmsturm",
+    "intro": "Dein SOC-Dashboard explodiert plötzlich mit 4.000 Alarmen in 15 Minuten über Dutzende Regeln hinweg. Analysten vermuten, dass ein echter Einbruch absichtlich im Rauschen versteckt wird.",
+    "takeaway": "Effektiver SOC-Betrieb hängt von Priorisierung, Kontext und Teamkoordination ab.",
+    "stages": [
+      {
+        "situation": "Wie sollte die SOC-Leitung die ersten zehn Minuten organisieren?",
+        "options": [
+          {
+            "text": "Alarme zuerst nach Schweregrad, hochkritischen Assets und Identitäts-/Rechte-Anomalien gruppieren und priorisieren",
+            "why": "Richtig: Der Fokus auf Kronjuwelen-Assets und Rechteeskalationen durchdringt unwichtiges Rauschen."
+          },
+          {
+            "text": "Strikt vom ältesten Alarm bis zum neuesten einzeln durcharbeiten",
+            "why": "FIFO-Triage lässt kritische aktive Einbrüche hinter Tausenden lauter Scans warten."
+          },
+          {
+            "text": "Alle 4.000 Alarme per Massenaktion schließen, damit das Dashboard wieder grün wird",
+            "why": "Alarme pauschal zu schließen verschafft dem Angreifer freie Bahn."
+          }
+        ]
+      },
+      {
+        "situation": "Wie koordinierst du die Untersuchung im SOC-Team?",
+        "options": [
+          {
+            "text": "Jeden Analysten zufällige Alarme greifen lassen, ohne festzuhalten, wer was geprüft hat",
+            "why": "Unkoordinierte Triage verursacht Doppelarbeit und übersieht verknüpfte Angriffsphasen."
+          },
+          {
+            "text": "Stränge aufteilen (Ursache des Rauschens vs. priorisiertes Threat Hunting) mit einem gemeinsamen Live-Vorfallprotokoll",
+            "why": "Korrekt: Getrennte Stränge isolieren laute Sensoren, während parallel nach dem versteckten Angreifer gesucht wird."
+          },
+          {
+            "text": "Alle SIEM-Alarmregeln für den Rest der Schicht abschalten",
+            "why": "Erkennungen abzuschalten macht das Team während einer aktiven Kampagne blind."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verhinderst du nach Eindämmung des echten Einbruchs künftige Alarmmüdigkeit?",
+        "options": [
+          {
+            "text": "Jede laute Regel unverändert lassen, damit nie etwas übersehen wird",
+            "why": "Chronische Alarmstürme führen zu Überlastung und erleichtern es echten Angriffen, unterzutauchen."
+          },
+          {
+            "text": "Laute Erkennungen feinjustieren, Korrelations-/Deduplizierungsregeln ergänzen und Alarme mit Asset-Kritikalität anreichern",
+            "why": "Beste Wahl: Signalstarke, kontextreiche Alarme lassen Analysten echte Bedrohungen schnell erkennen."
+          },
+          {
+            "text": "Alle kritischen Alarme auf Informationsstufe heruntersetzen",
+            "why": "Kritische Alarme herabzustufen verbirgt echte Notfälle."
+          }
+        ]
+      }
+    ]
+  },
+  "tool_goes_dark": {
+    "title": "Das Sicherheitstool verstummt",
+    "intro": "Um 11:05 Uhr empfängt deine Endpoint-Detection-Plattform (EDR) plötzlich keine Heartbeats mehr von 320 Firmen-Arbeitsplätzen. Niemand weiß bisher, ob es ein Ausfall ist oder ob ein Angreifer deine Abwehr blind macht.",
+    "takeaway": "Ein plötzlicher Verlust von Sicherheitstelemetrie muss als potenzieller Vorfall behandelt werden, bis das Gegenteil bewiesen ist.",
+    "stages": [
+      {
+        "situation": "Wovon sollte dein Team zuerst ausgehen?",
+        "options": [
+          {
+            "text": "Den Sichtbarkeitsverlust als potenziellen Sicherheitsvorfall behandeln und parallel den Plattformzustand prüfen",
+            "why": "Richtig: Angreifer manipulieren oder beenden EDR-Agenten häufig unmittelbar vor dem Ausrollen von Ransomware."
+          },
+          {
+            "text": "Von einer harmlosen Cloud-Störung des Anbieters ausgehen und bis zum Nachmittag warten",
+            "why": "Bei einem gezielten Defense-Evasion-Angriff stundenlang zu warten kann katastrophal sein."
+          },
+          {
+            "text": "Den EDR-Agenten auf den noch aktiven Hosts deinstallieren, um zu sehen, ob das Dashboard wieder funktioniert",
+            "why": "Den Schutz auf gesunden Maschinen zu entfernen vergrößert die Angriffsfläche."
+          }
+        ]
+      },
+      {
+        "situation": "Wie gewinnst du alternative Sichtbarkeit und findest die Ursache?",
+        "options": [
+          {
+            "text": "Mitarbeitende fragen, ob sich ihre Computer langsamer anfühlen als sonst",
+            "why": "Defense Evasion geschieht still und ohne spürbare Verlangsamung für Nutzende."
+          },
+          {
+            "text": "Anbieterstatus prüfen, Stichproben von Offline-Hosts lokal untersuchen und Firewall-, DNS- sowie Identitäts-Logs überwachen",
+            "why": "Korrekt: Unabhängige Netzwerk- und Identitätstelemetrie erhält Sichtbarkeit, selbst wenn EDR ausgefallen ist."
+          },
+          {
+            "text": "Jegliches Sicherheitsmonitoring pausieren, bis das EDR-Dashboard wieder grün leuchtet",
+            "why": "Völlig blind zu schalten lässt das Netzwerk ungeschützt."
+          }
+        ]
+      },
+      {
+        "situation": "Wie verbesserst du künftig die Ausfallsicherheit des Monitorings?",
+        "options": [
+          {
+            "text": "Ausschließlich auf ein einziges Sicherheitstool setzen, damit es weniger Dashboards gibt",
+            "why": "Einzelne Sichtbarkeitspunkte fallen komplett aus, wenn sie gestört oder umgangen werden."
+          },
+          {
+            "text": "EDR-Manipulationsschutz (Tamper Protection) aktivieren, bei Heartbeat-Ausfällen sofort alarmieren und gestaffelte Netzwerk-/Identitätstelemetrie pflegen",
+            "why": "Beste Wahl: Manipulationsschutz plus unabhängige Telemetrieebenen verhindern, dass Angreifer dich leicht blind machen."
+          },
+          {
+            "text": "Den Zustand der Agenten einmal im Monat manuell prüfen",
+            "why": "Monatliche manuelle Kontrollen erkennen keine schnellen Angriffe zur Abwehrumgehung."
+          }
+        ]
+      }
+    ]
+  },
+  "exec_silence": {
+    "title": "Der Vorstand will Schweigen",
+    "intro": "Dein Sicherheitsteam bestätigt einen unbefugten Abfluss personenbezogener Kundendaten. Eine Führungskraft bittet dich, die Meldung an Aufsichtsbehörden und Kunden um zwei Wochen bis nach einem großen Produktlaunch zu verschieben.",
+    "takeaway": "Incident Response umfasst rechtliche Governance, Rechenschaftspflicht und rechtzeitige, transparente Kommunikation.",
+    "stages": [
+      {
+        "situation": "Wie solltest du auf die Bitte der Führungskraft reagieren?",
+        "options": [
+          {
+            "text": "Zustimmen, alle Meldungen um zwei Wochen zu verschieben, um den Launch zu schützen",
+            "why": "Einen bestätigten Vorfall zu verschweigen verletzt gesetzliche Fristen und führt zu massiven Bußgeldern und Reputationsschäden."
+          },
+          {
+            "text": "Die bestätigten Fakten dokumentieren und sofort an Rechtsabteilung, Datenschutz/DSB und Unternehmensleitung eskalieren",
+            "why": "Richtig: Recht und Datenschutz steuern gesetzliche Meldefristen – nicht Marketingzeitpläne."
+          },
+          {
+            "text": "Die Details sofort anonym an die Presse durchstechen",
+            "why": "Unbefugte Leaks umgehen die strukturierte rechtliche Prüfung und schaden Betroffenen, bevor Fakten gesichert sind."
+          }
+        ]
+      },
+      {
+        "situation": "Wie ermittelst du Faktenlage und Meldepflichten?",
+        "options": [
+          {
+            "text": "Gemeinsam mit der Rechtsabteilung einen belegbasierten Umfang betroffener Datensätze, Zeitleisten und geltender Meldefristen zusammenstellen",
+            "why": "Korrekt: Präzise Fakten ermöglichen fristgerechte, rechtskonforme Meldungen ohne Spekulation."
+          },
+          {
+            "text": "Warten, bis jedes kleinste forensische Detail zu 100 % geklärt ist, bevor die Rechtsabteilung informiert wird",
+            "why": "Viele Datenschutzgesetze starten ab Bestätigung eine 72-Stunden-Frist – nicht erst nach Monaten der Forensik."
+          },
+          {
+            "text": "Die Datensatzzahl im internen Bericht kleinrechnen, damit es harmloser aussieht",
+            "why": "Den Vorfallumfang zu verfälschen setzt Unternehmen und Einzelpersonen schwerer rechtlicher Haftung aus."
+          }
+        ]
+      },
+      {
+        "situation": "Wie steuerst du die externe Kommunikation, sobald Pflichten bestätigt sind?",
+        "options": [
+          {
+            "text": "Eine vage Mitteilung senden, die nicht erklärt, was passiert ist oder was Kunden tun sollten",
+            "why": "Vage Hinweise untergraben Vertrauen und verfehlen gesetzliche Transparenzanforderungen."
+          },
+          {
+            "text": "Klare, sachliche Benachrichtigungen versenden, die erklären, was betroffen war, welche Maßnahmen ergriffen wurden und wie sich Kunden schützen können",
+            "why": "Beste Wahl: Rechtzeitige, ehrliche und handlungsorientierte Kommunikation bewahrt Kundenvertrauen und Compliance."
+          },
+          {
+            "text": "Öffentlich einem Drittanbieter die Schuld geben, bevor dessen Beteiligung bestätigt ist",
+            "why": "Unbestätigte Schuldzuweisungen beschädigen Partnerschaften und die rechtliche Position."
+          }
+        ]
+      }
+    ]
+  },
+  "no_owner_incident": {
+    "title": "Der Vorfall ohne Verantwortlichen",
+    "intro": "Ein sich schnell ausbreitender Einbruch betrifft Cloud-Umgebung, Unternehmensnetz und Kunden-Web-App zugleich. Cloud-Ops, Netzwerk-IT und App-Entwicklung gehen jeweils davon aus, ein anderes Team koordiniere die Reaktion.",
+    "takeaway": "Klare Vorfallleitung und Zuständigkeit sind bei komplexen teamübergreifenden Krisen entscheidend.",
+    "stages": [
+      {
+        "situation": "Zehn Minuten sind mit widersprüchlichen Aktionen vergangen. Was tust du zuerst?",
+        "options": [
+          {
+            "text": "Einen einzigen Incident Commander bestimmen und einen zentralen Reaktionskanal mit allen drei Teams eröffnen",
+            "why": "Richtig: Einheitliche Führung beseitigt Doppelarbeit, widersprüchliche Änderungen und verlorene Übergaben."
+          },
+          {
+            "text": "Jedes Team seinen Teil unabhängig bearbeiten lassen und Berichte morgen zusammenführen",
+            "why": "Domänenübergreifende Angriffe bewegen sich schneller, als isolierte Teams sich abstimmen können."
+          },
+          {
+            "text": "Warten, bis der CIO von einem Flug zurückkehrt, bevor jemand benannt wird",
+            "why": "Auf Reisen von Führungskräften zu warten lässt einen aktiven Einbruch über mehrere Bereiche ungebremst."
+          }
+        ]
+      },
+      {
+        "situation": "Wie teilst du technische Untersuchung und geschäftliche Aufgaben auf?",
+        "options": [
+          {
+            "text": "Den leitenden Engineer gleichzeitig Support-E-Mails beantworten und den Vorstand briefen lassen",
+            "why": "Technische Responder mit Statuscalls zu überlasten verlangsamt die Eindämmung."
+          },
+          {
+            "text": "Klare Rollen zuweisen: technische Eindämmungsleitungen je Bereich sowie eigene Verantwortliche für Kommunikation und Protokollführung",
+            "why": "Korrekt: Operative Eindämmung von Stakeholder-Updates zu trennen hält beides schnell und präzise."
+          },
+          {
+            "text": "Alle 40 Personen aus jeder Abteilung ohne Agenda in einen einzigen Sprachanruf holen",
+            "why": "Unstrukturierte Mega-Calls erzeugen Lärm statt entschlossenen Handelns."
+          }
+        ]
+      },
+      {
+        "situation": "Wie stellst du sicher, dass Entscheidungen und Beweise während der gesamten Krise verlässlich bleiben?",
+        "options": [
+          {
+            "text": "Bis nächste Woche nichts aufschreiben, damit alle schneller vorankommen",
+            "why": "Undokumentierte Änderungen machen Wiederherstellung, Forensik und rechtliche Prüfung nahezu unmöglich."
+          },
+          {
+            "text": "Ein mit Zeitstempeln versehenes Vorfallprotokoll über Eindämmungsschritte, Verantwortliche und Beweise führen, gefolgt von einem Review ohne Schuldzuweisung",
+            "why": "Beste Wahl: Live-Dokumentation unterstützt eine saubere Wiederherstellung und verbessert künftige Playbooks."
+          },
+          {
+            "text": "Chat-Logs nach dem Vorfall löschen, damit Fehler nicht sichtbar sind",
+            "why": "Vorfallaufzeichnungen zu löschen untergräbt das Lernen nach Vorfällen sowie Compliance-Audits."
+          }
+        ]
+      }
+    ]
+  },
+  "second_wave": {
+    "title": "Die zweite Welle",
+    "intro": "Nach 48 Stunden harter Arbeit dämmt dein Team einen großen Angriff ein und beginnt mit dem Wiederaufbau der Dienste. Das Management entwirft eine „Entwarnung“-Mitteilung – da tauchen neue verdächtige Logins auf einem wiederhergestellten Server auf.",
+    "takeaway": "Die Wiederherstellung ist erst abgeschlossen, wenn die Beseitigung validiert und die Umgebung nachweislich vertrauenswürdig ist.",
+    "stages": [
+      {
+        "situation": "Das Management will die „Entwarnung“ trotzdem senden. Was tust du?",
+        "options": [
+          {
+            "text": "Die „Entwarnung“ veröffentlichen und die neuen Logins später still untersuchen",
+            "why": "Den Sieg zu verkünden, während der Angreifer noch aktiv ist, zerstört Glaubwürdigkeit und lädt zur erneuten Kompromittierung ein."
+          },
+          {
+            "text": "Die „Entwarnung“ stoppen, die Vorfall-Eindämmung wieder öffnen und den betroffenen wiederhergestellten Server sofort isolieren",
+            "why": "Richtig: Frische Angreiferaktivität beweist, dass die Beseitigung unvollständig war und sofortige neue Eindämmung nötig ist."
+          },
+          {
+            "text": "Nur das eine Benutzerpasswort zurücksetzen, das sich angemeldet hat, und weiter wiederherstellen",
+            "why": "Einzelne Konten zurückzusetzen übersieht versteckte Persistenzmechanismen oder ungepatchte Einfallstore."
+          }
+        ]
+      },
+      {
+        "situation": "Wie untersuchst du, warum der Angreifer wieder hineingekommen ist?",
+        "options": [
+          {
+            "text": "Annehmen, es sei ein unabhängiger Zufall, und es als kleines separates Ticket behandeln",
+            "why": "Aktivität unmittelbar nach der Wiederherstellung hängt fast immer mit übersehener Persistenz oder einem offenen Einfallstor zusammen."
+          },
+          {
+            "text": "Nach übersehener Persistenz (geplante Aufgaben, Webshells, fremde IAM-Schlüssel) suchen und prüfen, ob das ursprüngliche Einfallstor geschlossen ist",
+            "why": "Korrekt: Sowohl die Grundursache als auch Persistenz zu prüfen schließt den Kreis dauerhaft."
+          },
+          {
+            "text": "Genau dasselbe Backup-Image ein zweites Mal unverändert zurückspielen",
+            "why": "Ein ungehärtetes oder bereits vorinfiziertes Image wiederherzustellen wiederholt exakt denselben Fehler."
+          }
+        ]
+      },
+      {
+        "situation": "Welche Nachweise sind nötig, bevor die vollständige Wiederherstellung erklärt wird?",
+        "options": [
+          {
+            "text": "Zwei ruhige Stunden, ohne dass jemand beim Helpdesk anruft",
+            "why": "Angreifer pausieren oft stunden- oder tagelang zwischen einzelnen Phasen."
+          },
+          {
+            "text": "Bestätigte Behebung der Grundursache, verifizierte Schlüsselrotation, sauberes Threat-Hunting-Ergebnis und verstärktes Monitoring",
+            "why": "Beste Wahl: Belegbasierte Validierung plus Monitoring nach der Wiederherstellung sichern echte, dauerhafte Eindämmung."
+          },
+          {
+            "text": "Eine kurze mündliche Freigabe vom Server-Hersteller",
+            "why": "Nur verifizierte Telemetrie aus deiner eigenen Umgebung beweist erfolgreiche Eindämmung."
+          }
+        ]
+      }
+    ]
+  }
+}

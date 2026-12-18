@@ -6,7 +6,7 @@ import { db, migrate } from '../src/db.js'
 
 migrate()
 const [email, flag] = process.argv.slice(2)
-if (!email) {
+if (!email || (flag !== undefined && flag !== '--remove')) {
   console.log('Usage: npm run make-admin -- <e-mail> [--remove]')
   process.exit(1)
 }

@@ -25,13 +25,15 @@
           "La tienda borra tu cuenta"
         ],
         "answer": 0,
-        "explain": "Los atacantes prueban las contraseñas filtradas en otros sitios. Con tu correo pueden restablecer las contraseñas de tus otras cuentas."
+        "explain": "Los atacantes prueban las contraseñas filtradas en otros sitios. Con tu correo pueden restablecer las contraseñas de tus otras cuentas.",
+        "hint": "Recuerda la idea clave: «Una filtración, muchas puertas»."
       },
       {
         "type": "tf",
         "statement": "El relleno de credenciales significa que los atacantes prueban contraseñas filtradas en muchas otras webs.",
         "answer": true,
-        "explain": "Sí. Usan programas que prueban automáticamente miles de pares de correo y contraseña filtrados."
+        "explain": "Sí. Usan programas que prueban automáticamente miles de pares de correo y contraseña filtrados.",
+        "hint": "Recuerda la idea clave: «Una filtración, muchas puertas»."
       },
       {
         "type": "fill",
@@ -42,7 +44,8 @@
           "cifrado"
         ],
         "answer": 0,
-        "explain": "La reutilización convierte una filtración en muchas cuentas hackeadas."
+        "explain": "La reutilización convierte una filtración en muchas cuentas hackeadas.",
+        "hint": "Recuerda la idea clave: «Una contraseña por cuenta»."
       },
       {
         "type": "mc",
@@ -53,7 +56,8 @@
           "Borrar tu cuenta de correo"
         ],
         "answer": 0,
-        "explain": "Cambia la contraseña filtrada en todos los sitios donde la usaste, antes de que los atacantes la prueben."
+        "explain": "Cambia la contraseña filtrada en todos los sitios donde la usaste, antes de que los atacantes la prueben.",
+        "hint": "Recuerda la idea clave: «Una contraseña por cuenta»."
       }
     ],
     "passphrases": [
@@ -77,13 +81,15 @@
           "Alex2010"
         ],
         "answer": 0,
-        "explain": "Cuatro palabras al azar forman una contraseña larga y difícil de adivinar. Las demás siguen patrones que las herramientas de descifrado prueban primero."
+        "explain": "Cuatro palabras al azar forman una contraseña larga y difícil de adivinar. Las demás siguen patrones que las herramientas de descifrado prueban primero.",
+        "hint": "Recuerda la idea clave: «La longitud gana a los trucos»."
       },
       {
         "type": "tf",
         "statement": "Cambiar letras por símbolos (a → @, o → 0) convierte una contraseña débil en una fuerte.",
         "answer": false,
-        "explain": "Las herramientas de descifrado prueban esos cambios automáticamente. La longitud y el azar importan mucho más."
+        "explain": "Las herramientas de descifrado prueban esos cambios automáticamente. La longitud y el azar importan mucho más.",
+        "hint": "Recuerda la idea clave: «La longitud gana a los trucos»."
       },
       {
         "type": "fill",
@@ -94,7 +100,8 @@
           "dos"
         ],
         "answer": 0,
-        "explain": "Cuatro o más palabras al azar dan una frase larga y fuerte que sigue siendo fácil de recordar."
+        "explain": "Cuatro o más palabras al azar dan una frase larga y fuerte que sigue siendo fácil de recordar.",
+        "hint": "Recuerda la idea clave: «Crea una frase de contraseña»."
       },
       {
         "type": "mc",
@@ -105,7 +112,8 @@
           "Guiones entre las palabras"
         ],
         "answer": 0,
-        "explain": "Los datos personales como el nombre de una mascota se encuentran fácilmente en redes sociales."
+        "explain": "Los datos personales como el nombre de una mascota se encuentran fácilmente en redes sociales.",
+        "hint": "Recuerda la idea clave: «Crea una frase de contraseña»."
       }
     ],
     "managers": [
@@ -128,13 +136,15 @@
           "Nada en absoluto"
         ],
         "answer": 0,
-        "explain": "La contraseña maestra abre la caja fuerte, así que haz que sea una frase larga y no la reutilices nunca."
+        "explain": "La contraseña maestra abre la caja fuerte, así que haz que sea una frase larga y no la reutilices nunca.",
+        "hint": "Recuerda la idea clave: «Una caja fuerte para tus contraseñas»."
       },
       {
         "type": "tf",
         "statement": "Un gestor de contraseñas puede negarse a rellenar tu contraseña en una web de phishing que se parece a la real.",
         "answer": true,
-        "explain": "Comprueba la dirección web real, que una web falsa no puede copiar exactamente."
+        "explain": "Comprueba la dirección web real, que una web falsa no puede copiar exactamente.",
+        "hint": "Recuerda la idea clave: «Una caja fuerte para tus contraseñas»."
       },
       {
         "type": "match",
@@ -167,7 +177,8 @@
           "El gestor de contraseñas de tu navegador"
         ],
         "answer": 0,
-        "explain": "Cualquiera que pase al lado puede leer un pósit."
+        "explain": "Cualquiera que pase al lado puede leer un pósit.",
+        "hint": "Recuerda la idea clave: «Detecta webs falsas»."
       }
     ],
     "mfa": [
@@ -213,13 +224,15 @@
           "Una pregunta de seguridad"
         ],
         "answer": 0,
-        "explain": "Las llaves de acceso y de seguridad comprueban la dirección real de la web, así que una web falsa no puede usarlas."
+        "explain": "Las llaves de acceso y de seguridad comprueban la dirección real de la web, así que una web falsa no puede usarlas.",
+        "hint": "Recuerda la idea clave: «Un segundo cerrojo»."
       },
       {
         "type": "tf",
         "statement": "Si alguien llama diciendo que es de tu banco, puedes leerle el código de acceso que acabas de recibir.",
         "answer": false,
-        "explain": "Nunca compartas un código de acceso. Los bancos de verdad nunca lo piden. Quien lo quiere intenta entrar en tu cuenta."
+        "explain": "Nunca compartas un código de acceso. Los bancos de verdad nunca lo piden. Quien lo quiere intenta entrar en tu cuenta.",
+        "hint": "Recuerda la idea clave: «Un segundo cerrojo»."
       },
       {
         "type": "fill",
@@ -230,7 +243,8 @@
           "cifrado"
         ],
         "answer": 0,
-        "explain": "Autenticarse significa demostrar quién eres."
+        "explain": "Autenticarse significa demostrar quién eres.",
+        "hint": "Recuerda la idea clave: «Llaves de acceso (passkeys)»."
       }
     ],
     "lab": [
@@ -248,7 +262,8 @@
           "Mantenerla, es fácil de recordar"
         ],
         "answer": 0,
-        "explain": "Un nombre más un año es de lo primero que prueban los atacantes."
+        "explain": "Un nombre más un año es de lo primero que prueban los atacantes.",
+        "hint": "Recuerda la idea clave: «Tu misión»."
       },
       {
         "type": "mc",
@@ -259,13 +274,15 @@
           "Escribir la contraseña en la funda del móvil"
         ],
         "answer": 0,
-        "explain": "La MFA frena a los atacantes aunque tengan la contraseña."
+        "explain": "La MFA frena a los atacantes aunque tengan la contraseña.",
+        "hint": "Recuerda la idea clave: «Tu misión»."
       },
       {
         "type": "tf",
         "statement": "El teléfono de recuperación es un número antiguo que Sam ya no tiene. Esto es un riesgo de seguridad.",
         "answer": true,
-        "explain": "Quien tenga ahora ese número podría usarlo para restablecer la contraseña de Sam."
+        "explain": "Quien tenga ahora ese número podría usarlo para restablecer la contraseña de Sam.",
+        "hint": "Recuerda la idea clave: «Tu misión»."
       },
       {
         "type": "mc",
@@ -276,7 +293,8 @@
           "Publicarlo en internet"
         ],
         "answer": 0,
-        "explain": "Cambiar la contraseña y cerrar sesión en todas partes echa al atacante."
+        "explain": "Cambiar la contraseña y cerrar sesión en todas partes echa al atacante.",
+        "hint": "Recuerda la idea clave: «Tu misión»."
       },
       {
         "type": "match",
@@ -341,13 +359,15 @@
           "En un correo a tus amigos"
         ],
         "answer": 0,
-        "explain": "En algún lugar seguro al que puedas llegar aunque pierdas el móvil."
+        "explain": "En algún lugar seguro al que puedas llegar aunque pierdas el móvil.",
+        "hint": "Recuerda la idea clave: «Opciones de recuperación»."
       },
       {
         "type": "tf",
         "statement": "Un número de teléfono antiguo que ya no usas es una opción de recuperación segura.",
         "answer": false,
-        "explain": "Los números se asignan a otras personas, que luego podrían restablecer tu contraseña."
+        "explain": "Los números se asignan a otras personas, que luego podrían restablecer tu contraseña.",
+        "hint": "Recuerda la idea clave: «Opciones de recuperación»."
       },
       {
         "type": "fill",
@@ -358,7 +378,8 @@
           "correo postal"
         ],
         "answer": 0,
-        "explain": "Los códigos de recuperación son tu llave de repuesto."
+        "explain": "Los códigos de recuperación son tu llave de repuesto.",
+        "hint": "Recuerda la idea clave: «Mantenlas al día»."
       },
       {
         "type": "scenario",
@@ -380,7 +401,8 @@
             "correct": false,
             "outcome": "Eso quita tu mejor protección."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Mantenlas al día»."
       }
     ]
   },
@@ -405,13 +427,15 @@
           "Un anuncio gratuito en internet"
         ],
         "answer": 0,
-        "explain": "Tus fotos son valiosas y personales, así que hay que protegerlas."
+        "explain": "Tus fotos son valiosas y personales, así que hay que protegerlas.",
+        "hint": "Recuerda la idea clave: «¿Qué es un activo?»."
       },
       {
         "type": "tf",
         "statement": "La reputación puede ser un activo que vale la pena proteger.",
         "answer": true,
-        "explain": "Una cuenta de redes sociales hackeada puede dañar cómo te ven a ti o a una empresa."
+        "explain": "Una cuenta de redes sociales hackeada puede dañar cómo te ven a ti o a una empresa.",
+        "hint": "Recuerda la idea clave: «¿Qué es un activo?»."
       },
       {
         "type": "mc",
@@ -422,7 +446,8 @@
           "Carteles viejos"
         ],
         "answer": 0,
-        "explain": "Los historiales médicos son privados y se necesitan para tratar a los pacientes."
+        "explain": "Los historiales médicos son privados y se necesitan para tratar a los pacientes.",
+        "hint": "Recuerda la idea clave: «Empieza por lo importante»."
       },
       {
         "type": "fill",
@@ -433,7 +458,8 @@
           "alerta"
         ],
         "answer": 0,
-        "explain": "Los activos son lo que protege la seguridad."
+        "explain": "Los activos son lo que protege la seguridad.",
+        "hint": "Recuerda la idea clave: «Empieza por lo importante»."
       }
     ],
     "cia": [
@@ -479,7 +505,8 @@
           "Disponibilidad"
         ],
         "answer": 0,
-        "explain": "Los datos se cambiaron sin permiso, así que se rompe su integridad."
+        "explain": "Los datos se cambiaron sin permiso, así que se rompe su integridad.",
+        "hint": "Recuerda la idea clave: «La tríada CIA»."
       },
       {
         "type": "mc",
@@ -490,13 +517,15 @@
           "Confidencialidad"
         ],
         "answer": 0,
-        "explain": "La gente no puede usar la web, así que se rompe la disponibilidad."
+        "explain": "La gente no puede usar la web, así que se rompe la disponibilidad.",
+        "hint": "Recuerda la idea clave: «La tríada CIA»."
       },
       {
         "type": "tf",
         "statement": "Cifrar archivos protege sobre todo la confidencialidad.",
         "answer": true,
-        "explain": "El cifrado hace que los datos sean ilegibles para quien no tiene la clave."
+        "explain": "El cifrado hace que los datos sean ilegibles para quien no tiene la clave.",
+        "hint": "Recuerda la idea clave: «Ejemplos»."
       }
     ],
     "risk": [
@@ -537,13 +566,15 @@
           "Activo"
         ],
         "answer": 0,
-        "explain": "Es una debilidad que un atacante podría aprovechar."
+        "explain": "Es una debilidad que un atacante podría aprovechar.",
+        "hint": "Recuerda la idea clave: «Tres palabras clave»."
       },
       {
         "type": "tf",
         "statement": "El riesgo es alto cuando una amenaza es probable y el daño sería grave.",
         "answer": true,
-        "explain": "El riesgo combina probabilidad e impacto."
+        "explain": "El riesgo combina probabilidad e impacto.",
+        "hint": "Recuerda la idea clave: «Tres palabras clave»."
       },
       {
         "type": "mc",
@@ -554,7 +585,8 @@
           "Instalar apps de webs desconocidas"
         ],
         "answer": 0,
-        "explain": "Las actualizaciones corrigen vulnerabilidades conocidas."
+        "explain": "Las actualizaciones corrigen vulnerabilidades conocidas.",
+        "hint": "Recuerda la idea clave: «Reducir el riesgo»."
       }
     ],
     "attackers": [
@@ -599,13 +631,15 @@
           "Un espía estatal"
         ],
         "answer": 0,
-        "explain": "El objetivo es el dinero, lo que apunta a ciberdelincuentes."
+        "explain": "El objetivo es el dinero, lo que apunta a ciberdelincuentes.",
+        "hint": "Recuerda la idea clave: «¿Quién ataca?»."
       },
       {
         "type": "tf",
         "statement": "Solo atacan a las grandes empresas. La gente normal nunca es objetivo.",
         "answer": false,
-        "explain": "Muchos ataques son automáticos y afectan a todos: phishing, relleno de credenciales y estafas."
+        "explain": "Muchos ataques son automáticos y afectan a todos: phishing, relleno de credenciales y estafas.",
+        "hint": "Recuerda la idea clave: «¿Quién ataca?»."
       },
       {
         "type": "mc",
@@ -616,7 +650,8 @@
           "Un problema de disponibilidad"
         ],
         "answer": 0,
-        "explain": "Abusó de un acceso que ya tenía."
+        "explain": "Abusó de un acceso que ya tenía.",
+        "hint": "Recuerda la idea clave: «Por qué importa»."
       }
     ],
     "surface": [
@@ -639,13 +674,15 @@
           "Usar una sola contraseña en todas partes"
         ],
         "answer": 0,
-        "explain": "Cada app sin usar es una cosa más que podría tener una debilidad."
+        "explain": "Cada app sin usar es una cosa más que podría tener una debilidad.",
+        "hint": "Recuerda la idea clave: «Superficie de ataque»."
       },
       {
         "type": "tf",
         "statement": "Las personas pueden formar parte de la superficie de ataque.",
         "answer": true,
-        "explain": "El phishing y las llamadas fraudulentas atacan a personas en lugar de a ordenadores."
+        "explain": "El phishing y las llamadas fraudulentas atacan a personas en lugar de a ordenadores.",
+        "hint": "Recuerda la idea clave: «Superficie de ataque»."
       },
       {
         "type": "fill",
@@ -656,7 +693,8 @@
           "reiniciar"
         ],
         "answer": 0,
-        "explain": "Los atacantes primero reúnen información, por ejemplo en redes sociales."
+        "explain": "Los atacantes primero reúnen información, por ejemplo en redes sociales.",
+        "hint": "Recuerda la idea clave: «Fases de un ataque»."
       },
       {
         "type": "mc",
@@ -667,7 +705,8 @@
           "No ayuda, solo importa el último paso"
         ],
         "answer": 0,
-        "explain": "Cada fase es una oportunidad de parar el ataque antes de que haga daño."
+        "explain": "Cada fase es una oportunidad de parar el ataque antes de que haga daño.",
+        "hint": "Recuerda la idea clave: «Fases de un ataque»."
       },
       {
         "type": "order",
@@ -701,13 +740,15 @@
           "El brillo de la pantalla"
         ],
         "answer": 0,
-        "explain": "La MFA pide una segunda prueba que el atacante no tiene."
+        "explain": "La MFA pide una segunda prueba que el atacante no tiene.",
+        "hint": "Recuerda la idea clave: «Capas de defensa»."
       },
       {
         "type": "tf",
         "statement": "Con la defensa en profundidad basta con una herramienta de seguridad perfecta.",
         "answer": false,
-        "explain": "Ninguna herramienta es perfecta. Varias capas cubren los huecos de las demás."
+        "explain": "Ninguna herramienta es perfecta. Varias capas cubren los huecos de las demás.",
+        "hint": "Recuerda la idea clave: «Capas de defensa»."
       },
       {
         "type": "match",
@@ -740,7 +781,8 @@
           "Dos pegatinas en tu portátil"
         ],
         "answer": 0,
-        "explain": "Un cortafuegos bloquea ataques; las copias de seguridad te ayudan a recuperarte si alguno pasa."
+        "explain": "Un cortafuegos bloquea ataques; las copias de seguridad te ayudan a recuperarte si alguno pasa.",
+        "hint": "Recuerda la idea clave: «Capas que ya conoces»."
       }
     ],
     "ethics": [
@@ -758,7 +800,8 @@
         "type": "tf",
         "statement": "Escanear la red de tu instituto para comprobar su seguridad está bien, mientras no rompas nada.",
         "answer": false,
-        "explain": "Sin permiso por escrito es ilegal, aunque tengas buena intención."
+        "explain": "Sin permiso por escrito es ilegal, aunque tengas buena intención.",
+        "hint": "Recuerda la idea clave: «Primero, el permiso»."
       },
       {
         "type": "mc",
@@ -769,7 +812,8 @@
           "Usarlo para cambiar tus notas"
         ],
         "answer": 0,
-        "explain": "Avisar en privado deja que el propietario lo arregle antes de que alguien lo aproveche."
+        "explain": "Avisar en privado deja que el propietario lo arregle antes de que alguien lo aproveche.",
+        "hint": "Recuerda la idea clave: «Primero, el permiso»."
       },
       {
         "type": "fill",
@@ -780,7 +824,8 @@
           "pago"
         ],
         "answer": 0,
-        "explain": "El permiso por escrito es lo que separa el hacking ético de un delito."
+        "explain": "El permiso por escrito es lo que separa el hacking ético de un delito.",
+        "hint": "Recuerda la idea clave: «Primero, el permiso»."
       },
       {
         "type": "mc",
@@ -791,7 +836,8 @@
           "Cómo evitar que te pillen"
         ],
         "answer": 0,
-        "explain": "Fijan límites claros que todos aceptan antes de una prueba."
+        "explain": "Fijan límites claros que todos aceptan antes de una prueba.",
+        "hint": "Recuerda la idea clave: «Reglas de enfrentamiento»."
       },
       {
         "type": "scenario",
@@ -813,7 +859,8 @@
             "correct": false,
             "outcome": "Ayudar a alguien a atacar una cuenta también es delito. Los hackers éticos solo prueban con permiso."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Reglas de enfrentamiento»."
       }
     ]
   },
@@ -843,13 +890,15 @@
           "Enviarte un regalo gratis"
         ],
         "answer": 0,
-        "explain": "El phishing siempre quiere algo de ti: una contraseña, un código, los datos de la tarjeta o dinero."
+        "explain": "El phishing siempre quiere algo de ti: una contraseña, un código, los datos de la tarjeta o dinero.",
+        "hint": "Recuerda la idea clave: «¿Qué es el phishing?»."
       },
       {
         "type": "tf",
         "statement": "Los mensajes de phishing solo llegan por correo electrónico.",
         "answer": false,
-        "explain": "También llegan por SMS, llamadas, redes sociales y códigos QR."
+        "explain": "También llegan por SMS, llamadas, redes sociales y códigos QR.",
+        "hint": "Recuerda la idea clave: «¿Qué es el phishing?»."
       },
       {
         "type": "fill",
@@ -860,7 +909,8 @@
           "spoofing"
         ],
         "answer": 0,
-        "explain": "Voice (voz) + phishing = vishing."
+        "explain": "Voice (voz) + phishing = vishing.",
+        "hint": "Recuerda la idea clave: «Muchas formas, un solo truco»."
       },
       {
         "type": "mc",
@@ -871,7 +921,8 @@
           "Una actualización de software"
         ],
         "answer": 0,
-        "explain": "Las organizaciones reales nunca piden tu contraseña por correo."
+        "explain": "Las organizaciones reales nunca piden tu contraseña por correo.",
+        "hint": "Recuerda la idea clave: «Muchas formas, un solo truco»."
       },
       {
         "type": "inspect",
@@ -938,13 +989,15 @@
           "https://mybank-secure.com"
         ],
         "answer": 0,
-        "explain": "Solo la primera termina en mybank.com antes de la primera \"/\". Las otras pertenecen a verify-user.net y mybank-secure.com."
+        "explain": "Solo la primera termina en mybank.com antes de la primera \"/\". Las otras pertenecen a verify-user.net y mybank-secure.com.",
+        "hint": "Recuerda la idea clave: «Encuentra al dueño real»."
       },
       {
         "type": "tf",
         "statement": "Un candado (HTTPS) demuestra que una web es real y segura.",
         "answer": false,
-        "explain": "El candado solo significa que la conexión está cifrada. Las webs de estafa también pueden tener candado."
+        "explain": "El candado solo significa que la conexión está cifrada. Las webs de estafa también pueden tener candado.",
+        "hint": "Recuerda la idea clave: «Encuentra al dueño real»."
       },
       {
         "type": "mc",
@@ -955,7 +1008,8 @@
           "amazon.de"
         ],
         "answer": 0,
-        "explain": "\"rn\" juntas parecen casi una \"m\"."
+        "explain": "\"rn\" juntas parecen casi una \"m\".",
+        "hint": "Recuerda la idea clave: «Comprueba antes de hacer clic»."
       },
       {
         "type": "fill",
@@ -966,7 +1020,8 @@
           "agitado"
         ],
         "answer": 0,
-        "explain": "Mantenerlo pulsado muestra la dirección real sin abrirla."
+        "explain": "Mantenerlo pulsado muestra la dirección real sin abrirla.",
+        "hint": "Recuerda la idea clave: «Comprueba antes de hacer clic»."
       }
     ],
     "pressure": [
@@ -1016,13 +1071,15 @@
           "Reenviarlo a tus amigos"
         ],
         "answer": 0,
-        "explain": "Ir tú mismo a la web oficial evita por completo el enlace falso."
+        "explain": "Ir tú mismo a la web oficial evita por completo el enlace falso.",
+        "hint": "Recuerda la idea clave: «La presión es una señal de alarma»."
       },
       {
         "type": "tf",
         "statement": "Manipular a personas en vez de hackear ordenadores se llama ingeniería social.",
         "answer": true,
-        "explain": "La ingeniería social ataca la confianza humana en lugar de la tecnología."
+        "explain": "La ingeniería social ataca la confianza humana en lugar de la tecnología.",
+        "hint": "Recuerda la idea clave: «La presión es una señal de alarma»."
       },
       {
         "type": "mc",
@@ -1033,7 +1090,8 @@
           "Enviarle tus datos bancarios"
         ],
         "answer": 0,
-        "explain": "Los estafadores suelen hacerse pasar por amigos o familia con un \"número nuevo\"."
+        "explain": "Los estafadores suelen hacerse pasar por amigos o familia con un \"número nuevo\".",
+        "hint": "Recuerda la idea clave: «Frena»."
       },
       {
         "type": "scenario",
@@ -1055,7 +1113,8 @@
             "correct": false,
             "outcome": "El estafador responde \"¡Sí, date prisa!\". Responder solo llega al estafador, así que compruébalo por otra vía."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Frena»."
       }
     ],
     "calls": [
@@ -1073,7 +1132,8 @@
         "type": "tf",
         "statement": "Si en la pantalla aparece el número real de tu banco, la llamada tiene que ser real.",
         "answer": false,
-        "explain": "El número que aparece se puede falsificar. Esto se llama spoofing."
+        "explain": "El número que aparece se puede falsificar. Esto se llama spoofing.",
+        "hint": "Recuerda la idea clave: «Llamadas falsas de soporte»."
       },
       {
         "type": "mc",
@@ -1084,7 +1144,8 @@
           "Darle tu contraseña en su lugar"
         ],
         "answer": 0,
-        "explain": "Las apps de acceso remoto dejan que el estafador controle tu ordenador."
+        "explain": "Las apps de acceso remoto dejan que el estafador controle tu ordenador.",
+        "hint": "Recuerda la idea clave: «Llamadas falsas de soporte»."
       },
       {
         "type": "fill",
@@ -1095,7 +1156,8 @@
           "parcheo"
         ],
         "answer": 0,
-        "explain": "El spoofing hace que una llamada o un mensaje parezca venir de otra persona."
+        "explain": "El spoofing hace que una llamada o un mensaje parezca venir de otra persona.",
+        "hint": "Recuerda la idea clave: «Reglas de oro»."
       },
       {
         "type": "mc",
@@ -1106,7 +1168,8 @@
           "Fiarte si sabe tu dirección"
         ],
         "answer": 0,
-        "explain": "Llamar a un número en el que ya confías garantiza que hablas de verdad con tu banco."
+        "explain": "Llamar a un número en el que ya confías garantiza que hablas de verdad con tu banco.",
+        "hint": "Recuerda la idea clave: «Reglas de oro»."
       }
     ],
     "clicked": [
@@ -1129,13 +1192,15 @@
           "Borrar el correo y olvidarlo"
         ],
         "answer": 0,
-        "explain": "Cambiarla rápido deja fuera al atacante antes de que la use."
+        "explain": "Cambiarla rápido deja fuera al atacante antes de que la use.",
+        "hint": "Recuerda la idea clave: «Le pasa a cualquiera»."
       },
       {
         "type": "tf",
         "statement": "Avisar al equipo de informática de tu instituto o a un adulto de confianza ayuda también a proteger a otros.",
         "answer": true,
-        "explain": "Pueden avisar a los demás y bloquear la estafa."
+        "explain": "Pueden avisar a los demás y bloquear la estafa.",
+        "hint": "Recuerda la idea clave: «Le pasa a cualquiera»."
       },
       {
         "type": "match",
@@ -1168,7 +1233,8 @@
           "No es importante"
         ],
         "answer": 0,
-        "explain": "Las denuncias ayudan a los proveedores de correo y a las organizaciones a bloquear la estafa."
+        "explain": "Las denuncias ayudan a los proveedores de correo y a las organizaciones a bloquear la estafa.",
+        "hint": "Recuerda la idea clave: «Qué hacer»."
       }
     ],
     "lab": [
@@ -1185,7 +1251,8 @@
           "Seguro"
         ],
         "answer": 0,
-        "explain": "Un remitente que imita al real (\"1\" en vez de \"l\") más urgencia son señales clásicas de phishing."
+        "explain": "Un remitente que imita al real (\"1\" en vez de \"l\") más urgencia son señales clásicas de phishing.",
+        "hint": "Recuerda la idea clave: «Tu misión»."
       },
       {
         "type": "mc",
@@ -1195,7 +1262,8 @@
           "Phishing"
         ],
         "answer": 0,
-        "explain": "Es esperado, llega por la app oficial y no pide nada."
+        "explain": "Es esperado, llega por la app oficial y no pide nada.",
+        "hint": "Recuerda la idea clave: «Tu misión»."
       },
       {
         "type": "mc",
@@ -1205,7 +1273,8 @@
           "Seguro"
         ],
         "answer": 0,
-        "explain": "Demasiado bueno para ser verdad, y pide datos bancarios."
+        "explain": "Demasiado bueno para ser verdad, y pide datos bancarios.",
+        "hint": "Recuerda la idea clave: «Tu misión»."
       },
       {
         "type": "mc",
@@ -1216,7 +1285,8 @@
           "Reenviarlo a todo el mundo"
         ],
         "answer": 0,
-        "explain": "Las cuentas también se hackean. Los adjuntos inesperados hay que comprobarlos primero."
+        "explain": "Las cuentas también se hackean. Los adjuntos inesperados hay que comprobarlos primero.",
+        "hint": "Recuerda la idea clave: «Tu misión»."
       },
       {
         "type": "match",
@@ -1302,13 +1372,15 @@
           "Ralentizan el internet de los atacantes"
         ],
         "answer": 0,
-        "explain": "En cuanto un fallo se hace público, los atacantes lo prueban en dispositivos sin actualizar."
+        "explain": "En cuanto un fallo se hace público, los atacantes lo prueban en dispositivos sin actualizar.",
+        "hint": "Recuerda la idea clave: «Las actualizaciones tapan agujeros»."
       },
       {
         "type": "tf",
         "statement": "Si un dispositivo funciona bien, puedes ignorar sus actualizaciones.",
         "answer": false,
-        "explain": "Un dispositivo puede funcionar perfectamente y aun así tener agujeros de seguridad peligrosos."
+        "explain": "Un dispositivo puede funcionar perfectamente y aun así tener agujeros de seguridad peligrosos.",
+        "hint": "Recuerda la idea clave: «Las actualizaciones tapan agujeros»."
       },
       {
         "type": "mc",
@@ -1319,7 +1391,8 @@
           "Desactivar las actualizaciones"
         ],
         "answer": 0,
-        "explain": "Muchas actualizaciones solo te protegen después de reiniciar."
+        "explain": "Muchas actualizaciones solo te protegen después de reiniciar.",
+        "hint": "Recuerda la idea clave: «Activa las actualizaciones automáticas»."
       },
       {
         "type": "fill",
@@ -1330,7 +1403,8 @@
           "píxel"
         ],
         "answer": 0,
-        "explain": "Como un parche en un agujero de la ropa."
+        "explain": "Como un parche en un agujero de la ropa.",
+        "hint": "Recuerda la idea clave: «Activa las actualizaciones automáticas»."
       }
     ],
     "locks": [
@@ -1353,13 +1427,15 @@
           "Huella con un PIN de respaldo fuerte"
         ],
         "answer": 0,
-        "explain": "1234 es uno de los primeros PIN que cualquiera probaría."
+        "explain": "1234 es uno de los primeros PIN que cualquiera probaría.",
+        "hint": "Recuerda la idea clave: «Cierra la puerta»."
       },
       {
         "type": "tf",
         "statement": "Hacer que el móvil se bloquee solo al cabo de un minuto mejora la seguridad.",
         "answer": true,
-        "explain": "Un dispositivo desbloqueado está abierto a cualquiera que esté cerca."
+        "explain": "Un dispositivo desbloqueado está abierto a cualquiera que esté cerca.",
+        "hint": "Recuerda la idea clave: «Cierra la puerta»."
       },
       {
         "type": "mc",
@@ -1370,7 +1446,8 @@
           "Subir el volumen"
         ],
         "answer": 0,
-        "explain": "Un minuto basta para que alguien lea o envíe mensajes."
+        "explain": "Un minuto basta para que alguien lea o envíe mensajes.",
+        "hint": "Recuerda la idea clave: «Hazlo fuerte»."
       },
       {
         "type": "fill",
@@ -1381,7 +1458,8 @@
           "reparar"
         ],
         "answer": 0,
-        "explain": "Borrar a distancia un móvil perdido mantiene tus datos lejos de malas manos."
+        "explain": "Borrar a distancia un móvil perdido mantiene tus datos lejos de malas manos.",
+        "hint": "Recuerda la idea clave: «Hazlo fuerte»."
       }
     ],
     "wifi": [
@@ -1404,13 +1482,15 @@
           "Una red llamada \"Bank_Secure\""
         ],
         "answer": 0,
-        "explain": "Los datos móviles no se comparten con los desconocidos que te rodean."
+        "explain": "Los datos móviles no se comparten con los desconocidos que te rodean.",
+        "hint": "Recuerda la idea clave: «Wifi público»."
       },
       {
         "type": "tf",
         "statement": "Cualquiera puede crear un punto de acceso wifi con un nombre que inspire confianza.",
         "answer": true,
-        "explain": "El nombre de una red no demuestra nada sobre quién la gestiona."
+        "explain": "El nombre de una red no demuestra nada sobre quién la gestiona.",
+        "hint": "Recuerda la idea clave: «Wifi público»."
       },
       {
         "type": "fill",
@@ -1421,7 +1501,8 @@
           "GPS"
         ],
         "answer": 0,
-        "explain": "VPN significa Virtual Private Network (red privada virtual)."
+        "explain": "VPN significa Virtual Private Network (red privada virtual).",
+        "hint": "Recuerda la idea clave: «Seguro fuera de casa»."
       },
       {
         "type": "mc",
@@ -1432,7 +1513,8 @@
           "La contraseña por defecto del router"
         ],
         "answer": 0,
-        "explain": "Las contraseñas por defecto de cada modelo de router suelen estar publicadas en internet."
+        "explain": "Las contraseñas por defecto de cada modelo de router suelen estar publicadas en internet.",
+        "hint": "Recuerda la idea clave: «Seguro fuera de casa»."
       }
     ],
     "backups": [
@@ -1478,13 +1560,15 @@
           "Reiniciar el portátil"
         ],
         "answer": 0,
-        "explain": "Con una copia puedes restaurar tus archivos. Pagar no garantiza que los recuperes."
+        "explain": "Con una copia puedes restaurar tus archivos. Pagar no garantiza que los recuperes.",
+        "hint": "Recuerda la idea clave: «Las copias de seguridad te salvan»."
       },
       {
         "type": "tf",
         "statement": "Una copia en un USB que siempre está conectado está a salvo del ransomware.",
         "answer": false,
-        "explain": "El ransomware también puede bloquear unidades conectadas. Desconecta las unidades de copia después de usarlas."
+        "explain": "El ransomware también puede bloquear unidades conectadas. Desconecta las unidades de copia después de usarlas.",
+        "hint": "Recuerda la idea clave: «Las copias de seguridad te salvan»."
       },
       {
         "type": "mc",
@@ -1495,7 +1579,8 @@
           "Nunca"
         ],
         "answer": 0,
-        "explain": "Con copias automáticas nunca se te olvida."
+        "explain": "Con copias automáticas nunca se te olvida.",
+        "hint": "Recuerda la idea clave: «La regla 3-2-1»."
       }
     ],
     "apps": [
@@ -1518,13 +1603,15 @@
           "Recomendarla a mis amigos"
         ],
         "answer": 0,
-        "explain": "Una linterna no tiene ningún motivo para necesitar tus contactos o el micrófono."
+        "explain": "Una linterna no tiene ningún motivo para necesitar tus contactos o el micrófono.",
+        "hint": "Recuerda la idea clave: «Apps de tiendas de confianza»."
       },
       {
         "type": "tf",
         "statement": "Las apps de las tiendas oficiales son siempre 100 % seguras.",
         "answer": false,
-        "explain": "Son mucho más seguras, pero a veces se cuelan apps malas. Revisa opiniones y permisos."
+        "explain": "Son mucho más seguras, pero a veces se cuelan apps malas. Revisa opiniones y permisos.",
+        "hint": "Recuerda la idea clave: «Apps de tiendas de confianza»."
       },
       {
         "type": "mc",
@@ -1535,7 +1622,8 @@
           "Micrófono"
         ],
         "answer": 0,
-        "explain": "Un mapa necesita saber dónde estás."
+        "explain": "Un mapa necesita saber dónde estás.",
+        "hint": "Recuerda la idea clave: «Revisa los permisos»."
       },
       {
         "type": "fill",
@@ -1546,7 +1634,8 @@
           "hardware"
         ],
         "answer": 0,
-        "explain": "Malware = software malicioso."
+        "explain": "Malware = software malicioso.",
+        "hint": "Recuerda la idea clave: «Revisa los permisos»."
       }
     ],
     "lost": [
@@ -1569,13 +1658,15 @@
           "Publicarlo en redes con mi PIN"
         ],
         "answer": 0,
-        "explain": "Bloquearlo rápido protege tus cuentas y datos."
+        "explain": "Bloquearlo rápido protege tus cuentas y datos.",
+        "hint": "Recuerda la idea clave: «¿Has perdido el móvil?»."
       },
       {
         "type": "tf",
         "statement": "Con un bloqueo de pantalla fuerte y cifrado, quien lo encuentre no puede leer tus datos fácilmente.",
         "answer": true,
-        "explain": "Los móviles modernos cifran los datos cuando hay un bloqueo de pantalla configurado."
+        "explain": "Los móviles modernos cifran los datos cuando hay un bloqueo de pantalla configurado.",
+        "hint": "Recuerda la idea clave: «¿Has perdido el móvil?»."
       },
       {
         "type": "match",
@@ -1619,7 +1710,8 @@
             "correct": false,
             "outcome": "Primero protege tu dinero; las compras, después."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Antes de que pase»."
       }
     ]
   },
@@ -1644,7 +1736,8 @@
           "Cajas para cables de red"
         ],
         "answer": 0,
-        "explain": "Los mensajes grandes se dividen en paquetes y se vuelven a montar al otro lado."
+        "explain": "Los mensajes grandes se dividen en paquetes y se vuelven a montar al otro lado.",
+        "hint": "Recuerda la idea clave: «Los datos viajan en paquetes»."
       },
       {
         "type": "fill",
@@ -1655,13 +1748,15 @@
           "postal"
         ],
         "answer": 0,
-        "explain": "IP significa Internet Protocol."
+        "explain": "IP significa Internet Protocol.",
+        "hint": "Recuerda la idea clave: «Los datos viajan en paquetes»."
       },
       {
         "type": "tf",
         "statement": "Los datos en internet suelen viajar por un único cable desde ti hasta la web.",
         "answer": false,
-        "explain": "Los paquetes saltan por muchos routers y redes por el camino."
+        "explain": "Los paquetes saltan por muchos routers y redes por el camino.",
+        "hint": "Recuerda la idea clave: «Direcciones IP»."
       },
       {
         "type": "match",
@@ -1739,13 +1834,15 @@
           "3306"
         ],
         "answer": 0,
-        "explain": "HTTPS usa el puerto 443 por defecto."
+        "explain": "HTTPS usa el puerto 443 por defecto.",
+        "hint": "Recuerda la idea clave: «Los puertos son puertas»."
       },
       {
         "type": "tf",
         "statement": "Cerrar los puertos que no necesitas reduce la superficie de ataque.",
         "answer": true,
-        "explain": "Menos puertas abiertas significa menos formas de entrar."
+        "explain": "Menos puertas abiertas significa menos formas de entrar.",
+        "hint": "Recuerda la idea clave: «Los puertos son puertas»."
       },
       {
         "type": "mc",
@@ -1756,7 +1853,8 @@
           "Las bases de datos no usan puertos"
         ],
         "answer": 0,
-        "explain": "Solo los sistemas que necesitan la base de datos deberían poder llegar a ella."
+        "explain": "Solo los sistemas que necesitan la base de datos deberían poder llegar a ella.",
+        "hint": "Recuerda la idea clave: «Puertos abiertos = superficie de ataque»."
       },
       {
         "type": "spot",
@@ -1803,13 +1901,15 @@
           "Hace internet más rápido"
         ],
         "answer": 0,
-        "explain": "Un cortafuegos controla qué conexiones se permiten."
+        "explain": "Un cortafuegos controla qué conexiones se permiten.",
+        "hint": "Recuerda la idea clave: «¿Qué es un cortafuegos?»."
       },
       {
         "type": "tf",
         "statement": "Las reglas del cortafuegos se revisan de arriba abajo, y la primera coincidencia decide.",
         "answer": true,
-        "explain": "Por eso el orden de las reglas importa tanto."
+        "explain": "Por eso el orden de las reglas importa tanto.",
+        "hint": "Recuerda la idea clave: «¿Qué es un cortafuegos?»."
       },
       {
         "type": "fill",
@@ -1820,7 +1920,8 @@
           "azar"
         ],
         "answer": 0,
-        "explain": "La denegación por defecto es el punto de partida más seguro."
+        "explain": "La denegación por defecto es el punto de partida más seguro.",
+        "hint": "Recuerda la idea clave: «Cómo funcionan las reglas»."
       },
       {
         "type": "mc",
@@ -1831,7 +1932,8 @@
           "Solo de noche"
         ],
         "answer": 0,
-        "explain": "La regla 1 coincide primero y lo permite. La regla de bloqueo tiene que ir encima de la de permitir."
+        "explain": "La regla 1 coincide primero y lo permite. La regla de bloqueo tiene que ir encima de la de permitir.",
+        "hint": "Recuerda la idea clave: «Cómo funcionan las reglas»."
       },
       {
         "type": "build",
@@ -1871,13 +1973,15 @@
           "En el portátil del director"
         ],
         "answer": 0,
-        "explain": "La DMZ mantiene los servidores expuestos a internet lejos de los sistemas internos."
+        "explain": "La DMZ mantiene los servidores expuestos a internet lejos de los sistemas internos.",
+        "hint": "Recuerda la idea clave: «No todo en la misma habitación»."
       },
       {
         "type": "tf",
         "statement": "Poner las smart TV y las cámaras en una red aparte limita el daño si hackean una de ellas.",
         "answer": true,
-        "explain": "Una cámara hackeada en su propio segmento no puede llegar a tus portátiles."
+        "explain": "Una cámara hackeada en su propio segmento no puede llegar a tus portátiles.",
+        "hint": "Recuerda la idea clave: «No todo en la misma habitación»."
       },
       {
         "type": "fill",
@@ -1888,7 +1992,8 @@
           "DNS"
         ],
         "answer": 0,
-        "explain": "DMZ significa zona desmilitarizada."
+        "explain": "DMZ significa zona desmilitarizada.",
+        "hint": "Recuerda la idea clave: «La DMZ»."
       },
       {
         "type": "scenario",
@@ -1910,7 +2015,8 @@
             "correct": false,
             "outcome": "La velocidad no impide que el malware se propague."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «La DMZ»."
       }
     ],
     "ids": [
@@ -1950,7 +2056,8 @@
         "type": "tf",
         "statement": "Un falso positivo es una alerta sobre algo que en realidad era inofensivo.",
         "answer": true,
-        "explain": "Demasiados falsos positivos hacen que la gente ignore las alertas, así que hay que ajustar las reglas."
+        "explain": "Demasiados falsos positivos hacen que la gente ignore las alertas, así que hay que ajustar las reglas.",
+        "hint": "Recuerda la idea clave: «Una alarma antirrobo para redes»."
       },
       {
         "type": "mc",
@@ -1961,7 +2068,8 @@
           "Normal, no hay que hacer nada"
         ],
         "answer": 0,
-        "explain": "La regla salta con tráfico inofensivo, así que hay que ajustarla."
+        "explain": "La regla salta con tráfico inofensivo, así que hay que ajustarla.",
+        "hint": "Recuerda la idea clave: «Una alarma antirrobo para redes»."
       },
       {
         "type": "scenario",
@@ -1983,7 +2091,8 @@
             "correct": false,
             "outcome": "Más ruido empeora el problema."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Firmas y anomalías»."
       }
     ],
     "wifisec": [
@@ -2006,13 +2115,15 @@
           "Una red abierta con el nombre oculto"
         ],
         "answer": 0,
-        "explain": "Un cifrado fuerte con una frase de contraseña fuerte es lo que deja fuera a los demás."
+        "explain": "Un cifrado fuerte con una frase de contraseña fuerte es lo que deja fuera a los demás.",
+        "hint": "Recuerda la idea clave: «Cifrado Wi-Fi»."
       },
       {
         "type": "tf",
         "statement": "Ocultar el nombre de la red Wi-Fi basta para dejar fuera a los atacantes.",
         "answer": false,
-        "explain": "Los nombres ocultos se encuentran fácilmente con herramientas gratuitas. Lo que importa es el cifrado."
+        "explain": "Los nombres ocultos se encuentran fácilmente con herramientas gratuitas. Lo que importa es el cifrado.",
+        "hint": "Recuerda la idea clave: «Cifrado Wi-Fi»."
       },
       {
         "type": "fill",
@@ -2023,7 +2134,8 @@
           "cookie"
         ],
         "answer": 0,
-        "explain": "Gemelo malvado: se parece exactamente a la red real."
+        "explain": "Gemelo malvado: se parece exactamente a la red real.",
+        "hint": "Recuerda la idea clave: «Gemelos malvados»."
       },
       {
         "type": "scenario",
@@ -2045,7 +2157,8 @@
             "correct": false,
             "outcome": "Eso duplica tu riesgo."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Gemelos malvados»."
       }
     ],
     "attacks": [
@@ -2090,13 +2203,15 @@
           "Oculta tu dirección IP"
         ],
         "answer": 0,
-        "explain": "El cifrado y la comprobación de certificados protegen el contenido, aunque haya alguien en medio."
+        "explain": "El cifrado y la comprobación de certificados protegen el contenido, aunque haya alguien en medio.",
+        "hint": "Recuerda la idea clave: «Intermediario (man in the middle)»."
       },
       {
         "type": "tf",
         "statement": "Un ataque DDoS sirve sobre todo para robar contraseñas.",
         "answer": false,
-        "explain": "Un DDoS deja un servicio sin disponibilidad. Por sí solo no roba datos."
+        "explain": "Un DDoS deja un servicio sin disponibilidad. Por sí solo no roba datos.",
+        "hint": "Recuerda la idea clave: «Denegación de servicio»."
       },
       {
         "type": "spot",
@@ -2160,13 +2275,15 @@
           "A ti contra cualquier estafa"
         ],
         "answer": 0,
-        "explain": "HTTPS protege los datos por el camino, no lo que la web hace con ellos."
+        "explain": "HTTPS protege los datos por el camino, no lo que la web hace con ellos.",
+        "hint": "Recuerda la idea clave: «Clientes y servidores»."
       },
       {
         "type": "tf",
         "statement": "Un servidor web solo puede atender a un visitante a la vez.",
         "answer": false,
-        "explain": "Los servidores atienden muchas peticiones a la vez."
+        "explain": "Los servidores atienden muchas peticiones a la vez.",
+        "hint": "Recuerda la idea clave: «Clientes y servidores»."
       },
       {
         "type": "fill",
@@ -2177,7 +2294,8 @@
           "virus"
         ],
         "answer": 0,
-        "explain": "Petición y respuesta: la conversación básica de la web."
+        "explain": "Petición y respuesta: la conversación básica de la web.",
+        "hint": "Recuerda la idea clave: «HTTPS»."
       }
     ],
     "databases": [
@@ -2200,7 +2318,8 @@
           "Toda la base de datos"
         ],
         "answer": 0,
-        "explain": "Cada fila es un registro; cada columna es un tipo de información."
+        "explain": "Cada fila es un registro; cada columna es un tipo de información.",
+        "hint": "Recuerda la idea clave: «Dónde guardan los datos las apps»."
       },
       {
         "type": "fill",
@@ -2211,13 +2330,15 @@
           "imágenes"
         ],
         "answer": 0,
-        "explain": "Las tablas son la pieza básica de la mayoría de las bases de datos."
+        "explain": "Las tablas son la pieza básica de la mayoría de las bases de datos.",
+        "hint": "Recuerda la idea clave: «Dónde guardan los datos las apps»."
       },
       {
         "type": "tf",
         "statement": "Las contraseñas deberían guardarse en texto plano para poder recuperarlas.",
         "answer": false,
-        "explain": "Deberían guardarse como hash, para que una filtración no las revele."
+        "explain": "Deberían guardarse como hash, para que una filtración no las revele.",
+        "hint": "Recuerda la idea clave: «Una tabla de ejemplo»."
       },
       {
         "type": "match",
@@ -2262,7 +2383,8 @@
           "Crea una tabla nueva"
         ],
         "answer": 0,
-        "explain": "Sin WHERE, devuelve la columna email de cada fila."
+        "explain": "Sin WHERE, devuelve la columna email de cada fila.",
+        "hint": "Recuerda la idea clave: «SQL habla con las bases de datos»."
       },
       {
         "type": "fill",
@@ -2273,7 +2395,8 @@
           "WHO"
         ],
         "answer": 0,
-        "explain": "WHERE filtra las filas."
+        "explain": "WHERE filtra las filas.",
+        "hint": "Recuerda la idea clave: «SQL habla con las bases de datos»."
       },
       {
         "type": "match",
@@ -2301,7 +2424,8 @@
         "type": "tf",
         "statement": "En SQL, los valores de texto como 'sam' se escriben entre comillas.",
         "answer": true,
-        "explain": "Las comillas muestran dónde empieza y termina el texto. Ese detalle importa en la siguiente lección."
+        "explain": "Las comillas muestran dónde empieza y termina el texto. Ese detalle importa en la siguiente lección.",
+        "hint": "Recuerda la idea clave: «Palabras clave»."
       },
       {
         "type": "build",
@@ -2360,13 +2484,15 @@
           "Una forma rápida de instalar SQL"
         ],
         "answer": 0,
-        "explain": "Lo que escribe el atacante se trata como parte de la consulta."
+        "explain": "Lo que escribe el atacante se trata como parte de la consulta.",
+        "hint": "Recuerda la idea clave: «Cuando lo que escribes se vuelve código»."
       },
       {
         "type": "tf",
         "statement": "La inyección SQL ocurre cuando lo que escribe el usuario se mezcla directamente en una consulta SQL.",
         "answer": true,
-        "explain": "Mezclar datos y código es la causa de fondo."
+        "explain": "Mezclar datos y código es la causa de fondo.",
+        "hint": "Recuerda la idea clave: «Cuando lo que escribes se vuelve código»."
       },
       {
         "type": "mc",
@@ -2377,7 +2503,8 @@
           "Apaga el servidor"
         ],
         "answer": 0,
-        "explain": "'1'='1' siempre es verdadero, así que la comprobación pasa para cualquier usuario."
+        "explain": "'1'='1' siempre es verdadero, así que la comprobación pasa para cualquier usuario.",
+        "hint": "Recuerda la idea clave: «El truco clásico»."
       },
       {
         "type": "fill",
@@ -2388,7 +2515,8 @@
           "café"
         ],
         "answer": 0,
-        "explain": "Recuerda las reglas de enfrentamiento: primero, permiso por escrito."
+        "explain": "Recuerda las reglas de enfrentamiento: primero, permiso por escrito.",
+        "hint": "Recuerda la idea clave: «El truco clásico»."
       },
       {
         "type": "spot",
@@ -2428,7 +2556,8 @@
           "Una contraseña de administrador más larga"
         ],
         "answer": 0,
-        "explain": "Mantienen la entrada separada del código SQL."
+        "explain": "Mantienen la entrada separada del código SQL.",
+        "hint": "Recuerda la idea clave: «Separa código y datos»."
       },
       {
         "type": "match",
@@ -2456,7 +2585,8 @@
         "type": "tf",
         "statement": "Quitar unos cuantos caracteres peligrosos basta para frenar toda inyección SQL.",
         "answer": false,
-        "explain": "Los atacantes encuentran formas de saltarse los filtros. Las consultas parametrizadas arreglan el problema real."
+        "explain": "Los atacantes encuentran formas de saltarse los filtros. Las consultas parametrizadas arreglan el problema real.",
+        "hint": "Recuerda la idea clave: «Separa código y datos»."
       },
       {
         "type": "mc",
@@ -2467,7 +2597,8 @@
           "Que conoce la contraseña de administrador"
         ],
         "answer": 0,
-        "explain": "Si se abusa de la cuenta, el daño se queda en poco."
+        "explain": "Si se abusa de la cuenta, el daño se queda en poco.",
+        "hint": "Recuerda la idea clave: «Más capas»."
       },
       {
         "type": "build",
@@ -2508,13 +2639,15 @@
           "El servidor es demasiado lento"
         ],
         "answer": 0,
-        "explain": "El navegador ejecutó el comentario como script, así que la web no trata la entrada como texto."
+        "explain": "El navegador ejecutó el comentario como script, así que la web no trata la entrada como texto.",
+        "hint": "Recuerda la idea clave: «Cross-site scripting»."
       },
       {
         "type": "tf",
         "statement": "El XSS ataca a los visitantes de la web a través de sus propios navegadores.",
         "answer": true,
-        "explain": "El servidor entrega el script del atacante, pero se ejecuta en los navegadores de las víctimas."
+        "explain": "El servidor entrega el script del atacante, pero se ejecuta en los navegadores de las víctimas.",
+        "hint": "Recuerda la idea clave: «Cross-site scripting»."
       },
       {
         "type": "spot",
@@ -2539,7 +2672,8 @@
           "alert"
         ],
         "answer": 0,
-        "explain": "textContent siempre muestra texto plano."
+        "explain": "textContent siempre muestra texto plano.",
+        "hint": "Recuerda la idea clave: «La solución»."
       }
     ],
     "auth": [
@@ -2562,13 +2696,15 @@
           "Guarda la contraseña de forma segura"
         ],
         "answer": 0,
-        "explain": "HttpOnly oculta la cookie a JavaScript."
+        "explain": "HttpOnly oculta la cookie a JavaScript.",
+        "hint": "Recuerda la idea clave: «Sesiones»."
       },
       {
         "type": "tf",
         "statement": "Una página de acceso debería permitir intentos de contraseña ilimitados.",
         "answer": false,
-        "explain": "Los límites de intentos y los bloqueos frenan a quien intenta adivinar contraseñas."
+        "explain": "Los límites de intentos y los bloqueos frenan a quien intenta adivinar contraseñas.",
+        "hint": "Recuerda la idea clave: «Sesiones»."
       },
       {
         "type": "match",
@@ -2612,7 +2748,8 @@
             "correct": false,
             "outcome": "Eso no afecta a la sesión del ordenador de la biblioteca."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Proteger las sesiones»."
       }
     ],
     "access": [
@@ -2635,13 +2772,15 @@
           "Usar una dirección más larga"
         ],
         "answer": 0,
-        "explain": "Cada petición debe comprobarse en el servidor, no esconderse."
+        "explain": "Cada petición debe comprobarse en el servidor, no esconderse.",
+        "hint": "Recuerda la idea clave: «Quién puede ver qué»."
       },
       {
         "type": "tf",
         "statement": "Ocultar el botón de administración en el menú basta para proteger la página de administración.",
         "answer": false,
-        "explain": "Cualquiera puede escribir la dirección. El servidor debe comprobar los permisos en cada petición."
+        "explain": "Cualquiera puede escribir la dirección. El servidor debe comprobar los permisos en cada petición.",
+        "hint": "Recuerda la idea clave: «Quién puede ver qué»."
       },
       {
         "type": "fill",
@@ -2652,7 +2791,8 @@
           "diseño"
         ],
         "answer": 0,
-        "explain": "A01:2021 es Broken Access Control."
+        "explain": "A01:2021 es Broken Access Control.",
+        "hint": "Recuerda la idea clave: «IDOR»."
       },
       {
         "type": "scenario",
@@ -2674,7 +2814,8 @@
             "correct": false,
             "outcome": "Eso pone en riesgo a todos los clientes antes de que la tienda pueda arreglarlo."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «IDOR»."
       }
     ],
     "headers": [
@@ -2714,7 +2855,8 @@
         "type": "tf",
         "statement": "Mostrar a los visitantes mensajes de error completos con código y nombres de bases de datos ayuda a los atacantes.",
         "answer": true,
-        "explain": "Revelan cómo está construido el sistema. Muestra un mensaje sencillo y guarda los detalles en registros privados."
+        "explain": "Revelan cómo está construido el sistema. Muestra un mensaje sencillo y guarda los detalles en registros privados.",
+        "hint": "Recuerda la idea clave: «Ajustes seguros»."
       },
       {
         "type": "mc",
@@ -2725,7 +2867,8 @@
           "Falsificación de peticiones del lado del servidor"
         ],
         "answer": 0,
-        "explain": "Las credenciales por defecto son una mala configuración clásica."
+        "explain": "Las credenciales por defecto son una mala configuración clásica.",
+        "hint": "Recuerda la idea clave: «Ajustes seguros»."
       },
       {
         "type": "scenario",
@@ -2747,7 +2890,8 @@
             "correct": false,
             "outcome": "Entonces nadie puede averiguar qué falló."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Cabeceras de seguridad»."
       }
     ]
   },
@@ -2784,7 +2928,8 @@
         "type": "tf",
         "statement": "WPA3 es un tipo de seguridad wifi más nuevo y más fuerte que WPA2.",
         "answer": true,
-        "explain": "Usa WPA3 si tu router y tus dispositivos lo admiten; si no, WPA2."
+        "explain": "Usa WPA3 si tu router y tus dispositivos lo admiten; si no, WPA2.",
+        "hint": "Recuerda la idea clave: «Tu router es la puerta de entrada»."
       },
       {
         "type": "fill",
@@ -2795,7 +2940,8 @@
           "hardware"
         ],
         "answer": 0,
-        "explain": "Las actualizaciones de firmware corrigen agujeros de seguridad del propio router."
+        "explain": "Las actualizaciones de firmware corrigen agujeros de seguridad del propio router.",
+        "hint": "Recuerda la idea clave: «Tres arreglos rápidos»."
       },
       {
         "type": "scenario",
@@ -2817,7 +2963,8 @@
             "correct": false,
             "outcome": "Eso no arregla la contraseña débil y visible."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Tres arreglos rápidos»."
       }
     ],
     "vpn": [
@@ -2840,13 +2987,15 @@
           "Para hacer fuerte una contraseña débil"
         ],
         "answer": 0,
-        "explain": "Protege tu tráfico en redes compartidas con desconocidos."
+        "explain": "Protege tu tráfico en redes compartidas con desconocidos.",
+        "hint": "Recuerda la idea clave: «Una VPN explicada fácil»."
       },
       {
         "type": "tf",
         "statement": "Una VPN te protege de descargar malware.",
         "answer": false,
-        "explain": "Una VPN solo protege la conexión. Un archivo dañino sigue siendo dañino."
+        "explain": "Una VPN solo protege la conexión. Un archivo dañino sigue siendo dañino.",
+        "hint": "Recuerda la idea clave: «Una VPN explicada fácil»."
       },
       {
         "type": "match",
@@ -2879,7 +3028,8 @@
           "La VPN de tu instituto o tu trabajo"
         ],
         "answer": 0,
-        "explain": "Si no pagas, quizá el producto sean tus datos."
+        "explain": "Si no pagas, quizá el producto sean tus datos.",
+        "hint": "Recuerda la idea clave: «Lo que una VPN no hace»."
       }
     ],
     "smarthome": [
@@ -2902,13 +3052,15 @@
           "Porque las redes de invitados no necesitan contraseña"
         ],
         "answer": 0,
-        "explain": "Tenerlos separados limita el daño si hackean uno."
+        "explain": "Tenerlos separados limita el daño si hackean uno.",
+        "hint": "Recuerda la idea clave: «Los dispositivos inteligentes también son ordenadores»."
       },
       {
         "type": "tf",
         "statement": "Una cámara inteligente con la contraseña por defecto \"admin\" puede ser encontrada y vista por desconocidos en internet.",
         "answer": true,
-        "explain": "Hay webs que listan cámaras expuestas con contraseñas por defecto."
+        "explain": "Hay webs que listan cámaras expuestas con contraseñas por defecto.",
+        "hint": "Recuerda la idea clave: «Los dispositivos inteligentes también son ordenadores»."
       },
       {
         "type": "fill",
@@ -2919,7 +3071,8 @@
           "streaming"
         ],
         "answer": 0,
-        "explain": "Segmentar significa dividir una red en partes separadas."
+        "explain": "Segmentar significa dividir una red en partes separadas.",
+        "hint": "Recuerda la idea clave: «Mantenlos bajo control»."
       },
       {
         "type": "mc",
@@ -2930,7 +3083,8 @@
           "Una contraseña larga y única"
         ],
         "answer": 0,
-        "explain": "Acceso remoto más contraseña por defecto es una puerta abierta."
+        "explain": "Acceso remoto más contraseña por defecto es una puerta abierta.",
+        "hint": "Recuerda la idea clave: «Mantenlos bajo control»."
       }
     ],
     "sharing": [
@@ -2953,13 +3107,15 @@
           "Da igual"
         ],
         "answer": 0,
-        "explain": "En \"Todos\", cualquier pasajero puede enviarte archivos."
+        "explain": "En \"Todos\", cualquier pasajero puede enviarte archivos.",
+        "hint": "Recuerda la idea clave: «Ajustes para compartir»."
       },
       {
         "type": "tf",
         "statement": "Aceptar un archivo de un desconocido en el tren es una forma segura de conseguir música gratis.",
         "answer": false,
-        "explain": "Los archivos inesperados de desconocidos pueden ser dañinos o desagradables."
+        "explain": "Los archivos inesperados de desconocidos pueden ser dañinos o desagradables.",
+        "hint": "Recuerda la idea clave: «Ajustes para compartir»."
       },
       {
         "type": "scenario",
@@ -2981,7 +3137,8 @@
             "correct": false,
             "outcome": "Aunque sea un día, los desconocidos de la red pueden ver tu dispositivo."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Ajustes seguros»."
       },
       {
         "type": "fill",
@@ -2992,7 +3149,8 @@
           "sistema de actualizaciones"
         ],
         "answer": 0,
-        "explain": "Dejar el Bluetooth encendido permite que los dispositivos cercanos te encuentren."
+        "explain": "Dejar el Bluetooth encendido permite que los dispositivos cercanos te encuentren.",
+        "hint": "Recuerda la idea clave: «Ajustes seguros»."
       }
     ]
   },
@@ -3024,7 +3182,8 @@
         "type": "tf",
         "statement": "Un candado en la barra de direcciones demuestra que una tienda online es honesta.",
         "answer": false,
-        "explain": "El candado solo significa que la conexión está cifrada. Las tiendas falsas también tienen candado."
+        "explain": "El candado solo significa que la conexión está cifrada. Las tiendas falsas también tienen candado.",
+        "hint": "Recuerda la idea clave: «Tiendas falsas»."
       },
       {
         "type": "mc",
@@ -3035,7 +3194,8 @@
           "Tarjetas regalo"
         ],
         "answer": 0,
-        "explain": "Los pagos con tarjeta normalmente se pueden reclamar y reembolsar."
+        "explain": "Los pagos con tarjeta normalmente se pueden reclamar y reembolsar.",
+        "hint": "Recuerda la idea clave: «Comprueba antes de comprar»."
       },
       {
         "type": "inspect",
@@ -3090,13 +3250,15 @@
           "Doy solo la mitad del PIN"
         ],
         "answer": 0,
-        "explain": "Nadie, ni siquiera tu banco, necesita tu PIN."
+        "explain": "Nadie, ni siquiera tu banco, necesita tu PIN.",
+        "hint": "Recuerda la idea clave: «Los datos de tu tarjeta son una llave»."
       },
       {
         "type": "tf",
         "statement": "Deberías aprobar un pago en la app del banco aunque no lo hayas iniciado tú, para ver qué es.",
         "answer": false,
-        "explain": "Aprobar envía el dinero. Nunca apruebes algo que no hayas iniciado tú."
+        "explain": "Aprobar envía el dinero. Nunca apruebes algo que no hayas iniciado tú.",
+        "hint": "Recuerda la idea clave: «Los datos de tu tarjeta son una llave»."
       },
       {
         "type": "match",
@@ -3140,7 +3302,8 @@
             "correct": false,
             "outcome": "Es mejor rechazarlo, y tu banco tiene que saber que tus datos se han filtrado."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Protección extra»."
       }
     ],
     "breach": [
@@ -3174,7 +3337,8 @@
         "type": "tf",
         "statement": "Tras una brecha, los delincuentes pueden enviar correos de phishing que mencionan datos reales sobre ti.",
         "answer": true,
-        "explain": "Los datos filtrados hacen sus mensajes más convincentes."
+        "explain": "Los datos filtrados hacen sus mensajes más convincentes.",
+        "hint": "Recuerda la idea clave: «Cuando una empresa sufre una brecha»."
       },
       {
         "type": "mc",
@@ -3185,7 +3349,8 @@
           "La fecha en que te registraste en la tienda"
         ],
         "answer": 0,
-        "explain": "Una contraseña reutilizada abre tus otras cuentas."
+        "explain": "Una contraseña reutilizada abre tus otras cuentas.",
+        "hint": "Recuerda la idea clave: «Cuando una empresa sufre una brecha»."
       },
       {
         "type": "mc",
@@ -3196,7 +3361,8 @@
           "Responder con mi contraseña nueva"
         ],
         "answer": 0,
-        "explain": "Los estafadores copian los correos de brechas. Ir tú a la web evita los enlaces falsos."
+        "explain": "Los estafadores copian los correos de brechas. Ir tú a la web evita los enlaces falsos.",
+        "hint": "Recuerda la idea clave: «Tu lista ante una brecha»."
       }
     ],
     "identity": [
@@ -3219,13 +3385,15 @@
           "Tu número de pie"
         ],
         "answer": 0,
-        "explain": "Una copia del documento es justo lo que necesitan los delincuentes para hacerse pasar por ti."
+        "explain": "Una copia del documento es justo lo que necesitan los delincuentes para hacerse pasar por ti.",
+        "hint": "Recuerda la idea clave: «Robo de identidad»."
       },
       {
         "type": "tf",
         "statement": "Un bloqueo de crédito impide que nadie abra un nuevo crédito a tu nombre.",
         "answer": true,
-        "explain": "Los prestamistas no pueden consultar tu expediente mientras está bloqueado, así que rechazan nuevos créditos."
+        "explain": "Los prestamistas no pueden consultar tu expediente mientras está bloqueado, así que rechazan nuevos créditos.",
+        "hint": "Recuerda la idea clave: «Robo de identidad»."
       },
       {
         "type": "mc",
@@ -3236,7 +3404,8 @@
           "Ignorarlo"
         ],
         "answer": 0,
-        "explain": "Actuar rápido limita el daño y pone en marcha la investigación."
+        "explain": "Actuar rápido limita el daño y pone en marcha la investigación.",
+        "hint": "Recuerda la idea clave: «Señales de alarma y recuperación»."
       },
       {
         "type": "scenario",
@@ -3258,7 +3427,8 @@
             "correct": false,
             "outcome": "Tu nombre, tu número y tu fecha de nacimiento siguen bastando para el fraude."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Señales de alarma y recuperación»."
       }
     ],
     "freeze": [
@@ -3281,13 +3451,15 @@
           "Recibir correos"
         ],
         "answer": 0,
-        "explain": "Puedes seguir usando tus tarjetas actuales."
+        "explain": "Puedes seguir usando tus tarjetas actuales.",
+        "hint": "Recuerda la idea clave: «Bloquea antes de que los ladrones pidan crédito»."
       },
       {
         "type": "tf",
         "statement": "Revisar tus extractos bancarios cada mes te ayuda a detectar pronto un robo de identidad.",
         "answer": true,
-        "explain": "Los pequeños pagos desconocidos suelen ser la primera señal."
+        "explain": "Los pequeños pagos desconocidos suelen ser la primera señal.",
+        "hint": "Recuerda la idea clave: «Bloquea antes de que los ladrones pidan crédito»."
       },
       {
         "type": "fill",
@@ -3298,7 +3470,8 @@
           "pantallas de inicio"
         ],
         "answer": 0,
-        "explain": "Los avisos instantáneos te permiten reaccionar en minutos."
+        "explain": "Los avisos instantáneos te permiten reaccionar en minutos.",
+        "hint": "Recuerda la idea clave: «Donde no existen los bloqueos»."
       },
       {
         "type": "scenario",
@@ -3320,7 +3493,8 @@
             "correct": false,
             "outcome": "El DNI es lo más valioso para los ladrones de identidad."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Donde no existen los bloqueos»."
       }
     ]
   },
@@ -3345,13 +3519,15 @@
           "Cualquiera con muchos seguidores"
         ],
         "answer": 0,
-        "explain": "Una cuenta privada mantiene fuera a los desconocidos."
+        "explain": "Una cuenta privada mantiene fuera a los desconocidos.",
+        "hint": "Recuerda la idea clave: «Ajustes de privacidad»."
       },
       {
         "type": "tf",
         "statement": "Con una cuenta privada, los desconocidos no pueden ver tus publicaciones.",
         "answer": true,
-        "explain": "Solo los seguidores que apruebas pueden verlas."
+        "explain": "Solo los seguidores que apruebas pueden verlas.",
+        "hint": "Recuerda la idea clave: «Ajustes de privacidad»."
       },
       {
         "type": "match",
@@ -3384,7 +3560,8 @@
           "Permitirlo y compartirlo con mis amigos"
         ],
         "answer": 0,
-        "explain": "Los test divertidos son una forma muy usada de recolectar datos personales."
+        "explain": "Los test divertidos son una forma muy usada de recolectar datos personales.",
+        "hint": "Recuerda la idea clave: «Haz una revisión de privacidad»."
       }
     ],
     "oversharing": [
@@ -3436,7 +3613,8 @@
         "type": "tf",
         "statement": "Es más seguro publicar las fotos de vacaciones cuando ya has vuelto a casa.",
         "answer": true,
-        "explain": "Así nadie sabe que la casa está vacía mientras estás fuera."
+        "explain": "Así nadie sabe que la casa está vacía mientras estás fuera.",
+        "hint": "Recuerda la idea clave: «Lo que no debes publicar»."
       },
       {
         "type": "mc",
@@ -3447,7 +3625,8 @@
           "Una frase de contraseña larga"
         ],
         "answer": 0,
-        "explain": "Las mascotas protagonizan muchas fotos. Usa respuestas inventadas guardadas en un gestor de contraseñas."
+        "explain": "Las mascotas protagonizan muchas fotos. Usa respuestas inventadas guardadas en un gestor de contraseñas.",
+        "hint": "Recuerda la idea clave: «Lo que no debes publicar»."
       },
       {
         "type": "fill",
@@ -3458,7 +3637,8 @@
           "color"
         ],
         "answer": 0,
-        "explain": "Muchos móviles guardan la ubicación GPS dentro de las fotos."
+        "explain": "Muchos móviles guardan la ubicación GPS dentro de las fotos.",
+        "hint": "Recuerda la idea clave: «Piensa antes de publicar»."
       }
     ],
     "seniors": [
@@ -3492,7 +3672,8 @@
             "correct": false,
             "outcome": "Los estafadores pueden enviar fotos robadas o hechas con IA. Llamar al número conocido es más seguro."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Estafas dirigidas a familiares mayores»."
       },
       {
         "type": "mc",
@@ -3503,13 +3684,15 @@
           "Para entrar en las cuentas del banco"
         ],
         "answer": 0,
-        "explain": "Un estafador no sabrá la palabra clave."
+        "explain": "Un estafador no sabrá la palabra clave.",
+        "hint": "Recuerda la idea clave: «Estafas dirigidas a familiares mayores»."
       },
       {
         "type": "tf",
         "statement": "Una ventana que dice \"Tu ordenador está infectado, llama ya a este número\" casi siempre es una estafa.",
         "answer": true,
-        "explain": "El software de seguridad real no te pide que llames a un número."
+        "explain": "El software de seguridad real no te pide que llames a un número.",
+        "hint": "Recuerda la idea clave: «Ayúdales a estar seguros»."
       },
       {
         "type": "mc",
@@ -3520,7 +3703,8 @@
           "Pagarle solo después del arreglo"
         ],
         "answer": 0,
-        "explain": "El acceso remoto permite al estafador controlar el ordenador."
+        "explain": "El acceso remoto permite al estafador controlar el ordenador.",
+        "hint": "Recuerda la idea clave: «Ayúdales a estar seguros»."
       }
     ],
     "kids": [
@@ -3543,13 +3727,15 @@
           "Ignorarlo, le pasa a todo el mundo"
         ],
         "answer": 0,
-        "explain": "Si los niños temen un castigo, dejan de contártelo."
+        "explain": "Si los niños temen un castigo, dejan de contártelo.",
+        "hint": "Recuerda la idea clave: «Hablar con los niños»."
       },
       {
         "type": "tf",
         "statement": "Los niños deberían saber que no les castigarán por contarte algo que les dio miedo en internet.",
         "answer": true,
-        "explain": "Así siguen hablando contigo cuando importa."
+        "explain": "Así siguen hablando contigo cuando importa.",
+        "hint": "Recuerda la idea clave: «Hablar con los niños»."
       },
       {
         "type": "match",
@@ -3593,7 +3779,8 @@
             "correct": false,
             "outcome": "Las compras sin revisar pueden ser grandes y difíciles de reembolsar."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Herramientas que ayudan»."
       }
     ]
   },
@@ -3618,13 +3805,15 @@
           "Es el único sistema con ratón"
         ],
         "answer": 0,
-        "explain": "No puedes defender lo que no sabes usar."
+        "explain": "No puedes defender lo que no sabes usar.",
+        "hint": "Recuerda la idea clave: «Linux mueve internet»."
       },
       {
         "type": "tf",
         "statement": "El terminal es donde escribes comandos en lugar de hacer clic.",
         "answer": true,
-        "explain": "Cada comando es una línea de texto."
+        "explain": "Cada comando es una línea de texto.",
+        "hint": "Recuerda la idea clave: «Linux mueve internet»."
       },
       {
         "type": "match",
@@ -3657,7 +3846,8 @@
           "router"
         ],
         "answer": 0,
-        "explain": "Bash es el shell más común en Linux."
+        "explain": "Bash es el shell más común en Linux.",
+        "hint": "Recuerda la idea clave: «El terminal»."
       }
     ],
     "files": [
@@ -3700,7 +3890,8 @@
         "type": "tf",
         "statement": "La carpeta / es la cima de todo el árbol de carpetas de Linux.",
         "answer": true,
-        "explain": "Todo lo demás está en algún lugar por debajo de /."
+        "explain": "Todo lo demás está en algún lugar por debajo de /.",
+        "hint": "Recuerda la idea clave: «Las carpetas empiezan en /»."
       },
       {
         "type": "mc",
@@ -3711,7 +3902,8 @@
           "Una lista de webs"
         ],
         "answer": 0,
-        "explain": "La -l significa listado \"largo\"."
+        "explain": "La -l significa listado \"largo\".",
+        "hint": "Recuerda la idea clave: «Moverse»."
       }
     ],
     "permissions": [
@@ -3746,7 +3938,8 @@
           "solo el grupo"
         ],
         "answer": 0,
-        "explain": "6 para el propietario (rw-), 0 para el grupo y 0 para los demás."
+        "explain": "6 para el propietario (rw-), 0 para el grupo y 0 para los demás.",
+        "hint": "Recuerda la idea clave: «Leer los permisos»."
       },
       {
         "type": "match",
@@ -3808,13 +4001,15 @@
           "Hacerlo público"
         ],
         "answer": 0,
-        "explain": "Cada servicio sin usar es otra puerta que defender."
+        "explain": "Cada servicio sin usar es otra puerta que defender.",
+        "hint": "Recuerda la idea clave: «Procesos y servicios»."
       },
       {
         "type": "tf",
         "statement": "Un servicio es un programa que sigue funcionando en segundo plano.",
         "answer": true,
-        "explain": "Los servidores web, las bases de datos y SSH funcionan como servicios."
+        "explain": "Los servidores web, las bases de datos y SSH funcionan como servicios.",
+        "hint": "Recuerda la idea clave: «Procesos y servicios»."
       },
       {
         "type": "spot",
@@ -3842,7 +4037,8 @@
           "chmod 600"
         ],
         "answer": 0,
-        "explain": "ps significa \"process status\" (estado de los procesos)."
+        "explain": "ps significa \"process status\" (estado de los procesos).",
+        "hint": "Recuerda la idea clave: «Comprobar qué se ejecuta»."
       }
     ],
     "logs": [
@@ -3865,7 +4061,8 @@
           "/tmp"
         ],
         "answer": 0,
-        "explain": "\"var\" contiene archivos que cambian a menudo, como los registros."
+        "explain": "\"var\" contiene archivos que cambian a menudo, como los registros.",
+        "hint": "Recuerda la idea clave: «Los registros cuentan la historia»."
       },
       {
         "type": "fill",
@@ -3876,7 +4073,8 @@
           "notes.txt"
         ],
         "answer": 0,
-        "explain": "auth = autenticación."
+        "explain": "auth = autenticación.",
+        "hint": "Recuerda la idea clave: «Los registros cuentan la historia»."
       },
       {
         "type": "spot",
@@ -3899,7 +4097,8 @@
         "type": "tf",
         "statement": "Los registros solo importan tras un incidente, así que se pueden borrar cada día.",
         "answer": false,
-        "explain": "Sin registros, no puedes averiguar qué pasó."
+        "explain": "Sin registros, no puedes averiguar qué pasó.",
+        "hint": "Recuerda la idea clave: «Leer una línea de registro»."
       }
     ],
     "hardening": [
@@ -3922,13 +4121,15 @@
           "rm -rf /"
         ],
         "answer": 0,
-        "explain": "apt update actualiza la lista; apt upgrade instala las versiones nuevas. Los otros dos son peligrosos."
+        "explain": "apt update actualiza la lista; apt upgrade instala las versiones nuevas. Los otros dos son peligrosos.",
+        "hint": "Recuerda la idea clave: «Bastionado»."
       },
       {
         "type": "tf",
         "statement": "Cada servicio extra en ejecución es una cosa más que un atacante puede intentar romper.",
         "answer": true,
-        "explain": "Menos servicios significa una superficie de ataque más pequeña."
+        "explain": "Menos servicios significa una superficie de ataque más pequeña.",
+        "hint": "Recuerda la idea clave: «Bastionado»."
       },
       {
         "type": "match",
@@ -3961,7 +4162,8 @@
           "cat"
         ],
         "answer": 0,
-        "explain": "sudo da permisos de administrador para un comando, y la acción queda registrada."
+        "explain": "sudo da permisos de administrador para un comando, y la acción queda registrada.",
+        "hint": "Recuerda la idea clave: «Mínimo privilegio en Linux»."
       }
     ],
     "windows": [
@@ -4006,13 +4208,15 @@
           "Windows está instalando actualizaciones"
         ],
         "answer": 0,
-        "explain": "4625 es un inicio de sesión fallido. Cientos en minutos indican un ataque para adivinar la contraseña."
+        "explain": "4625 es un inicio de sesión fallido. Cientos en minutos indican un ataque para adivinar la contraseña.",
+        "hint": "Recuerda la idea clave: «Windows para defensores»."
       },
       {
         "type": "tf",
         "statement": "Los usuarios normales no deberían estar en el grupo Administradores local.",
         "answer": true,
-        "explain": "Mínimo privilegio: el malware que se ejecuta como usuario normal puede hacer mucho menos daño."
+        "explain": "Mínimo privilegio: el malware que se ejecuta como usuario normal puede hacer mucho menos daño.",
+        "hint": "Recuerda la idea clave: «Windows para defensores»."
       },
       {
         "type": "scenario",
@@ -4034,7 +4238,8 @@
             "correct": false,
             "outcome": "Nunca compartas contraseñas de administrador."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Registros de eventos»."
       }
     ]
   },
@@ -4059,13 +4264,15 @@
           "Se queda igual"
         ],
         "answer": 0,
-        "explain": "Este \"efecto avalancha\" hace que cualquier manipulación sea fácil de detectar."
+        "explain": "Este \"efecto avalancha\" hace que cualquier manipulación sea fácil de detectar.",
+        "hint": "Recuerda la idea clave: «Una huella para los datos»."
       },
       {
         "type": "tf",
         "statement": "Se puede invertir un hash para recuperar el archivo original.",
         "answer": false,
-        "explain": "El hash es de un solo sentido."
+        "explain": "El hash es de un solo sentido.",
+        "hint": "Recuerda la idea clave: «Una huella para los datos»."
       },
       {
         "type": "fill",
@@ -4076,7 +4283,8 @@
           "de red"
         ],
         "answer": 0,
-        "explain": "SHA = Secure Hash Algorithm."
+        "explain": "SHA = Secure Hash Algorithm.",
+        "hint": "Recuerda la idea clave: «Los hashes comprueban la integridad»."
       },
       {
         "type": "mc",
@@ -4087,7 +4295,8 @@
           "Los hashes nunca coinciden, ignóralo"
         ],
         "answer": 0,
-        "explain": "Si no coincide, no es el archivo que publicó el autor."
+        "explain": "Si no coincide, no es el archivo que publicó el autor.",
+        "hint": "Recuerda la idea clave: «Los hashes comprueban la integridad»."
       }
     ],
     "storing": [
@@ -4110,13 +4319,15 @@
           "Para poder descifrar la contraseña después"
         ],
         "answer": 0,
-        "explain": "Las sales impiden que los atacantes descifren muchas cuentas a la vez."
+        "explain": "Las sales impiden que los atacantes descifren muchas cuentas a la vez.",
+        "hint": "Recuerda la idea clave: «Nunca guardes contraseñas en claro»."
       },
       {
         "type": "tf",
         "statement": "Las funciones hash muy rápidas son la mejor opción para guardar contraseñas.",
         "answer": false,
-        "explain": "Lo que es rápido para ti también es rápido para un atacante que prueba miles de millones de opciones."
+        "explain": "Lo que es rápido para ti también es rápido para un atacante que prueba miles de millones de opciones.",
+        "hint": "Recuerda la idea clave: «Nunca guardes contraseñas en claro»."
       },
       {
         "type": "match",
@@ -4160,7 +4371,8 @@
             "correct": false,
             "outcome": "Eso es dejar la llave bajo el felpudo. Las contraseñas se pasan por hash, no se cifran."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Sal y hashes lentos»."
       }
     ],
     "symmetric": [
@@ -4183,13 +4395,15 @@
           "Ninguna clave"
         ],
         "answer": 0,
-        "explain": "Simétrico = la misma clave en los dos lados."
+        "explain": "Simétrico = la misma clave en los dos lados.",
+        "hint": "Recuerda la idea clave: «Una sola llave para todo»."
       },
       {
         "type": "tf",
         "statement": "AES es un estándar de cifrado simétrico muy usado.",
         "answer": true,
-        "explain": "AES protege el Wi-Fi, los discos, las apps de mensajería y el tráfico HTTPS."
+        "explain": "AES protege el Wi-Fi, los discos, las apps de mensajería y el tráfico HTTPS.",
+        "hint": "Recuerda la idea clave: «Una sola llave para todo»."
       },
       {
         "type": "fill",
@@ -4200,7 +4414,8 @@
           "compresión"
         ],
         "answer": 0,
-        "explain": "El descifrado es el camino de vuelta."
+        "explain": "El descifrado es el camino de vuelta.",
+        "hint": "Recuerda la idea clave: «El problema de la clave»."
       },
       {
         "type": "mc",
@@ -4211,7 +4426,8 @@
           "Solo funciona en Linux"
         ],
         "answer": 0,
-        "explain": "Quien tenga la clave puede leerlo todo."
+        "explain": "Quien tenga la clave puede leerlo todo.",
+        "hint": "Recuerda la idea clave: «El problema de la clave»."
       }
     ],
     "publickey": [
@@ -4234,13 +4450,15 @@
           "Las webs que visitas"
         ],
         "answer": 0,
-        "explain": "Si otra persona la tiene, puede hacerse pasar por ti."
+        "explain": "Si otra persona la tiene, puede hacerse pasar por ti.",
+        "hint": "Recuerda la idea clave: «Dos claves»."
       },
       {
         "type": "tf",
         "statement": "Un mensaje cerrado con tu clave pública se puede abrir con tu clave privada.",
         "answer": true,
-        "explain": "Así es exactamente como la gente te envía secretos."
+        "explain": "Así es exactamente como la gente te envía secretos.",
+        "hint": "Recuerda la idea clave: «Dos claves»."
       },
       {
         "type": "match",
@@ -4273,7 +4491,8 @@
           "Los navegadores no pueden guardar claves públicas"
         ],
         "answer": 0,
-        "explain": "Las matemáticas de clave pública son lentas; se usan solo para compartir la clave."
+        "explain": "Las matemáticas de clave pública son lentas; se usan solo para compartir la clave.",
+        "hint": "Recuerda la idea clave: «Cómo la usa HTTPS»."
       }
     ],
     "certificates": [
@@ -4296,13 +4515,15 @@
           "Que la web no tiene fallos"
         ],
         "answer": 0,
-        "explain": "Demuestra la identidad, no las buenas intenciones."
+        "explain": "Demuestra la identidad, no las buenas intenciones.",
+        "hint": "Recuerda la idea clave: «¿De quién es esta clave?»."
       },
       {
         "type": "tf",
         "statement": "Un aviso del navegador sobre un certificado caducado o que no coincide debería hacerte parar.",
         "answer": true,
-        "explain": "Puede que alguien esté interceptando la conexión."
+        "explain": "Puede que alguien esté interceptando la conexión.",
+        "hint": "Recuerda la idea clave: «¿De quién es esta clave?»."
       },
       {
         "type": "fill",
@@ -4313,7 +4534,8 @@
           "antivirus"
         ],
         "answer": 0,
-        "explain": "CA = Certificate Authority (autoridad de certificación)."
+        "explain": "CA = Certificate Authority (autoridad de certificación).",
+        "hint": "Recuerda la idea clave: «Firmas digitales»."
       },
       {
         "type": "mc",
@@ -4324,7 +4546,8 @@
           "Nada"
         ],
         "answer": 0,
-        "explain": "Un certificado solo vale para el nombre exacto para el que se emitió."
+        "explain": "Un certificado solo vale para el nombre exacto para el que se emitió.",
+        "hint": "Recuerda la idea clave: «Firmas digitales»."
       }
     ],
     "whycrypto": [
@@ -4365,13 +4588,15 @@
           "Una descarga más rápida"
         ],
         "answer": 0,
-        "explain": "La firma demuestra quién la hizo y que nadie la cambió."
+        "explain": "La firma demuestra quién la hizo y que nadie la cambió.",
+        "hint": "Recuerda la idea clave: «Tres funciones»."
       },
       {
         "type": "tf",
         "statement": "Con el cifrado de extremo a extremo, ni siquiera la empresa de mensajería puede leer tus mensajes.",
         "answer": true,
-        "explain": "Solo los dispositivos de los dos extremos tienen las claves."
+        "explain": "Solo los dispositivos de los dos extremos tienen las claves.",
+        "hint": "Recuerda la idea clave: «Tres funciones»."
       },
       {
         "type": "fill",
@@ -4382,7 +4607,8 @@
           "color"
         ],
         "answer": 0,
-        "explain": "Los hashes detectan cualquier cambio, así que comprueban la integridad."
+        "explain": "Los hashes detectan cualquier cambio, así que comprueban la integridad.",
+        "hint": "Recuerda la idea clave: «A tu alrededor»."
       }
     ],
     "mistakes": [
@@ -4405,13 +4631,15 @@
           "DES, con la clave escrita en el código"
         ],
         "answer": 0,
-        "explain": "Un estándar moderno más un buen almacenamiento de la clave."
+        "explain": "Un estándar moderno más un buen almacenamiento de la clave.",
+        "hint": "Recuerda la idea clave: «No inventes la tuya»."
       },
       {
         "type": "tf",
         "statement": "MD5 sigue siendo una buena opción para guardar contraseñas.",
         "answer": false,
-        "explain": "MD5 es rápido y está roto. Las contraseñas necesitan hashes lentos y con sal como bcrypt o Argon2."
+        "explain": "MD5 es rápido y está roto. Las contraseñas necesitan hashes lentos y con sal como bcrypt o Argon2.",
+        "hint": "Recuerda la idea clave: «Claves y algoritmos viejos»."
       },
       {
         "type": "spot",
@@ -4479,13 +4707,15 @@
           "El cortafuegos bloquea un escaneo"
         ],
         "answer": 0,
-        "explain": "Los datos de un portátil robado pueden estar ya en malas manos."
+        "explain": "Los datos de un portátil robado pueden estar ya en malas manos.",
+        "hint": "Recuerda la idea clave: «¿Qué es un incidente?»."
       },
       {
         "type": "tf",
         "statement": "Cada inicio de sesión fallido es un incidente de seguridad.",
         "answer": false,
-        "explain": "La gente se equivoca de contraseña constantemente. Lo que importa es un patrón de fallos."
+        "explain": "La gente se equivoca de contraseña constantemente. Lo que importa es un patrón de fallos.",
+        "hint": "Recuerda la idea clave: «¿Qué es un incidente?»."
       },
       {
         "type": "match",
@@ -4518,7 +4748,8 @@
           "Ninguna"
         ],
         "answer": 0,
-        "explain": "Los archivos bloqueados no se pueden usar: la disponibilidad desaparece."
+        "explain": "Los archivos bloqueados no se pueden usar: la disponibilidad desaparece.",
+        "hint": "Recuerda la idea clave: «¿Evento o incidente?»."
       }
     ],
     "lifecycle": [
@@ -4552,13 +4783,15 @@
           "Revisar"
         ],
         "answer": 0,
-        "explain": "Los planes, las copias de seguridad y la formación van primero."
+        "explain": "Los planes, las copias de seguridad y la formación van primero.",
+        "hint": "Recuerda la idea clave: «El ciclo de respuesta a incidentes»."
       },
       {
         "type": "tf",
         "statement": "La revisión tras un incidente sirve para encontrar un culpable.",
         "answer": false,
-        "explain": "Las buenas revisiones son \"sin culpas\": arreglan el proceso, para que la gente informe de los problemas abiertamente."
+        "explain": "Las buenas revisiones son \"sin culpas\": arreglan el proceso, para que la gente informe de los problemas abiertamente.",
+        "hint": "Recuerda la idea clave: «El ciclo de respuesta a incidentes»."
       },
       {
         "type": "fill",
@@ -4569,7 +4802,8 @@
           "preparación"
         ],
         "answer": 0,
-        "explain": "Primero contener, después eliminar la amenaza."
+        "explain": "Primero contener, después eliminar la amenaza.",
+        "hint": "Recuerda la idea clave: «Por qué importa tener un plan»."
       }
     ],
     "triage": [
@@ -4592,13 +4826,15 @@
           "Una impresora con poco tóner"
         ],
         "answer": 0,
-        "explain": "Se está extendiendo ahora mismo y afecta a todos."
+        "explain": "Se está extendiendo ahora mismo y afecta a todos.",
+        "hint": "Recuerda la idea clave: «Triaje»."
       },
       {
         "type": "tf",
         "statement": "Hacer triaje es atender las alertas en el orden en que llegaron.",
         "answer": false,
-        "explain": "El impacto decide el orden, no la hora de llegada."
+        "explain": "El impacto decide el orden, no la hora de llegada.",
+        "hint": "Recuerda la idea clave: «Triaje»."
       },
       {
         "type": "match",
@@ -4642,7 +4878,8 @@
             "correct": false,
             "outcome": "Esperar le da tiempo al atacante."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Valorar la gravedad»."
       }
     ],
     "readlogs": [
@@ -4682,7 +4919,8 @@
           "Un usuario que cambia su propia contraseña"
         ],
         "answer": 0,
-        "explain": "Es un ataque de fuerza bruta que funcionó."
+        "explain": "Es un ataque de fuerza bruta que funcionó.",
+        "hint": "Recuerda la idea clave: «Encontrar la historia»."
       },
       {
         "type": "order",
@@ -4699,7 +4937,8 @@
         "type": "tf",
         "statement": "Los registros de sistemas distintos deberían usar la misma zona horaria; si no, la cronología se vuelve confusa.",
         "answer": true,
-        "explain": "Por eso muchos equipos registran todo en UTC."
+        "explain": "Por eso muchos equipos registran todo en UTC.",
+        "hint": "Recuerda la idea clave: «Construir una cronología»."
       }
     ],
     "contain": [
@@ -4733,7 +4972,8 @@
             "correct": false,
             "outcome": "Para mañana, las unidades compartidas también podrían estar bloqueadas."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Decisiones de contención»."
       },
       {
         "type": "mc",
@@ -4744,13 +4984,15 @@
           "Enviar un aviso al atacante"
         ],
         "answer": 0,
-        "explain": "Así se echa al atacante y se le impide volver."
+        "explain": "Así se echa al atacante y se le impide volver.",
+        "hint": "Recuerda la idea clave: «Decisiones de contención»."
       },
       {
         "type": "tf",
         "statement": "Borrar enseguida un ordenador infectado es siempre el mejor primer paso.",
         "answer": false,
-        "explain": "Primero aísla. Borrar demasiado pronto destruye las pruebas que necesitas."
+        "explain": "Primero aísla. Borrar demasiado pronto destruye las pruebas que necesitas.",
+        "hint": "Recuerda la idea clave: «Conserva las pruebas»."
       },
       {
         "type": "match",
@@ -4795,13 +5037,15 @@
           "Nunca"
         ],
         "answer": 0,
-        "explain": "El artículo 33 del RGPD fija la regla de las 72 horas."
+        "explain": "El artículo 33 del RGPD fija la regla de las 72 horas.",
+        "hint": "Recuerda la idea clave: «Avisa a las personas adecuadas»."
       },
       {
         "type": "tf",
         "statement": "Durante un incidente, publica novedades en redes sociales para que todo el mundo se entere.",
         "answer": false,
-        "explain": "La comunicación va por las personas y los canales acordados."
+        "explain": "La comunicación va por las personas y los canales acordados.",
+        "hint": "Recuerda la idea clave: «Avisa a las personas adecuadas»."
       },
       {
         "type": "order",
@@ -4835,7 +5079,8 @@
             "correct": false,
             "outcome": "Mentir empeora mucho las cosas después."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Fuera de la empresa»."
       }
     ],
     "review": [
@@ -4858,13 +5103,15 @@
           "Cerrar el ticket rápido"
         ],
         "answer": 0,
-        "explain": "Las revisiones sirven para aprender y arreglar."
+        "explain": "Las revisiones sirven para aprender y arreglar.",
+        "hint": "Recuerda la idea clave: «Aprender, no culpar»."
       },
       {
         "type": "tf",
         "statement": "Una revisión sin culpas significa que nadie se encarga de arreglar nada.",
         "answer": false,
-        "explain": "No hay culpas por el pasado, pero cada acción sigue teniendo un responsable."
+        "explain": "No hay culpas por el pasado, pero cada acción sigue teniendo un responsable.",
+        "hint": "Recuerda la idea clave: «Aprender, no culpar»."
       },
       {
         "type": "fill",
@@ -4875,7 +5122,8 @@
           "contraseña"
         ],
         "answer": 0,
-        "explain": "Sin responsable, las acciones se olvidan."
+        "explain": "Sin responsable, las acciones se olvidan.",
+        "hint": "Recuerda la idea clave: «Convertir lecciones en acciones»."
       },
       {
         "type": "scenario",
@@ -4897,11 +5145,438 @@
             "correct": false,
             "outcome": "El mismo agujero podría existir en otro sitio."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Convertir lecciones en acciones»."
       }
     ]
   },
   "threat": {
+    "moveit": [
+      {
+        "type": "info",
+        "title": "MOVEit Transfer: una inyección SQL, más de 2.700 organizaciones afectadas",
+        "text": "En mayo de 2023, el grupo Cl0p explotó un zero-day de inyección SQL (CVE-2023-34362) en MOVEit Transfer, usado por bancos, gobiernos y universidades. Más de 90 millones de personas sufrieron robo de datos."
+      },
+      {
+        "type": "info",
+        "title": "Cómo entraron (Exploit web / de red)",
+        "text": "MOVEit estaba expuesto directamente a Internet por HTTPS. Peticiones HTTP manipuladas inyectaron SQL en la base de datos, crearon una sesión de administrador y colocaron una web shell (LEMURLOOT) para robar archivos en silencio."
+      },
+      {
+        "type": "info",
+        "title": "Cómo detenerlo",
+        "text": "Usar consultas SQL parametrizadas, limitar la exposición a Internet con VPN o listas blancas, vigilar carpetas web ante archivos nuevos y aplicar parches de emergencia en horas."
+      },
+      {
+        "type": "mc",
+        "question": "¿Cuál fue el punto de entrada exacto en la brecha de MOVEit Transfer?",
+        "hint": "Piensa en el fallo de bases de datos visto en Seguridad Web.",
+        "options": [
+          "Una inyección SQL zero-day en un servidor web expuesto a Internet",
+          "Una memoria USB infectada en el aparcamiento",
+          "Una contraseña Wi-Fi débil en recepción"
+        ],
+        "answer": 0,
+        "explain": "Cl0p explotó CVE-2023-34362, una vulnerabilidad de inyección SQL accesible directamente por HTTPS."
+      },
+      {
+        "type": "tf",
+        "statement": "Exponer un servidor de transferencia de archivos directamente a Internet sin lista blanca aumenta el impacto de un zero-day.",
+        "hint": "Piensa en quién puede alcanzar el servidor.",
+        "answer": true,
+        "explain": "Restringir el acceso a VPN o socios conocidos reduce enormemente la explotación masiva."
+      },
+      {
+        "type": "mc",
+        "question": "¿Qué instalaron los atacantes en los servidores MOVEit comprometidos?",
+        "hint": "Un pequeño script oculto dentro de la carpeta web.",
+        "options": [
+          "Una web shell (LEMURLOOT) para exfiltrar archivos en silencio",
+          "Un keylogger físico en el teclado",
+          "Una extensión falsa del navegador"
+        ],
+        "answer": 0,
+        "explain": "Tras obtener acceso por SQLi, colocaron una web shell para descargar los archivos almacenados."
+      },
+      {
+        "type": "scenario",
+        "story": "Tu empresa usa un servidor de archivos público y el fabricante acaba de publicar un aviso urgente de zero-day SQLi.",
+        "question": "¿Cuál es la medida inmediata más segura antes de parchear?",
+        "choices": [
+          {
+            "text": "Bloquear el acceso público HTTP/HTTPS en el cortafuegos hasta parchear e inspeccionar",
+            "correct": true,
+            "outcome": "Correcto. Cortar la exposición frena de inmediato los escáneres automáticos."
+          },
+          {
+            "text": "Esperar al mantenimiento del fin de semana para no molestar",
+            "correct": false,
+            "outcome": "La explotación masiva comienza en cuestión de horas."
+          },
+          {
+            "text": "Pedir al personal que cambie el fondo de pantalla",
+            "correct": false,
+            "outcome": "Eso no protege en absoluto al servidor expuesto."
+          }
+        ],
+        "hint": "Recuerda la idea clave: «Cómo detenerlo»."
+      }
+    ],
+    "changehealth": [
+      {
+        "type": "info",
+        "title": "Change Healthcare: la falta de MFA paraliza la facturación médica",
+        "text": "En febrero de 2024, el ransomware ALPHV/BlackCat paralizó Change Healthcare, impidiendo verificar recetas y retrasando pagos hospitalarios durante semanas."
+      },
+      {
+        "type": "info",
+        "title": "Cómo entraron (Credenciales robadas / Sin MFA)",
+        "text": "No hizo falta ningún zero-day: entraron a un portal remoto Citrix sin MFA usando credenciales robadas, pasaron 9 días explorando la red, robaron datos y lanzaron el ransomware."
+      },
+      {
+        "type": "info",
+        "title": "Cómo detenerlo",
+        "text": "Exigir MFA resistente al phishing en todos los portales remotos sin excepciones, rotar credenciales filtradas y segmentar servidores heredados."
+      },
+      {
+        "type": "mc",
+        "question": "¿Cómo accedieron inicialmente los atacantes a Change Healthcare?",
+        "hint": "Faltaba una protección básica en el acceso remoto.",
+        "options": [
+          "Iniciando sesión en un portal Citrix con credenciales robadas y sin MFA",
+          "Explotando un enlace satelital",
+          "Conectando un cable USB en una farmacia"
+        ],
+        "answer": 0,
+        "explain": "Las credenciales robadas funcionaron directamente al no haber MFA."
+      },
+      {
+        "type": "tf",
+        "statement": "Un solo portal de acceso remoto sin MFA puede comprometer a toda una organización.",
+        "hint": "Solo necesitan una puerta abierta.",
+        "answer": true,
+        "explain": "Una vez dentro, se mueven lateralmente por la red interna."
+      },
+      {
+        "type": "mc",
+        "question": "¿Cuánto tiempo estuvieron dentro antes de lanzar el ransomware?",
+        "hint": "Más de una semana.",
+        "options": [
+          "Unos 9 días",
+          "30 segundos",
+          "2 años"
+        ],
+        "answer": 0,
+        "explain": "Tuvieron unos 9 días para mapear sistemas y exfiltrar datos."
+      },
+      {
+        "type": "scenario",
+        "story": "Encuentras un antiguo portal VPN para contratistas que aún no exige MFA.",
+        "question": "¿Qué debes hacer?",
+        "choices": [
+          {
+            "text": "Activar MFA de inmediato (o desactivar el portal) y auditar accesos recientes",
+            "correct": true,
+            "outcome": "Correcto. Cierra la brecha y detecta usos indebidos."
+          },
+          {
+            "text": "Dejarlo así porque lo usa poca gente",
+            "correct": false,
+            "outcome": "Los portales olvidados son la entrada favorita de los atacantes."
+          },
+          {
+            "text": "Alargar la contraseña un carácter sin activar MFA",
+            "correct": false,
+            "outcome": "Una contraseña robada sigue funcionando sin MFA."
+          }
+        ],
+        "hint": "Recuerda la idea clave: «Cómo detenerlo»."
+      }
+    ],
+    "xzutils": [
+      {
+        "type": "info",
+        "title": "Puerta trasera en XZ Utils: los 500 ms que salvaron a Linux",
+        "text": "En marzo de 2024, el ingeniero Andres Freund notó que los inicios de sesión SSH tardaban medio segundo más. Investigar ese retraso destapó una puerta trasera oculta en XZ Utils."
+      },
+      {
+        "type": "info",
+        "title": "Cómo entraron (Cadena de suministro open source)",
+        "text": "El atacante \"Jia Tan\" pasó más de dos años ganándose la confianza como comantenedor y ocultó código binario en archivos de prueba que inyectaban un desvío de SSH al empaquetar lanzamientos."
+      },
+      {
+        "type": "info",
+        "title": "Cómo detenerlo",
+        "text": "Usar compilaciones reproducibles desde Git, apoyar a mantenedores críticos, exigir revisiones entre varias personas e investigar anomalías de rendimiento."
+      },
+      {
+        "type": "mc",
+        "question": "¿Cómo se descubrió la puerta trasera de XZ Utils?",
+        "hint": "Un ingeniero hacía pruebas de rendimiento.",
+        "options": [
+          "Un ingeniero investigó una lentitud de 500 ms en SSH",
+          "Apareció una nota de rescate",
+          "Un cortafuegos bloqueó un USB"
+        ],
+        "answer": 0,
+        "explain": "Andres Freund rastreó ese retraso de 500 ms directamente hasta la puerta trasera."
+      },
+      {
+        "type": "tf",
+        "statement": "Los atacantes de la cadena de suministro pueden pasar años ganando confianza en un proyecto open source.",
+        "hint": "Piensa en cómo actuó Jia Tan.",
+        "answer": true,
+        "explain": "La ingeniería social paciente contra mantenedores voluntarios es una amenaza real."
+      },
+      {
+        "type": "mc",
+        "question": "¿Dónde ocultó el atacante la carga maliciosa en XZ Utils?",
+        "hint": "No era visible en el código fuente normal.",
+        "options": [
+          "En archivos de prueba binarios activados solo en paquetes de lanzamiento",
+          "En el título del README",
+          "En un logotipo PNG"
+        ],
+        "answer": 0,
+        "explain": "El código ofuscado estaba en archivos binarios de prueba activados durante la compilación."
+      },
+      {
+        "type": "scenario",
+        "story": "Un desconocido presiona a un mantenedor agotado para recibir permisos de publicación.",
+        "question": "¿Cuál es la respuesta más segura?",
+        "choices": [
+          {
+            "text": "Exigir revisiones independientes, compilaciones reproducibles y gobierno compartido",
+            "correct": true,
+            "outcome": "Correcto. Así es mucho más difícil colar puertas traseras."
+          },
+          {
+            "text": "Entregar todas las claves al instante",
+            "correct": false,
+            "outcome": "Es un riesgo clásico de secuestro de proyecto."
+          },
+          {
+            "text": "Dejar de actualizar el software para siempre",
+            "correct": false,
+            "outcome": "Eso deja abiertas vulnerabilidades conocidas."
+          }
+        ],
+        "hint": "Recuerda la idea clave: «Cómo detenerlo»."
+      }
+    ],
+    "mgm": [
+      {
+        "type": "info",
+        "title": "MGM Resorts: una llamada de 10 minutos cuesta 100 millones de dólares",
+        "text": "En septiembre de 2023, las llaves de hotel y reservas de MGM Resorts en Las Vegas quedaron paralizadas durante días, con unos 100 millones de dólares en pérdidas."
+      },
+      {
+        "type": "info",
+        "title": "Cómo entraron (Ingeniería social por voz / Vishing)",
+        "text": "Scattered Spider buscó a un empleado en LinkedIn, llamó al soporte técnico haciéndose pasar por él y logró que restablecieran su contraseña y MFA en unos 10 minutos."
+      },
+      {
+        "type": "info",
+        "title": "Cómo detenerlo",
+        "text": "Exigir verificación de identidad fuera de banda (videollamada con documento o confirmación de un responsable) antes de restablecer MFA."
+      },
+      {
+        "type": "mc",
+        "question": "¿Cómo entró Scattered Spider en MGM Resorts?",
+        "hint": "Usaron una llamada telefónica y datos de LinkedIn.",
+        "options": [
+          "Llamando al soporte técnico haciéndose pasar por un empleado para restablecer la MFA",
+          "Entrando por una ventana a la sala de servidores",
+          "Enviando un controlador de impresora dañado"
+        ],
+        "answer": 0,
+        "explain": "Una llamada de vishing de 10 minutos convenció al soporte de restablecer la MFA."
+      },
+      {
+        "type": "tf",
+        "statement": "Incluso una MFA fuerte puede eludirse si el soporte la restablece sin verificar bien la identidad.",
+        "hint": "La seguridad depende de su proceso de recuperación.",
+        "answer": true,
+        "explain": "Los procesos de restablecimiento son un objetivo clave de la ingeniería social."
+      },
+      {
+        "type": "mc",
+        "question": "¿Qué control evita mejor el vishing al soporte técnico?",
+        "hint": "Demostrar la identidad por un canal independiente.",
+        "options": [
+          "Verificación fuera de banda como videollamada con ID o devolución de llamada oficial",
+          "Pedir solo nombre y departamento",
+          "Restablecer la MFA más rápido"
+        ],
+        "answer": 0,
+        "explain": "El nombre y el cargo son públicos en LinkedIn."
+      },
+      {
+        "type": "scenario",
+        "story": "Alguien que dice ser el director llama con urgencia pidiendo restablecer su MFA antes de una reunión.",
+        "question": "¿Qué haces?",
+        "choices": [
+          {
+            "text": "Verificar devolviendo la llamada al número oficial o por videollamada con documento",
+            "correct": true,
+            "outcome": "Correcto. La urgencia busca que omitas los controles."
+          },
+          {
+            "text": "Restablecerla de inmediato porque suena estresado",
+            "correct": false,
+            "outcome": "Así es exactamente como triunfa el vishing."
+          },
+          {
+            "text": "Enviar una clave temporal a su correo personal",
+            "correct": false,
+            "outcome": "Nunca envíes accesos a direcciones no verificadas."
+          }
+        ],
+        "hint": "Recuerda la idea clave: «Cómo detenerlo»."
+      }
+    ],
+    "solarwinds": [
+      {
+        "type": "info",
+        "title": "SolarWinds Orion: una actualización firmada convertida en troyano",
+        "text": "Descubierta en diciembre de 2020, la brecha introdujo la puerta trasera SUNBURST en actualizaciones oficiales de Orion descargadas por unas 18.000 organizaciones."
+      },
+      {
+        "type": "info",
+        "title": "Cómo entraron (Cadena de compilación)",
+        "text": "Al inyectar el código malicioso antes de compilar, el propio sistema de SolarWinds firmó la DLL infectada con un certificado digital válido."
+      },
+      {
+        "type": "info",
+        "title": "Cómo detenerlo",
+        "text": "Asegurar los pipelines CI/CD, limitar el tráfico saliente (egress) de servidores internos y vigilar consultas DNS anómalas."
+      },
+      {
+        "type": "mc",
+        "question": "¿Por qué 18.000 organizaciones confiaron en la actualización maliciosa de SolarWinds?",
+        "hint": "Se infectó antes de firmarla.",
+        "options": [
+          "Llegó desde el servidor oficial con la firma digital legítima de SolarWinds",
+          "Llegó en un correo spam",
+          "Se bajó de un sitio pirata"
+        ],
+        "answer": 0,
+        "explain": "Comprometer el servidor de compilación dio al malware una firma legítima."
+      },
+      {
+        "type": "tf",
+        "statement": "Una firma digital válida no garantiza que el servidor de compilación del fabricante nunca haya sido comprometido.",
+        "hint": "Piensa en qué comprueba realmente la firma.",
+        "answer": true,
+        "explain": "La defensa en profundidad y el filtrado de salida siguen siendo esenciales."
+      },
+      {
+        "type": "mc",
+        "question": "¿Qué defensa de red ayuda a detectar un servidor interno troyanizado?",
+        "hint": "Piensa en las conexiones salientes.",
+        "options": [
+          "Filtrado saliente (egress) y monitorización de anomalías DNS",
+          "Apagar todos los cortafuegos",
+          "Dar permisos de administrador en toda la red"
+        ],
+        "answer": 0,
+        "explain": "Bloquear conexiones salientes innecesarias corta el mando y control."
+      },
+      {
+        "type": "scenario",
+        "story": "Un servidor interno que nunca sale a Internet empieza a consultar por DNS un dominio recién registrado.",
+        "question": "¿Qué debes hacer?",
+        "choices": [
+          {
+            "text": "Bloquear el dominio, aislar el servidor y revisar sus últimas actualizaciones y procesos",
+            "correct": true,
+            "outcome": "Correcto. Las balizas salientes inesperadas son una señal clara."
+          },
+          {
+            "text": "Ignorarlo porque todo el software está firmado",
+            "correct": false,
+            "outcome": "SolarWinds demostró que las actualizaciones firmadas también pueden infectarse."
+          },
+          {
+            "text": "Desactivar los registros DNS",
+            "correct": false,
+            "outcome": "Apagar los registros te deja a ciegas."
+          }
+        ],
+        "hint": "Recuerda la idea clave: «Cómo detenerlo»."
+      }
+    ],
+    "stuxnet": [
+      {
+        "type": "info",
+        "title": "Stuxnet: cruzar una red aislada con memorias USB infectadas",
+        "text": "Descubierto en 2010, Stuxnet fue la primera ciberarma conocida diseñada para causar daños físicos, atacando controladores industriales Siemens en una instalación sin Internet."
+      },
+      {
+        "type": "info",
+        "title": "Cómo entraron (Malware USB / Red aislada)",
+        "text": "Como la red estaba aislada (air-gap), infectaron memorias USB y portátiles de contratistas. Al conectar un USB, Stuxnet usó cuatro zero-days de Windows y mostró lecturas normales mientras dañaba las máquinas."
+      },
+      {
+        "type": "info",
+        "title": "Cómo detenerlo",
+        "text": "Bloquear puertos USB no autorizados, analizar todo soporte extraíble en un quiosco dedicado antes de entrar en zonas sensibles y verificar sensores de forma independiente."
+      },
+      {
+        "type": "mc",
+        "question": "¿Cómo llegó Stuxnet a una planta industrial sin conexión a Internet?",
+        "hint": "Los archivos entraron físicamente.",
+        "options": [
+          "Mediante memorias USB infectadas conectadas a equipos de ingeniería",
+          "Por una red Wi-Fi pública",
+          "Adivinando una contraseña de redes sociales"
+        ],
+        "answer": 0,
+        "explain": "Las memorias USB cruzaron el aislamiento físico (air-gap)."
+      },
+      {
+        "type": "tf",
+        "statement": "Desconectar una red de Internet (air-gap) garantiza que ningún malware podrá llegar a ella.",
+        "hint": "Piensa en USB y portátiles de mantenimiento.",
+        "answer": false,
+        "explain": "Los medios extraíbles y equipos de mantenimiento cruzan habitualmente el aislamiento."
+      },
+      {
+        "type": "mc",
+        "question": "¿Qué hizo que Stuxnet fuera tan difícil de notar para los operadores?",
+        "hint": "¿Qué mostraban las pantallas de control?",
+        "options": [
+          "Reproducía lecturas normales mientras saboteaba la maquinaria en secreto",
+          "Reproducía una alarma sonora",
+          "Borraba todo el sistema al instante"
+        ],
+        "answer": 0,
+        "explain": "Stuxnet ocultó el sabotaje mostrando telemetría normal grabada."
+      },
+      {
+        "type": "scenario",
+        "story": "Un técnico externo quiere conectar su USB personal a un PC industrial aislado.",
+        "question": "¿Cuál es la respuesta correcta?",
+        "choices": [
+          {
+            "text": "Rechazar el USB personal y escanear los archivos necesarios en un quiosco dedicado con medios aprobados",
+            "correct": true,
+            "outcome": "Correcto. El control estricto de USB protege los sistemas OT."
+          },
+          {
+            "text": "Permitirlo rápido porque el PC no tiene Internet",
+            "correct": false,
+            "outcome": "Así fue exactamente como Stuxnet cruzó el aislamiento."
+          },
+          {
+            "text": "Conectar el PC industrial al Wi-Fi de invitados",
+            "correct": false,
+            "outcome": "Eso abre una superficie de ataque aún mayor."
+          }
+        ],
+        "hint": "Recuerda la idea clave: «Cómo detenerlo»."
+      }
+    ],
     "smishing": [
       {
         "type": "info",
@@ -4922,13 +5597,15 @@
           "Respondo STOP al número"
         ],
         "answer": 0,
-        "explain": "Responder les dice a los delincuentes que tu número está activo. Compruébalo tú en la app o web oficial."
+        "explain": "Responder les dice a los delincuentes que tu número está activo. Compruébalo tú en la app o web oficial.",
+        "hint": "Recuerda la idea clave: «SMS falsos de paquetes»."
       },
       {
         "type": "tf",
         "statement": "Smishing significa phishing por SMS.",
         "answer": true,
-        "explain": "SMS + phishing = smishing."
+        "explain": "SMS + phishing = smishing.",
+        "hint": "Recuerda la idea clave: «SMS falsos de paquetes»."
       },
       {
         "type": "mc",
@@ -4939,7 +5616,8 @@
           "Un mensaje dentro de la app oficial de la mensajería"
         ],
         "answer": 0,
-        "explain": "Los enlaces desconocidos que piden datos de pago son la señal clásica del smishing."
+        "explain": "Los enlaces desconocidos que piden datos de pago son la señal clásica del smishing.",
+        "hint": "Recuerda la idea clave: «Cómo detectarlo»."
       },
       {
         "type": "inspect",
@@ -4996,13 +5674,15 @@
           "Lo hago en una ventana privada"
         ],
         "answer": 0,
-        "explain": "Los CAPTCHA reales te piden marcar una casilla o elegir imágenes, nunca ejecutar nada."
+        "explain": "Los CAPTCHA reales te piden marcar una casilla o elegir imágenes, nunca ejecutar nada.",
+        "hint": "Recuerda la idea clave: «Falsas comprobaciones \"No soy un robot\"»."
       },
       {
         "type": "tf",
         "statement": "Un CAPTCHA real nunca te pide abrir el cuadro Ejecutar ni un terminal.",
         "answer": true,
-        "explain": "Esa petición por sí sola basta para saber que es un ataque."
+        "explain": "Esa petición por sí sola basta para saber que es un ataque.",
+        "hint": "Recuerda la idea clave: «Falsas comprobaciones \"No soy un robot\"»."
       },
       {
         "type": "mc",
@@ -5013,7 +5693,8 @@
           "Quitar todos los CAPTCHA"
         ],
         "answer": 0,
-        "explain": "Si los usuarios normales no pueden abrir herramientas de comandos, el comando pegado falla."
+        "explain": "Si los usuarios normales no pueden abrir herramientas de comandos, el comando pegado falla.",
+        "hint": "Recuerda la idea clave: «Cómo funciona»."
       },
       {
         "type": "scenario",
@@ -5035,7 +5716,8 @@
             "correct": false,
             "outcome": "Los ladrones de información trabajan en silencio: esperar les da tiempo."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «A quién afecta»."
       }
     ],
     "mfafatigue": [
@@ -5063,13 +5745,15 @@
           "Apagar el móvil e ignorarlo"
         ],
         "answer": 0,
-        "explain": "Las solicitudes que no iniciaste significan que alguien tiene tu contraseña."
+        "explain": "Las solicitudes que no iniciaste significan que alguien tiene tu contraseña.",
+        "hint": "Recuerda la idea clave: «Fatiga de MFA (bombardeo de notificaciones)»."
       },
       {
         "type": "tf",
         "statement": "La coincidencia de números (escribir el número que aparece en la pantalla de inicio de sesión) hace mucho más difícil el bombardeo de notificaciones.",
         "answer": true,
-        "explain": "El número aparece en la pantalla del atacante, y la víctima no lo tiene."
+        "explain": "El número aparece en la pantalla del atacante, y la víctima no lo tiene.",
+        "hint": "Recuerda la idea clave: «Fatiga de MFA (bombardeo de notificaciones)»."
       },
       {
         "type": "mc",
@@ -5080,7 +5764,8 @@
           "Silenciar las notificaciones por la noche"
         ],
         "answer": 0,
-        "explain": "Haz que aprobar sea algo consciente y frena la avalancha."
+        "explain": "Haz que aprobar sea algo consciente y frena la avalancha.",
+        "hint": "Recuerda la idea clave: «Cómo funciona»."
       },
       {
         "type": "scenario",
@@ -5102,7 +5787,8 @@
             "correct": false,
             "outcome": "Nunca compartas códigos de MFA con nadie."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «A quién afecta»."
       }
     ],
     "quishing": [
@@ -5130,13 +5816,15 @@
           "Escanearla y escribir rápido los datos de la tarjeta"
         ],
         "answer": 0,
-        "explain": "Se pueden pegar pegatinas encima de los códigos reales. Usa un método de pago en el que ya confíes."
+        "explain": "Se pueden pegar pegatinas encima de los códigos reales. Usa un método de pago en el que ya confíes.",
+        "hint": "Recuerda la idea clave: «Phishing con códigos QR (quishing)»."
       },
       {
         "type": "tf",
         "statement": "Tu móvil suele mostrar la dirección antes de abrir un enlace QR escaneado, para que puedas comprobarla.",
         "answer": true,
-        "explain": "Lee el dominio antes de tocar, igual que con un enlace normal."
+        "explain": "Lee el dominio antes de tocar, igual que con un enlace normal.",
+        "hint": "Recuerda la idea clave: «Cómo funciona»."
       },
       {
         "type": "match",
@@ -5180,7 +5868,8 @@
             "correct": false,
             "outcome": "Eso propaga el ataque."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «A quién afecta»."
       }
     ]
   },
@@ -5205,13 +5894,15 @@
           "Bloquea virus"
         ],
         "answer": 0,
-        "explain": "El DNS es un servicio de consulta: entra un nombre, sale una dirección IP."
+        "explain": "El DNS es un servicio de consulta: entra un nombre, sale una dirección IP.",
+        "hint": "Recuerda la idea clave: «La guía telefónica de internet»."
       },
       {
         "type": "tf",
         "statement": "Si un atacante cambia una respuesta DNS, tu navegador puede acabar en una web falsa aunque hayas escrito el nombre correcto.",
         "answer": true,
-        "explain": "Esto se llama DNS spoofing. Los certificados HTTPS te ayudan a notarlo, porque la web falsa no puede demostrar que es la real."
+        "explain": "Esto se llama DNS spoofing. Los certificados HTTPS te ayudan a notarlo, porque la web falsa no puede demostrar que es la real.",
+        "hint": "Recuerda la idea clave: «La guía telefónica de internet»."
       },
       {
         "type": "fill",
@@ -5222,7 +5913,8 @@
           "de impresión"
         ],
         "answer": 0,
-        "explain": "Los servidores DNS responden a las consultas de nombres."
+        "explain": "Los servidores DNS responden a las consultas de nombres.",
+        "hint": "Recuerda la idea clave: «Cómo funciona una consulta»."
       },
       {
         "type": "scenario",
@@ -5244,7 +5936,8 @@
             "correct": false,
             "outcome": "Eso podría entregar tu contraseña a una web falsa."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Cómo funciona una consulta»."
       }
     ],
     "http": [
@@ -5289,13 +5982,15 @@
           "DELETE"
         ],
         "answer": 0,
-        "explain": "POST envía los datos en el cuerpo de la petición. GET los pondría en la dirección, donde pueden acabar en registros y en el historial."
+        "explain": "POST envía los datos en el cuerpo de la petición. GET los pondría en la dirección, donde pueden acabar en registros y en el historial.",
+        "hint": "Recuerda la idea clave: «Peticiones y respuestas»."
       },
       {
         "type": "tf",
         "statement": "Los datos enviados por HTTP simple (sin la S) los puede leer cualquiera en el camino de la red.",
         "answer": true,
-        "explain": "El HTTP simple no está cifrado. Por eso los inicios de sesión deben usar HTTPS."
+        "explain": "El HTTP simple no está cifrado. Por eso los inicios de sesión deben usar HTTPS.",
+        "hint": "Recuerda la idea clave: «Códigos de estado»."
       },
       {
         "type": "spot",
@@ -5331,7 +6026,8 @@
         "type": "tf",
         "statement": "Un candado en la barra de direcciones demuestra que la web es honesta.",
         "answer": false,
-        "explain": "Solo demuestra que la conexión está cifrada hasta ese dominio. Comprueba siempre el propio dominio."
+        "explain": "Solo demuestra que la conexión está cifrada hasta ese dominio. Comprueba siempre el propio dominio.",
+        "hint": "Recuerda la idea clave: «HTTPS = HTTP + TLS»."
       },
       {
         "type": "mc",
@@ -5342,7 +6038,8 @@
           "Tu ordenador frente a los virus"
         ],
         "answer": 0,
-        "explain": "TLS protege los datos en tránsito. No limpia servidores ni ordenadores."
+        "explain": "TLS protege los datos en tránsito. No limpia servidores ni ordenadores.",
+        "hint": "Recuerda la idea clave: «HTTPS = HTTP + TLS»."
       },
       {
         "type": "order",
@@ -5376,7 +6073,8 @@
             "correct": false,
             "outcome": "La rapidez no ayuda: el aviso significa que no se puede confiar en la conexión."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Qué significa el candado»."
       }
     ],
     "urls": [
@@ -5399,7 +6097,8 @@
           "Los dos juntos"
         ],
         "answer": 0,
-        "explain": "El dominio registrado es secure-login.net. paypal.com es solo un nombre de subdominio que eligieron."
+        "explain": "El dominio registrado es secure-login.net. paypal.com es solo un nombre de subdominio que eligieron.",
+        "hint": "Recuerda la idea clave: «Partes de una dirección web»."
       },
       {
         "type": "match",
@@ -5427,7 +6126,8 @@
         "type": "tf",
         "statement": "Con https://example.com@evil.test/login el navegador va a evil.test.",
         "answer": true,
-        "explain": "Todo lo anterior a la @ se trata como un nombre de usuario. El host real es evil.test."
+        "explain": "Todo lo anterior a la @ se trata como un nombre de usuario. El host real es evil.test.",
+        "hint": "Recuerda la idea clave: «Quién es el dueño de verdad»."
       },
       {
         "type": "build",
@@ -5488,13 +6188,15 @@
           "Solo adware"
         ],
         "answer": 0,
-        "explain": "Se hizo pasar por útil (troyano) y graba lo que escribes (keylogger)."
+        "explain": "Se hizo pasar por útil (troyano) y graba lo que escribes (keylogger).",
+        "hint": "Recuerda la idea clave: «Malware»."
       },
       {
         "type": "tf",
         "statement": "Un gusano necesita que una persona lo abra para poder propagarse.",
         "answer": false,
-        "explain": "Los gusanos se propagan solos, a menudo por sistemas sin parchear."
+        "explain": "Los gusanos se propagan solos, a menudo por sistemas sin parchear.",
+        "hint": "Recuerda la idea clave: «Malware»."
       },
       {
         "type": "fill",
@@ -5505,7 +6207,8 @@
           "navegador"
         ],
         "answer": 0,
-        "explain": "Los keyloggers se usan para robar contraseñas y mensajes."
+        "explain": "Los keyloggers se usan para robar contraseñas y mensajes.",
+        "hint": "Recuerda la idea clave: «Más familias»."
       }
     ],
     "infection": [
@@ -5528,13 +6231,15 @@
           "Reenviarla a todo el equipo"
         ],
         "answer": 0,
-        "explain": "Habilitar macros es una forma clásica de poner en marcha un malware."
+        "explain": "Habilitar macros es una forma clásica de poner en marcha un malware.",
+        "hint": "Recuerda la idea clave: «Puertas de entrada»."
       },
       {
         "type": "tf",
         "statement": "Un software sin parchear y accesible desde internet puede infectarse sin que nadie haga clic en nada.",
         "answer": true,
-        "explain": "Por eso es tan importante actualizar rápido los sistemas expuestos a internet."
+        "explain": "Por eso es tan importante actualizar rápido los sistemas expuestos a internet.",
+        "hint": "Recuerda la idea clave: «Puertas de entrada»."
       },
       {
         "type": "order",
@@ -5568,7 +6273,8 @@
             "correct": false,
             "outcome": "Ahora tu ordenador de casa también está en riesgo."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Reducir el riesgo»."
       }
     ],
     "ransomware": [
@@ -5596,13 +6302,15 @@
           "Pagar rápido"
         ],
         "answer": 0,
-        "explain": "Con buenas copias puedes restaurar sin depender de los atacantes."
+        "explain": "Con buenas copias puedes restaurar sin depender de los atacantes.",
+        "hint": "Recuerda la idea clave: «Ransomware»."
       },
       {
         "type": "tf",
         "statement": "Pagar el rescate siempre te devuelve los archivos.",
         "answer": false,
-        "explain": "Los delincuentes no siempre entregan claves que funcionen, y pagar financia más ataques."
+        "explain": "Los delincuentes no siempre entregan claves que funcionen, y pagar financia más ataques.",
+        "hint": "Recuerda la idea clave: «Ransomware»."
       },
       {
         "type": "fill",
@@ -5613,7 +6321,8 @@
           "clave"
         ],
         "answer": 0,
-        "explain": "Dos amenazas: sin archivos, y con los datos publicados."
+        "explain": "Dos amenazas: sin archivos, y con los datos publicados.",
+        "hint": "Recuerda la idea clave: «Prevención»."
       },
       {
         "type": "scenario",
@@ -5635,7 +6344,8 @@
             "correct": false,
             "outcome": "Nunca pagues por tu cuenta: tienen que decidir la empresa y la policía."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Prevención»."
       }
     ],
     "botnets": [
@@ -5658,13 +6368,15 @@
           "Siempre están apagados"
         ],
         "answer": 0,
-        "explain": "Son fáciles de tomar y sus dueños casi nunca los revisan."
+        "explain": "Son fáciles de tomar y sus dueños casi nunca los revisan.",
+        "hint": "Recuerda la idea clave: «Botnets»."
       },
       {
         "type": "tf",
         "statement": "Tu dispositivo puede formar parte de una botnet sin que te des cuenta.",
         "answer": true,
-        "explain": "Los bots intentan pasar desapercibidos para que el dueño no los limpie."
+        "explain": "Los bots intentan pasar desapercibidos para que el dueño no los limpie.",
+        "hint": "Recuerda la idea clave: «Botnets»."
       },
       {
         "type": "match",
@@ -5708,7 +6420,8 @@
             "correct": false,
             "outcome": "Más velocidad solo le da más fuerza a la botnet."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Para qué se usan»."
       }
     ],
     "intel": [
@@ -5753,13 +6466,15 @@
           "El horario de la oficina"
         ],
         "answer": 0,
-        "explain": "Las IP, los dominios y los hashes de archivos del atacante son IOC típicos."
+        "explain": "Las IP, los dominios y los hashes de archivos del atacante son IOC típicos.",
+        "hint": "Recuerda la idea clave: «Indicadores de compromiso»."
       },
       {
         "type": "tf",
         "statement": "Una puntuación CVSS de 9.8 significa que la vulnerabilidad es crítica.",
         "answer": true,
-        "explain": "Las puntuaciones de 9.0 a 10.0 se consideran críticas."
+        "explain": "Las puntuaciones de 9.0 a 10.0 se consideran críticas.",
+        "hint": "Recuerda la idea clave: «Indicadores de compromiso»."
       },
       {
         "type": "fill",
@@ -5770,7 +6485,8 @@
           "URL"
         ],
         "answer": 0,
-        "explain": "CVE significa Common Vulnerabilities and Exposures."
+        "explain": "CVE significa Common Vulnerabilities and Exposures.",
+        "hint": "Recuerda la idea clave: «CVE y CVSS»."
       }
     ],
     "advisory": [
@@ -5793,13 +6509,15 @@
           "Esperar a la actualización anual"
         ],
         "answer": 0,
-        "explain": "Te afecta, es crítica y los atacantes la están usando: parchea con urgencia."
+        "explain": "Te afecta, es crítica y los atacantes la están usando: parchea con urgencia.",
+        "hint": "Recuerda la idea clave: «Avisos de seguridad»."
       },
       {
         "type": "tf",
         "statement": "\"Explotada activamente\" significa que los atacantes ya están usando la vulnerabilidad.",
         "answer": true,
-        "explain": "Eso la pone en lo más alto de la lista de parches."
+        "explain": "Eso la pone en lo más alto de la lista de parches.",
+        "hint": "Recuerda la idea clave: «Avisos de seguridad»."
       },
       {
         "type": "order",
@@ -5833,7 +6551,8 @@
             "correct": false,
             "outcome": "Los cortafuegos no arreglan software vulnerable."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Léelo en este orden»."
       }
     ]
   },
@@ -5880,13 +6599,15 @@
           "Autorización"
         ],
         "answer": 0,
-        "explain": "Dos tipos distintos de prueba la convierten en multifactor."
+        "explain": "Dos tipos distintos de prueba la convierten en multifactor.",
+        "hint": "Recuerda la idea clave: «Las tres A»."
       },
       {
         "type": "tf",
         "statement": "Una contraseña y una pregunta de seguridad son dos tipos distintos de prueba.",
         "answer": false,
-        "explain": "Las dos son algo que sabes, así que no es MFA de verdad."
+        "explain": "Las dos son algo que sabes, así que no es MFA de verdad.",
+        "hint": "Recuerda la idea clave: «Las tres A»."
       },
       {
         "type": "scenario",
@@ -5908,7 +6629,8 @@
             "correct": false,
             "outcome": "Todos seguirían compartiendo una sola identidad."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Tipos de prueba»."
       }
     ],
     "leastpriv": [
@@ -5936,13 +6658,15 @@
           "Soporte más Finanzas y RR. HH."
         ],
         "answer": 0,
-        "explain": "Justo lo que necesita el trabajo, nada más."
+        "explain": "Justo lo que necesita el trabajo, nada más.",
+        "hint": "Recuerda la idea clave: «Mínimo privilegio»."
       },
       {
         "type": "tf",
         "statement": "El control de acceso basado en roles facilita ver quién puede hacer qué.",
         "answer": true,
-        "explain": "Revisas un puñado de roles en vez de cientos de permisos individuales."
+        "explain": "Revisas un puñado de roles en vez de cientos de permisos individuales.",
+        "hint": "Recuerda la idea clave: «Mínimo privilegio»."
       },
       {
         "type": "fill",
@@ -5953,7 +6677,8 @@
           "contraseña"
         ],
         "answer": 0,
-        "explain": "El principio de mínimo privilegio."
+        "explain": "El principio de mínimo privilegio.",
+        "hint": "Recuerda la idea clave: «Roles (RBAC)»."
       },
       {
         "type": "scenario",
@@ -5975,7 +6700,8 @@
             "correct": false,
             "outcome": "Eso extiende el problema."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Roles (RBAC)»."
       }
     ],
     "sso": [
@@ -5998,13 +6724,15 @@
           "Acceso a todo tu correo"
         ],
         "answer": 0,
-        "explain": "El proveedor de identidad comprueba tu contraseña y le da un token a la app."
+        "explain": "El proveedor de identidad comprueba tu contraseña y le da un token a la app.",
+        "hint": "Recuerda la idea clave: «Inicio de sesión único»."
       },
       {
         "type": "tf",
         "statement": "Con SSO, proteger con MFA la cuenta principal protege muchas apps a la vez.",
         "answer": true,
-        "explain": "Un único inicio de sesión fuerte protege todo lo que hay detrás, así que tiene que ser fuerte."
+        "explain": "Un único inicio de sesión fuerte protege todo lo que hay detrás, así que tiene que ser fuerte.",
+        "hint": "Recuerda la idea clave: «Inicio de sesión único»."
       },
       {
         "type": "match",
@@ -6048,7 +6776,8 @@
             "correct": false,
             "outcome": "La app podría copiar tu correo antes de que te acuerdes."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «OAuth y OpenID Connect»."
       }
     ],
     "privileged": [
@@ -6071,13 +6800,15 @@
           "En el chat del equipo"
         ],
         "answer": 0,
-        "explain": "El código y el chat se copian y se comparten; un gestor de secretos controla quién puede leerla."
+        "explain": "El código y el chat se copian y se comparten; un gestor de secretos controla quién puede leerla.",
+        "hint": "Recuerda la idea clave: «Las llaves del reino»."
       },
       {
         "type": "tf",
         "statement": "Los administradores deberían leer el correo y navegar con su cuenta de administrador.",
         "answer": false,
-        "explain": "Un solo clic de phishing entregaría entonces el control total. Usa una cuenta normal para el día a día."
+        "explain": "Un solo clic de phishing entregaría entonces el control total. Usa una cuenta normal para el día a día.",
+        "hint": "Recuerda la idea clave: «Las llaves del reino»."
       },
       {
         "type": "spot",
@@ -6115,7 +6846,8 @@
             "correct": false,
             "outcome": "Los escáneres automáticos se dan cuenta muy rápido."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Secretos»."
       }
     ],
     "jml": [
@@ -6138,13 +6870,15 @@
           "Quitárselo todo"
         ],
         "answer": 0,
-        "explain": "Quien cambia de puesto recibe el acceso del rol nuevo y pierde el anterior."
+        "explain": "Quien cambia de puesto recibe el acceso del rol nuevo y pierde el anterior.",
+        "hint": "Recuerda la idea clave: «Altas, cambios y bajas»."
       },
       {
         "type": "tf",
         "statement": "La cuenta de quien se va debería seguir activa unos meses, por si acaso.",
         "answer": false,
-        "explain": "Desactívala el último día. Los archivos compartidos se pueden pasar antes al equipo."
+        "explain": "Desactívala el último día. Los archivos compartidos se pueden pasar antes al equipo.",
+        "hint": "Recuerda la idea clave: «Altas, cambios y bajas»."
       },
       {
         "type": "order",
@@ -6167,7 +6901,8 @@
           "fuga"
         ],
         "answer": 0,
-        "explain": "Las revisiones periódicas de acceso frenan la acumulación de permisos."
+        "explain": "Las revisiones periódicas de acceso frenan la acumulación de permisos.",
+        "hint": "Recuerda la idea clave: «Por qué sale mal»."
       }
     ],
     "zerotrust": [
@@ -6190,13 +6925,15 @@
           "Una sola contraseña compartida para toda la empresa"
         ],
         "answer": 0,
-        "explain": "La ubicación por sí sola nunca da confianza."
+        "explain": "La ubicación por sí sola nunca da confianza.",
+        "hint": "Recuerda la idea clave: «Nunca confíes, verifica siempre»."
       },
       {
         "type": "tf",
         "statement": "Con confianza cero, estar conectado a la red de la oficina basta para llegar a todos los servidores.",
         "answer": false,
-        "explain": "Cada servidor comprueba por su cuenta cada petición."
+        "explain": "Cada servidor comprueba por su cuenta cada petición.",
+        "hint": "Recuerda la idea clave: «Nunca confíes, verifica siempre»."
       },
       {
         "type": "match",
@@ -6240,7 +6977,8 @@
             "correct": false,
             "outcome": "Las promesas no son comprobaciones."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «En la práctica»."
       }
     ]
   },
@@ -6265,7 +7003,8 @@
           "Escribir a todos los clientes"
         ],
         "answer": 0,
-        "explain": "Primero hechos y pruebas. Borrar ahora podría destruir las pistas."
+        "explain": "Primero hechos y pruebas. Borrar ahora podría destruir las pistas.",
+        "hint": "Recuerda la idea clave: «La sesión informativa»."
       },
       {
         "type": "scenario",
@@ -6287,13 +7026,15 @@
             "correct": false,
             "outcome": "Los proveedores ya están recibiendo datos bancarios falsos."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «La sesión informativa»."
       },
       {
         "type": "tf",
         "statement": "Pedir por correo a los proveedores que usen una nueva cuenta bancaria es un truco típico del compromiso del correo empresarial.",
         "answer": true,
-        "explain": "Los atacantes usan un buzón real para que el mensaje parezca fiable."
+        "explain": "Los atacantes usan un buzón real para que el mensaje parezca fiable.",
+        "hint": "Recuerda la idea clave: «Tu trabajo»."
       },
       {
         "type": "order",
@@ -6381,13 +7122,15 @@
           "Para borrar el spam"
         ],
         "answer": 0,
-        "explain": "Si Lena nunca ve las respuestas, no se dará cuenta de los datos bancarios falsos."
+        "explain": "Si Lena nunca ve las respuestas, no se dará cuenta de los datos bancarios falsos.",
+        "hint": "Recuerda la idea clave: «El correo»."
       },
       {
         "type": "tf",
         "statement": "Otros empleados que recibieron el mismo correo también podrían estar afectados.",
         "answer": true,
-        "explain": "Comprueba quién más lo recibió y quién hizo clic."
+        "explain": "Comprueba quién más lo recibió y quién hizo clic.",
+        "hint": "Recuerda la idea clave: «Los registros»."
       }
     ],
     "containment": [
@@ -6432,7 +7175,8 @@
           "Un portátil más rápido"
         ],
         "answer": 0,
-        "explain": "Una contraseña robada ya no basta por sí sola para iniciar sesión."
+        "explain": "Una contraseña robada ya no basta por sí sola para iniciar sesión.",
+        "hint": "Recuerda la idea clave: «Detén al atacante»."
       },
       {
         "type": "scenario",
@@ -6454,13 +7198,15 @@
             "correct": false,
             "outcome": "Eso solo le pone sobre aviso."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Detén al atacante»."
       },
       {
         "type": "tf",
         "statement": "Borrar los registros cuando todo esté arreglado es una buena práctica.",
         "answer": false,
-        "explain": "Guárdalos: son pruebas para el informe, el banco y la policía."
+        "explain": "Guárdalos: son pruebas para el informe, el banco y la policía.",
+        "hint": "Recuerda la idea clave: «Arregla la causa»."
       }
     ]
   },
@@ -6485,13 +7231,15 @@
           "Apagar toda la red"
         ],
         "answer": 0,
-        "explain": "Los dispositivos desconocidos solo reciben el acceso que necesitan, lejos de los sistemas internos."
+        "explain": "Los dispositivos desconocidos solo reciben el acceso que necesitan, lejos de los sistemas internos.",
+        "hint": "Recuerda la idea clave: «¿Quién puede conectarse?»."
       },
       {
         "type": "tf",
         "statement": "Una pasarela web segura puede bloquear una descarga con malware conocido antes de que llegue al portátil.",
         "answer": true,
-        "explain": "Analizar el tráfico web es una de sus tareas principales."
+        "explain": "Analizar el tráfico web es una de sus tareas principales.",
+        "hint": "Recuerda la idea clave: «¿Quién puede conectarse?»."
       },
       {
         "type": "match",
@@ -6535,7 +7283,8 @@
             "correct": false,
             "outcome": "Demasiado duro: solo necesita actualizaciones."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Proxies y pasarelas web»."
       }
     ],
     "dnssec": [
@@ -6558,13 +7307,15 @@
           "Una carga más rápida de las webs"
         ],
         "answer": 0,
-        "explain": "DNSSEC trata de la autenticidad. Ocultar la pregunta es tarea del DNS sobre HTTPS o TLS."
+        "explain": "DNSSEC trata de la autenticidad. Ocultar la pregunta es tarea del DNS sobre HTTPS o TLS.",
+        "hint": "Recuerda la idea clave: «Por qué a los atacantes les encanta el DNS»."
       },
       {
         "type": "tf",
         "statement": "En el envenenamiento de caché, un resolvedor guarda una respuesta falsa y luego se la da a muchos usuarios.",
         "answer": true,
-        "explain": "Por eso un solo resolvedor envenenado puede afectar a toda una red."
+        "explain": "Por eso un solo resolvedor envenenado puede afectar a toda una red.",
+        "hint": "Recuerda la idea clave: «Por qué a los atacantes les encanta el DNS»."
       },
       {
         "type": "match",
@@ -6608,7 +7359,8 @@
             "correct": false,
             "outcome": "El secuestro de dominios es un ataque real y frecuente."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Defensas»."
       }
     ],
     "ddos": [
@@ -6631,13 +7383,15 @@
           "El tráfico DDoS siempre va cifrado"
         ],
         "answer": 0,
-        "explain": "«Distribuido» significa muchas fuentes, a menudo una botnet."
+        "explain": "«Distribuido» significa muchas fuentes, a menudo una botnet.",
+        "hint": "Recuerda la idea clave: «Demasiado tráfico»."
       },
       {
         "type": "tf",
         "statement": "Limitar peticiones significa que un solo usuario o dirección solo puede enviar un número fijo de peticiones en un periodo de tiempo.",
         "answer": true,
-        "explain": "Evita que una sola fuente agote todo el servicio."
+        "explain": "Evita que una sola fuente agote todo el servicio.",
+        "hint": "Recuerda la idea clave: «Demasiado tráfico»."
       },
       {
         "type": "fill",
@@ -6648,7 +7402,8 @@
           "impresión"
         ],
         "answer": 0,
-        "explain": "Los centros de limpieza depuran el tráfico y solo dejan pasar las peticiones reales."
+        "explain": "Los centros de limpieza depuran el tráfico y solo dejan pasar las peticiones reales.",
+        "hint": "Recuerda la idea clave: «Seguir en línea»."
       },
       {
         "type": "scenario",
@@ -6670,7 +7425,8 @@
             "correct": false,
             "outcome": "No funcionará y les da atención."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Seguir en línea»."
       }
     ],
     "deception": [
@@ -6693,13 +7449,15 @@
           "Los atacantes no pueden ver los honeypots"
         ],
         "answer": 0,
-        "explain": "Cualquier conexión a un señuelo es anormal por diseño."
+        "explain": "Cualquier conexión a un señuelo es anormal por diseño.",
+        "hint": "Recuerda la idea clave: «Vigilar el flujo»."
       },
       {
         "type": "tf",
         "statement": "Una gran subida a un servidor desconocido en mitad de la noche puede ser una señal de exfiltración de datos.",
         "answer": true,
-        "explain": "Un volumen, una hora y un destino inusuales juntos merecen una mirada más atenta."
+        "explain": "Un volumen, una hora y un destino inusuales juntos merecen una mirada más atenta.",
+        "hint": "Recuerda la idea clave: «Vigilar el flujo»."
       },
       {
         "type": "match",
@@ -6743,7 +7501,8 @@
             "correct": false,
             "outcome": "Acaba de hacer su trabajo."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Honeypots»."
       }
     ]
   },
@@ -6768,13 +7527,15 @@
           "Nunca: las pruebas lo encuentran todo"
         ],
         "answer": 0,
-        "explain": "Pensar pronto como un atacante da forma a un diseño más seguro."
+        "explain": "Pensar pronto como un atacante da forma a un diseño más seguro.",
+        "hint": "Recuerda la idea clave: «Seguridad desde el principio»."
       },
       {
         "type": "tf",
         "statement": "«Shift left» significa hacer los controles de seguridad antes en el desarrollo.",
         "answer": true,
-        "explain": "Cuanto antes se encuentra un fallo, más barato es corregirlo."
+        "explain": "Cuanto antes se encuentra un fallo, más barato es corregirlo.",
+        "hint": "Recuerda la idea clave: «Seguridad desde el principio»."
       },
       {
         "type": "order",
@@ -6808,7 +7569,8 @@
             "correct": false,
             "outcome": "Las funcionalidades se pueden hacer seguras; no hace falta eliminarlas."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Shift left»."
       }
     ],
     "testing": [
@@ -6831,13 +7593,15 @@
           "Una prueba de contraseña"
         ],
         "answer": 0,
-        "explain": "El análisis de composición de software compara las dependencias con listas de vulnerabilidades conocidas."
+        "explain": "El análisis de composición de software compara las dependencias con listas de vulnerabilidades conocidas.",
+        "hint": "Recuerda la idea clave: «Tres tipos de pruebas»."
       },
       {
         "type": "tf",
         "statement": "DAST necesita que la aplicación esté en marcha.",
         "answer": true,
-        "explain": "Prueba la app desde fuera, a través de su interfaz real."
+        "explain": "Prueba la app desde fuera, a través de su interfaz real.",
+        "hint": "Recuerda la idea clave: «Tres tipos de pruebas»."
       },
       {
         "type": "match",
@@ -6881,7 +7645,8 @@
             "correct": false,
             "outcome": "Los fallos explotados activamente necesitan una acción rápida."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Usarlas juntas»."
       }
     ],
     "api": [
@@ -6904,13 +7669,15 @@
           "Una URL más larga"
         ],
         "answer": 0,
-        "explain": "La API debe comprobar que el pedido pertenece a quien llama (este fallo se llama BOLA o IDOR)."
+        "explain": "La API debe comprobar que el pedido pertenece a quien llama (este fallo se llama BOLA o IDOR).",
+        "hint": "Recuerda la idea clave: «API por todas partes»."
       },
       {
         "type": "tf",
         "statement": "Un servidor puede confiar en un JWT sin comprobar su firma, siempre que parezca correcto.",
         "answer": false,
-        "explain": "Sin comprobar la firma, cualquiera podría escribir su propio token."
+        "explain": "Sin comprobar la firma, cualquiera podría escribir su propio token.",
+        "hint": "Recuerda la idea clave: «API por todas partes»."
       },
       {
         "type": "match",
@@ -6954,7 +7721,8 @@
             "correct": false,
             "outcome": "OAuth existe para que las apps nunca necesiten tu contraseña."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «OAuth y JWT»."
       }
     ],
     "memory": [
@@ -6977,13 +7745,15 @@
           "Una contraseña es demasiado corta"
         ],
         "answer": 0,
-        "explain": "Los datos de más sobrescriben la memoria cercana, que un atacante puede controlar."
+        "explain": "Los datos de más sobrescriben la memoria cercana, que un atacante puede controlar.",
+        "hint": "Recuerda la idea clave: «Cuando la memoria falla»."
       },
       {
         "type": "tf",
         "statement": "Rust está diseñado para evitar muchos fallos de seguridad de memoria al compilar.",
         "answer": true,
-        "explain": "Su compilador rechaza muchos patrones de memoria inseguros."
+        "explain": "Su compilador rechaza muchos patrones de memoria inseguros.",
+        "hint": "Recuerda la idea clave: «Cuando la memoria falla»."
       },
       {
         "type": "fill",
@@ -6994,7 +7764,8 @@
           "libre"
         ],
         "answer": 0,
-        "explain": "Los lenguajes con memoria segura eliminan clases enteras de fallos."
+        "explain": "Los lenguajes con memoria segura eliminan clases enteras de fallos.",
+        "hint": "Recuerda la idea clave: «Seguro por diseño»."
       },
       {
         "type": "scenario",
@@ -7016,7 +7787,8 @@
             "correct": false,
             "outcome": "La elección del lenguaje evita o permite clases enteras de fallos."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Seguro por diseño»."
       }
     ]
   },
@@ -7041,13 +7813,15 @@
           "Nadie"
         ],
         "answer": 0,
-        "explain": "El proveedor de servicio confía en la declaración firmada del IdP."
+        "explain": "El proveedor de servicio confía en la declaración firmada del IdP.",
+        "hint": "Recuerda la idea clave: «Una identidad, muchas organizaciones»."
       },
       {
         "type": "tf",
         "statement": "OpenID Connect está construido sobre OAuth 2.0.",
         "answer": true,
-        "explain": "OIDC añade la identidad (quién es el usuario) a la delegación de acceso de OAuth."
+        "explain": "OIDC añade la identidad (quién es el usuario) a la delegación de acceso de OAuth.",
+        "hint": "Recuerda la idea clave: «Una identidad, muchas organizaciones»."
       },
       {
         "type": "match",
@@ -7091,7 +7865,8 @@
             "correct": false,
             "outcome": "Nunca compartas datos de contraseñas entre organizaciones."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «SAML y OIDC»."
       }
     ],
     "directory": [
@@ -7114,13 +7889,15 @@
           "Nunca está conectado a la red"
         ],
         "answer": 0,
-        "explain": "Los permisos de administrador de dominio pueden abrir cada ordenador y cada cuenta."
+        "explain": "Los permisos de administrador de dominio pueden abrir cada ordenador y cada cuenta.",
+        "hint": "Recuerda la idea clave: «La guía telefónica de la empresa»."
       },
       {
         "type": "tf",
         "statement": "Añadir un usuario al grupo «Domain Admins» debería vigilarse y generar una alerta.",
         "answer": true,
-        "explain": "Los cambios en grupos poderosos son una señal clásica de ataque."
+        "explain": "Los cambios en grupos poderosos son una señal clásica de ataque.",
+        "hint": "Recuerda la idea clave: «La guía telefónica de la empresa»."
       },
       {
         "type": "match",
@@ -7164,7 +7941,8 @@
             "correct": false,
             "outcome": "Seguirían funcionando para un atacante."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Un objetivo favorito»."
       }
     ],
     "abac": [
@@ -7187,13 +7965,15 @@
           "Solo el jefe tiene acceso"
         ],
         "answer": 0,
-        "explain": "Combina atributos del usuario, del recurso y del dispositivo."
+        "explain": "Combina atributos del usuario, del recurso y del dispositivo.",
+        "hint": "Recuerda la idea clave: «Roles»."
       },
       {
         "type": "tf",
         "statement": "RBAC da permisos a roles, y los usuarios reciben esos roles.",
         "answer": true,
-        "explain": "Cambiar el puesto de un usuario significa cambiar sus roles."
+        "explain": "Cambiar el puesto de un usuario significa cambiar sus roles.",
+        "hint": "Recuerda la idea clave: «Roles»."
       },
       {
         "type": "match",
@@ -7237,7 +8017,8 @@
             "correct": false,
             "outcome": "Los inicios de sesión compartidos eliminan la responsabilidad individual."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Atributos»."
       }
     ],
     "itdr": [
@@ -7260,13 +8041,15 @@
           "Un restablecimiento de contraseña"
         ],
         "answer": 0,
-        "explain": "Nadie viaja tan rápido, así que uno de los inicios de sesión probablemente es de un atacante."
+        "explain": "Nadie viaja tan rápido, así que uno de los inicios de sesión probablemente es de un atacante.",
+        "hint": "Recuerda la idea clave: «La identidad es el nuevo perímetro»."
       },
       {
         "type": "tf",
         "statement": "Restablecer solo la contraseña basta, porque también cierra las sesiones que ya están abiertas.",
         "answer": false,
-        "explain": "Las sesiones y tokens activos también deben revocarse."
+        "explain": "Las sesiones y tokens activos también deben revocarse.",
+        "hint": "Recuerda la idea clave: «La identidad es el nuevo perímetro»."
       },
       {
         "type": "match",
@@ -7310,7 +8093,8 @@
             "correct": false,
             "outcome": "Eso le entregaría la cuenta al atacante."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Responder»."
       }
     ]
   },
@@ -7335,13 +8119,15 @@
           "Nadie, los buckets siempre son privados"
         ],
         "answer": 0,
-        "explain": "La configuración y los datos siempre son la parte del cliente."
+        "explain": "La configuración y los datos siempre son la parte del cliente.",
+        "hint": "Recuerda la idea clave: «¿Quién protege qué?»."
       },
       {
         "type": "tf",
         "statement": "Con máquinas virtuales IaaS, el cliente es responsable de parchear el sistema operativo.",
         "answer": true,
-        "explain": "El proveedor gestiona el hardware; el sistema invitado es tuyo."
+        "explain": "El proveedor gestiona el hardware; el sistema invitado es tuyo.",
+        "hint": "Recuerda la idea clave: «¿Quién protege qué?»."
       },
       {
         "type": "match",
@@ -7385,7 +8171,8 @@
             "correct": false,
             "outcome": "La responsabilidad se comparte, no desaparece."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «IaaS, PaaS, SaaS»."
       }
     ],
     "posture": [
@@ -7408,13 +8195,15 @@
           "Conexiones a Internet lentas"
         ],
         "answer": 0,
-        "explain": "Compara los ajustes con referencias de seguridad y genera alertas."
+        "explain": "Compara los ajustes con referencias de seguridad y genera alertas.",
+        "hint": "Recuerda la idea clave: «Mala configuración»."
       },
       {
         "type": "tf",
         "statement": "La mayoría de las filtraciones de datos en la nube se deben a una mala configuración y no a romper la seguridad del propio proveedor.",
         "answer": true,
-        "explain": "Los ajustes del lado del cliente son el punto débil más común."
+        "explain": "Los ajustes del lado del cliente son el punto débil más común.",
+        "hint": "Recuerda la idea clave: «Mala configuración»."
       },
       {
         "type": "match",
@@ -7458,7 +8247,8 @@
             "correct": false,
             "outcome": "Eso destruye datos que el negocio necesita."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «CSPM y CASB»."
       }
     ],
     "iac": [
@@ -7481,13 +8271,15 @@
           "Elimina la necesidad de contraseñas"
         ],
         "answer": 0,
-        "explain": "Los problemas se detectan en el archivo, no en producción."
+        "explain": "Los problemas se detectan en el archivo, no en producción.",
+        "hint": "Recuerda la idea clave: «Infraestructura como código»."
       },
       {
         "type": "tf",
         "statement": "Escribir la contraseña de una base de datos directamente en un archivo de Terraform es seguro si el repositorio es privado.",
         "answer": false,
-        "explain": "Los repositorios privados también se filtran. Usa un gestor de secretos."
+        "explain": "Los repositorios privados también se filtran. Usa un gestor de secretos.",
+        "hint": "Recuerda la idea clave: «Infraestructura como código»."
       },
       {
         "type": "fill",
@@ -7498,7 +8290,8 @@
           "hardware"
         ],
         "answer": 0,
-        "explain": "La infraestructura se describe en archivos de código."
+        "explain": "La infraestructura se describe en archivos de código.",
+        "hint": "Recuerda la idea clave: «Analiza antes de construir»."
       },
       {
         "type": "scenario",
@@ -7520,7 +8313,8 @@
             "correct": false,
             "outcome": "Solo hay que cambiar un ajuste."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Analiza antes de construir»."
       }
     ],
     "containers": [
@@ -7543,13 +8337,15 @@
           "Para cambiarle el color"
         ],
         "answer": 0,
-        "explain": "La imagen lleva cada biblioteca a producción."
+        "explain": "La imagen lleva cada biblioteca a producción.",
+        "hint": "Recuerda la idea clave: «Contenedores e imágenes»."
       },
       {
         "type": "tf",
         "statement": "Ejecutar los contenedores como usuario root es la opción por defecto recomendada.",
         "answer": false,
-        "explain": "Un usuario que no es root limita el daño si alguien entra en el contenedor."
+        "explain": "Un usuario que no es root limita el daño si alguien entra en el contenedor.",
+        "hint": "Recuerda la idea clave: «Contenedores e imágenes»."
       },
       {
         "type": "match",
@@ -7593,7 +8389,8 @@
             "correct": false,
             "outcome": "El análisis es justo lo que necesita esta imagen."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Bastionado»."
       }
     ]
   },
@@ -7618,13 +8415,15 @@
           "Un portátil más rápido"
         ],
         "answer": 0,
-        "explain": "La DLP reconoce patrones de datos sensibles y bloquea o avisa."
+        "explain": "La DLP reconoce patrones de datos sensibles y bloquea o avisa.",
+        "hint": "Recuerda la idea clave: «Conoce tus datos»."
       },
       {
         "type": "tf",
         "statement": "Las etiquetas de clasificación ayudan a decidir quién puede ver los datos y cómo deben protegerse.",
         "answer": true,
-        "explain": "Los datos restringidos necesitan controles más fuertes que los públicos."
+        "explain": "Los datos restringidos necesitan controles más fuertes que los públicos.",
+        "hint": "Recuerda la idea clave: «Conoce tus datos»."
       },
       {
         "type": "match",
@@ -7668,7 +8467,8 @@
             "correct": false,
             "outcome": "Más espacio no protege nada."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Prevención de pérdida de datos»."
       }
     ],
     "tokenization": [
@@ -7691,13 +8491,15 @@
           "Una regla del cortafuegos"
         ],
         "answer": 0,
-        "explain": "El enmascaramiento oculta casi todo el valor a quien no lo necesita."
+        "explain": "El enmascaramiento oculta casi todo el valor a quien no lo necesita.",
+        "hint": "Recuerda la idea clave: «Cifrado en reposo y en tránsito»."
       },
       {
         "type": "tf",
         "statement": "Un token no tiene ninguna relación matemática con el valor original, así que no se puede «descifrar» sin la bóveda.",
         "answer": true,
-        "explain": "Por eso los tokens robados no valen nada para los atacantes."
+        "explain": "Por eso los tokens robados no valen nada para los atacantes.",
+        "hint": "Recuerda la idea clave: «Cifrado en reposo y en tránsito»."
       },
       {
         "type": "match",
@@ -7741,7 +8543,8 @@
             "correct": false,
             "outcome": "El correo no es un lugar de almacenamiento seguro."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Tokenización y enmascaramiento»."
       }
     ],
     "kms": [
@@ -7764,13 +8567,15 @@
           "En un comentario del código fuente"
         ],
         "answer": 0,
-        "explain": "Una clave guardada junto a los datos no protege nada."
+        "explain": "Una clave guardada junto a los datos no protege nada.",
+        "hint": "Recuerda la idea clave: «La clave lo es todo»."
       },
       {
         "type": "tf",
         "statement": "Rotar una clave significa sustituirla por una nueva.",
         "answer": true,
-        "explain": "La rotación limita cuántos datos puede exponer una sola clave filtrada."
+        "explain": "La rotación limita cuántos datos puede exponer una sola clave filtrada.",
+        "hint": "Recuerda la idea clave: «La clave lo es todo»."
       },
       {
         "type": "fill",
@@ -7781,7 +8586,8 @@
           "API"
         ],
         "answer": 0,
-        "explain": "Un módulo de seguridad de hardware nunca deja salir las claves en claro."
+        "explain": "Un módulo de seguridad de hardware nunca deja salir las claves en claro.",
+        "hint": "Recuerda la idea clave: «Rotación y separación»."
       },
       {
         "type": "scenario",
@@ -7803,7 +8609,8 @@
             "correct": false,
             "outcome": "Estuvo pública una semana: considérala filtrada."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Rotación y separación»."
       }
     ],
     "postquantum": [
@@ -7826,13 +8633,15 @@
           "Borrar copias de seguridad antiguas"
         ],
         "answer": 0,
-        "explain": "Los secretos de larga duración corren riesgo incluso antes de que existan ordenadores cuánticos."
+        "explain": "Los secretos de larga duración corren riesgo incluso antes de que existan ordenadores cuánticos.",
+        "hint": "Recuerda la idea clave: «La amenaza cuántica»."
       },
       {
         "type": "tf",
         "statement": "Los ordenadores cuánticos amenazan sobre todo a algoritmos de clave pública como RSA.",
         "answer": true,
-        "explain": "Los algoritmos simétricos como AES se ven mucho menos afectados; bastan claves más largas."
+        "explain": "Los algoritmos simétricos como AES se ven mucho menos afectados; bastan claves más largas.",
+        "hint": "Recuerda la idea clave: «La amenaza cuántica»."
       },
       {
         "type": "match",
@@ -7876,7 +8685,8 @@
             "correct": false,
             "outcome": "Eso elimina toda la protección de hoy."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Prepararse»."
       }
     ]
   },
@@ -7901,13 +8711,15 @@
           "Ignorar el riesgo"
         ],
         "answer": 0,
-        "explain": "Parte del impacto económico pasa a la aseguradora."
+        "explain": "Parte del impacto económico pasa a la aseguradora.",
+        "hint": "Recuerda la idea clave: «Pensar en riesgos»."
       },
       {
         "type": "tf",
         "statement": "Un registro de riesgos anota los riesgos, sus puntuaciones y sus responsables.",
         "answer": true,
-        "explain": "Cada riesgo necesita un responsable."
+        "explain": "Cada riesgo necesita un responsable.",
+        "hint": "Recuerda la idea clave: «Pensar en riesgos»."
       },
       {
         "type": "match",
@@ -7951,7 +8763,8 @@
             "correct": false,
             "outcome": "Eso hace el riesgo mucho mayor."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Cuatro opciones»."
       }
     ],
     "frameworks": [
@@ -7974,13 +8787,15 @@
           "Un tipo de cortafuegos"
         ],
         "answer": 0,
-        "explain": "Trata de gestionar la seguridad de forma continua, no de un producto."
+        "explain": "Trata de gestionar la seguridad de forma continua, no de un producto.",
+        "hint": "Recuerda la idea clave: «ISO/IEC 27001»."
       },
       {
         "type": "tf",
         "statement": "Gobernar es una de las seis funciones del NIST CSF 2.0.",
         "answer": true,
-        "explain": "Gobernar se añadió en la versión 2.0, en 2024."
+        "explain": "Gobernar se añadió en la versión 2.0, en 2024.",
+        "hint": "Recuerda la idea clave: «ISO/IEC 27001»."
       },
       {
         "type": "order",
@@ -8014,7 +8829,8 @@
             "correct": false,
             "outcome": "Nunca compartas contraseñas, con nadie."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «NIST Cybersecurity Framework»."
       }
     ],
     "privacy": [
@@ -8037,13 +8853,15 @@
           "Nunca"
         ],
         "answer": 0,
-        "explain": "El plazo empieza cuando la organización tiene conocimiento de la brecha."
+        "explain": "El plazo empieza cuando la organización tiene conocimiento de la brecha.",
+        "hint": "Recuerda la idea clave: «RGPD»."
       },
       {
         "type": "tf",
         "statement": "PCI DSS se aplica a las organizaciones que guardan, procesan o transmiten datos de tarjetas de pago.",
         "answer": true,
-        "explain": "La fijan las grandes marcas de tarjetas."
+        "explain": "La fijan las grandes marcas de tarjetas.",
+        "hint": "Recuerda la idea clave: «RGPD»."
       },
       {
         "type": "match",
@@ -8087,7 +8905,8 @@
             "correct": false,
             "outcome": "No sin base legal y consentimiento claro."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Normas sectoriales»."
       }
     ],
     "continuity": [
@@ -8110,13 +8929,15 @@
           "MFA"
         ],
         "answer": 0,
-        "explain": "El tiempo objetivo de recuperación fija lo rápido que debe volver el servicio."
+        "explain": "El tiempo objetivo de recuperación fija lo rápido que debe volver el servicio.",
+        "hint": "Recuerda la idea clave: «Seguir funcionando»."
       },
       {
         "type": "tf",
         "statement": "Un RPO de 1 hora significa que se acepta perder como mucho una hora de datos, más o menos.",
         "answer": true,
-        "explain": "Entonces las copias deben hacerse al menos cada hora."
+        "explain": "Entonces las copias deben hacerse al menos cada hora.",
+        "hint": "Recuerda la idea clave: «Seguir funcionando»."
       },
       {
         "type": "match",
@@ -8160,7 +8981,8 @@
             "correct": false,
             "outcome": "El tamaño del almacenamiento no es el problema aquí."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Recuperar la informática»."
       }
     ],
     "audits": [
@@ -8183,13 +9005,15 @@
           "Solo hace falta con los proveedores de papel"
         ],
         "answer": 0,
-        "explain": "Muchas brechas grandes empezaron en un proveedor con acceso."
+        "explain": "Muchas brechas grandes empezaron en un proveedor con acceso.",
+        "hint": "Recuerda la idea clave: «Políticas»."
       },
       {
         "type": "tf",
         "statement": "Una auditoría debe basarse en pruebas, no solo en lo que dice la gente.",
         "answer": true,
-        "explain": "Los auditores miran registros, configuraciones y documentos."
+        "explain": "Los auditores miran registros, configuraciones y documentos.",
+        "hint": "Recuerda la idea clave: «Políticas»."
       },
       {
         "type": "fill",
@@ -8200,7 +9024,8 @@
           "caja"
         ],
         "answer": 0,
-        "explain": "El atacante aprovecha la confianza entre empresas."
+        "explain": "El atacante aprovecha la confianza entre empresas.",
+        "hint": "Recuerda la idea clave: «Auditorías y proveedores»."
       },
       {
         "type": "scenario",
@@ -8222,7 +9047,8 @@
             "correct": false,
             "outcome": "Nunca compartas contraseñas de administrador."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Auditorías y proveedores»."
       }
     ]
   },
@@ -8247,13 +9073,15 @@
           "Sustituir todos los antivirus"
         ],
         "answer": 0,
-        "explain": "Junta muchas fuentes de registros para que los patrones se vean."
+        "explain": "Junta muchas fuentes de registros para que los patrones se vean.",
+        "hint": "Recuerda la idea clave: «SIEM»."
       },
       {
         "type": "tf",
         "statement": "EDR puede aislar de la red un portátil infectado manteniéndolo accesible para los analistas.",
         "answer": true,
-        "explain": "El aislamiento frena la propagación pero conserva las pruebas."
+        "explain": "El aislamiento frena la propagación pero conserva las pruebas.",
+        "hint": "Recuerda la idea clave: «SIEM»."
       },
       {
         "type": "match",
@@ -8297,7 +9125,8 @@
             "correct": false,
             "outcome": "El atacante tendría una semana para actuar."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «SOAR, EDR y XDR»."
       }
     ],
     "hunting": [
@@ -8320,13 +9149,15 @@
           "Esperando una alerta"
         ],
         "answer": 0,
-        "explain": "La caza es proactiva: sales a buscar antes de que salte una alerta."
+        "explain": "La caza es proactiva: sales a buscar antes de que salte una alerta.",
+        "hint": "Recuerda la idea clave: «Buscar lo que las alertas no ven»."
       },
       {
         "type": "tf",
         "statement": "MITRE ATT&CK es una base de conocimiento pública de tácticas y técnicas de los atacantes.",
         "answer": true,
-        "explain": "Da a los defensores un idioma común para el comportamiento de los atacantes."
+        "explain": "Da a los defensores un idioma común para el comportamiento de los atacantes.",
+        "hint": "Recuerda la idea clave: «Buscar lo que las alertas no ven»."
       },
       {
         "type": "match",
@@ -8370,7 +9201,8 @@
             "correct": false,
             "outcome": "La caza existe porque las alertas pueden pasar cosas por alto."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Usar la inteligencia de amenazas»."
       }
     ],
     "forensics": [
@@ -8393,13 +9225,15 @@
           "Hace que el ordenador vaya más rápido"
         ],
         "answer": 0,
-        "explain": "El malware en ejecución, las claves y las conexiones pueden existir solo en memoria."
+        "explain": "El malware en ejecución, las claves y las conexiones pueden existir solo en memoria.",
+        "hint": "Recuerda la idea clave: «Primero las pruebas»."
       },
       {
         "type": "tf",
         "statement": "Un hash de una imagen de disco puede demostrar que la copia no se ha modificado.",
         "answer": true,
-        "explain": "Cualquier cambio, aunque sea de un bit, da un hash distinto."
+        "explain": "Cualquier cambio, aunque sea de un bit, da un hash distinto.",
+        "hint": "Recuerda la idea clave: «Primero las pruebas»."
       },
       {
         "type": "order",
@@ -8432,7 +9266,8 @@
             "correct": false,
             "outcome": "Eso cambia las marcas de tiempo y estropea las pruebas."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Orden y cadena de custodia»."
       }
     ],
     "vulnmgmt": [
@@ -8455,13 +9290,15 @@
           "Una errata en la intranet"
         ],
         "answer": 0,
-        "explain": "La gravedad, la explotación activa y la exposición apuntan todas a él."
+        "explain": "La gravedad, la explotación activa y la exposición apuntan todas a él.",
+        "hint": "Recuerda la idea clave: «Encontrar, corregir, repetir»."
       },
       {
         "type": "tf",
         "statement": "Una prueba de penetración puede hacerse sin permiso del propietario si quien prueba tiene buena intención.",
         "answer": false,
-        "explain": "Siempre hacen falta permiso y un alcance por escrito."
+        "explain": "Siempre hacen falta permiso y un alcance por escrito.",
+        "hint": "Recuerda la idea clave: «Encontrar, corregir, repetir»."
       },
       {
         "type": "match",
@@ -8505,7 +9342,8 @@
             "correct": false,
             "outcome": "Corregir de forma constante y priorizada reduce el riesgo cada semana."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Pruebas de penetración»."
       }
     ],
     "teams": [
@@ -8528,13 +9366,15 @@
           "Nadie mira los resultados"
         ],
         "answer": 0,
-        "explain": "El objetivo es aprender juntos, no ganar."
+        "explain": "El objetivo es aprender juntos, no ganar.",
+        "hint": "Recuerda la idea clave: «Rojo, azul y morado»."
       },
       {
         "type": "tf",
         "statement": "Un ejercicio de mesa usa un escenario inventado para probar un plan de respuesta a incidentes.",
         "answer": true,
-        "explain": "Es un ensayo seguro, normalmente alrededor de una mesa."
+        "explain": "Es un ensayo seguro, normalmente alrededor de una mesa.",
+        "hint": "Recuerda la idea clave: «Rojo, azul y morado»."
       },
       {
         "type": "match",
@@ -8578,7 +9418,8 @@
             "correct": false,
             "outcome": "Los huecos hay que conocerlos para poder cerrarlos."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Practicar antes de que sea real»."
       }
     ]
   },
@@ -8603,13 +9444,15 @@
           "Una copia de seguridad"
         ],
         "answer": 0,
-        "explain": "El atacante esconde instrucciones en contenido que procesa el modelo."
+        "explain": "El atacante esconde instrucciones en contenido que procesa el modelo.",
+        "hint": "Recuerda la idea clave: «Atacar la IA»."
       },
       {
         "type": "tf",
         "statement": "El envenenamiento de datos consiste en colar ejemplos manipulados en los datos de entrenamiento de un modelo.",
         "answer": true,
-        "explain": "Un modelo envenenado puede aprender un comportamiento erróneo oculto."
+        "explain": "Un modelo envenenado puede aprender un comportamiento erróneo oculto.",
+        "hint": "Recuerda la idea clave: «Atacar la IA»."
       },
       {
         "type": "match",
@@ -8653,7 +9496,8 @@
             "correct": false,
             "outcome": "Eso filtraría información privada."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Defender la IA»."
       }
     ],
     "iot": [
@@ -8676,13 +9520,15 @@
           "Sobornando a los dueños"
         ],
         "answer": 0,
-        "explain": "Muchos dispositivos seguían usando los usuarios y contraseñas de fábrica."
+        "explain": "Muchos dispositivos seguían usando los usuarios y contraseñas de fábrica.",
+        "hint": "Recuerda la idea clave: «Dispositivos pequeños, grandes riesgos»."
       },
       {
         "type": "tf",
         "statement": "Poner los dispositivos IoT en un segmento de red aparte limita lo que puede alcanzar un atacante si hackea uno.",
         "answer": true,
-        "explain": "La segmentación contiene el daño."
+        "explain": "La segmentación contiene el daño.",
+        "hint": "Recuerda la idea clave: «Dispositivos pequeños, grandes riesgos»."
       },
       {
         "type": "fill",
@@ -8693,7 +9539,8 @@
           "lista de reproducción"
         ],
         "answer": 0,
-        "explain": "Las actualizaciones de firmware corrigen fallos de seguridad del dispositivo."
+        "explain": "Las actualizaciones de firmware corrigen fallos de seguridad del dispositivo.",
+        "hint": "Recuerda la idea clave: «Proteger el IoT»."
       },
       {
         "type": "scenario",
@@ -8715,7 +9562,8 @@
             "correct": false,
             "outcome": "Eso la hace pública."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Proteger el IoT»."
       }
     ],
     "ot": [
@@ -8738,13 +9586,15 @@
           "Siempre son nuevos"
         ],
         "answer": 0,
-        "explain": "Parar una planta para parchear tiene costes reales y requiere controles de seguridad."
+        "explain": "Parar una planta para parchear tiene costes reales y requiere controles de seguridad.",
+        "hint": "Recuerda la idea clave: «Cuando los ordenadores mueven el mundo físico»."
       },
       {
         "type": "tf",
         "statement": "Un PLC es un controlador industrial que puede accionar máquinas físicas.",
         "answer": true,
-        "explain": "Los controladores lógicos programables mueven motores, válvulas y bombas."
+        "explain": "Los controladores lógicos programables mueven motores, válvulas y bombas.",
+        "hint": "Recuerda la idea clave: «Cuando los ordenadores mueven el mundo físico»."
       },
       {
         "type": "match",
@@ -8788,7 +9638,8 @@
             "correct": false,
             "outcome": "Las cuentas compartidas no se pueden rastrear ni revocar por persona."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «La seguridad física primero»."
       }
     ],
     "blockchain": [
@@ -8811,13 +9662,15 @@
           "Los contratos inteligentes no pueden guardar ningún valor"
         ],
         "answer": 0,
-        "explain": "Un fallo puede explotarse antes de que nadie pueda reaccionar."
+        "explain": "Un fallo puede explotarse antes de que nadie pueda reaccionar.",
+        "hint": "Recuerda la idea clave: «Código que guarda dinero»."
       },
       {
         "type": "tf",
         "statement": "En un ataque de reentrada, el atacante vuelve a llamar al contrato antes de que actualice sus registros.",
         "answer": true,
-        "explain": "El famoso hackeo de The DAO en 2016 usó este fallo."
+        "explain": "El famoso hackeo de The DAO en 2016 usó este fallo.",
+        "hint": "Recuerda la idea clave: «Código que guarda dinero»."
       },
       {
         "type": "match",
@@ -8861,7 +9714,8 @@
             "correct": false,
             "outcome": "Los atacantes analizan los contratos desplegados de todos modos."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Fallos comunes»."
       }
     ],
     "insider": [
@@ -8884,13 +9738,15 @@
           "Pedir un gestor de contraseñas"
         ],
         "answer": 0,
-        "explain": "El uso inusual de datos alrededor de una salida es una señal de alarma conocida."
+        "explain": "El uso inusual de datos alrededor de una salida es una señal de alarma conocida.",
+        "hint": "Recuerda la idea clave: «Amenazas desde dentro»."
       },
       {
         "type": "tf",
         "statement": "Muchos incidentes internos se deben a errores por descuido y no a malas intenciones.",
         "answer": true,
-        "explain": "La formación y unos buenos procesos evitan muchos de ellos."
+        "explain": "La formación y unos buenos procesos evitan muchos de ellos.",
+        "hint": "Recuerda la idea clave: «Amenazas desde dentro»."
       },
       {
         "type": "match",
@@ -8934,7 +9790,8 @@
             "correct": false,
             "outcome": "Eso oculta pruebas y no arregla nada."
           }
-        ]
+        ],
+        "hint": "Recuerda la idea clave: «Reducir el riesgo»."
       }
     ]
   }

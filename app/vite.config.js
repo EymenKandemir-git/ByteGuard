@@ -59,9 +59,27 @@ export default defineConfig({
       // uses them), which keeps the download small.
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // Don't precache unused language packs or rarely-used font subsets on first visit;
+        // runtimeCaching below caches whichever language/font the learner actually uses.
+        globIgnores: [
+          '**/tr-*.js',
+          '**/fr-*.js',
+          '**/de-*.js',
+          '**/es-*.js',
+          '**/ru-*.js',
+          '**/*-greek-*.woff2',
+          '**/*-vietnamese-*.woff2',
+          '**/*-cyrillic-ext-*.woff2',
+          '**/opendyslexic-*.woff2',
+        ],
         // Never answer a server address with the saved app page.
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/assets/') && /\.(js|woff2)$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: 'lazy-assets', expiration: { maxEntries: 80 }, cacheableResponse: { statuses: [200] } },
+          },
           {
             // Byte app icons: the address contains the look (?v=...), so a saved copy is always right.
             urlPattern: ({ url }) => url.pathname.startsWith('/api/pwa/icon/'),

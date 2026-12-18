@@ -1,19 +1,89 @@
 #!/bin/sh
 # Double-click this file to start ByteGuard on a Mac (or run it in a terminal on Linux).
 # It starts two things: the ByteGuard server (accounts and saved progress) and
-# the website. The first start downloads the tools (a few minutes, needs internet).
+# the website. On the first start it automatically downloads portable Node.js LTS
+# (if Node.js 22.12+ is not installed) and the project tools (a few minutes,
+# needs internet).
 cd "$(dirname "$0")" || exit 1
 
-if ! command -v node >/dev/null 2>&1; then
-  echo "Node.js is not installed."
-  echo "Download the LTS version from https://nodejs.org, install it, then open this file again."
+if [ ! -f "server/package.json" ] || [ ! -f "app/package.json" ]; then
+  echo "Please extract (unzip) the whole folder first, then open start-mac.command inside the extracted folder."
   read -r _
   exit 1
 fi
 
-# The server needs Node.js 22.12 or newer (for its built-in database).
-if ! node -e "const [a,b]=process.versions.node.split('.').map(Number);process.exit(a>22||(a===22&&b>=12)?0:1)"; then
-  echo "This computer has an older Node.js. ByteGuard needs version 22.12 or newer."
+check_node() {
+  command -v node >/dev/null 2>&1 || return 1
+  node -e "const [a,b]=process.versions.node.split('.').map(Number);process.exit(a>22||(a===22&&b>=12)?0:1)" >/dev/null 2>&1
+}
+
+if [ -x "$PWD/.node/bin/node" ]; then
+  export PATH="$PWD/.node/bin:$PATH"
+fi
+
+if ! check_node; then
+  echo "Node.js 22.12 or newer was not found on this computer."
+  echo "Downloading portable Node.js LTS into $PWD/.node (no admin rights needed)..."
+
+  OS=$(uname -s)
+  ARCH=$(uname -m)
+  case "$OS" in
+    Darwin) PLATFORM="darwin"; FILE_PREFIX="osx" ;;
+    Linux)  PLATFORM="linux";  FILE_PREFIX="linux" ;;
+    *)      PLATFORM="";       FILE_PREFIX="" ;;
+  esac
+  case "$ARCH" in
+    arm64|aarch64) NODE_ARCH="arm64" ;;
+    x86_64|amd64)  NODE_ARCH="x64" ;;
+    *)             NODE_ARCH="" ;;
+  esac
+
+  if [ -n "$PLATFORM" ] && [ -n "$NODE_ARCH" ] && command -v curl >/dev/null 2>&1; then
+    if [ "$PLATFORM" = "darwin" ]; then
+      TOKEN="${FILE_PREFIX}-${NODE_ARCH}-tar"
+    else
+      TOKEN="${FILE_PREFIX}-${NODE_ARCH}"
+    fi
+
+    VER=$(curl -fsSL "https://nodejs.org/dist/index.tab" 2>/dev/null | awk -F '\t' -v tok="$TOKEN" '
+      NR == 1 {
+        for (i = 1; i <= NF; i++) {
+          if ($i == "version") vcol = i
+          if ($i == "files") fcol = i
+          if ($i == "lts") lcol = i
+        }
+        next
+      }
+      $lcol != "-" && ("," $fcol ",") ~ ("," tok ",") {
+        print $vcol
+        exit
+      }
+    ')
+
+    if [ -n "$VER" ]; then
+      TAR_NAME="node-${VER}-${PLATFORM}-${NODE_ARCH}.tar.gz"
+      URL="https://nodejs.org/dist/${VER}/${TAR_NAME}"
+      TMP_DIR="$PWD/.node_tmp"
+      rm -rf "$TMP_DIR"
+      mkdir -p "$TMP_DIR"
+      echo "Downloading Node.js ${VER} (${PLATFORM}-${NODE_ARCH})..."
+      if curl -fL --progress-bar "$URL" -o "$TMP_DIR/$TAR_NAME" && tar -xzf "$TMP_DIR/$TAR_NAME" -C "$TMP_DIR"; then
+        EXTRACTED="$TMP_DIR/node-${VER}-${PLATFORM}-${NODE_ARCH}"
+        if [ -x "$EXTRACTED/bin/node" ]; then
+          rm -rf "$PWD/.node"
+          mv "$EXTRACTED" "$PWD/.node"
+          export PATH="$PWD/.node/bin:$PATH"
+          echo "Portable Node.js ${VER} is ready."
+        fi
+      fi
+      rm -rf "$TMP_DIR"
+    fi
+  fi
+fi
+
+if ! check_node; then
+  echo ""
+  echo "Automatic Node.js download failed or is not supported on this machine."
   echo "Download the LTS version from https://nodejs.org, install it, then open this file again."
   read -r _
   exit 1

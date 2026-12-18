@@ -7,6 +7,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { AuthProvider } from './auth/AuthProvider.jsx'
 import { PendingRecoveryCode } from './auth/RecoveryCode.jsx'
 import ByteIconSync from './byte/ByteIconSync.jsx'
@@ -20,18 +21,20 @@ document.title = APP_NAME
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <I18nProvider>
-      <SettingsProvider>
-        <AuthProvider>
-          <ProgressProvider>
-            <CloudSyncProvider>
-              <App />
-            </CloudSyncProvider>
-            <ByteIconSync />
-            <PendingRecoveryCode />
-          </ProgressProvider>
-        </AuthProvider>
-      </SettingsProvider>
-    </I18nProvider>
+    <ErrorBoundary>
+      <I18nProvider>
+        <SettingsProvider>
+          <AuthProvider>
+            <ProgressProvider>
+              <CloudSyncProvider>
+                <App />
+              </CloudSyncProvider>
+              <ByteIconSync />
+              <PendingRecoveryCode />
+            </ProgressProvider>
+          </AuthProvider>
+        </SettingsProvider>
+      </I18nProvider>
+    </ErrorBoundary>
   </StrictMode>,
 )

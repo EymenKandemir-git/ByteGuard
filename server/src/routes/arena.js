@@ -7,7 +7,7 @@
 // (they chose to share it).
 import { Router } from 'express'
 import { crisisFor, scoreCrisis, validDay } from '../../../app/src/shared/crisis.js'
-import { scoreDuel, validSeed } from '../../../app/src/shared/duel.js'
+import { scoreDuel } from '../../../app/src/shared/duel.js'
 import { db } from '../db.js'
 import { saveRun } from '../lib/duelRuns.js'
 import { requireUser } from '../middleware/auth.js'
@@ -28,7 +28,7 @@ const weekOf = (day) => addDays(day, -((new Date(`${day}T12:00:00`).getDay() + 6
 
 // ---------- Ghost duels ----------
 const publicRun = (row, withName) => ({
-  id: row.id,
+  id: withName ? row.id : null,
   seed: row.seed,
   choices: JSON.parse(row.choices),
   score: row.score,
@@ -102,7 +102,7 @@ r.get('/crisis/stats', (req, res) => {
 // Teams are compared by average XP per member, so a smaller team can still win.
 function weekXp(history, week) {
   let xp = 0
-  for (let i = 0; i < 7; i++) xp += Number(history?.[addDays(week, i)] ?? 0) || 0
+  for (let i = 0; i < 7; i++) xp += Math.min(LEAGUE.dayCap, Math.max(0, Number(history?.[addDays(week, i)] ?? 0) || 0))
   return xp
 }
 
@@ -164,7 +164,7 @@ r.get('/teams', (req, res) => {
 // groups big enough for both), and nobody moves after a week without XP at
 // the top. XP counts at most DAY_CAP per day, so one changed browser cannot
 // jump to first place with a made-up number.
-export const LEAGUE = { tiers: 5, groupSize: 30, move: 5, dayCap: 2000 }
+export const LEAGUE = { tiers: 5, groupSize: 20, move: 5, dayCap: 2000 }
 
 function cappedWeekXp(history, week) {
   let xp = 0

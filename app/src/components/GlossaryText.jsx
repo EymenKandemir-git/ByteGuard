@@ -1,7 +1,11 @@
 // Shows text with glossary words underlined. Tapping a word opens a small
-// box with its meaning. Each word is only marked the first time it appears.
-import { useEffect, useRef, useState } from 'react'
-import { GLOSSARY_PATTERN, findTerm } from '../data/glossary.js'
+// box with its meaning (in the learner's chosen language). Each word is only
+// marked the first time it appears.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { GLOSSARY } from '../data/glossary.js'
+import { useGlossary } from '../data/localized.js'
+
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 function Term({ word, entry }) {
   const [open, setOpen] = useState(false)
@@ -33,7 +37,7 @@ function Term({ word, entry }) {
       {open && (
         <span
           role="tooltip"
-          className="absolute left-1/2 top-full z-30 mt-2 block w-64 -translate-x-1/2 animate-pop rounded-xl border border-slate-200 bg-white p-3 text-left text-sm font-normal normal-case leading-snug tracking-normal text-slate-700 shadow-xl dark:border-line dark:bg-card-dark dark:text-slate-200"
+          className="absolute left-0 top-full z-30 mt-2 block w-64 max-w-[calc(100vw-2rem)] animate-pop rounded-xl border border-line bg-card p-3 text-left text-sm font-normal normal-case leading-snug tracking-normal text-ink shadow-xl sm:left-1/2 sm:-translate-x-1/2"
         >
           <span className="block font-display font-extrabold text-brand-ink">{entry.term}</span>
           {entry.text}
@@ -44,12 +48,36 @@ function Term({ word, entry }) {
 }
 
 export default function GlossaryText({ text, enabled = true }) {
-  if (!enabled || !text) return text
+  const entries = useGlossary()
+  const { pattern, lookup } = useMemo(() => {
+    const map = new Map()
+    const words = []
+    const byId = new Map(entries.map((e) => [e.id, e]))
+    for (const enEntry of GLOSSARY) {
+      const loc = byId.get(enEntry.id) ?? enEntry
+      const candidates = [loc.term, ...(loc.also ?? []), enEntry.term, ...(enEntry.also ?? [])]
+      for (const raw of candidates) {
+        if (!raw || raw.length < 2) continue
+        const key = raw.toLowerCase()
+        if (!map.has(key)) {
+          map.set(key, loc)
+          words.push(raw)
+        }
+      }
+    }
+    words.sort((a, b) => b.length - a.length)
+    return {
+      pattern: words.length ? new RegExp(`(?<![\\p{L}\\p{N}_])(${words.map(escapeRegex).join('|')})(?![\\p{L}\\p{N}_])`, 'giu') : null,
+      lookup: map,
+    }
+  }, [entries])
+
+  if (!enabled || !text || !pattern) return text
   const parts = []
   const seen = new Set()
   let last = 0
-  for (const match of text.matchAll(GLOSSARY_PATTERN)) {
-    const entry = findTerm(match[0])
+  for (const match of text.matchAll(pattern)) {
+    const entry = lookup.get(match[0].toLowerCase())
     if (!entry || seen.has(entry.id)) continue
     seen.add(entry.id)
     parts.push(text.slice(last, match.index))

@@ -11,6 +11,15 @@ import { play } from '../../sound.js'
 import { primaryButton } from '../ui.jsx'
 import { FinishScreen, TopBar } from '../lesson/LessonPlayer.jsx'
 
+function shuffledOrder(length) {
+  const arr = Array.from({ length }, (_, i) => i)
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+
 export default function LogLab({ finish, exitTo }) {
   const { t } = useI18n()
   const navigate = useNavigate()
@@ -20,6 +29,7 @@ export default function LogLab({ finish, exitTo }) {
 
   const [query, setQuery] = useState('')
   const [onlyFailures, setOnlyFailures] = useState(false)
+  const [order] = useState(() => Object.fromEntries(QUESTIONS.map((q) => [q.id, shuffledOrder(q.options.length)])))
   const [answers, setAnswers] = useState({}) // question id -> picked index
   const [solved, setSolved] = useState([]) // question ids answered right
   const [wrong, setWrong] = useState({}) // question id -> true when the last try was wrong
@@ -93,7 +103,8 @@ export default function LogLab({ finish, exitTo }) {
                   {i + 1}. {t(`logLab.questions.${question.id}.q`)}
                 </h2>
                 <div className="mt-3 grid gap-2" role="radiogroup">
-                  {question.options.map((option, index) => {
+                  {(order[question.id] ?? question.options.map((_, idx) => idx)).map((index) => {
+                    const option = question.options[index]
                     const label = question.id === 'action' ? t(`logLab.actions.${option}`) : option
                     const picked = answers[question.id] === index
                     return (

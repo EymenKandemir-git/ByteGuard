@@ -248,3 +248,29 @@
   scrollbar-width: thin;
   scrollbar-color: rgb(148 163 184 / 0.6) transparent;
 }
+
+/* Tiny top-right "Section 001" labels on every box (toggleable via Ctrl+Shift+L or Profile > Demo). */
+[data-sec-num] {
+  position: relative;
+}
+[data-sec-num]::after {
+  content: attr(data-sec-num);
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  opacity: 0.6;
+  pointer-events: none;
+  user-select: none;
+  z-index: 10;
+}
+@media print {
+  [data-sec-num]::after {
+    display: none;
+  }
+}

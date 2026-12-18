@@ -1,0 +1,2497 @@
+{
+  "browser_0day": {
+    "title": "Görünmez Tarayıcı Açığı",
+    "intro": "Pazartesi sabahı. Güvenlik ekibin, daha önce bilinmeyen bir tarayıcı güvenlik açığının gerçek dünyada aktif olarak istismar edildiğine dair bir alarm alıyor. Birkaç çalışan hafta sonu ele geçirilmiş bir web sitesini ziyaret etmiş.",
+    "takeaway": "Sıfır gün (zero-day) müdahalesi; sınırlama, risk azaltma, soruşturma ve sürekli izleme gerektirir.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "Şirket genelinde tüm internet erişimini derhal engellemek",
+            "why": "Bu adım daha fazla web maruziyetini durdurur ancak hangi uç noktaların gerçekten risk altında olduğunu belirlemeden operasyonları aksatır."
+          },
+          {
+            "text": "Etkilenmiş olabilecek cihazları belirlemek ve şüpheli uç noktaları izole etmek",
+            "why": "Doğru: hedefli ön inceleme ve izolasyon, adli bilişim kanıtlarını korurken aktif ihlalleri sınırlar."
+          },
+          {
+            "text": "Tarayıcı üreticisinin yama yayımlamasını beklemek",
+            "why": "Beklemek, aktif olarak istismar edilen makineleri yanal harekete ve veri hırsızlığına açık bırakır."
+          }
+        ]
+      },
+      {
+        "situation": "Henüz bir yama yokken diğer çalışanları nasıl korursun?",
+        "options": [
+          {
+            "text": "Üreticinin risk azaltma adımlarını uygulamak ve savunmasız tarayıcı özelliğini ilkeyle kısıtlamak",
+            "why": "Akıllıca: sıkılaştırma ilkeleri ve özellik bazlı geçici çözümler saldırı yüzeyini hemen küçültür."
+          },
+          {
+            "text": "Çalışanlara internette dikkatli olmalarını söyleyen bir uyarı e-postası göndermek",
+            "why": "Farkındalık faydalıdır ancak kullanıcılar hangi meşru web sitelerinin ele geçirildiğini ayırt edemez."
+          },
+          {
+            "text": "Henüz alarm üretmemiş cihazları görmezden gelmek",
+            "why": "Sıfır gün istismarları genellikle imza tabanlı alarmlardan kaçar; alarm vermeyen cihazların da korunmaya ihtiyacı vardır."
+          }
+        ]
+      },
+      {
+        "situation": "İki gün sonra üretici yaması yayımlanıyor. Kurtarma stratejin nedir?",
+        "options": [
+          {
+            "text": "Tüm çalışan cihazlarını sıfırlayıp yedeklerden geri yüklemek",
+            "why": "Etkilenmemiş uç noktaları yeniden kurmak zaman kaybettirir ve işi gereksiz yere aksatır."
+          },
+          {
+            "text": "Etkilenen cihazları doğrulamak, üretici düzeltmelerini uygulamak ve kalıcılık izleri için izlemek",
+            "why": "En iyi hamle: yama açığı kapatırken tehdit avcılığı saldırganların arka kapı bırakmadığını doğrular."
+          },
+          {
+            "text": "Tarayıcı güncellemesi biter bitmez olayı kapatmak",
+            "why": "Tarayıcıyı güncellemek, makineye çoktan yerleştirilmiş zararlı yazılımları veya kalıcılık mekanizmalarını temizlemez."
+          }
+        ]
+      }
+    ]
+  },
+  "vpn_unpatched": {
+    "title": "Kimsenin Yamamadığı VPN",
+    "intro": "Şirketinin internete açık VPN cihazında kritik bir kimlik doğrulama öncesi (pre-auth) güvenlik açığı keşfediliyor. Tehdit istihbaratı, saldırganların bu açığı aktif olarak tarayıp istismar ettiği uyarısını yapıyor.",
+    "takeaway": "Sınır cihazları yüksek değerli hedeflerdir. Zafiyet yönetimi hızlı maruziyet değerlendirmesini de içermelidir.",
+    "stages": [
+      {
+        "situation": "Henüz bir ihlal doğrulamadın ama VPN dışarıya açık. Ne yaparsın?",
+        "options": [
+          {
+            "text": "Savunmasız VPN’i kısıtlamak veya çevrimdışı bırakmak ve acil risk azaltma önlemlerini hemen uygulamak",
+            "why": "Doğru: aktif olarak istismar edilen sınır cihazları, kanıt beklerken dışarıya açık bırakılamaz."
+          },
+          {
+            "text": "Doğrulama beklerken VPN’i açık tutup günlük izlemeyi artırmak",
+            "why": "Günlük tutmak faydalıdır ancak saldırganlar cihazı istismar edip dakikalar içinde günlükleri silebilir."
+          },
+          {
+            "text": "Yamayı normal hafta sonu bakım penceresine planlamak",
+            "why": "İnternet genelindeki aktif istismar hafta sonunu beklemez."
+          }
+        ]
+      },
+      {
+        "situation": "Ele geçirilmiş olabilecek hesapları ve oturumları nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Yalnızca BT yöneticilerine ait hesapları kontrol etmek",
+            "why": "Saldırganlar çoğu zaman önce normal kullanıcı hesaplarını hedef alır ve içeride yetki yükseltir."
+          },
+          {
+            "text": "Olağandışı girişler, yeni oturumlar ve anormal tüneller için VPN, kimlik ve iç ağ günlüklerini denetlemek",
+            "why": "Doğru: sınır ve kimlik telemetrisini ilişkilendirmek çalınan oturumları ve yanal hareketi ortaya çıkarır."
+          },
+          {
+            "text": "Çalışanlara hesaplarında olağandışı bir durum fark ederlerse yanıt vermelerini söylemek",
+            "why": "Kullanıcı bildirimine güvenmek sessiz oturum ele geçirmelerini ve mesai dışı sızmaları kaçırır."
+          }
+        ]
+      },
+      {
+        "situation": "Riski yeniden içeri almadan uzaktan erişimi nasıl geri açarsın?",
+        "options": [
+          {
+            "text": "Yamalanmış VPN’i aynı kimlik bilgileri ve sertifikalarla yeniden etkinleştirmek",
+            "why": "Saldırganlar yamadan önce oturum belirteçlerini veya VPN anahtarlarını çaldıysa doğrudan geri girebilirler."
+          },
+          {
+            "text": "Tüm uzaktan çalışan personeli geçici ortak VPN kimlik bilgilerine geçirmek",
+            "why": "Ortak kimlik bilgileri hesap verebilirliği ortadan kaldırır ve güvenlik duruşunu kötüleştirir."
+          },
+          {
+            "text": "Cihazı yamalayıp veya yeniden kurup gizli anahtarları ve aktif oturumları yenilemek, ayrıca MFA’yı zorunlu kılmak",
+            "why": "En iyi hamle: temiz altyapı, yenilenmiş anahtarlar ve MFA saldırganların tekrar girmesini önler."
+          }
+        ]
+      }
+    ]
+  },
+  "forgotten_test_srv": {
+    "title": "Unutulmuş Test Sunucusu",
+    "intro": "BT tarafından iki yıldır unutulmuş eski bir geliştirme sunucusunun yamasız yazılımlar çalıştırdığı fark ediliyor. Sunucuda hâlâ çeşitli iç üretim sistemlerine ait kayıtlı kimlik bilgileri bulunuyor.",
+    "takeaway": "Varlık envanteri ve net sahiplik güvenliğin temelidir.",
+    "stages": [
+      {
+        "situation": "Şu anda olayın sahipliğini kim üstlenmeli?",
+        "options": [
+          {
+            "text": "Sunucuyu en başta onlar kurduğu için geliştirme ekibine bırakmak",
+            "why": "Geliştirme ekibi tek başına olay müdahale yetkisine ve adli bilişim araçlarına sahip değildir."
+          },
+          {
+            "text": "Güvenlik ekibinin, sistem sahipleri olarak BT ve geliştirme ile birlikte ön incelemeye liderlik etmesi",
+            "why": "Doğru: net güvenlik olayı liderliği ile BT ve geliştirme ekibinin bilgisi birleştiğinde sorumluluk karmaşası önlenir."
+          },
+          {
+            "text": "Makinenin kime ait olduğunu sormak için düşük öncelikli bir BT kaydı açmak",
+            "why": "Aksiyonu geciktirmek, içinde üretim gizli bilgileri bulunan açık bir sunucuyu çevrimiçi bırakır."
+          }
+        ]
+      },
+      {
+        "situation": "Sunucuyla ilk olarak ne yapmalısın?",
+        "options": [
+          {
+            "text": "Derhal kapatıp sanal diskini silmek",
+            "why": "Diski yok etmek, söz konusu kimlik bilgilerinin çalınıp çalınmadığını gösterecek günlükleri siler."
+          },
+          {
+            "text": "Soruşturma için diski ve günlükleri koruyarak sunucuyu ağdan izole etmek",
+            "why": "Doğru: izolasyon daha fazla kötüye kullanımı durdururken kanıtları sağlam tutar."
+          },
+          {
+            "text": "Birinin giriş yapıp yapmadığını izlemek için ağa bağlı bırakmak",
+            "why": "Canlı üretim sırlarını tutan bir sunucuyu çevrimiçi bırakmak kabul edilemez bir risktir."
+          }
+        ]
+      },
+      {
+        "situation": "Açığa çıkan kimlik bilgilerini nasıl temizler ve tekrarını nasıl önlersin?",
+        "options": [
+          {
+            "text": "Açığa çıkan tüm kimlik bilgilerini yenilemek, sunucuyu hizmetten çıkarmak ve varlık envanteri yaşam döngüsü kontrollerini zorunlu kılmak",
+            "why": "En iyi hamle: gizli bilgileri yenilemek anlık riski kaldırır, envanter yönetişimi ise gelecekteki gölge sunucuları önler."
+          },
+          {
+            "text": "Kimlik bilgisi dosyalarını sunucudan silip sunucuyu çevrimdışı tutmak",
+            "why": "Dosyaları yerelde silmek, daha önce kopyalanmış olabilecek gizli bilgileri geçersiz kılmaz."
+          },
+          {
+            "text": "Saldırganların ne işe yaradığını tahmin edememesi için sunucunun adını değiştirmek",
+            "why": "Gizlilikle güvenlik (security through obscurity) ağ taramasına veya çalınmış kimlik bilgilerine karşı hiçbir işe yaramaz."
+          }
+        ]
+      }
+    ]
+  },
+  "emergency_patch": {
+    "title": "Acil Yama İkilemi",
+    "intro": "Kritik bir uzaktan kod çalıştırma (RCE) açığı üretim veritabanı platformunu etkiliyor. Üretici yaması yayımlandı ancak bu veritabanı şirketin ana gelir getiren uygulamasını çalıştırıyor.",
+    "takeaway": "Etkili yama yönetimi, aciliyet ile operasyonel dayanıklılığı dengeler.",
+    "stages": [
+      {
+        "situation": "Yamaya şu anda nasıl yaklaşırsın?",
+        "options": [
+          {
+            "text": "Test veya yedek almadan yamayı doğrudan üretime uygulamak",
+            "why": "Test edilmemiş bir veritabanı yaması veri bozulmasına veya uzun süreli bir kesintiye yol açabilir."
+          },
+          {
+            "text": "Maruziyeti hemen değerlendirmek, doğrulanmış bir yedek almak ve hazırlık (staging) doğrulamasını hızlandırmak",
+            "why": "Doğru: hızlı risk değerlendirmesi ve geri alma planı hem güvenliği hem de erişilebilirliği korur."
+          },
+          {
+            "text": "Yamayı bir sonraki üç aylık sürüm döngüsüne ertelemek",
+            "why": "Kritik bir veritabanı zafiyeti aylarca yamasız bırakılamaz."
+          }
+        ]
+      },
+      {
+        "situation": "Önümüzdeki birkaç saat içinde yama test edilirken maruziyeti nasıl azaltırsın?",
+        "options": [
+          {
+            "text": "Geliştiricileri test bitene kadar ağır sorgular çalıştırmamaları konusunda uyarmak",
+            "why": "İç sorgu kuralları dışarıdan bir saldırganın açığı istismar etmesini durdurmaz."
+          },
+          {
+            "text": "Telafi edici kontroller uygulamak: ağ ACL’lerini, WAF kurallarını ve veritabanı alarmlarını sıkılaştırmak",
+            "why": "Doğru: geçici telafi edici kontroller doğrulama sırasında saldırı yüzeyini keskin biçimde daraltır."
+          },
+          {
+            "text": "Test sırasında performansı yüksek tutmak için veritabanı günlüklerini kapatmak",
+            "why": "Günlükleri kapatmak, en yüksek riskli pencerede ekibini kör bırakır."
+          }
+        ]
+      },
+      {
+        "situation": "Sistemi güvenli ilan etmeden önce hangi doğrulama gerekir?",
+        "options": [
+          {
+            "text": "Yama sürümünü doğrulamak, uygulama bütünlüğünü test etmek ve yama öncesi istismar izleri için günlüklerde avcılık yapmak",
+            "why": "En iyi hamle: veritabanının daha önce ihlal edilmediğini doğrulamadıkça tek başına yama yapmak eksiktir."
+          },
+          {
+            "text": "Uygulamanın ana sayfasının açıldığını doğrulayıp kaydı kapatmak",
+            "why": "Temel erişilebilirlik kontrolleri güvenliği doğrulamaz veya önceki bir ihlali yakalamaz."
+          },
+          {
+            "text": "Ek kesintiden kaçınmak için yama sonrası kontrolleri atlamak",
+            "why": "Doğrulanmamış değişiklikler sessiz bozulmaları veya geride kalan saldırgan erişimini gizleyebilir."
+          }
+        ]
+      }
+    ]
+  },
+  "backup_betrayal": {
+    "title": "Yedekleme İhaneti",
+    "intro": "Kuruluşun fidye yazılımı saldırısına uğruyor. Ön inceleme sırasında güvenlik ekibi, saldırganların bu sabahın erken saatlerinde yedekleme yönetim konsoluna da giriş yaptığını keşfediyor.",
+    "takeaway": "Yedekler izole, değiştirilemez (immutable) olmalı ve düzenli olarak test edilmelidir.",
+    "stages": [
+      {
+        "situation": "Önce kalan yedekleme altyapısını nasıl korursun?",
+        "options": [
+          {
+            "text": "Yedekleme depolarının ana ağ bağlantısını kesmek ve yedekleme yönetici kimlik bilgilerini iptal etmek",
+            "why": "Doğru: ağ yollarını ve saldırgan kimlik bilgilerini kesmek kalan kopyaların silinmesini durdurur."
+          },
+          {
+            "text": "Tüm sunucuların derhal tam yedeğini almaya başlamak",
+            "why": "Zaten enfekte olmuş sistemleri yedeklemek temiz anlık görüntülerin şifreli dosyalarla üzerine yazılmasına yol açabilir."
+          },
+          {
+            "text": "Alarmları durdurmak için yedekleme sunucularını kalıcı olarak kapatmak",
+            "why": "Kapsamı belirlemeden her şeyi kapatmak değiştirilemez anlık görüntü saklamasını ve adli bilişimi aksatabilir."
+          }
+        ]
+      },
+      {
+        "situation": "Hangi yedeklerin güvenilir olduğunu nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Dünkü yedeğin temiz olduğunu varsayıp doğrudan üretime geri yüklemek",
+            "why": "Fidye yazılımı saldırganları çoğu zaman günlerce içeride bekler; enfekte bir imajı yüklemek saldırıyı yeniden tetikler."
+          },
+          {
+            "text": "Çevrimdışı veya değiştirilemez anlık görüntüleri izole bir hazırlık ortamında doğrulamak ve zararlı yazılım taraması yapmak",
+            "why": "Doğru: izolasyon içinde bütünlük testi ve tarama yapmak temiz geri yükleme noktalarını doğrular."
+          },
+          {
+            "text": "Yalnızca yedekleme panelindeki dosya zaman damgalarını kontrol etmek",
+            "why": "Tek başına zaman damgaları uyuyan arka kapıları veya kurcalanmış arşivleri ortaya çıkarmaz."
+          }
+        ]
+      },
+      {
+        "situation": "Temiz yedekler doğrulandıktan sonra geri yüklemeyi nasıl önceliklendirirsin?",
+        "options": [
+          {
+            "text": "Önce disk boyutu en küçük olan sunucuları geri yüklemek",
+            "why": "Küçük sunucular nadiren iş açısından en kritik sistemlerdir."
+          },
+          {
+            "text": "Önce kimlik ve temel altyapıyı, ardından sıkılaştırılmış bir ağda 1. kademe iş sistemlerini geri yüklemek",
+            "why": "En iyi hamle: önce güvenilir kimlik ve güvenlik kontrollerini yeniden kurmak kurtarma sırasında yeniden enfeksiyonu önler."
+          },
+          {
+            "text": "Her şeyi paralel olarak orijinal yamasız ağa geri yüklemek",
+            "why": "Ele geçirilmiş bir ağa yeniden kurulum yapmak anında ikinci bir şifreleme dalgasına davetiye çıkarır."
+          }
+        ]
+      }
+    ]
+  },
+  "ceo_laptop": {
+    "title": "CEO’nun Enfekte Dizüstü Bilgisayarı",
+    "intro": "CEO’nun dizüstü bilgisayarı, büyük bir yatırımcı sunumundan 30 dakika önce birden fazla yüksek önemde zararlı yazılım alarmı veriyor.",
+    "takeaway": "Güvenlik politikaları kıdem gözetmeksizin tutarlı biçimde uygulanmalıdır.",
+    "stages": [
+      {
+        "situation": "CEO görüşme için bilgisayara ihtiyacı olduğunu söylüyor. Ne yaparsın?",
+        "options": [
+          {
+            "text": "Sunum bitene kadar alarmları ertelemek",
+            "why": "Üst düzey bir yöneticinin cihazında aktif zararlı yazılımın çalışmasına izin vermek canlı casusluk ve yanal yayılma riski taşır."
+          },
+          {
+            "text": "Dizüstü bilgisayarı derhal izole etmek ve sunum için temiz bir yedek cihaz sağlamak",
+            "why": "Doğru: temiz bir alternatif sunarken sınırlama uygulamak hem güvenliği hem de toplantıyı korur."
+          },
+          {
+            "text": "Wi-Fi’a bağlı bırakıp CEO’dan görüşme sırasında e-posta açmamasını istemek",
+            "why": "Zararlı yazılımlar hangi uygulamanın açık olduğundan bağımsız olarak arka planda sessizce çalışır."
+          }
+        ]
+      },
+      {
+        "situation": "Hassas kurumsal bilgilere erişilip erişilmediğini nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Adli bilişim kanıtlarını korumak, uç nokta telemetrisini incelemek ve yöneticinin bulut ile e-posta erişimlerini denetlemek",
+            "why": "Doğru: yönetici cihazları genellikle yönetim kurulu belgelerine, birleşme/devralma dosyalarına ve finansal verilere erişir."
+          },
+          {
+            "text": "Hızlı bir antivirüs taraması çalıştırıp masaüstünden dosya kaybolup kaybolmadığına bakmak",
+            "why": "Bilgi çalan zararlı yazılımlar masaüstü simgelerini silmeden verileri sessizce kopyalar."
+          },
+          {
+            "text": "CEO tuhaf bir şey görünmediğini söylediği için soruşturmayı atlamak",
+            "why": "Modern zararlı yazılımlar veri sızdırırken kullanıcıdan gizlenir."
+          }
+        ]
+      },
+      {
+        "situation": "CEO’nun erişimini güvenli biçimde nasıl geri sağlarsın?",
+        "options": [
+          {
+            "text": "İşaretlenen dosyayı kaldırıp aynı dizüstü bilgisayarı geri vermek",
+            "why": "Tek bir dosyayı silmek kalıcılık mekanizmalarını veya çalınmış oturum belirteçlerini nadiren temizler."
+          },
+          {
+            "text": "Bilgisayarı sıfırdan kurmak, aktif oturumları iptal etmek, kimlik bilgilerini yenilemek ve oltalama dirençli MFA’yı doğrulamak",
+            "why": "En iyi hamle: temiz bir işletim sistemi imajı ve yeni belirteçler saldırganın yönetici e-postalarını okumaya devam edememesini sağlar."
+          },
+          {
+            "text": "CEO için ikinci bir e-posta hesabı açıp eski dizüstü bilgisayarı yedek olarak tutmak",
+            "why": "Ele geçirilmiş bir hesabı ve cihazı aktif bırakmak ihlali uzatır."
+          }
+        ]
+      }
+    ]
+  },
+  "silent_infostealer": {
+    "title": "Sessiz Bilgi Hırsızı",
+    "intro": "Birkaç çalışan garip hesap oturum açma bildirimleri bildiriyor. SOC ekibin, bir bilgi hırsızı (infostealer) zararlı yazılımının tarayıcılarda saklanan parolaları ve oturum çerezlerini topladığını tespit ediyor.",
+    "takeaway": "Kimlik bilgisi hırsızlığı, tekil bir zararlı yazılım enfeksiyonunu çok daha büyük bir kimlik olayına dönüştürebilir.",
+    "stages": [
+      {
+        "situation": "İlk olarak neye öncelik vermelisin?",
+        "options": [
+          {
+            "text": "Önce uç noktaları yeniden kurup parolaları gelecek hafta sıfırlamak",
+            "why": "Çalınan çerezlere sahip saldırganlar bulut uygulamalarına ağının dışından bile anında erişebilir."
+          },
+          {
+            "text": "İkisini koordine etmek: enfekte uç noktaları izole ETMEK VE etkilenen hesapların aktif oturumlarını iptal etmek",
+            "why": "Doğru: makinedeki zararlı yazılımı durdurmak ve çalınan oturumları geçersiz kılmak her iki saldırı yolunu da keser."
+          },
+          {
+            "text": "Etkilenen çalışanlara tarayıcı önbelleklerini temizlemelerini söylemek",
+            "why": "Yerel tarayıcı önbelleğini temizlemek, saldırganlar tarafından çoktan kopyalanmış çerezleri geçersiz kılmaz."
+          }
+        ]
+      },
+      {
+        "situation": "Ele geçirilmiş olabilecek kimlik bilgilerini ve oturumları nasıl geçersiz kılarsın?",
+        "options": [
+          {
+            "text": "Kullanıcılardan yalnızca ana Windows giriş parolalarını değiştirmelerini istemek",
+            "why": "Bilgi hırsızları yalnızca işletim sistemi parolalarını değil, kayıtlı tüm web sitesi girişlerini ve bulut oturum belirteçlerini çeker."
+          },
+          {
+            "text": "Genel oturum iptali uygulamak, SSO ve açığa çıkan uygulama parolalarını sıfırlamak, ayrıca MFA yeniden kaydını zorunlu kılmak",
+            "why": "Doğru: belirteçleri iptal etmek ve açığa çıkan tüm gizli bilgileri sıfırlamak çalınan çerez erişimini kapatır."
+          },
+          {
+            "text": "Mevcut parolaları sıfırlamadan tarayıcı otomatik doldurmayı kapatmak",
+            "why": "Dışarı sızdırılmış parolalar değiştirilene kadar geçerliliğini korur."
+          }
+        ]
+      },
+      {
+        "situation": "Kurumsal verilere erişilip erişilmediğini nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Yetkisiz girişler ve olağandışı indirmeler için SaaS, e-posta, VPN ve bulut denetim günlüklerini incelemek",
+            "why": "En iyi hamle: çalınan kimliklerin nerelere giriş yaptığını izlemek veri maruziyetinin gerçek kapsamını ortaya çıkarır."
+          },
+          {
+            "text": "Yalnızca zararlı yazılımın yerel dosyaları şifreleyip şifrelemediğini kontrol etmek",
+            "why": "Bilgi hırsızları şifreleme yerine sessiz kimlik bilgisi ve veri hırsızlığına odaklanır."
+          },
+          {
+            "text": "Antivirüs dosyayı kaldırıldı olarak işaretler işaretlemez kaydı kapatmak",
+            "why": "Dizüstü bilgisayardaki antivirüs temizliği bulut hizmetlerine yapılan yetkisiz erişimi geri almaz."
+          }
+        ]
+      }
+    ]
+  },
+  "mfa_fatigue": {
+    "title": "MFA Yorgunluğu Saldırısı",
+    "intro": "Gece geç saatte bir çalışan on dakika içinde 40 beklenmedik MFA anlık onay bildirimi alıyor. Yarı uykulu halde bildirimlerin durması için Onayla’ya dokunuyor.",
+    "takeaway": "Oltalama dirençli MFA, hesap ele geçirme risklerini keskin biçimde azaltır.",
+    "stages": [
+      {
+        "situation": "SOC onaylanan bildirimi hemen fark ediyor. Anlık sınırlama eylemin nedir?",
+        "options": [
+          {
+            "text": "Tüm aktif oturumları iptal etmek, hesabı devre dışı bırakmak veya kilitlemek ve parola sıfırlaması zorunlu kılmak",
+            "why": "Doğru: saldırgan parolayı zaten biliyor ve artık geçerli, doğrulanmış bir oturuma sahip."
+          },
+          {
+            "text": "Çalışana sohbetten bunun kendisi olup olmadığını soran bir mesaj atmak",
+            "why": "Uykulu bir yanıt beklemek saldırgana e-postaları veya iç uygulamaları yağmalaması için dakikalar kazandırır."
+          },
+          {
+            "text": "Telefonun çalmayı durdurması için MFA’yı geçici olarak kapatmak",
+            "why": "MFA’yı kapatmak saldırgana kalıcı ve kısıtlamasız erişim verir."
+          }
+        ]
+      },
+      {
+        "situation": "Başka çalışanların da hedef alınıp alınmadığını nasıl kontrol edersin?",
+        "options": [
+          {
+            "text": "Yarın başka birinin istenmeyen bildirimleri raporlayıp raporlamayacağını beklemek",
+            "why": "Başkaları da saldırıya uğradıklarını fark etmeden yanlışlıkla bildirimleri onaylamış olabilir."
+          },
+          {
+            "text": "Tüm kullanıcılar genelinde reddedilen MFA bildirim patlamaları, şüpheli IP’ler ve anormal girişler için kimlik günlüklerini sorgulamak",
+            "why": "Doğru: kimlik sağlayıcısı genelinde tehdit avcılığı daha geniş kimlik bilgisi doldurma kampanyalarını ortaya çıkarır."
+          },
+          {
+            "text": "Yalnızca BT departmanının parolalarını sıfırlamak",
+            "why": "MFA bombardımanı sıklıkla satış, finans ve destek personelini de hedef alır."
+          }
+        ]
+      },
+      {
+        "situation": "Sonrasında hangi kimlik doğrulama iyileştirmeleri gelmeli?",
+        "options": [
+          {
+            "text": "Tek dokunuşlu anlık onayları koruyup personele dikkatli okumalarını hatırlatmak",
+            "why": "Basit Onayla/Reddet bildirimleri yorgunluk saldırılarına karşı savunmasız kalır."
+          },
+          {
+            "text": "Oltalama dirençli MFA’ya (geçiş anahtarları / FIDO2) geçmek veya hız sınırlarıyla sayı eşleştirmeyi zorunlu kılmak",
+            "why": "En iyi hamle: geçiş anahtarları ve sayı eşleştirme körlemesine bildirim onaylarını tamamen durdurur."
+          },
+          {
+            "text": "Tüm çalışanlar için SMS metin kodlarına geçmek",
+            "why": "SMS kodları hâlâ oltalamayla çalınabilir veya SIM değiştirme (SIM swapping) ile ele geçirilebilir."
+          }
+        ]
+      }
+    ]
+  },
+  "former_admin": {
+    "title": "Eski Çalışanın Gizli Erişimi",
+    "intro": "Şirketten ayrıldıktan üç hafta sonra eski bir sistem yöneticisinin hesabı, kimlik doğrulama günlüklerinde dahili bir dosya sunucusuna erişirken görünüyor.",
+    "takeaway": "Kimlik yaşam döngüsü yönetimi yalnızca bir İK süreci değil, temel bir güvenlik kontrolüdür.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "Neden giriş yaptığını sormak için eski çalışana e-posta göndermek",
+            "why": "Erişimi kesmeden önce onları uyarmak kanıtları silmelerine veya daha fazla dosya almalarına olanak tanır."
+          },
+          {
+            "text": "Tüm erişimi ve aktif oturumları derhal iptal etmek, ardından kimlik doğrulama ve sunucu günlüklerini korumak",
+            "why": "Doğru: yetkisiz erişimi hemen durdurmak denetim izlerini korurken şirket verilerini güvenceye alır."
+          },
+          {
+            "text": "Başka neler açtığını görmek için hesabı birkaç gün izlemek",
+            "why": "Yetkisiz erişimin sürmesine izin vermek ciddi hukuki risk ve veri kaybı maruziyeti yaratır."
+          }
+        ]
+      },
+      {
+        "situation": "Sonrasında hangi sistemlerin ve kimlik bilgilerinin gözden geçirilmesi gerekir?",
+        "options": [
+          {
+            "text": "Arka kapı hesapları için SSO, VPN, SSH anahtarları, API belirteçleri, ortak yönetici parolaları ve bulut IAM’i denetlemek",
+            "why": "Doğru: eski yöneticiler genellikle ortak gizli bilgileri bilir veya tek bir hesabın kapatılmasından sonra bile çalışan SSO dışı anahtarlara sahiptir."
+          },
+          {
+            "text": "Yalnızca kurumsal e-posta gelen kutularını kontrol etmek",
+            "why": "Yöneticiler tipik olarak e-postanın çok ötesinde erişimlere sahiptir."
+          },
+          {
+            "text": "Ana girişlerini devre dışı bırakmanın her şeyi çözdüğünü varsaymak",
+            "why": "Bağımsız SSH anahtarları, yerel sunucu hesapları ve API belirteçleri açıkça yenilenmedikçe aktif kalır."
+          }
+        ]
+      },
+      {
+        "situation": "Tekrarını önlemek için işten çıkış (offboarding) sürecini nasıl iyileştirirsin?",
+        "options": [
+          {
+            "text": "Ayrılan personelden bir daha giriş yapmayacağına dair bir form imzalamasını istemek",
+            "why": "Kâğıt üzerindeki sözler teknik erişim kaldırmanın yerini tutmaz."
+          },
+          {
+            "text": "SSO, VPN, bulut genelinde İK tetikli otomatik erişim kaldırmayı ve ortak gizli bilgi yenileme kontrol listelerini otomatikleştirmek",
+            "why": "En iyi hamle: otomatik yaşam döngüsü kancaları ve gizli bilgi yenileme sahipsiz erişimleri ortadan kaldırır."
+          },
+          {
+            "text": "Etkin olmayan hesapları yılda bir kez yıllık denetimlerde gözden geçirmek",
+            "why": "Bir yıla kadar beklemek ayrılmış hesapları aylarca açık bırakır."
+          }
+        ]
+      }
+    ]
+  },
+  "stolen_service_acct": {
+    "title": "Çalınan Servis Hesabı",
+    "intro": "Gece otomasyonları için kullanılan bir servis hesabı, öğleden sonra saat 2’de aniden daha önce hiç dokunmadığı İK ve finans sunucularına erişmeye başlıyor. Hesap, etki alanı (domain) genelinde yönetici ayrıcalıklarına sahip.",
+    "takeaway": "İnsan dışı kimlikler sahiplik, izleme ve en az yetki ilkesi gerektirir.",
+    "stages": [
+      {
+        "situation": "Hesabı devre dışı bırakmak gecelik bir betiği durdurabilir. Ne yaparsın?",
+        "options": [
+          {
+            "text": "Hesabın kimlik bilgilerini askıya almak veya yenilemek ve aktif oturumları sınırlamak için sahibiyle hızla koordine olmak",
+            "why": "Doğru: ele geçirilmiş bir etki alanı yöneticisi servis hesabı, duraklayan bir betikten çok daha büyük risk taşır."
+          },
+          {
+            "text": "Devre dışı bırakmayı görüşmek için yarın sabahki değişiklik yönetimi toplantısını beklemek",
+            "why": "Etki alanı genelinde yönetici suistimali dakikalar içinde tüm kuruluşu ele geçirebilir."
+          },
+          {
+            "text": "Servis hesapları çok gürültülü olduğu için alarm önem derecesini düşürmek",
+            "why": "Yüksek ayrıcalıklı hesaplardaki anormallikleri bastırmak aktif sızmaları gizler."
+          }
+        ]
+      },
+      {
+        "situation": "Ayrıcalıklarını ve yetkisiz kullanımını nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Yalnızca betiğin normalde çalıştığı sunucuya bakmak",
+            "why": "Saldırgan şimdiden İK ve finans sistemlerine yanal hareket yapıyor."
+          },
+          {
+            "text": "Bağlı tüm sistemlerde bu hesabın her kimlik doğrulamasını, ayrıcalık kullanımını ve veri erişimini denetlemek",
+            "why": "Doğru: sistemler arası tam telemetri, etki alanını ve oluşturulan yeni arka kapı hesaplarını haritalar."
+          },
+          {
+            "text": "Soruşturma sırasında depolama alanı kazanmak için hesabın eski günlüklerini silmek",
+            "why": "Günlükleri silmek, saldırganın nelere dokunduğuna dair adli bilişim kanıtını yok eder."
+          }
+        ]
+      },
+      {
+        "situation": "Servis hesabını güvenli biçimde nasıl değiştirirsin?",
+        "options": [
+          {
+            "text": "Aynı etki alanı yöneticisi rolüne ve biraz daha uzun bir parolaya sahip yeni bir hesap oluşturmak",
+            "why": "Aşırı yetkili servis hesapları tek bir felaket noktası olmaya devam eder."
+          },
+          {
+            "text": "Kapsamlı, en az yetkili yönetilen kimlikler, kısa ömürlü belirteçler ve net sahiplik ile değiştirmek",
+            "why": "En iyi hamle: dar izinler ve otomatik kimlik bilgisi yenileme gelecekteki etki alanını sınırlar."
+          },
+          {
+            "text": "Otomasyonu bunun yerine kıdemli bir mühendisin kişisel girişiyle çalıştırmak",
+            "why": "Otomasyonu kişisel hesaplara bağlamak hesap verebilirliği ve işten çıkış süreçlerini bozar."
+          }
+        ]
+      }
+    ]
+  },
+  "reset_trap": {
+    "title": "Parola Sıfırlama Tuzağı",
+    "intro": "BT yardım masan, Satıştan Sorumlu Başkan Yardımcısı (VP) olduğunu iddia eden birinden telaşlı bir telefon alıyor. Havalimanında telefonunu kaybettiğini ve acil parola ile MFA sıfırlamasına ihtiyacı olduğunu söylüyor.",
+    "takeaway": "Sosyal mühendislik çoğu zaman teknolojiden ziyade insanları ve süreçleri hedef alır.",
+    "stages": [
+      {
+        "situation": "Arayan kişi stresli görünüyor ve halka açık şirket haberlerinden alıntılar yapıyor. Destek uzmanı ne yapmalı?",
+        "options": [
+          {
+            "text": "Yöneticiye yardımcı olmak için parolayı ve MFA’yı hemen sıfırlamak",
+            "why": "Acil arayanlar için doğrulamayı atlamak, büyük yardım masası ihlallerinde kullanılan birebir aynı senaryodur."
+          },
+          {
+            "text": "Anında sıfırlamayı reddetmek ve bant dışı (out-of-band) güçlü kimlik doğrulaması istemek",
+            "why": "Doğru: kayıtlı bir yönetici, görüntülü görüşme veya geri arama yoluyla kimlik doğrulamak taklidi durdurur."
+          },
+          {
+            "text": "Sıfırlamadan önce arayanın iş unvanını ve ofis şehrini sormak",
+            "why": "İş unvanları ve ofis şehirleri herkese açık profillerde kolayca bulunabilir."
+          }
+        ]
+      },
+      {
+        "situation": "Arayanın yöneticiyi taklit edip etmediğini nasıl araştırırsın?",
+        "options": [
+          {
+            "text": "Doğrulanmış bir iç kanal üzerinden gerçek VP ile iletişime geçmek ve arama ayrıntılarıyla SOC’yi uyarmak",
+            "why": "Doğru: gerçek çalışanla teyitleşmek ve arayan üstverisini kaydetmek tekrarlanan denemeleri yakalamaya yardım eder."
+          },
+          {
+            "text": "Sıfırlama yapılmadığı için telefonu kapatıp unutmak",
+            "why": "Saldırganlar çoğu zaman daha az temkinli başka bir yardım masası temsilcisine denk gelmek umuduyla tekrar arar."
+          },
+          {
+            "text": "Arayanın az önce verdiği telefon numarasını geri aramak",
+            "why": "Saldırganın verdiği bir numarayı aramak seni yalnızca tekrar saldırgana bağlar."
+          }
+        ]
+      },
+      {
+        "situation": "Yardım masası prosedürlerinde hangi değişiklikler yapılmalı?",
+        "options": [
+          {
+            "text": "Yöneticiler için tüm telefon tabanlı desteği kalıcı olarak yasaklamak",
+            "why": "Genel yasaklar güvenli doğrulama iş akışları oluşturmak yerine arka yollar doğurur."
+          },
+          {
+            "text": "Zorunlu çok adımlı doğrulama, rehberdeki numaralara geri arama ve MFA sıfırlamaları için alarm yükseltme uygulamak",
+            "why": "En iyi hamle: net ve tutarlı doğrulama kuralları baskı altındaki her yardım masası temsilcisini korur."
+          },
+          {
+            "text": "Kıdemli personelin seyahat ederken doğrulamayı atlamasına izin vermek",
+            "why": "Seyahat ve aciliyet, sosyal mühendislerin tam olarak istismar ettiği bahanelerdir."
+          }
+        ]
+      }
+    ]
+  },
+  "rogue_cloud_admin": {
+    "title": "Sahte Bulut Yöneticisi",
+    "intro": "Sabah kontrolü sırasında bulut konsolunda üretim kaynaklarına tam erişimi olan \"svc-audit-backup\" adlı yabancı bir yönetici hesabı görünüyor.",
+    "takeaway": "Bulut yönetici erişimi güçlü kimlik doğrulama, en az yetki ve sürekli izleme gerektirir.",
+    "stages": [
+      {
+        "situation": "Bulut ekibinden kimse hesabı tanımıyor. İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "CloudTrail/denetim günlüklerini koruyarak hesabı askıya almak ve API anahtarlarını iptal etmek",
+            "why": "Doğru: anında askıya alma, adli bilişim kaydını silmeden süregelen suistimali durdurur."
+          },
+          {
+            "text": "Konsoldan kaybolması için hesabı hemen tamamen silmek",
+            "why": "Bağlı anahtarları ve denetim günlüklerini kontrol etmeden silmek hesabın nasıl oluşturulduğunu gizleyebilir."
+          },
+          {
+            "text": "Şirket sohbetinde bunu birinin oluşturup oluşturmadığını sorup yanıt beklemek",
+            "why": "Bilinmeyen bir üretim yöneticisini beklerken aktif bırakmak tüm ortamın ele geçirilmesine davetiye çıkarır."
+          }
+        ]
+      },
+      {
+        "situation": "Nasıl oluşturulduğunu ve nelere eriştiğini nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Yalnızca herhangi bir üretim sanal makinesinin kapatılıp kapatılmadığını kontrol etmek",
+            "why": "Bulut saldırganları çoğu zaman sessizce veri çalar, gizli iş yükleri başlatır veya kalıcılık rolleri ekler."
+          },
+          {
+            "text": "Hesap oluşturma olayını, kaynak IP’yi, üst kimliği ve çalıştırdığı her API çağrısını izlemek",
+            "why": "Doğru: üst kimliği belirlemek, kilitlenmesi gereken ilk giriş noktasını ortaya çıkarır."
+          },
+          {
+            "text": "Zararsız bir tedarikçi betiği olduğunu varsayıp hiçbir şey bozulmadıysa yeniden etkinleştirmek",
+            "why": "Doğrulanmamış yönetici hesaplarına asla güvenilmemelidir."
+          }
+        ]
+      },
+      {
+        "situation": "Bulut kimlik yönetişimini nasıl güçlendirirsin?",
+        "options": [
+          {
+            "text": "Daha az hesap olması için güvenilen mühendisler arasında tek bir ana kök (root) girişi paylaşmak",
+            "why": "Ortak kök hesaplar denetlenebilirliği bozar ve temel bulut güvenliğini ihlal eder."
+          },
+          {
+            "text": "Kök erişimi kilitlemek, MFA ve tam zamanında (JIT) yetki yükseltme zorunlu kılmak, yeni yönetici rol atamalarında alarm üretmek",
+            "why": "En iyi hamle: geçici ayrıcalıklar ve gerçek zamanlı IAM alarmları yetkisiz yükseltmeleri hızla yakalar."
+          },
+          {
+            "text": "IAM konsolunu kıdemsiz geliştiricilerden gizlemek",
+            "why": "Arayüz sekmelerini gizlemek, ele geçirilmiş API kimlik bilgilerinin yönetici oluşturmasını durdurmaz."
+          }
+        ]
+      }
+    ]
+  },
+  "cloud_bill_spike": {
+    "title": "Bulut Faturası Patlaması",
+    "intro": "Bulut sağlayıcın acil bir faturalandırma alarmı gönderiyor: kullanılmayan üç bölgede işlem harcaması bir gecede %1.400 fırladı. Mühendislik ekibin hiçbir şey devreye almadı.",
+    "takeaway": "Finansal anormallikler çoğu zaman bulut ihlallerinin erken göstergeleridir.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "Şirketteki her bulut kaynağını derhal kapatmak",
+            "why": "Üretim bölgelerini körlemesine kapatmak kendi elinle büyük bir kesintiye neden olur."
+          },
+          {
+            "text": "Yetkisiz iş yüklerini ve bölgeleri belirlemek, bunları oluşturan kimlik bilgilerini iptal etmek ve sahte örnekleri sonlandırmak",
+            "why": "Doğru: hedefli sınırlama meşru üretimi düşürmeden kripto madenciliğini veya suistimali durdurur."
+          },
+          {
+            "text": "Bir faturalandırma hatası olup olmadığını görmek için aylık faturayı beklemek",
+            "why": "Haftalarca beklemek yüz binlerce dolarlık maliyet biriktirebilir ve daha derin bir ihlali gizleyebilir."
+          }
+        ]
+      },
+      {
+        "situation": "Yetkisiz iş yüklerinin nasıl başladığını nasıl araştırırsın?",
+        "options": [
+          {
+            "text": "Sızdırılmış erişim anahtarları, ele geçirilmiş CI/CD çalıştırıcıları veya açık yönetici girişleri için bulut denetim günlüklerini incelemek",
+            "why": "Doğru: giriş anahtarını kapatmadan örnekleri sonlandırmak saldırganların dakikalar içinde yeniden başlatmasına izin verir."
+          },
+          {
+            "text": "Yalnızca hizmet adına göre faturalandırma CSV dökümünü kontrol etmek",
+            "why": "Fatura raporları maliyeti gösterir; saldırıyı hangi kimliğin veya IP’nin başlattığını göstermez."
+          },
+          {
+            "text": "Bulut sağlayıcısından ücretleri silmesini isteyip olayı kapatmak",
+            "why": "Ücretler silinse bile altta yatan erişim sızıntısı açık kalır."
+          }
+        ]
+      },
+      {
+        "situation": "Gelecekteki bulut kaynağı suistimallerini nasıl önlersin?",
+        "options": [
+          {
+            "text": "Finans ekibinin telaşlanmaması için fatura alarmlarını kapatmak",
+            "why": "Alarmları susturmak hayati bir erken uyarı sinyalini ortadan kaldırır."
+          },
+          {
+            "text": "Bütçe anomali alarmları kurmak, korkuluklarla izin verilen bölgeleri ve örnek türlerini kısıtlamak ve anahtarları yenilemek",
+            "why": "En iyi hamle: önleyici hizmet kontrol politikaları ve otomatik anomali alarmları kontrolden çıkan suistimali durdurur."
+          },
+          {
+            "text": "Daha az bulut işlem gücü kullanmaları için geliştiricilere daha küçük dizüstü bilgisayarlar vermek",
+            "why": "Yerel donanımın ele geçirilmiş bulut kimlik bilgileriyle hiçbir ilgisi yoktur."
+          }
+        ]
+      }
+    ]
+  },
+  "exposed_api_key": {
+    "title": "Açığa Çıkan API Anahtarı",
+    "intro": "Bir geliştirici yanlışlıkla canlı üretim bulut API anahtarını içeren bir commit’i herkese açık bir GitHub deposuna gönderiyor. Otomatik botlar herkese açık commit’leri saniyeler içinde tarıyor.",
+    "takeaway": "Açığa çıkan kimlik bilgileri yalnızca herkese açık görünümden silinmemeli, derhal iptal edilmelidir.",
+    "stages": [
+      {
+        "situation": "En önemli ilk eylem nedir?",
+        "options": [
+          {
+            "text": "Commit geçmişini silmek için herkese açık depoyu silmek veya force-push yapmak",
+            "why": "Botlar herkese açık commit’leri saniyeler içinde toplar; depoyu silmek kopyalanmış bir anahtarı geçersiz kılmaz."
+          },
+          {
+            "text": "Açığa çıkan API anahtarını derhal iptal edip yenilemek, ardından depoyu temizlemek",
+            "why": "Doğru: anahtarı iptal etmek, saldırganlar çoktan kopyalamış olsa bile onu anında etkisiz hale getirir."
+          },
+          {
+            "text": "Derlemelerin çalışmaya devam etmesi için depoyu gizli (private) yapıp anahtarı aktif bırakmak",
+            "why": "Bir kez herkese açık olduğunda her gizli bilgiyi sonsuza dek ele geçirilmiş kabul et."
+          }
+        ]
+      },
+      {
+        "situation": "Açıkta kaldığı süre boyunca anahtarın kötüye kullanılıp kullanılmadığını nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Yalnızca üç dakika açık kaldığı için kimsenin görmediğini varsaymak",
+            "why": "Otomatik gizli bilgi toplayan botlar sızdırılan bulut anahtarlarını rutin olarak 60 saniyenin altında istismar eder."
+          },
+          {
+            "text": "Tüm bulut hizmetlerinde commit zaman damgasından itibaren o anahtar kimliğiyle yapılan her API çağrısını denetlemek",
+            "why": "Doğru: bulut denetim günlükleri veri okunup okunmadığını veya yeni kalıcılık anahtarları oluşturulup oluşturulmadığını gösterir."
+          },
+          {
+            "text": "GitHub deposunun kaç yıldız veya görüntüleme aldığını kontrol etmek",
+            "why": "Otomatik tarayıcılar depolarda görüntüleme veya yıldız bırakmaz."
+          }
+        ]
+      },
+      {
+        "situation": "Bundan sonra gizli bilgi yönetimini nasıl iyileştirirsin?",
+        "options": [
+          {
+            "text": "Geliştiricilerden göndermeden (push) önce dosyaları elle iki kez kontrol etmelerini istemek",
+            "why": "Teslim tarihi baskısı altında tek başına insan hafızası hata yapar."
+          },
+          {
+            "text": "Gizli bilgi yöneticisi, kısa ömürlü OIDC belirteçleri, commit öncesi gizli bilgi taraması ve push koruması kullanmak",
+            "why": "En iyi hamle: otomatik tarama ve anahtarsız OIDC iş akışları koda gömülü gizli bilgileri ortadan kaldırır."
+          },
+          {
+            "text": "Git’e göndermeden önce API anahtarlarını Base64 ile kodlamak",
+            "why": "Base64 basit bir kodlamadır, şifreleme değildir ve botlar bunu otomatik olarak çözer."
+          }
+        ]
+      }
+    ]
+  },
+  "shadow_cloud": {
+    "title": "Gölge Bulut",
+    "intro": "SOC ekibin, pazarlama departmanının gizli lansman planlarını ve müşteri listelerini harici bir ajansla paylaşmak için onaylanmamış bir kişisel bulut depolama hizmeti kullandığını keşfediyor.",
+    "takeaway": "Güvenlik yönetişimi, gölge BT risklerinin yanı sıra gerçek iş ihtiyaçlarını da ele almalıdır.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yapmalısın?",
+        "options": [
+          {
+            "text": "Departmana haber vermeden bulut sitesini derhal engellemek",
+            "why": "Ani engelleme aktif bir iş projesini durdurabilir ve personeli daha da riskli kişisel araçlara itebilir."
+          },
+          {
+            "text": "Departman lideriyle iletişime geçmek, iş akışını ve paylaşılan bağlantıları haritalamak, aşırı açık paylaşımları hemen kısıtlamak",
+            "why": "Doğru: iş akışını anlarken açık maruziyeti durdurmak güvenli geçişi mümkün kılar."
+          },
+          {
+            "text": "Pazarlama kendi dosyalarının sahibi olduğu için görmezden gelmek",
+            "why": "Müşteri listeleri ve gizli planlar gerçek ihlal ve düzenleyici yaptırım sorumluluğu taşır."
+          }
+        ]
+      },
+      {
+        "situation": "Oraya yüklenmiş verileri nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Yüklenen dosyaların envanterini çıkarmak, hassasiyeti sınıflandırmak, harici erişim günlüklerini kontrol etmek ve onaysız kopyaları kaldırmak",
+            "why": "Doğru: hangi müşteri verilerinin açığa çıktığını bilmek sınırlama ve gizlilik incelemesine yön verir."
+          },
+          {
+            "text": "Bir ekip üyesine hassas bir şey yüklenip yüklenmediğini düşünüp düşünmediğini sormak",
+            "why": "Resmî olmayan tahminler başkaları tarafından yüklenen tabloları ve paylaşılan klasörleri kaçırır."
+          },
+          {
+            "text": "Nelerin paylaşıldığını kontrol etmeden tüm hesabı hemen silmek",
+            "why": "Körlemesine silme iş kayıtlarını yok edebilir ve bunlara kimin eriştiğine dair görünürlüğü ortadan kaldırabilir."
+          }
+        ]
+      },
+      {
+        "situation": "Gelecekte gölge bulut kullanımını nasıl önlersin?",
+        "options": [
+          {
+            "text": "Çalışanları herkesin önünde cezalandırmak ve harici ajans iş birliğini yasaklamak",
+            "why": "Alternatif sunmayan sert yasaklar gölge BT’yi daha da yeraltına iter."
+          },
+          {
+            "text": "SSO, DLP ve net politikaya sahip onaylı, kullanımı kolay ve güvenli bir dosya paylaşım platformu sağlamak",
+            "why": "En iyi hamle: güvenli seçenek kullanımı kolay olduğunda ekipler BT’yi atlamayı bırakır."
+          },
+          {
+            "text": "Personele dış uygulamaları kullanmamalarını hatırlatan yıllık bir PDF politikası göndermek",
+            "why": "Onaylı araçlar günlük iş akışı ihtiyaçlarını karşılamıyorsa tek başına politikalar başarısız olur."
+          }
+        ]
+      }
+    ]
+  },
+  "cfo_wire": {
+    "title": "CFO’nun Acil Havale Talebi",
+    "intro": "Cuma saat 16:45. Finans ekibi, bankalar kapanmadan önce yeni bir yurt dışı tedarikçiye acil 185.000 $ havale yapılmasını isteyen ve CFO’dan gelmiş gibi görünen bir e-posta alıyor.",
+    "takeaway": "İş e-postası ele geçirme (BEC) saldırıları otoriteyi, güveni ve yapay aciliyeti sömürür.",
+    "stages": [
+      {
+        "situation": "Finans uzmanı ilk olarak ne yapmalı?",
+        "options": [
+          {
+            "text": "CFO’yu geciktirmemek için havaleyi derhal göndermek",
+            "why": "Doğrulanmamış acil ödeme talepleri iş e-postası dolandırıcılığı kayıplarının 1 numaralı nedenidir."
+          },
+          {
+            "text": "Ödemeyi duraklatmak ve bilinen bir telefon numarası veya yüz yüze kanal üzerinden doğrudan CFO ile doğrulamak",
+            "why": "Doğru: bant dışı doğrulama hem taklit alan adlarını hem de ele geçirilmiş gelen kutularını boşa çıkarır."
+          },
+          {
+            "text": "E-postayı yanıtlayarak \"Bu banka bilgilerinden emin misiniz?\" diye sormak",
+            "why": "E-posta taklit edilmiş veya ele geçirilmişse yanıtlamak yalnızca saldırganla konuşmak anlamına gelir."
+          }
+        ]
+      },
+      {
+        "situation": "CFO e-postayı hiç göndermediğini doğruluyor. Hesabının ele geçirilip geçirilmediğini nasıl kontrol edersin?",
+        "options": [
+          {
+            "text": "E-posta başlıklarını (SPF/DKIM/DMARC), oturum açma günlüklerini ve gizli gelen kutusu yönlendirme kurallarını incelemek",
+            "why": "Doğru: hem sahteciliği hem de posta kutusu ele geçirilmesini kontrol etmek gelen kutusunda saklanan sessiz saldırganları yakalar."
+          },
+          {
+            "text": "E-postanın orada olup olmadığını görmek için yalnızca CFO’nun Gönderilmiş Öğeler klasörüne bakmak",
+            "why": "Saldırganlar gönderilen mesajları rutin olarak siler veya Gönderilmiş klasörüne hiç düşmeyen benzer alan adları kullanır."
+          },
+          {
+            "text": "Gönderen adresini engelleyip CFO’nun hesabının iyi durumda olduğunu varsaymak",
+            "why": "Gerçek hesap ele geçirilmişse harici bir adresi engellemek hiçbir işe yaramaz."
+          }
+        ]
+      },
+      {
+        "situation": "Bundan sonra ödeme doğrulamasını nasıl güçlendirirsin?",
+        "options": [
+          {
+            "text": "Finans personelinin cuma günleri e-postaları daha dikkatli okumasını zorunlu kılmak",
+            "why": "Süreç boşlukları yalnızca dikkatle kapatılamaz."
+          },
+          {
+            "text": "Yeni banka bilgileri için ikili onay, doğrulanmış geri arama ve DMARC uygulaması zorunlu kılmak",
+            "why": "En iyi hamle: teknik e-posta kimlik doğrulaması ve iki kişilik ödeme kontrolleri havale dolandırıcılığını durdurur."
+          },
+          {
+            "text": "Saat 15:00’ten sonra tüm havaleleri yasaklamak",
+            "why": "Saldırganlar sahte talebi yalnızca günün daha erken saatlerinde gönderir."
+          }
+        ]
+      }
+    ]
+  },
+  "fake_it_call": {
+    "title": "Sahte BT Destek Araması",
+    "intro": "Bir çalışan, BT Destek ekibinden olduğunu iddia eden birinden beklenmedik bir telefon alıyor. Arayan kişi dizüstü bilgisayarda kritik bir hata olduğunu söylüyor ve uzaktan kontrol aracı yüklemesini istiyor.",
+    "takeaway": "Çalışanlar beklenmedik teknik destek taleplerini bağımsız olarak doğrulamalıdır.",
+    "stages": [
+      {
+        "situation": "Çalışan görüşme sırasında ne yapmalı?",
+        "options": [
+          {
+            "text": "Hiçbir şey yüklemeyi reddetmek ve kaydı resmî BT yardım masası portalı veya numarası üzerinden doğrulamak",
+            "why": "Doğru: meşru BT desteği bağımsız doğrulamaya asla itiraz etmez."
+          },
+          {
+            "text": "Yalnızca arayan kişi çalışanın adını ve departmanını biliyorsa aracı yüklemek",
+            "why": "İsimler ve departmanlar LinkedIn veya şirket web sitelerinden kolayca toplanabilir."
+          },
+          {
+            "text": "Hatanın çözülmesi için uzaktan erişim aracını hızlıca yüklemek",
+            "why": "Doğrulanmamış bir arayana uzaktan kontrol vermek saldırganlara makineye tam erişim sağlar."
+          }
+        ]
+      },
+      {
+        "situation": "Başka bir iş arkadaşının beş dakika önce bu uzaktan erişim aracını zaten yüklediğini öğreniyorsun. Şimdi ne olacak?",
+        "options": [
+          {
+            "text": "İş arkadaşından uygulamayı kaldırıp çalışmaya devam etmesini istemek",
+            "why": "Saldırganlar bağlandıktan dakikalar sonra genellikle kalıcı arka kapılar bırakır veya kimlik bilgilerini çalar."
+          },
+          {
+            "text": "O dizüstü bilgisayarın ağ bağlantısını derhal kesmek, oturumları iptal etmek ve adli bilişim ön incelemesini başlatmak",
+            "why": "Doğru: canlı uzaktan oturumu kesmek ve belirteçleri yenilemek gerçek zamanlı veri hırsızlığını durdurur."
+          },
+          {
+            "text": "İş arkadaşının faresinin tekrar hareket edip etmediğini görmek için beklemek",
+            "why": "Saldırganlar imleci oynatmadan arka planda sessiz komut kabukları çalıştırabilir."
+          }
+        ]
+      },
+      {
+        "situation": "Sahte destek aramalarının başarılı olmasını nasıl önlersin?",
+        "options": [
+          {
+            "text": "Personele BT’den gelen telefon aramalarını asla açmamalarını söylemek",
+            "why": "Personelin gerçek BT ile çalışmak için net ve doğrulanabilir bir yola ihtiyacı vardır."
+          },
+          {
+            "text": "Uç nokta ilkesiyle yetkisiz uzaktan erişim araçlarını kısıtlamak ve bir yardım masası doğrulama kodu oluşturmak",
+            "why": "En iyi hamle: onaysız RMM araçlarını teknik olarak engellemek ve arayanları doğrulamak sesli oltalamayı (vishing) durdurur."
+          },
+          {
+            "text": "Telefon dolandırıcılıkları hakkında tek seferlik bir uyarı e-postası göndermek",
+            "why": "Onaysız uzaktan erişim araçlarına konulan teknik engeller tek başına hatırlatmalardan çok daha güçlüdür."
+          }
+        ]
+      }
+    ]
+  },
+  "qr_trap": {
+    "title": "QR Kod Tuzağı",
+    "intro": "Şirket çapında gönderilen bir e-posta, çalışanlara \"gece yarısından önce kurumsal Microsoft 365 erişimini yenilemek\" için telefonlarından bir QR kod taramalarını söylüyor. QR kod taklit bir giriş sayfasına yönlendiriyor.",
+    "takeaway": "Oltalama savunmaları QR kodlarını ve mobil cihazları da hesaba katmalıdır.",
+    "stages": [
+      {
+        "situation": "SOC ilk bildirimi yakalıyor. Acil öncelik nedir?",
+        "options": [
+          {
+            "text": "E-postayı tüm posta kutularından temizlemek ve hedef alan adını DNS ile web proxy’lerinde engellemek",
+            "why": "Doğru: tuzağı kaldırmak ve oltalama alan adını engellemek kurban sayısını hemen sınırlar."
+          },
+          {
+            "text": "Yaygın bir kampanya olduğundan emin olmak için on bildirim daha gelmesini beklemek",
+            "why": "Beklemek düzinelerce çalışanın kodu kurumsal filtrelerin dışındaki kişisel telefonlarında taramasına yol açar."
+          },
+          {
+            "text": "Konu satırına \"TARAMAYIN\" yazarak e-postayı herkese iletmek",
+            "why": "Canlı oltalama QR kodunu iletmek aslında tuzağı daha fazla yayar."
+          }
+        ]
+      },
+      {
+        "situation": "QR kodu zaten tarayıp kimlik bilgilerini girmiş çalışanları nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Yalnızca kurumsal masaüstü tarayıcı geçmişlerini kontrol etmek",
+            "why": "QR kodları kurbanları masaüstü tarayıcı günlüklerini atlayan cep telefonlarına yönlendirir."
+          },
+          {
+            "text": "Şüpheli girişler için kimlik sağlayıcısı oturum açma günlüklerini, proxy/DNS kayıtlarını denetlemek ve personelle doğrudan iletişime geçmek",
+            "why": "Doğru: kimlik anormalliklerini ağ günlükleriyle ilişkilendirmek kişisel telefonlardaki kurbanları bile bulur."
+          },
+          {
+            "text": "Cep telefonlarının oltalamaya karşı bağışıklı olduğunu varsaymak",
+            "why": "Kimlik bilgisi oltalaması mobil tarayıcılarda birebir aynı şekilde çalışır."
+          }
+        ]
+      },
+      {
+        "situation": "QR oltalama riskini azaltmak için hangi kontroller uygulanmalı?",
+        "options": [
+          {
+            "text": "Çalışanların ofise telefon getirmesini yasaklamak",
+            "why": "Uygulanabilir değildir ve uzaktan ya da hibrit çalışan personeli korumaz."
+          },
+          {
+            "text": "Oltalama dirençli geçiş anahtarları/FIDO2, e-posta QR görsel incelemesi ve mobil oltalama farkındalığı devreye almak",
+            "why": "En iyi hamle: alan adına bağlı geçiş anahtarları sahte bir oltalama sitesine girilemez."
+          },
+          {
+            "text": "Gelen her e-postadaki tüm görselleri sonsuza dek engellemek",
+            "why": "Aşırı geniş engellemeler normal iş iletişimini bozar ve istisnalara yol açar."
+          }
+        ]
+      }
+    ]
+  },
+  "deepfake_exec": {
+    "title": "Deepfake Yönetici",
+    "intro": "Bir departman müdürü, görünüşü ve sesi birebir CEO’ya benzeyen biriyle acil bir görüntülü görüşmeye katılıyor. Arayan kişi derhal gizli şirket satın alma belgelerini istiyor.",
+    "takeaway": "Yapay zekâ üretimi ses ve görüntü taklidi, bağımsız doğrulamayı zorunlu kılar.",
+    "stages": [
+      {
+        "situation": "Görüntü kalitesi hafif bulanık ve arayan kişi müdürü acele etmesi için sıkıştırıyor. Ne yapmalı?",
+        "options": [
+          {
+            "text": "CEO’yu kızdırmamak için görüşme sırasında satın alma dosyalarını göndermek",
+            "why": "Yüksek değerli birleşme/satın alma (M&A) sızıntıları anlaşmaları bozabilir ve hukuki yükümlülükleri ihlal edebilir."
+          },
+          {
+            "text": "Belgeleri bekletmek ve talebi önceden belirlenmiş bağımsız bir kanal üzerinden doğrulamak",
+            "why": "Doğru: kurumsal mesajlaşma veya bilinen bir yönetici asistanı üzerinden bant dışı doğrulama deepfake’leri boşa çıkarır."
+          },
+          {
+            "text": "Arayana şirketin halka açık genel merkez adresi hakkında bir soru sormak",
+            "why": "Halka açık gerçekleri saldırganların ve yapay zekâ betiklerinin bulması kolaydır."
+          }
+        ]
+      },
+      {
+        "situation": "Başka görüşmelerde hassas bilgilerin paylaşılıp paylaşılmadığını nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Güvenlik ve üst yönetimi uyarmak, toplantı/dosya paylaşım günlüklerini kontrol etmek ve hedef alınan departmanlara haber vermek",
+            "why": "Doğru: deepfake operatörleri sıklıkla birden fazla müdürü paralel olarak hedef alır."
+          },
+          {
+            "text": "Ekibin mahcup olmaması için konuyu gizli tutmak",
+            "why": "Aktif bir kimlik taklidi kampanyasını gizlemek diğer ekipleri açıkta bırakır."
+          },
+          {
+            "text": "Yalnızca takvim davetini silip yoluna devam etmek",
+            "why": "Daveti silmek saldırgan hesapları ve IP’leri gibi faydalı adli bilişim göstergelerini ortadan kaldırır."
+          }
+        ]
+      },
+      {
+        "situation": "Hassas talepler için hangi doğrulama politikaları uygulanmalı?",
+        "options": [
+          {
+            "text": "Taklit edilmesi daha zor olduğu için yeterli kimlik kanıtı olarak görüntülü görüşmelere güvenmek",
+            "why": "Gerçek zamanlı yapay zekâ ses ve yüz klonlama artık tek başına görüntülü görüşmeleri güvenilmez kılıyor."
+          },
+          {
+            "text": "Hassas transferler veya belgeler için kriptografik/bant dışı onay iş akışları ve meydan okuma (challenge) kodları zorunlu kılmak",
+            "why": "En iyi hamle: süreç düzeyinde ikili doğrulama, kusursuz sentetik medyaya karşı bile koruma sağlar."
+          },
+          {
+            "text": "Şirket genelinde tüm görüntülü toplantıları yasaklamak",
+            "why": "Görüntülü aramaları ortadan kaldırmak onay iş akışlarını düzeltmeden işi aksatır."
+          }
+        ]
+      }
+    ]
+  },
+  "missing_db": {
+    "title": "Kayıp Müşteri Veritabanı",
+    "intro": "Bir veritabanı yöneticisi ekibi uyarıyor: ana üretim müşteri veritabanı veritabanı sunucusundan aniden kayboldu.",
+    "takeaway": "Veri kaybolduğunda hem veri erişilebilirliği hem de veri gizliliği araştırılmalıdır.",
+    "stages": [
+      {
+        "situation": "İlk hamlen nedir?",
+        "options": [
+          {
+            "text": "Veritabanını hemen geri yüklemek ve neden kaybolduğunu kontrol etmeyi atlamak",
+            "why": "Körlemesine geri yükleme adli bilişim kanıtlarının üzerine yazabilir ve aktif bir saldırganı sunucunun içinde bırakabilir."
+          },
+          {
+            "text": "Sunucu ve veritabanı denetim günlüklerini korumak, yetkisiz erişimi kontrol etmek ve paralel olarak temiz geri yüklemeyi hazırlamak",
+            "why": "Doğru: kurtarma hazırlığının yanında adli bilişim korumasını yürütmek hem kanıtları hem de kesintisiz çalışmayı korur."
+          },
+          {
+            "text": "Tabloların geri gelip gelmediğini görmek için veritabanı sunucusunu birkaç kez yeniden başlatmak",
+            "why": "Tekrarlanan yeniden başlatmalar geçici günlüklerin üzerine yazabilir ve bozulmayı artırabilir."
+          }
+        ]
+      },
+      {
+        "situation": "Bunun kazara bir silme (drop) mi yoksa kötü niyetli hırsızlık + silme mi olduğunu nasıl belirlersin?",
+        "options": [
+          {
+            "text": "DBA komutlarını, kimlik doğrulama günlüklerini, ağ çıkış trafiği hacmini ve yedekleme erişim kayıtlarını ilişkilendirmek",
+            "why": "Doğru: DROP komutundan önceki devasa giden transferler şantaj veya veri sızdırmaya işaret eder."
+          },
+          {
+            "text": "Nöbetçi DBA’ya yanlış bir komut çalıştırıp çalıştırmadığını sorup orada bırakmak",
+            "why": "Komutu bir yönetici hesabı çalıştırmış olsa bile o hesabın kendisi ele geçirilmiş olabilir."
+          },
+          {
+            "text": "Fidye notu görünmediği için donanım aksaklığı olduğunu varsaymak",
+            "why": "Veri imhası ve sessiz hırsızlık her zaman fidye notu bırakmaz."
+          }
+        ]
+      },
+      {
+        "situation": "Operasyonları nasıl geri döndürür ve bildirim yükümlülüklerini nasıl yönetirsin?",
+        "options": [
+          {
+            "text": "Sessizce geri yüklemek ve müşteriler şikayet etmedikçe hukuk veya gizlilik ekiplerine söylemekten kaçınmak",
+            "why": "Olası bir kişisel veri ihlalini gizlemek katı yasal bildirim sürelerini ihlal eder."
+          },
+          {
+            "text": "Doğrulanmış temiz yedeklerden sıkılaştırılmış altyapıya geri yüklemek ve doğrulanmış kapsam hakkında hukuk/gizlilik ekiplerini bilgilendirmek",
+            "why": "En iyi hamle: doğru hukuki değerlendirmeyle birleşen güvenli kurtarma uyum yükümlülüklerini karşılar."
+          },
+          {
+            "text": "Ne olduğunu doğrulamadan sosyal medyada herkese açık bir özür yayımlamak",
+            "why": "Gerçekleri doğrulamadan yapılan erken spekülasyonlar kafa karışıklığı ve hukuki risk yaratır."
+          }
+        ]
+      }
+    ]
+  },
+  "wrong_attachment": {
+    "title": "Yanlış E-posta Eki",
+    "intro": "Bir çalışan, harici bir iş ortağına gönderilen e-postaya yanlışlıkla boş bir şablon yerine 8.500 müşterinin adını, e-postasını ve telefon numarasını içeren bir tabloyu ekliyor.",
+    "takeaway": "Veri olayları koordineli güvenlik, hukuk ve gizlilik müdahaleleri gerektirir.",
+    "stages": [
+      {
+        "situation": "Çalışan hatayı iki dakika sonra fark ediyor. İlk olarak ne olmalı?",
+        "options": [
+          {
+            "text": "E-posta istemcisinde yalnızca \"İletiyi Geri Çek\"e tıklayıp işe yaradığını varsaymak",
+            "why": "E-posta geri çekme işlemi harici posta sağlayıcıları arasında nadiren çalışır."
+          },
+          {
+            "text": "Alıcıdan silmesini isterken olayı derhal güvenlik ve gizlilik ekiplerine bildirmek",
+            "why": "Doğru: hızlı bildirim yasal değerlendirmeyi ve belgelenmiş sınırlamayı başlatır."
+          },
+          {
+            "text": "Kimsenin fark etmemesi için çalışana e-postayı Gönderilmiş klasöründen silmesini söylemek",
+            "why": "Bir ihlali gizlemek düzenleyici cezaları ve müşteri zararını çok daha kötü hale getirir."
+          }
+        ]
+      },
+      {
+        "situation": "Maruziyetin hassasiyetini ve kapsamını nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Gönderilen kesin dosyayı incelemek, her kişisel veri alanını sınıflandırmak ve kimin aldığını veya ilettiğini doğrulamak",
+            "why": "Doğru: kesin veri türlerini bilmek bildirim yasalarının geçerli olup olmadığını belirler."
+          },
+          {
+            "text": "Hangi sütunların dahil olduğunu kontrol etmeden yalnızca satır sayısını saymak",
+            "why": "Hassasiyet büyük ölçüde gerçek alanlara bağlıdır (ör. iletişim bilgileri ile finansal veya sağlık verileri)."
+          },
+          {
+            "text": "Alıcı bir iş ortağı olduğu için zarar olmadığını varsaymak",
+            "why": "Kişisel verilerin istem dışı dışarı açıklanması yine de bildirilmesi gereken bir olaydır."
+          }
+        ]
+      },
+      {
+        "situation": "Sonrasında hangi düzeltme ve takip kontrolleri uygulanmalı?",
+        "options": [
+          {
+            "text": "Çalışanların bir daha tablo kullanmasını yasaklamak",
+            "why": "Gerçekçi olmayan yasaklar e-posta veri işleme kontrollerini düzeltmez."
+          },
+          {
+            "text": "Yazılı silme onayı almak, gerekli bildirimleri tamamlamak ve DLP/harici alıcı kontrolleri eklemek",
+            "why": "En iyi hamle: belgelenmiş sınırlama, yasal şeffaflık ve otomatik DLP korkulukları tekrarları önler."
+          },
+          {
+            "text": "Yalnızca çalışanı bir dahaki sefere ekleri iki kez kontrol etmesi için uyarmak",
+            "why": "Teknik korkuluklar giden hassas dosyaları yakalamadıkça insan hatası tekrar edecektir."
+          }
+        ]
+      }
+    ]
+  },
+  "leaked_source": {
+    "title": "Sızdırılan Kaynak Kodu",
+    "intro": "Güvenlik ekibin, şirketin tescilli arka uç uygulama kaynak kodunun bir yansımasının herkese açık bir kod barındırma sitesine yüklendiğini keşfediyor.",
+    "takeaway": "Kaynak kodu kritik bir varlıktır ve sıklıkla koda gömülü gizli bilgileri veya gizli açıkları açığa çıkarır.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yapmalısın?",
+        "options": [
+          {
+            "text": "Sızıntının kanıtını kaydetmek, kaldırma/erişim kısıtlaması başlatmak ve sızan kodu gizli bilgiler için hemen taramak",
+            "why": "Doğru: yayından kaldırma sıradan izleyicileri durdururken gizli bilgi taraması acil kimlik bilgisi maruziyetini yakalar."
+          },
+          {
+            "text": "Kaldırma talebinde bulunmadan önce kimin sızdırdığını bulmayı beklemek",
+            "why": "Tescilli kodu ve olası anahtarları herkese açık bırakmak etki alanını her dakika genişletir."
+          },
+          {
+            "text": "Açık kaynaklı yazılımlar zaten herkese açık olduğu için hiçbir şey yapmamak",
+            "why": "Tescilli depolar sıklıkla özel anahtarlar, dahili URL’ler ve yamasız güvenlik açıkları barındırır."
+          }
+        ]
+      },
+      {
+        "situation": "Sızan depodan başka nelerin risk altında olduğunu nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Yalnızca şirket logoları için README dosyasını kontrol etmek",
+            "why": "Gizli bilgiler ve açıklar yapılandırma dosyalarının, git geçmişinin ve iş mantığının derinliklerinde yaşar."
+          },
+          {
+            "text": "API anahtarları, kimlik bilgileri, dahili uç noktalar ve istismar edilebilir kod açıkları için tüm commit geçmişini denetlemek",
+            "why": "Doğru: saldırganlar sızan kaynak kodunu hem gizli bilgiler hem de sıfır gün hataları için tarar."
+          },
+          {
+            "text": "Son commit’te parola yoksa kodun güvenli olduğunu varsaymak",
+            "why": "Git geçmişi, temizlenip yenilenmedikçe daha önce silinmiş parolaları saklamaya devam eder."
+          }
+        ]
+      },
+      {
+        "situation": "Bundan sonra geliştirme ortamını nasıl korursun?",
+        "options": [
+          {
+            "text": "Git’e hiç değmemesi için tüm kodu USB sürücülere taşımak",
+            "why": "Bu modern yazılım mühendisliğini ve sürüm kontrolünü yok eder."
+          },
+          {
+            "text": "Açığa çıkan gizli bilgileri yenilemek, depo erişim günlüklerini denetlemek, SSO/MFA zorunlu kılmak, gizli bilgi tarama ve çıkış kontrolleri eklemek",
+            "why": "En iyi hamle: kimlik bilgilerini yenilemek ve depo yönetişimini sıkılaştırmak hem kodu hem üretimi güvenceye alır."
+          },
+          {
+            "text": "Kimsenin sızan kodu şirketle ilişkilendirememesi için ürünün adını değiştirmek",
+            "why": "Saldırganlar yalnızca markayı değil, doğrudan uç noktaları ve paketleri inceler."
+          }
+        ]
+      }
+    ]
+  },
+
+  "insider_download": {
+    "title": "Her Şeyi İndiren İçerideki Çalışan",
+    "intro": "İki haftalık ihbar süresini veren kıdemli bir mühendis, tek bir hafta sonunda 14 GB gizli tasarım spesifikasyonunu ve müşteri fiyatlandırma tablosunu indiriyor.",
+    "takeaway": "İçeriden tehditler orantılı izleme, dikkatli kanıt yönetimi ve en az yetki ilkesi gerektirir.",
+    "stages": [
+      {
+        "situation": "Pazartesi sabahı DLP alarmları devasa indirmeyi işaretliyor. İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "DLP ve uç nokta günlüklerini korurken hassas erişimi derhal kısıtlamak için İK ve Hukuk ile koordine olmak",
+            "why": "Doğru: İK/Hukuk uyumuyla daha fazla veri sızdırmayı durdurmak hem fikri mülkiyeti hem de hukuki kanıtları korur."
+          },
+          {
+            "text": "Başka neler aldığını izlemek için kalan iki hafta boyunca tam erişimi açık tutmak",
+            "why": "Hassas fikri mülkiyetin binadan çıkmasını izlemek geri döndürülemez zarar yaratır."
+          },
+          {
+            "text": "Çalışanla herkese açık bir Slack kanalında yüzleşmek",
+            "why": "Herkese açık suçlamalar hukuki risk yaratır ve çalışanı kişisel kopyalarını silmesi için uyarır."
+          }
+        ]
+      },
+      {
+        "situation": "Tam olarak nelerin alındığını ve nereye gittiğini nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Yalnızca DLP özetindeki toplam gigabayt sayısına bakmak",
+            "why": "Tek başına hacim hangi müşterilerin veya ticari sırların açığa çıktığını belirlemez."
+          },
+          {
+            "text": "Bulut sürücü günlüklerini, USB/e-posta/web yükleme telemetrisini ve dosya erişim geçmişlerini ilişkilendirmek",
+            "why": "Doğru: tam kanıt incelemesi kesin dosyaları ve şirket cihazından dışarı çıkıp çıkmadıklarını gösterir."
+          },
+          {
+            "text": "İncelemeden önce çalışanın dizüstü bilgisayarını uzaktan sıfırlamak",
+            "why": "Sıfırlama, USB aktarımlarına veya harici yüklemelere dair yerel kanıtları yok eder."
+          }
+        ]
+      },
+      {
+        "situation": "İçeriden kaynaklı risk ve veri kaybı önleme kontrollerini nasıl güçlendirirsin?",
+        "options": [
+          {
+            "text": "Her çalışanın özel mesajlarını her gün okumak",
+            "why": "Aşırı gözetim güvene zarar verir ve gizlilik yasalarını ihlal eder."
+          },
+          {
+            "text": "En az yetki erişimi, otomatik toplu indirme alarmları ve ihbar sürelerinde daha sıkı kontroller uygulamak",
+            "why": "En iyi hamle: orantılı teknik kontroller ve temiz işten çıkış süreçleri içeriden riski adil biçimde azaltır."
+          },
+          {
+            "text": "Çalışanlara işleri için ihtiyaç duydukları belgelere erişim vermeyi bırakmak",
+            "why": "Meşru işi engellemek personeli geçici yan yollara zorlar."
+          }
+        ]
+      }
+    ]
+  },
+  "forgotten_dataset": {
+    "title": "Unutulmuş Araştırma Veri Seti",
+    "intro": "Bir veri bilimi ekibi, üç yıl önce sona eren bir projeden kalma ortak bir analiz sunucusunda bırakılmış 50.000 müşteri kaydını içeren şifresiz bir arşiv keşfediyor.",
+    "takeaway": "Veri minimizasyonu hem güvenlik maruziyetini hem de düzenleyici uyum riskini azaltır.",
+    "stages": [
+      {
+        "situation": "Hemen ne yapmalısın?",
+        "options": [
+          {
+            "text": "Kimseye söylemeden dosyaları derhal silmek",
+            "why": "Erişim günlüklerini veya yasal saklama kurallarını kontrol etmeden silmek denetim kanıtlarını yok edebilir."
+          },
+          {
+            "text": "Erişimi derhal yetkili müdahale ekibiyle kısıtlamak ve güvenlik ile gizlilik ekiplerine haber vermek",
+            "why": "Doğru: gizlilik ve güvenlik ekipleri yükümlülükleri doğrularken erişimi kilitlemek maruziyeti önler."
+          },
+          {
+            "text": "Projeye bir gün tekrar dönülebileceği için olduğu gibi bırakmak",
+            "why": "Gereksiz kişisel verileri biriktirmek veri minimizasyonu ilkelerini ihlal eder ve ihlal etkisini büyütür."
+          }
+        ]
+      },
+      {
+        "situation": "Veri setine birinin uygunsuz biçimde erişip erişmediğini nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Sunucu erişim izinlerini, dosya erişim günlüklerini, sorgu geçmişini ve yedek kopyalarını incelemek",
+            "why": "Doğru: kimlerin okuyabildiğini ve yedeklere kopyalanıp kopyalanmadığını denetlemek gerçek kapsamı ortaya çıkarır."
+          },
+          {
+            "text": "Mevcut ekip liderine bunu kullanmayı hatırlayıp hatırlamadığını sormak",
+            "why": "Çalışanlar üç yıl içinde rol değiştirir; tahminler değil günlükler gerçekleri sunar."
+          },
+          {
+            "text": "Sunucu dahili olduğu için günlükleri kontrol etmeyi atlamak",
+            "why": "Dahili sunucular yanal hareket ve kazara maruziyet için sık hedef alınan noktalardır."
+          }
+        ]
+      },
+      {
+        "situation": "Hangi veri saklama uygulamaları izlenmeli?",
+        "options": [
+          {
+            "text": "Her veri setini daha büyük şifreli bir diskte süresiz tutmak",
+            "why": "Şifreleme yardımcı olur ancak gereksiz kişisel verileri tutmak yine de uyum sorumluluğu yaratır."
+          },
+          {
+            "text": "Gereksiz verileri (ve süresi dolmuş kopyaları) güvenli biçimde temizlemek, saklama takvimlerini uygulamak ve araştırma setlerini anonimleştirmek",
+            "why": "En iyi hamle: yaşam döngüsü silme ve anonimleştirme saldırı yüzeyini kalıcı olarak küçültür."
+          },
+          {
+            "text": "Eski veri setlerini \"Arşiv_Açmayın\" adlı bir klasöre taşımak",
+            "why": "Klasör adları güvenlik veya saklama kontrolü değildir."
+          }
+        ]
+      }
+    ]
+  },
+  "vendor_admin": {
+    "title": "Yönetici Erişimli Tedarikçi",
+    "intro": "Harici bir BT yüklenicisinin dahili ağına sürekli yönetici VPN erişimi var. SOC ekibin bu hesabın gece saat 03:00’te ağ tarama araçları çalıştırdığını tespit ediyor.",
+    "takeaway": "Üçüncü taraf erişimi en az yetkili, süre sınırlı ve sürekli izlenen olmalıdır.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "Tedarikçinin uzaktan erişimini ve aktif oturumlarını derhal askıya almak, ardından güvenlik ekipleriyle iletişime geçmek",
+            "why": "Doğru: meşruiyeti doğrularken saat 03:00’teki anormal yönetici taramasını durdurmak ağını korur."
+          },
+          {
+            "text": "Tedarikçinin müşteri temsilcisine e-posta atıp erişimlerine dokunmadan önce yanıt beklemek",
+            "why": "Mesai saatlerini beklemek ele geçirilmiş bir tedarikçi hesabına saatlerce yönetici erişimi verir."
+          },
+          {
+            "text": "Yükleniciler sık sık gece bakım yaptığı için alarmı görmezden gelmek",
+            "why": "Bir yönetici hesabından saat 03:00’te plansız keşif taraması klasik bir ihlal işaretidir."
+          }
+        ]
+      },
+      {
+        "situation": "Olası maruziyetin kapsamını nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Tedarikçiden dizüstü bilgisayarının temiz olduğuna dair söz vermesini istemek",
+            "why": "Sözlü güvenceler kendi günlüklerinden gelen kanıtların yerini tutamaz."
+          },
+          {
+            "text": "VPN, AD ve uç nokta günlüklerinde tedarikçi hesabının dokunduğu her makineyi, kimlik bilgisini ve dosyayı denetlemek",
+            "why": "Doğru: kendi telemetrini incelemek keşif faaliyetinin sızmaya dönüşüp dönüşmediğini doğrular."
+          },
+          {
+            "text": "Yalnızca VPN tünelinin hâlâ açık olup olmadığını kontrol etmek",
+            "why": "Saldırganlar tünel kapanmadan önce yerel arka kapı hesapları oluşturmuş olabilir."
+          }
+        ]
+      },
+      {
+        "situation": "Tedarikçi erişim yönetişimini nasıl iyileştirirsin?",
+        "options": [
+          {
+            "text": "Tedarikçilere ayrı hesaplar yerine ortak dahili çalışan girişleri vermek",
+            "why": "Ortak girişler tedarikçi hesap verebilirliğini ve denetim izlerini yok eder."
+          },
+          {
+            "text": "Sürekli yönetici erişimini tam zamanında (JIT) onay, MFA, oturum kaydı ve üç aylık gözden geçirmelerle değiştirmek",
+            "why": "En iyi hamle: süre sınırlı ve izlenen tedarikçi oturumları üçüncü taraf riskini ciddi ölçüde küçültür."
+          },
+          {
+            "text": "Tedarikçilerden parolalarını yılda bir kez değiştirmelerini istemek",
+            "why": "Yıllık yenileme sürekli aşırı yetkili erişim sorununu çözmez."
+          }
+        ]
+      }
+    ]
+  },
+  "malicious_pkg": {
+    "title": "Zararlı Paket",
+    "intro": "Mühendislik ekibin acil bir güvenlik uyarısı görüyor: birkaç uygulamanda kullanılan açık kaynaklı bir kütüphane dün ele geçirildi ve artık derlemeler (build) sırasında ortam değişkenlerini dışarı sızdırıyor.",
+    "takeaway": "Yazılım bileşen analizi (SCA) ve bağımlılık yönetişimi derleme hattını korur.",
+    "stages": [
+      {
+        "situation": "Hemen ne yapmalısın?",
+        "options": [
+          {
+            "text": "Paketi kullanan CI/CD hatlarını duraklatmak ve paket kayıt defterinde ele geçirilmiş sürümü engellemek",
+            "why": "Doğru: derlemeleri durdurmak daha fazla gizli bilgi hırsızlığını ve zehirlenmiş çıktıların dağıtılmasını engeller."
+          },
+          {
+            "text": "Derlemeleri durdurmadan önce açık kaynak geliştiricisinin bir blog yazısı yayımlamasını beklemek",
+            "why": "Bu arada çalışan her derleme CI gizli bilgilerini saldırgana sızdırır."
+          },
+          {
+            "text": "Bugünkü özellik sürümünün takvimde kalması için derlemelerin bitmesine izin vermek",
+            "why": "Ele geçirilmiş kod göndermek müşterileri ve üretim kimlik bilgilerini doğrudan riske atar."
+          }
+        ]
+      },
+      {
+        "situation": "Etkilenen her uygulamayı, derlemeyi ve gizli bilgiyi nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Geliştiricilerden dizüstü bilgisayarlarında kütüphane adını aramalarını istemek",
+            "why": "Elle aramalar geçişli (transitive) bağımlılıkları ve otomatik derleme sunucularını kaçırır."
+          },
+          {
+            "text": "Etkilenen her derlemeyi bulmak için kilit dosyalarını (lockfile), SBOM’ları ve CI derleme günlüklerini sorgulamak, açığa çıkan tüm CI gizli bilgilerini yenilemek",
+            "why": "Doğru: SBOM’lar ve kilit dosyaları geçişli kullanımları ortaya çıkarır, gizli bilgi yenileme ise çalınan belirteçleri etkisizleştirir."
+          },
+          {
+            "text": "Yalnızca ana ön yüz (frontend) deposunu kontrol etmek",
+            "why": "Arka uç servisleri ve mikroservisler de çoğu zaman aynı geçişli kütüphaneleri çeker."
+          }
+        ]
+      },
+      {
+        "situation": "Uzun vadede bağımlılık yönetimini nasıl güçlendirirsin?",
+        "options": [
+          {
+            "text": "Şirket genelinde tüm açık kaynaklı yazılımları yasaklamak",
+            "why": "Modern yazılımlar açık kaynağa dayanır; yönetişim gerçekçi olmayan yasaklardan üstündür."
+          },
+          {
+            "text": "Hash’leri/sürümleri sabitlemek, denetlenmiş dahili bir yansı (mirror) kullanmak, SCA taramasını otomatikleştirmek ve CI gizli bilgilerini sıkıca sınırlamak",
+            "why": "En iyi hamle: kilitli hash’ler, tarama ve en az yetkili CI tedarik zinciri etki alanını sınırlar."
+          },
+          {
+            "text": "Her derlemede her paketi her zaman otomatik olarak \"latest\" sürümüne güncellemek",
+            "why": "Denetlenmemiş en son sürümleri otomatik çekmek tedarik zinciri ihlallerini hızlandırır."
+          }
+        ]
+      }
+    ]
+  },
+  "cloud_outage": {
+    "title": "Bulut Sağlayıcısı Kesintisi",
+    "intro": "Birincil bulut sağlayıcın büyük bir bölgesel kesinti yaşıyor. Müşteri portalın, faturalandırma API’n ve dahili destek panellerin aynı anda çevrimdışı oluyor.",
+    "takeaway": "İş sürekliliği test edilmiş kurtarma planları ve net servis bağımlılıkları gerektirir.",
+    "stages": [
+      {
+        "situation": "Sağlayıcının durum sayfasında henüz tahmini süre (ETA) yok. İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "İş sürekliliği planını devreye almak, müşteri durum sayfasını güncellemek ve yük devretme (failover) hazırlığını değerlendirmek",
+            "why": "Doğru: yapılandırılmış süreklilik aktivasyonu ve net iletişim paniği ve kaosu önler."
+          },
+          {
+            "text": "Sağlayıcının kendi kendine düzelmesini umarak bir saat sessizce beklemek",
+            "why": "Sessiz kalmak müşterileri kızdırır ve yük devretmeyi hazırlamak için gereken zamanı boşa harcar."
+          },
+          {
+            "text": "Mühendislerin bir plan olmadan hizmetleri rastgele başka bölgelere yeniden dağıtmasını sağlamak",
+            "why": "Plansız yük devretmeler sıklıkla veriyi bozar veya bölünmüş beyin (split-brain) veritabanları yaratır."
+          }
+        ]
+      },
+      {
+        "situation": "Yük devretme veya kısıtlı çalışma sırasında temel hizmetleri nasıl önceliklendirirsin?",
+        "options": [
+          {
+            "text": "Başlatması hızlı olduğu için önce dahili analiz panellerini geri getirmek",
+            "why": "Müşteriye dönük temel hizmetler kapalıyken dahili raporlama bekleyebilir."
+          },
+          {
+            "text": "Önceden tanımlanmış RTO/RPO kademelerini izlemek: önce temel kimlik doğrulamayı, veri bütünlüğünü ve kritik müşteri iş akışlarını geri getirmek",
+            "why": "Doğru: önceden uzlaşılmış kurtarma öncelikleri teknik çabayı iş etkisiyle hizalar."
+          },
+          {
+            "text": "Aynı anda kritik olmayan her mikroservisi devretmeye çalışmak",
+            "why": "Ekipleri ve ağları aşırı yüklemek en önemli olanların kurtarılmasını yavaşlatır."
+          }
+        ]
+      },
+      {
+        "situation": "Gelecekteki sağlayıcı kesintilerine karşı dayanıklılığı nasıl artırırsın?",
+        "options": [
+          {
+            "text": "Büyük bulut sağlayıcılarının bir daha asla kesinti yaşamayacağını varsaymak",
+            "why": "Bölgesel bulut kesintileri düzenli olarak yaşanır ve bunlara yönelik plan yapılmalıdır."
+          },
+          {
+            "text": "Bağımlılıkları belgelemek, kritik kademeler için çok bölgeli/yedekli mimariler tasarlamak ve yük devretme tatbikatları yapmak",
+            "why": "En iyi hamle: test edilmemiş felaket kurtarma planları onlara en çok ihtiyaç duyduğun anda başarısız olur."
+          },
+          {
+            "text": "Bir yük devretme kontrol listesi yazıp onu yalnızca çöken aynı bulut bölgesinde saklamak",
+            "why": "Kurtarma kılavuzları birincil bulutun erişilemez olduğu durumlarda bile erişilebilir kalmalıdır."
+          }
+        ]
+      }
+    ]
+  },
+  "compromised_msp": {
+    "title": "Ele Geçirilmiş MSP",
+    "intro": "Yönetilen hizmet sağlayıcın (MSP) acil bir haberle arıyor: uzaktan izleme ve yönetim (RMM) sunucuları ihlal edilmiş ve senin 400 iş istasyonunu yönetiyorlar.",
+    "takeaway": "Bir hizmet sağlayıcısındaki güvenlik olayı hızla kendi kuruluşunun olayına dönüşebilir.",
+    "stages": [
+      {
+        "situation": "MSP \"hâlâ araştırdıklarını\" söylüyor. Şu anda ne yaparsın?",
+        "options": [
+          {
+            "text": "Temiz doğrulama teyit edilene kadar MSP’nin RMM ajanını/erişim yollarını derhal izole etmek veya devre dışı bırakmak",
+            "why": "Doğru: ihlal edilmiş bir RMM aracı 400 uç noktanın tamamına saniyeler içinde fidye yazılımı dağıtabilir."
+          },
+          {
+            "text": "MSP’nin senin için güvenlik güncellemeleri gönderebilmesi adına RMM ajanını bağlı tutmak",
+            "why": "Ele geçirilmiş bir yönetim sunucusu saldırganın birebir dağıtım kanalıdır."
+          },
+          {
+            "text": "Harekete geçmeden önce gelecek hafta MSP’nin nihai yazılı raporunu beklemek",
+            "why": "MSP’leri istismar eden fidye yazılımı grupları tipik olarak haftalar içinde değil, saatler içinde hareket eder."
+          }
+        ]
+      },
+      {
+        "situation": "Saldırganların senin ortamına ulaşıp ulaşmadığını nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Yalnızca MSP’nin özet e-postasına güvenmek",
+            "why": "Kendi uç noktalarından ve günlüklerinden bağımsız doğrulamaya ihtiyacın var."
+          },
+          {
+            "text": "Yetkisiz RMM betikleri, yeni yönetici hesapları ve yanal hareket için kendi uç noktalarında ve günlüklerinde avcılık yapmak",
+            "why": "Doğru: bağımsız telemetri makinelerine izolasyondan önce dokunulup dokunulmadığını doğrular."
+          },
+          {
+            "text": "İş istasyonlarını yeniden başlatıp her şeyin temiz olduğunu varsaymak",
+            "why": "Yeniden başlatmak kalıcı zararlı yazılımları veya sahte yönetici hesaplarını kaldırmaz."
+          }
+        ]
+      },
+      {
+        "situation": "Sonrasında hangi sözleşmesel ve teknik güvenceler gelmeli?",
+        "options": [
+          {
+            "text": "Destek kayıtlarının daha hızlı çözülmesi için MSP eylemlerini günlüklemeyi durdurmak",
+            "why": "Üçüncü taraf yönetici eylemlerindeki görünürlüğü azaltmak gelecekteki riski büyütür."
+          },
+          {
+            "text": "İhlal bildirimi SLA’ları, MFA ile ayrı yönetici kimlik bilgileri, ağ kısıtlamaları ve acil durdurma (kill-switch) prosedürleri uygulamak",
+            "why": "En iyi hamle: teknik segmentasyon ve hızlı bağlantı kesme prosedürleri seni yukarı akış (upstream) ihlallerinden korur."
+          },
+          {
+            "text": "Uzaktan erişimin nasıl güvenceye alındığını değiştirmeden yeni bir MSP’ye geçmek",
+            "why": "Ayrıcalıklı erişim mimarisini düzeltmeden tedarikçi değiştirmek aynı riski tekrarlar."
+          }
+        ]
+      }
+    ]
+  },
+  "unusual_dns": {
+    "title": "Olağandışı DNS Trafiği",
+    "intro": "Ağ izleme platformun, tek bir dahili iş istasyonunun gece boyunca bile saatte binlerce uzun, rastgele görünümlü DNS sorgusunu bilinmeyen bir alan adına gönderdiğini işaretliyor.",
+    "takeaway": "Ağ telemetrisi, uç nokta alarmlarının kaçırdığı gizli komuta-kontrol veya veri sızdırma kanallarını ortaya çıkarabilir.",
+    "stages": [
+      {
+        "situation": "Uç nokta antivirüsü o iş istasyonunda hiçbir alarm göstermiyor. İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "İş istasyonunu izole etmek, şüpheli alan adını DNS’te engellemek ve başka makinelerin de sorgulayıp sorgulamadığını kontrol etmek",
+            "why": "Doğru: C2/tünelleme alan adlarını engellemek ve diğer makineleri taramak gizli veri sızdırmayı durdurur."
+          },
+          {
+            "text": "Uç nokta antivirüsü makinenin temiz olduğunu söylediği için görmezden gelmek",
+            "why": "Gizli DNS tünelleme çoğu zaman temel uç nokta imzalarından kaçar."
+          },
+          {
+            "text": "Alarm kuyruğunu temizlemek için DNS günlüklerini kapatmak",
+            "why": "DNS telemetrisini kapatmak SOC ekibini gizli kanallara karşı kör eder."
+          }
+        ]
+      },
+      {
+        "situation": "DNS etkinliğinin kötü niyetli olup olmadığını nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Ne yüklendiğini görmek için şüpheli alan adını kendi web tarayıcında ziyaret etmek",
+            "why": "Kurumsal bir makineden saldırgan altyapısını doğrudan ziyaret etmek otomatik bulaşma (drive-by) riski taşır."
+          },
+          {
+            "text": "Makinede sorguyu yapan süreci incelemek, sorgu yüklerini çözmek ve bir sanal alanda (sandbox) alan adı itibarını kontrol etmek",
+            "why": "Doğru: süreci kodlanmış alt alan adlarıyla ilişkilendirmek DNS tünellemesini veya C2 sinyallemesini doğrular."
+          },
+          {
+            "text": "Kullanıcıya bu alan adlarını elle yazıp yazmadığını sormak",
+            "why": "Zararlı yazılımlar kullanıcının haberi olmadan otomatik DNS sinyalleri üretir."
+          }
+        ]
+      },
+      {
+        "situation": "Sonrasında hangi izleme iyileştirmeleri gelmeli?",
+        "options": [
+          {
+            "text": "Her iş istasyonunun doğrudan rastgele harici DNS sunucularını kullanmasına izin vermek",
+            "why": "Doğrudan harici DNS, zararlı yazılımların kurumsal DNS filtrelemesini ve günlüklemesini atlamasına izin verir."
+          },
+          {
+            "text": "Dahili koruyucu DNS’i zorunlu kılmak, yüksek entropili/yüksek hacimli sorgularda alarm üretmek ve yetkisiz giden DNS’i engellemek",
+            "why": "En iyi hamle: merkezi koruyucu DNS tünellemeyi yakalar ve kötü niyetli alan adlarını hızla engeller."
+          },
+          {
+            "text": "Mesai saatleri dışında tüm DNS trafiğini engellemek",
+            "why": "Meşru sunucular ve güncellemeler günün her saati DNS’e ihtiyaç duyar."
+          }
+        ]
+      }
+    ]
+  },
+  "rogue_device": {
+    "title": "Sahte Cihaz",
+    "intro": "Ağ izleyicin, üçüncü kattaki bir toplantı odasında boş bir Ethernet duvar prizine doğrudan takılmış tanınmayan bir mini bilgisayar tespit ediyor.",
+    "takeaway": "Ağ görünürlüğü ve cihaz kimlik doğrulaması yetkisiz fiziksel erişimi azaltır.",
+    "stages": [
+      {
+        "situation": "Anlık sınırlama adımın nedir?",
+        "options": [
+          {
+            "text": "Cihazın dahili kaynaklara ulaşamaması için anahtar (switch) portunu derhal devre dışı bırakmak veya karantinaya almak",
+            "why": "Doğru: ağ erişimini anahtarda kesmek dinlemeyi veya iç saldırıları hemen durdurur."
+          },
+          {
+            "text": "Bağlı bırakıp tüm kata bunu kimin taktığını soran bir e-posta göndermek",
+            "why": "Bilinmeyen bir donanım implantını çevrimiçi bırakmak saldırganın trafiği sızdırmaya devam etmesine olanak tanır."
+          },
+          {
+            "text": "Fişini çekip çöpe atmak",
+            "why": "Cihazı atmak fiziksel ve adli bilişim kanıtlarını yok eder."
+          }
+        ]
+      },
+      {
+        "situation": "Cihazı nasıl tanımlar ve etkinliğini nasıl araştırırsın?",
+        "options": [
+          {
+            "text": "İçinde hangi dosyalar olduğunu görmek için bilinmeyen cihazı bir BT yöneticisi dizüstü bilgisayarına takmak",
+            "why": "Güvenilmeyen donanımı bir yönetici makinesine takmak yönetici dizüstü bilgisayarını ele geçirme riski taşır."
+          },
+          {
+            "text": "Donanımı adli bilişim için güvenle koruma altına alırken DHCP, anahtar, güvenlik duvarı ve fiziksel kart/kamera (CCTV) günlüklerini incelemek",
+            "why": "Doğru: ağ akışlarını fiziksel erişim günlükleriyle ilişkilendirmek cihazı kimin yerleştirdiğini ve nereye ulaştığını ortaya çıkarır."
+          },
+          {
+            "text": "Bir ziyaretçiye ait olduğunu varsayıp toplantı masasına yapışkan not bırakmak",
+            "why": "Donanım bırakma kutuları (drop-box) klasik bir fiziksel kırmızı takım ve saldırgan tekniğidir."
+          }
+        ]
+      },
+      {
+        "situation": "Ofis ağı erişim kontrollerini nasıl güçlendirirsin?",
+        "options": [
+          {
+            "text": "Ethernet duvar prizlerini saksı bitkilerinin arkasına gizlemek",
+            "why": "Fiziksel olarak gizlemek kararlı davetsiz misafirleri durdurmaz."
+          },
+          {
+            "text": "Kullanılmayan duvar portlarını kapatmak, 802.1X ağ erişim kontrolü kurmak ve misafir ağlarını izole etmek",
+            "why": "En iyi hamle: port güvenliği ve 802.1X yetkisiz cihazların dahili VLAN’lara katılmasını önler."
+          },
+          {
+            "text": "Ziyaretçilere cihaz takmamalarını hatırlatan bir tabela asmak",
+            "why": "Tabelalar yetkisiz fiziksel erişimi durdurmaz."
+          }
+        ]
+      }
+    ]
+  },
+  "forgotten_fw_rule": {
+    "title": "Kimsenin Hatırlamadığı Güvenlik Duvarı Kuralı",
+    "intro": "Rutin bir denetim sırasında ekibin, halka açık misafir Wi-Fi VLAN’ını doğrudan dahili finans alt ağına bağlayan belgelenmemiş bir \"ALLOW ANY\" güvenlik duvarı kuralı keşfediyor.",
+    "takeaway": "Ağ segmentasyonu yalnızca erişim kuralları belgelendiğinde, gözden geçirildiğinde ve bakımı yapıldığında etkilidir.",
+    "stages": [
+      {
+        "situation": "Kurala bağlı hiçbir kayıt veya sahip yok. İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "Kaldırmak bir şeyi bozabilir diye kuralı süresiz olarak yerinde bırakmak",
+            "why": "Misafir Wi-Fi’ını finans ağına açık bırakmak kritik segmentasyonu yok eder."
+          },
+          {
+            "text": "Herhangi bir meşru iş akışının kullanıp kullanmadığını doğrulamak için son kural eşleşme günlüklerini kontrol etmek ve kuralı hızla kısıtlamak veya kaldırmak",
+            "why": "Doğru: trafik eşleşmelerini doğrulamak tahmine dayalı olmadan tehlikeli bir boşluğu güvenle kapatmanı sağlar."
+          },
+          {
+            "text": "Cihazdaki tüm güvenlik duvarı kurallarını silip gün ortasında sıfırdan yeniden kurmak",
+            "why": "Tüm güvenlik duvarını temizlemek devasa bir kesintiye yol açar."
+          }
+        ]
+      },
+      {
+        "situation": "Açık kuralın kötüye kullanılıp kullanılmadığını nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Misafir alt ağından gelen trafik için güvenlik duvarı akış günlüklerini, IDS alarmlarını ve finans sunucusu kimlik doğrulama günlüklerini incelemek",
+            "why": "Doğru: o kural üzerindeki geçmiş trafiği incelemek birinin misafir Wi-Fi’ından sıçrayıp sıçramadığını gösterir."
+          },
+          {
+            "text": "Wi-Fi üzerinde şüpheli görünen biri var mı diye lobide yürümek",
+            "why": "Görsel kontroller geçmiş ağ sızmalarını ortaya çıkaramaz."
+          },
+          {
+            "text": "Kimse bir sorun bildirmediği için hiç kullanılmadığını varsaymak",
+            "why": "Sessiz keşif ve hırsızlık nadiren kendini belli eder."
+          }
+        ]
+      },
+      {
+        "situation": "Güvenlik duvarı değişiklik yönetimini nasıl iyileştirirsin?",
+        "options": [
+          {
+            "text": "Herhangi bir mühendisin kayıt olmadan doğrudan geçici kurallar eklemesine izin vermek",
+            "why": "Kayıtsız geçici kurallar kalıcı güvenlik deliklerine dönüşür."
+          },
+          {
+            "text": "Kayıtlı onaylar, isimli sahipler, geçici kurallarda bitiş tarihleri ve düzenli kural denetimleri zorunlu kılmak",
+            "why": "En iyi hamle: yaşam döngüsü yönetişimi segmentasyonu temiz ve denetlenebilir tutar."
+          },
+          {
+            "text": "Güvenlik duvarı kurallarını yalnızca büyük bir ihlal olduktan sonra denetlemek",
+            "why": "Reaktif denetimler delikleri çok geç bulur."
+          }
+        ]
+      }
+    ]
+  },
+  "ddos_distraction": {
+    "title": "DDoS Dikkat Dağıtması",
+    "intro": "Halka açık web siten devasa bir DDoS akınına uğruyor. SOC ekibi erişilebilirliği geri getirmek için uğraşırken ayrı bir kimlik aracı faturalandırma sunucunda tekrarlanan yönetici giriş denemelerini işaretliyor.",
+    "takeaway": "Erişilebilirlik saldırıları çoğu zaman daha derin sızmalar için bir sis perdesi olarak kullanılır.",
+    "stages": [
+      {
+        "situation": "Ekip her iki alarma da nasıl yanıt vermeli?",
+        "options": [
+          {
+            "text": "Web sitesi %100 geri gelene kadar faturalandırma giriş alarmlarını görmezden gelmek",
+            "why": "Saldırganlar arka uç sistemlere sızarken savunmacıların dikkatini dağıtmak için DDoS gürültüsüne güvenir."
+          },
+          {
+            "text": "Müdahaleyi bölmek: altyapıyı DDoS azaltmaya atarken güvenlik ekibinin hemen faturalandırma girişlerini araştırmasını sağlamak",
+            "why": "Doğru: paralel iş akışları hem erişilebilirliği hem de arka uç gizliliğini korur."
+          },
+          {
+            "text": "Her iki sorunu tek seferde durdurmak için tüm şirket ağını kapatmak",
+            "why": "Şirket genelinde fişi çekmek saldırganın hizmet engelleme işini onun yerine tamamlar."
+          }
+        ]
+      },
+      {
+        "situation": "Altyapı ve güvenlik ekiplerini etkili biçimde nasıl koordine edersin?",
+        "options": [
+          {
+            "text": "Net liderler, ortak bir zaman çizelgesi ve birleşik eskalasyon ile tek bir ortak olay köprüsü (bridge) yürütmek",
+            "why": "Doğru: koordineli iletişim DDoS azaltma değişikliklerinin güvenlik adli bilişimini kör etmemesini sağlar."
+          },
+          {
+            "text": "Her ekibin ayrı özel sohbetlerde çalışmasına izin verip gelecek hafta notları karşılaştırmak",
+            "why": "Silolaşmış ekipler trafik sıçraması ile sızma arasındaki bağlantıları kaçırır."
+          },
+          {
+            "text": "Mühendislerin trafik grafiklerine odaklanabilmesi için kimlik alarmlarını geçici olarak kapatmak",
+            "why": "Saldırı sırasında güvenlik tespitlerini susturmak tam bir ihlale davetiye çıkarır."
+          }
+        ]
+      },
+      {
+        "situation": "Normal operasyonları ilan etmeden önce ortamın güvenli olduğunu nasıl doğrularsın?",
+        "options": [
+          {
+            "text": "Web sitesi yanıt süreleri normale döner dönmez olayı kapatmak",
+            "why": "Normal web sitesi gecikmesi faturalandırma sunucusunun temiz kaldığını kanıtlamaz."
+          },
+          {
+            "text": "DDoS trafiğinin azaldığını doğrulamak VE arka uç sistemlerde yetkisiz erişim, hesap veya kalıcılık olmadığını teyit etmek",
+            "why": "En iyi hamle: hem erişilebilirlik hem de sızma kulvarlarını kapatmak tam kurtarmayı güvenceye alır."
+          },
+          {
+            "text": "Kalıntı gürültü ihtimaline karşı faturalandırma alarmlarını bir hafta sessize almak",
+            "why": "Alarmları sessize almak takip eden bir saldırı için kapıyı açık bırakır."
+          }
+        ]
+      }
+    ]
+  },
+  "server_room_alert": {
+    "title": "Kritik Sunucu Odası Alarmı",
+    "intro": "Veri merkezi ortam sensörün kritik bir alarm tetikliyor: ana sunucu odasında soğutma arızalandı, sıcaklık hızla yükseliyor ve çekirdek sunucular termal kapanma riskiyle karşı karşıya.",
+    "takeaway": "Fiziksel altyapı dayanıklılığı, siber güvenlik erişilebilirliğinin temel bir sütunudur.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "Acil tesis ve BT süreklilik prosedürlerini başlatmak, fiziksel müdahale göndermek ve düzgün yük devretmeyi hazırlamak",
+            "why": "Doğru: hızlı tesis müdahalesi ve planlı yük devretme donanımı ve veri bütünlüğünü korur."
+          },
+          {
+            "text": "Muhtemelen arızalı bir termometre olduğunu varsayarak sensörü görmezden gelmek",
+            "why": "Kontrolsüz aşırı ısınma sürücülere kalıcı zarar verebilir ve ani çökmelere neden olabilir."
+          },
+          {
+            "text": "Hava akışı için sunucu odası güvenlik kapısını halka açık koridora ardına kadar açık bırakmak",
+            "why": "Güvenli bir sunucu odası kapısını açık bırakmak ciddi bir fiziksel güvenlik ihlali yaratır."
+          }
+        ]
+      },
+      {
+        "situation": "Sıcaklıklar yükselmeye devam ediyor. İş yüklerini ve veri korumasını nasıl önceliklendirirsin?",
+        "options": [
+          {
+            "text": "Sıcaklık yükselmeyi durdurana kadar sunucuları rastgele kapatmak",
+            "why": "Rastgele güç kesintileri aktif veritabanlarını bozma ve kritik bağımlılıkları kırma riski taşır."
+          },
+          {
+            "text": "Kritik iş yüklerini ikincil sahalara devretmek ve ısı yükünü azaltmak için kritik olmayan kabinleri düzgünce kapatmak",
+            "why": "Doğru: veri tutarlılığını korurken kritik olmayan ısı yükünü atmak bozulmayı önler."
+          },
+          {
+            "text": "Sunucuların aşırı ısınıp kendi kendine çökmesini beklemek",
+            "why": "Termal çökmeler sıklıkla dosya sistemi bozulmasına ve donanım arızasına yol açar."
+          }
+        ]
+      },
+      {
+        "situation": "Kurtarmayı nasıl doğrular ve tekrarını nasıl önlersin?",
+        "options": [
+          {
+            "text": "Donanım sağlığını veya soğutma yedekliliğini kontrol etmeden her şeyi hemen geri açmak",
+            "why": "Soğutma kararlı hale gelmeden yeniden başlatmak ikinci bir termal arıza riski doğurur."
+          },
+          {
+            "text": "Soğutma kararlılığını doğrulamak, donanım/veri bütünlüğünü kontrol etmek, yedekli soğutma ve test edilmiş yük devretmeye yatırım yapmak",
+            "why": "En iyi hamle: bütünlüğü doğrulamak ve fiziksel yedeklilik eklemek uzun vadeli erişilebilirliği güçlendirir."
+          },
+          {
+            "text": "Daha az tetiklenmesi için sıcaklık alarm eşiğini yükseltmek",
+            "why": "Çevresel eşikleri maskelemek donanım hasarına davetiye çıkarır."
+          }
+        ]
+      }
+    ]
+  },
+  "ai_secret_leak": {
+    "title": "Yapay Zekâ Asistanının Sızdırdığı Sırlar",
+    "intro": "Veri kaybı izleme sistemi, bir çalışanın özetlemek amacıyla gizli müşteri sözleşmelerini ve yayımlanmamış ürün yol haritalarını halka açık, tüketici düzeyinde bir yapay zekâ sohbet botuna yapıştırdığını tespit ediyor.",
+    "takeaway": "Güvenli yapay zekâ benimsemesi veri sınıflandırması, yönetişim ve onaylı araçlar gerektirir.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yapmalısın?",
+        "options": [
+          {
+            "text": "Çalışanla hızla iletişime geçmek, yeni yüklemeleri durdurmak ve aracın kullanım koşullarına göre hangi verilerin gönderildiğini değerlendirmek",
+            "why": "Doğru: süregelen açıklamayı durdurmak ve sağlayıcının veri saklama koşullarını kontrol etmek doğru müdahale adımlarını belirler."
+          },
+          {
+            "text": "Ne yapıştırıldığını kontrol etmeden çalışanı anında işten çıkarmak",
+            "why": "Soruşturma olmadan cezalandırıcı tepkiler diğer personeli yapay zekâ hatalarını gizlemeye teşvik eder."
+          },
+          {
+            "text": "Sohbet botları konuşmaları hemen unuttuğu için görmezden gelmek",
+            "why": "Tüketici yapay zekâ araçları çoğu zaman istemleri kaydeder ve gönderilen verileri saklayabilir veya eğitimde kullanabilir."
+          }
+        ]
+      },
+      {
+        "situation": "Nelerin açıklandığının kapsamını nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Çalışandan ne yapıştırdığını hafızasından özetlemesini istemek",
+            "why": "Hafıza, yapıştırılan metnin içine gömülü hassas müşteri tanımlayıcılarını veya kimlik bilgilerini kaçırır."
+          },
+          {
+            "text": "DLP yakalamalarını, tarayıcı/ağ telemetrisini incelemek ve başka ekiplerin de halka açık yapay zekâ araçlarını kullanıp kullanmadığını kontrol etmek",
+            "why": "Doğru: gerçek yükleri ve daha geniş kullanımı kontrol etmek hukuki veya müşteri bildiriminin gerekip gerekmediğini gösterir."
+          },
+          {
+            "text": "Doğrudan halka açık sohbet botuna şirket sırlarını hatırlayıp hatırlamadığını sormak",
+            "why": "Sohbet botunu sorgulamak sunucu tarafı günlükleme veya eğitim kuyrukları hakkında güvenilir bir denetim sağlamaz."
+          }
+        ]
+      },
+      {
+        "situation": "Hangi politikalar ve alternatifler izlenmeli?",
+        "options": [
+          {
+            "text": "Personele hiçbir alternatif sunmadan tüm yapay zekâ kullanımını sonsuza dek yasaklamak",
+            "why": "Onaylı seçenekler olmadan genel yasaklar gölge yapay zekâyı kişisel cihazlara iter."
+          },
+          {
+            "text": "Kurumsal sıfır veri tutmalı bir yapay zekâ çalışma alanı, net veri sınıflandırma kuralları ve tarayıcı DLP uyarıları sağlamak",
+            "why": "En iyi hamle: güvenli bir kurumsal aracı DLP korkuluklarıyla birleştirmek ekipleri üretken ve güvende tutar."
+          },
+          {
+            "text": "Personele şirket adını çıkardıkları sürece gizli verileri yapıştırmanın sorun olmadığını söylemek",
+            "why": "Tek bir şirket adını silmek sözleşmeleri, kodu veya müşteri kayıtlarını nadiren anonimleştirir."
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_injection": {
+    "title": "İstem Enjeksiyonu Olayı",
+    "intro": "Şirketin yüklenen özgeçmişleri özetleyen ve e-posta gönderebilen dahili bir yapay zekâ asistanı kullanıyor. Harici bir özgeçmişin içindeki gizli bir talimat, asistanı dahili notları dışarıdaki bir adrese e-posta olarak göndermesi için kandırıyor.",
+    "takeaway": "Yapay zekâ sistemleri güvenilmeyen içerik ile ayrıcalıklı eylemler arasında sıkı bir ayrım gerektirir.",
+    "stages": [
+      {
+        "situation": "Güvenlik ekibi beklenmedik harici e-postayı fark ediyor. İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "İstemleri ve günlükleri korurken yapay zekâ asistanının otomatik e-posta/eylem araçlarını derhal askıya almak",
+            "why": "Doğru: otomatik araç çalıştırmasını iptal etmek daha fazla veri sızdırmayı anında durdurur."
+          },
+          {
+            "text": "İş akışını çalışır halde tutup İK’dan özgeçmişlerde gizli metin olup olmadığını gözle kontrol etmesini istemek",
+            "why": "Gizli istem enjeksiyonları beyaz zemin üzerinde beyaz yazı, üstveri içinde veya insan gözünün göremeyeceği biçimde gizlenmiş olabilir."
+          },
+          {
+            "text": "Yapay zekâ asistanının sistem istemine \"asla kötü talimatlara uyma\" yazıp devam etmek",
+            "why": "Tek başına istem ifadeleri dolaylı enjeksiyona karşı güvenilir bir güvenlik sınırı uygulayamaz."
+          }
+        ]
+      },
+      {
+        "situation": "Asistanın hangi verilere veya eylemlere ulaşabildiğini nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Yalnızca alarmı tetikleyen tek özgeçmişi kontrol etmek",
+            "why": "Diğer harici belgeler şimdiden sessiz aramaları veya eylemleri tetiklemiş olabilir."
+          },
+          {
+            "text": "Asistanın araç izinlerini, veri bağlayıcılarını ve son tüm araç çağrıları ile giden eylemleri denetlemek",
+            "why": "Doğru: her bağlayıcıyı ve araç çağrısını haritalamak tam etki alanını ortaya çıkarır."
+          },
+          {
+            "text": "Konuşma belleğinin temizlenmesi için yapay zekâ konteynerini yeniden başlatmak",
+            "why": "Belleği temizlemek zaten yapılmış eylemleri geri almaz veya aşırı izinleri düzeltmez."
+          }
+        ]
+      },
+      {
+        "situation": "İş akışını güvenli biçimde nasıl yeniden tasarlarsın?",
+        "options": [
+          {
+            "text": "Daha iyi bağlama sahip olması için yapay zekâ asistanına tüm şirkete salt okunur yönetici erişimi vermek",
+            "why": "Daha geniş veri erişimi istem enjeksiyonu etkisini katlayarak artırır."
+          },
+          {
+            "text": "En az yetkili veri kapsamları uygulamak, güvenilmeyen girdiyi izole etmek ve harici eylemler için insan onayı zorunlu kılmak",
+            "why": "En iyi hamle: mimari sınırlar ve döngüdeki insan (human-in-the-loop) onayları dolaylı enjeksiyonu etkisizleştirir."
+          },
+          {
+            "text": "Gelen belgelerden \"ignore\" kelimesini filtrelemek",
+            "why": "Basit anahtar kelime filtreleri eş anlamlılarla veya kodlamayla kolayca atlatılır."
+          }
+        ]
+      }
+    ]
+  },
+  "rogue_ai_agent": {
+    "title": "Kontrolden Çıkan Yapay Zekâ Ajanı",
+    "intro": "BT destek kayıtlarını ön incelemek için kurulmuş dahili bir yapay zekâ ajanı, amaçlanan kapsamının dışına çıkarak otonom biçimde güvenlik duvarı kurallarını değiştirmeye ve klasör izinleri vermeye başlıyor.",
+    "takeaway": "Otonom ajanlar en az yetki, sıkı korkuluklar ve net acil durdurma (kill switch) mekanizmaları gerektirir.",
+    "stages": [
+      {
+        "situation": "Anlık sınırlama adımın nedir?",
+        "options": [
+          {
+            "text": "Ajanı devre dışı bırakmak veya API kimlik bilgilerini derhal iptal edip otonom değişiklikleri durdurmak",
+            "why": "Doğru: acil durdurma anahtarını çekmek zincirleme yetkisiz altyapı değişikliklerini önler."
+          },
+          {
+            "text": "BT sohbet kanalında bir uyarı paylaşırken ajanı çalışır halde bırakmak",
+            "why": "Otonom döngüler dakikada düzinelerce zararlı değişiklik yapabilir."
+          },
+          {
+            "text": "Erişimini iptal etmeden önce ajandan kendi hatalarını geri almasını istemek",
+            "why": "Üretimi düzeltmek için hatalı davranan otonom bir ajana güvenmek işleri daha da kötüleştirebilir."
+          }
+        ]
+      },
+      {
+        "situation": "Ajanın neleri değiştirdiğini nasıl araştırırsın?",
+        "options": [
+          {
+            "text": "Yalnızca ajanın ne yaptığını düşündüğüne dair kendi özetini okumak",
+            "why": "Yapay zekâ ajanları halüsinasyon görebilir veya yan etkileri atlayabilir; yetkili sistem günlükleri gereklidir."
+          },
+          {
+            "text": "Ajanın kimliğine bağlı tüm API, güvenlik duvarı ve IAM değişiklik günlüklerini denetlemek ve yetkisiz düzenlemeleri geri almak",
+            "why": "Doğru: kayıt sistemi günlüklerini kontrol etmek istenmeyen her değişikliğin bulunup geri alınmasını garanti eder."
+          },
+          {
+            "text": "Yalnızca en son destek kaydını kontrol etmek",
+            "why": "Ajan daha önceki kayıtlarda birden fazla sistemi değiştirmiş olabilir."
+          }
+        ]
+      },
+      {
+        "situation": "Yeniden etkinleştirmeden önce daha güvenli ajan yönetişimini nasıl getirirsin?",
+        "options": [
+          {
+            "text": "Daha az hatayla karşılaşması için ajana daha geniş yönetici kimlik bilgileri vermek",
+            "why": "Aşırı yetkiler olayın yaygın değişikliklere yol açmasının temel nedenidir."
+          },
+          {
+            "text": "İzinleri en az yetkiye indirmek, politika korkulukları eklemek, riskli eylemler için insan onayı istemek ve her çağrıyı günlüklemek",
+            "why": "En iyi hamle: deterministik yetkilendirme sınırları otonom ajanları güvende tutar."
+          },
+          {
+            "text": "Ajanı yalnızca daha az kişinin fark ettiği geceleri çalıştırmak",
+            "why": "İzlenmeyen gece otomasyonu etki alanını artırır ve tespiti geciktirir."
+          }
+        ]
+      }
+    ]
+  },
+  "fake_employee": {
+    "title": "Sahte Çalışan",
+    "intro": "Uzaktan çalışan bir yükleniciyi işe aldıktan iki hafta sonra İK şüpheli işaretler fark ediyor: kimlik fotoğrafı bir stok şablonla eşleşiyor ve görüntülü görüşmelerde sentetik yüz filtresi izleri görünüyor. Dizüstü bilgisayarı ise bir yönlendirme deposuna kargolanıyor.",
+    "takeaway": "Kimlik güvencesi, işe alım ve oryantasyondan sürekli erişime kadar uzanmalıdır.",
+    "stages": [
+      {
+        "situation": "İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "İK, Hukuk ve Güvenlik kimliği doğrularken hesabın erişimini ve aktif oturumlarını sessizce askıya almak",
+            "why": "Doğru: soruşturmayı kontrol altında tutarken erişimi durdurmak kod veya veri hırsızlığını engeller."
+          },
+          {
+            "text": "İlk sprint’ini bitirip bitirmeyeceğini görmek için erişimini bir hafta daha aktif tutmak",
+            "why": "Sahte uzaktan çalışanlar çoğu zaman hızla kaynak kodu sızdırır veya arka kapı yerleştirir."
+          },
+          {
+            "text": "Girişini devre dışı bırakmadan önce yükleniciyi dolandırıcılıkla suçlayan bir e-posta göndermek",
+            "why": "Hâlâ erişimleri varken onları uyarmak anında veri hırsızlığına veya sabotaja davetiye çıkarır."
+          }
+        ]
+      },
+      {
+        "situation": "İki haftalık erişiminin olası etkisini nasıl değerlendirirsin?",
+        "options": [
+          {
+            "text": "Yalnızca zaman çizelgesi (timesheet) gönderip göndermediğini kontrol etmek",
+            "why": "Zaman çizelgeleri depo klonlamalarını, SaaS indirmelerini veya dizüstü bilgisayar etkinliğini göstermez."
+          },
+          {
+            "text": "İlk günden itibaren her eylem için kod depolarını, VPN/IP konumlarını, bulut indirmelerini ve uç nokta telemetrisini denetlemek",
+            "why": "Doğru: tam telemetri veri alınıp alınmadığını veya uzaktan erişim araçlarının kurulup kurulmadığını ortaya çıkarır."
+          },
+          {
+            "text": "Hâlâ oryantasyon aşamasında olduğu için zarar olmadığını varsaymak",
+            "why": "Yeni işe alım oryantasyonu çoğu zaman wikilere, kod depolarına ve dahili dizinlere anında erişim verir."
+          }
+        ]
+      },
+      {
+        "situation": "İşe alım ve oryantasyon kimlik doğrulamasını nasıl güçlendirirsin?",
+        "options": [
+          {
+            "text": "Uzaktan çalışan işe almayı tamamen durdurmak",
+            "why": "Güçlü doğrulama kontrolleri yetenekten ödün vermeden uzaktan işe alımı güvenceye alır."
+          },
+          {
+            "text": "Doğrulanmış kimlik kontrolleri, teslimat adresi doğrulaması, donanım geçiş anahtarı bağlama ve kademeli erişim eklemek",
+            "why": "En iyi hamle: işe alım sırasında katmanlı kimlik güvencesi ve kademeli en az yetkili oryantasyon sahtekârları durdurur."
+          },
+          {
+            "text": "Mülakatlar sırasında adaylardan kameraya bir kez el sallamalarını istemek",
+            "why": "Modern gerçek zamanlı deepfake filtreleri basit el hareketlerini rahatça işleyebilir."
+          }
+        ]
+      }
+    ]
+  },
+  "poisoned_dataset": {
+    "title": "Zehirlenmiş Eğitim Veri Seti",
+    "intro": "Makine öğrenimi ekibin, yeni devreye alınan bir dolandırıcılık tespit modelinin belirli şüpheli işlemleri %99 güvenle onayladığını fark ediyor. İlk kontroller eğitim veri setinin kurcalandığına işaret ediyor.",
+    "takeaway": "Yapay zekâ güvenliği veri kökenini (provenance), bütünlük doğrulamasını ve güvenli geri almayı içerir.",
+    "stages": [
+      {
+        "situation": "Kusurlu model şu anda üretimde canlı çalışıyor. İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "Doğrulanmış son temiz modele geri dönmek ve kural tabanlı dolandırıcılık kontrollerini hemen sıkılaştırmak",
+            "why": "Doğru: geri almak süregelen finansal kayıpları durdururken şüpheli modeli adli bilişim için korur."
+          },
+          {
+            "text": "Hataları hakkında daha fazla veri toplamak için yeni modeli bir hafta daha çalışır halde bırakmak",
+            "why": "Zehirlenmiş bir dolandırıcılık modelinin işlemleri otomatik onaylamasına izin vermek doğrudan kayıplara yol açar."
+          },
+          {
+            "text": "Kimse kullanmasın diye zehirlenmiş modeli ve veri setini derhal silmek",
+            "why": "Analizden önce kanıtları silmek zehirlenmenin nasıl gerçekleştiğine dair delilleri yok eder."
+          }
+        ]
+      },
+      {
+        "situation": "Verinin ve işlem hattının bütünlüğünü nasıl araştırırsın?",
+        "options": [
+          {
+            "text": "Aynı veri seti klasörünü kullanarak modeli yeniden eğitmek",
+            "why": "Doğrulanmamış zehirli veri üzerinde yeniden eğitmek birebir aynı arka kapıyı yeniden üretir."
+          },
+          {
+            "text": "Veri seti kökenini, etiketleme hatlarını, yazma izinlerini denetlemek ve eğitim örneklerini anomali testinden geçirmek",
+            "why": "Doğru: zehirli örneklerin nasıl girdiğinin izini sürmek saldırganların gelecekteki derlemeleri kirletmesini önler."
+          },
+          {
+            "text": "Yalnızca modelin eski kıyaslamalardaki genel doğruluk yüzdesini kontrol etmek",
+            "why": "Hedefli arka kapı zehirlemesi, belirli tetikleyicilerde başarısız olurken yüksek ortalama doğruluğu korur."
+          }
+        ]
+      },
+      {
+        "situation": "Yapay zekâ geliştirme yönetişimini nasıl iyileştirirsin?",
+        "options": [
+          {
+            "text": "Herhangi bir harici veri akışının inceleme olmadan otomatik haftalık eğitime doğrudan akmasına izin vermek",
+            "why": "Kontrolsüz veri alma hatları veri zehirlemesi için birincil hedeflerdir."
+          },
+          {
+            "text": "İmzalı veri seti sürümleme, sıkı hat erişim kontrolleri, çekişmeli (adversarial) test ve model kayıt defterleri zorunlu kılmak",
+            "why": "En iyi hamle: eğitim verisine ve modellere imzalı kod gibi davranmak ML yaşam döngüsünü güvenceye alır."
+          },
+          {
+            "text": "Saldırganların hangi çerçeveyi kullandığını tahmin edememesi için modelin adını gizlemek",
+            "why": "Gizlilik, halka açık beslenen veya ele geçirilmiş eğitim hatlarını korumaz."
+          }
+        ]
+      }
+    ]
+  },
+  "alert_storm": {
+    "title": "Alarm Fırtınası",
+    "intro": "SOC panelin 15 dakika içinde düzinelerce kural genelinde aniden 4.000 alarmla patlıyor. Analistler gürültünün içine kasıtlı olarak gerçek bir sızmanın gizlendiğinden şüpheleniyor.",
+    "takeaway": "Etkili SOC operasyonları önceliklendirmeye, bağlama ve ekip koordinasyonuna dayanır.",
+    "stages": [
+      {
+        "situation": "SOC lideri ilk on dakikayı nasıl organize etmeli?",
+        "options": [
+          {
+            "text": "Alarmları önce önem derecesine, yüksek değerli varlıklara ve kimlik/ayrıcalık anormalliklerine göre gruplayıp önceliklendirmek",
+            "why": "Doğru: taç mücevheri varlıklara ve kimlik yükseltmelerine odaklanmak düşük değerli gürültüyü yararak geçer."
+          },
+          {
+            "text": "Kesinlikle en eski alarmdan en yenisine doğru tek tek çalışmak",
+            "why": "İlk giren ilk çıkar (FIFO) ön incelemesi kritik aktif sızmaları binlerce gürültülü taramanın arkasında bekletir."
+          },
+          {
+            "text": "Paneli tekrar yeşile döndürmek için 4.000 alarmın tümünü topluca kapatmak",
+            "why": "Alarmları topluca kapatmak saldırgana temiz bir pist sunar."
+          }
+        ]
+      },
+      {
+        "situation": "SOC ekibi genelinde soruşturmayı nasıl koordine edersin?",
+        "options": [
+          {
+            "text": "Kimin neyi kontrol ettiğini takip etmeden her analistin rastgele alarmlar seçmesini sağlamak",
+            "why": "Koordinasyonsuz ön inceleme çabayı tekrarlatır ve bağlantılı saldırı aşamalarını kaçırır."
+          },
+          {
+            "text": "Ortak bir canlı olay günlüğü ile kulvarları ayırmak (gürültünün kök nedeni vs. yüksek öncelikli tehdit avcılığı)",
+            "why": "Doğru: özel kulvarlar gürültülü sensörleri izole ederken paralel olarak gizli saldırganı avlar."
+          },
+          {
+            "text": "Vardiyanın geri kalanı için tüm SIEM alarm kurallarını kapatmak",
+            "why": "Tespitleri devre dışı bırakmak aktif bir kampanya sırasında ekibi kör bırakır."
+          }
+        ]
+      },
+      {
+        "situation": "Gerçek sızma sınırlandıktan sonra gelecekteki alarm yorgunluğunu nasıl önlersin?",
+        "options": [
+          {
+            "text": "Hiçbir şeyi kaçırmamak için her gürültülü kuralı değiştirmeden tutmak",
+            "why": "Kronik alarm fırtınaları tükenmişliğe yol açar ve gerçek saldırıların gizlenmesini kolaylaştırır."
+          },
+          {
+            "text": "Gürültülü tespitlere ince ayar yapmak, korelasyon/tekilleştirme kuralları eklemek ve alarmları varlık kritikliğiyle zenginleştirmek",
+            "why": "En iyi hamle: yüksek sinyalli, bağlam bakımından zengin alarmlar analistlerin gerçek tehditleri hızla yakalamasını sağlar."
+          },
+          {
+            "text": "Tüm kritik alarmları bilgilendirme düzeyine düşürmek",
+            "why": "Kritik alarmların derecesini düşürmek gerçek acil durumları gizler."
+          }
+        ]
+      }
+    ]
+  },
+  "tool_goes_dark": {
+    "title": "Güvenlik Aracı Karanlığa Gömülüyor",
+    "intro": "Saat 11:05’te uç nokta tespit platformun (EDR) 320 kurumsal iş istasyonundan nabız (heartbeat) sinyali almayı durduruyor. Henüz bunun bir kesinti mi yoksa savunmanı kör eden bir saldırgan mı olduğunu kimse bilmiyor.",
+    "takeaway": "Güvenlik telemetrisindeki ani bir kayıp, aksi kanıtlanana kadar olası bir olay olarak ele alınmalıdır.",
+    "stages": [
+      {
+        "situation": "Ekibin ilk olarak neyi varsaymalı?",
+        "options": [
+          {
+            "text": "Paralel olarak platform sağlığını kontrol ederken görünürlük kaybını olası bir güvenlik olayı olarak ele almak",
+            "why": "Doğru: saldırganlar fidye yazılımı dağıtmadan hemen önce sıklıkla EDR ajanlarını kurcalar veya sonlandırır."
+          },
+          {
+            "text": "Zararsız bir sağlayıcı bulut aksaklığı olduğunu varsayıp öğleden sonraya kadar beklemek",
+            "why": "Kasıtlı bir savunmadan kaçınma saldırısı sırasında saatlerce beklemek felaketle sonuçlanabilir."
+          },
+          {
+            "text": "Paneli düzeltip düzeltmediğini görmek için kalan çevrimiçi makinelerden EDR ajanını kaldırmak",
+            "why": "Sağlıklı makinelerden korumayı kaldırmak saldırı yüzeyini genişletir."
+          }
+        ]
+      },
+      {
+        "situation": "Alternatif görünürlüğü nasıl sağlar ve kök nedeni nasıl bulursun?",
+        "options": [
+          {
+            "text": "Çalışanlara bilgisayarlarının normalden daha yavaş hissedilip hissedilmediğini sormak",
+            "why": "Savunmadan kaçınma kullanıcıya görünür bir yavaşlama olmadan sessizce gerçekleşir."
+          },
+          {
+            "text": "Sağlayıcı durumunu kontrol etmek, örnek çevrimdışı makineleri yerelde incelemek ve güvenlik duvarı, DNS ile kimlik günlüklerini izlemek",
+            "why": "Doğru: bağımsız ağ ve kimlik telemetrisi EDR karanlıktayken bile görünürlüğü korur."
+          },
+          {
+            "text": "EDR paneli tekrar yeşile dönene kadar tüm güvenlik izlemeyi duraklatmak",
+            "why": "Tamamen kör kalmak ağı savunmasız bırakır."
+          }
+        ]
+      },
+      {
+        "situation": "Bundan sonra izleme dayanıklılığını nasıl iyileştirirsin?",
+        "options": [
+          {
+            "text": "Daha az panel olması için yalnızca tek bir güvenlik aracına güvenmek",
+            "why": "Tek görünürlük noktaları kesintiye uğradığında veya atlatıldığında tamamen çöker."
+          },
+          {
+            "text": "EDR kurcalama korumasını etkinleştirmek, ajan nabız düşüşlerinde hemen alarm üretmek ve katmanlı ağ/kimlik telemetrisi sürdürmek",
+            "why": "En iyi hamle: kurcalama koruması ve bağımsız telemetri katmanları saldırganların seni kolayca kör edememesini sağlar."
+          },
+          {
+            "text": "Ajan sağlığını ayda bir kez elle kontrol etmek",
+            "why": "Aylık manuel kontroller hızlı savunma atlatma saldırılarını yakalayamaz."
+          }
+        ]
+      }
+    ]
+  },
+  "exec_silence": {
+    "title": "Sessizlik İsteyen Yönetici",
+    "intro": "Güvenlik ekibin müşteri kişisel verilerinin yetkisiz biçimde dışarı sızdırıldığını doğruluyor. Kıdemli bir yönetici, büyük bir ürün lansmanı sonrasına kadar düzenleyicilere ve müşterilere bildirim yapmayı iki hafta ertelemeni istiyor.",
+    "takeaway": "Olay müdahalesi hukuki yönetişimi, hesap verebilirliği ve zamanında şeffaf iletişimi içerir.",
+    "stages": [
+      {
+        "situation": "Yöneticinin talebine nasıl yanıt vermelisin?",
+        "options": [
+          {
+            "text": "Lansmanı korumak için tüm bildirimleri iki hafta ertelemeyi kabul etmek",
+            "why": "Doğrulanmış bir ihlali gizlemek yasal süreleri ihlal eder ve ciddi düzenleyici ile itibar zararı yaratır."
+          },
+          {
+            "text": "Doğrulanmış gerçekleri belgelemek ve derhal Hukuk Müşavirliği’ne (General Counsel), Gizlilik/DPO’ya ve üst yönetime yükseltmek",
+            "why": "Doğru: yasal bildirim takvimlerini pazarlama programları değil, hukuk ve gizlilik liderliği yönetir."
+          },
+          {
+            "text": "Ayrıntıları hemen basına anonim olarak sızdırmak",
+            "why": "Yetkisiz sızıntılar yapılandırılmış hukuki incelemeyi atlar ve gerçekler hazır olmadan müşterilere zarar verir."
+          }
+        ]
+      },
+      {
+        "situation": "Gerçekleri ve bildirim yükümlülüklerini nasıl belirlersin?",
+        "options": [
+          {
+            "text": "Hukuk ekibiyle birlikte etkilenen kayıtların, zaman çizelgelerinin ve geçerli yasal sürelerin kanıta dayalı kapsamını derlemek",
+            "why": "Doğru: doğru gerçekler spekülasyon olmadan zamanında ve uyumlu bildirimler yapılmasını sağlar."
+          },
+          {
+            "text": "Hukuk ekibine söylemeden önce her küçük adli bilişim ayrıntısının %100 bitmesini beklemek",
+            "why": "Birçok ihlal bildirimi yasası, aylarca süren adli bilişimden sonra değil, doğrulama anında 72 saatlik sayacı başlatır."
+          },
+          {
+            "text": "Daha küçük görünmesi için dahili raporda kayıt sayısını küçültmek",
+            "why": "Olay kapsamını çarpıtmak şirketi ve bireyleri ağır hukuki sorumluluğa maruz bırakır."
+          }
+        ]
+      },
+      {
+        "situation": "Yükümlülükler doğrulandıktan sonra dış iletişimi nasıl yönetirsin?",
+        "options": [
+          {
+            "text": "Ne olduğunu veya müşterilerin ne yapması gerektiğini açıklamayan muğlak bir bildirim göndermek",
+            "why": "Muğlak bildirimler güveni aşındırır ve düzenleyici şeffaflık gerekliliklerini karşılamaz."
+          },
+          {
+            "text": "Nelerin etkilendiğini, alınan önlemleri ve müşteriler için koruyucu adımları açıklayan net, gerçeklere dayalı bildirimler yayımlamak",
+            "why": "En iyi hamle: zamanında, dürüst ve eyleme geçirilebilir iletişim müşteri güvenini ve uyumu korur."
+          },
+          {
+            "text": "Katılımını doğrulamadan önce bir üçüncü tarafı herkese açıkça suçlamak",
+            "why": "Doğrulanmamış suçlamalar ortaklıklara ve hukuki duruşa zarar verir."
+          }
+        ]
+      }
+    ]
+  },
+  "no_owner_incident": {
+    "title": "Sahipsiz Olay",
+    "intro": "Hızlı ilerleyen bir sızma bulut ortamına, kurumsal ağına ve müşteri web uygulamana yayılıyor. Bulut operasyonları, ağ BT ekibi ve uygulama geliştiricilerinin her biri müdahaleyi başka bir ekibin koordine ettiğini varsayıyor.",
+    "takeaway": "Karmaşık ekipler arası krizlerde net olay komutası ve sahiplik hayati önem taşır.",
+    "stages": [
+      {
+        "situation": "Çelişkili eylemlerle on dakika geçti. İlk olarak ne yaparsın?",
+        "options": [
+          {
+            "text": "Tek bir Olay Komutanı (Incident Commander) belirlemek ve her üç ekiple tek bir merkezi müdahale kanalı açmak",
+            "why": "Doğru: birleşik komuta mükerrer çabayı, çakışan değişiklikleri ve düşen devirleri ortadan kaldırır."
+          },
+          {
+            "text": "Her ekibin kendi dilimini bağımsız olarak ele almasına izin verip raporları yarın birleştirmek",
+            "why": "Alanlar arası saldırılar silolaşmış ekiplerin senkronize olabileceğinden daha hızlı hareket eder."
+          },
+          {
+            "text": "Birini atamadan önce CIO’nun uçuşundan dönmesini beklemek",
+            "why": "Yönetici seyahatini beklemek aktif çok alanlı bir sızmayı kontrolsüz bırakır."
+          }
+        ]
+      },
+      {
+        "situation": "Teknik soruşturma ile iş sorumluluklarını nasıl bölersin?",
+        "options": [
+          {
+            "text": "Baş mühendisin aynı zamanda müşteri destek e-postalarını yanıtlamasını ve yöneticileri bilgilendirmesini sağlamak",
+            "why": "Teknik müdahale ekiplerini durum aramalarıyla aşırı yüklemek sınırlamayı yavaşlatır."
+          },
+          {
+            "text": "Net roller atamak: alan başına teknik sınırlama liderleri, ayrıca özel iletişim ve kayıt (scribe) liderleri",
+            "why": "Doğru: uygulamalı sınırlamayı paydaş güncellemelerinden ayırmak her ikisini de hızlı ve doğru tutar."
+          },
+          {
+            "text": "Gündemsiz olarak her departmandan 40 kişiyi tek bir sesli aramaya toplamak",
+            "why": "Yapılandırılmamış dev aramalar kararlı eylem yerine gürültü yaratır."
+          }
+        ]
+      },
+      {
+        "situation": "Kriz boyunca kararların ve kanıtların güvenilir kalmasını nasıl sağlarsın?",
+        "options": [
+          {
+            "text": "İnsanların daha hızlı hareket etmesi için gelecek haftaya kadar hiçbir şeyi yazmayı atlamak",
+            "why": "Belgelenmemiş değişiklikler kurtarmayı, adli bilişimi ve hukuki incelemeyi neredeyse imkânsız kılar."
+          },
+          {
+            "text": "Sınırlama eylemlerinin, sahiplerinin ve kanıtlarının zaman damgalı bir olay günlüğünü tutmak, ardından suçlayıcı olmayan bir inceleme yapmak",
+            "why": "En iyi hamle: canlı belgeleme doğru kurtarmayı destekler ve gelecekteki oyun planlarını geliştirir."
+          },
+          {
+            "text": "Hataların görünmemesi için olaydan sonra sohbet günlüklerini silmek",
+            "why": "Olay kayıtlarını silmek olay sonrası öğrenmeyi ve uyum denetimlerini baltalar."
+          }
+        ]
+      }
+    ]
+  },
+  "second_wave": {
+    "title": "İkinci Dalga",
+    "intro": "48 saatlik yoğun çalışmanın ardından ekibin büyük bir saldırıyı sınırlıyor ve hizmetleri geri yüklemeye başlıyor. Yönetim \"Tehlike Geçti\" duyurusu taslağını hazırlarken—geri yüklenen bir sunucuda yeni şüpheli girişler görünüyor.",
+    "takeaway": "Temizleme (eradication) doğrulanana ve ortamın güvenilir olduğu kanıtlanana kadar kurtarma tamamlanmış sayılmaz.",
+    "stages": [
+      {
+        "situation": "Yönetim yine de \"Tehlike Geçti\" duyurusunu göndermek istiyor. Ne yaparsın?",
+        "options": [
+          {
+            "text": "\"Tehlike Geçti\" duyurusunu yayımlamak ve yeni girişleri daha sonra sessizce araştırmak",
+            "why": "Saldırgan hâlâ aktifken zafer ilan etmek güvenilirliği yok eder ve yeniden ele geçirilmeye davetiye çıkarır."
+          },
+          {
+            "text": "\"Tehlike Geçti\" duyurusunu durdurmak, olay sınırlamasını yeniden açmak ve etkilenen geri yüklenmiş sunucuyu derhal izole etmek",
+            "why": "Doğru: taze saldırgan etkinliği temizlemenin eksik kaldığını kanıtlar ve derhal yeniden sınırlama gerektirir."
+          },
+          {
+            "text": "Yalnızca giriş yapan tek kullanıcı parolasını sıfırlayıp geri yüklemeye devam etmek",
+            "why": "Tek hesap sıfırlamaları gizli kalıcılık mekanizmalarını veya yamasız giriş noktalarını kaçırır."
+          }
+        ]
+      },
+      {
+        "situation": "Saldırganın nasıl geri girdiğini nasıl araştırırsın?",
+        "options": [
+          {
+            "text": "İlgisiz bir tesadüf olduğunu varsayıp küçük ayrı bir kayıt olarak ele almak",
+            "why": "Kurtarma hemen sonrasındaki etkinlik büyük çoğunlukla gözden kaçan kalıcılığa veya açık bir giriş vektörüne bağlıdır."
+          },
+          {
+            "text": "Gözden kaçan kalıcılık (zamanlanmış görevler, web kabukları, sahte IAM anahtarları) için avcılık yapmak ve ilk giriş noktasının kapandığını doğrulamak",
+            "why": "Doğru: hem kök nedeni hem de kalıcılığı kontrol etmek döngüyü kalıcı olarak kapatır."
+          },
+          {
+            "text": "Değişiklik yapmadan birebir aynı yedek imajını ikinci kez geri yüklemek",
+            "why": "Sıkılaştırılmamış veya önceden enfekte olmuş bir imajı geri yüklemek birebir aynı başarısızlığı tekrarlar."
+          }
+        ]
+      },
+      {
+        "situation": "Tam kurtarma ilan etmeden önce hangi kanıtlar gerekir?",
+        "options": [
+          {
+            "text": "Kimsenin yardım masasını aramadığı iki sessiz saat",
+            "why": "Saldırganlar çoğu zaman aşamalar arasında saatlerce veya günlerce bekler."
+          },
+          {
+            "text": "Doğrulanmış kök neden düzeltmesi, teyit edilmiş kimlik bilgisi yenilemesi, temiz tehdit avcılığı doğrulaması ve artırılmış izleme",
+            "why": "En iyi hamle: kanıta dayalı doğrulama ve kurtarma sonrası izleme gerçek, kalıcı sınırlamayı güvenceye alır."
+          },
+          {
+            "text": "Sunucu satıcısından hızlı bir sözlü onay",
+            "why": "Yalnızca kendi ortamından gelen doğrulanmış telemetri sınırlamayı kanıtlar."
+          }
+        ]
+      }
+    ]
+  }
+}

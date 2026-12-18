@@ -56,16 +56,17 @@ r.get('/stats', requireAdmin, (_req, res) => {
     }
     if (row.last_active_day && row.last_active_day >= since) active += 1
     for (const [unit, skill] of Object.entries(state.skills ?? {})) {
-      const answered = Number(skill?.answered) || 0
+      const answered = Math.min(100_000, Math.max(0, Math.trunc(Number(skill?.answered) || 0)))
       if (!answered) continue
       const total = (skills[unit] ??= { answered: 0, correct: 0, learners: 0 })
       total.answered += answered
-      total.correct += Math.min(answered, Number(skill?.correct) || 0)
+      total.correct += Math.min(answered, Math.max(0, Math.trunc(Number(skill?.correct) || 0)))
       total.learners += 1
     }
     for (const [id, card] of Object.entries(state.cards ?? {})) {
-      const ease = Number(card?.ease)
-      if (!Number.isFinite(ease)) continue
+      const rawEase = Number(card?.ease)
+      if (!Number.isFinite(rawEase)) continue
+      const ease = Math.min(5, Math.max(1.3, rawEase))
       const total = (cards[id] ??= { easeSum: 0, learners: 0 })
       total.easeSum += ease
       total.learners += 1

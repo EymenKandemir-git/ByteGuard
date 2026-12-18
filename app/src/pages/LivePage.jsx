@@ -52,8 +52,12 @@ export default function LivePage() {
     if (!API_ENABLED) return
     const source = new EventSource('/api/live/events')
     source.onmessage = (event) => {
-      apply(JSON.parse(event.data))
-      setConnection('open')
+      try {
+        apply(JSON.parse(event.data))
+        setConnection('open')
+      } catch {
+        // Ignore malformed SSE payload.
+      }
     }
     source.onerror = () => setConnection('lost')
     return () => source.close()

@@ -360,6 +360,12 @@ export default function AdminPool() {
     else next.delete(key)
     setParams(next, { replace: true })
   }
+  const selectTopic = (unitId) => {
+    const next = new URLSearchParams(params)
+    next.set('topic', unitId)
+    next.delete('q')
+    setParams(next, { replace: true })
+  }
 
   function quickSet(entry, changes) {
     if (entry.source === 'custom') {
@@ -422,7 +428,7 @@ export default function AdminPool() {
               type="button"
               role="tab"
               aria-selected={unit.id === topic}
-              onClick={() => { setParam('topic', unit.id); setParam('q', '') }}
+              onClick={() => selectTopic(unit.id)}
               className={`flex items-center gap-1.5 rounded-full border-[1.5px] px-3 py-1 text-sm font-bold ${unit.id === topic ? `border-transparent ${theme.solid} text-white` : 'border-line-strong'}`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" /> {t(`learn.units.${unit.id}.title`)} <span className="opacity-70">{counts[unit.id]}</span>

@@ -25,13 +25,15 @@
           "Der Shop löscht dein Konto"
         ],
         "answer": 0,
-        "explain": "Angreifer probieren geleakte Passwörter auf anderen Seiten. Mit deiner E-Mail können sie die Passwörter deiner anderen Konten zurücksetzen."
+        "explain": "Angreifer probieren geleakte Passwörter auf anderen Seiten. Mit deiner E-Mail können sie die Passwörter deiner anderen Konten zurücksetzen.",
+        "hint": "Denk an die Kernidee: „Ein Leck, viele Türen“."
       },
       {
         "type": "tf",
         "statement": "Credential Stuffing heißt, dass Angreifer geleakte Passwörter auf vielen anderen Websites ausprobieren.",
         "answer": true,
-        "explain": "Ja. Sie nutzen Programme, die automatisch Tausende geleakte Paare aus E-Mail und Passwort ausprobieren."
+        "explain": "Ja. Sie nutzen Programme, die automatisch Tausende geleakte Paare aus E-Mail und Passwort ausprobieren.",
+        "hint": "Denk an die Kernidee: „Ein Leck, viele Türen“."
       },
       {
         "type": "fill",
@@ -42,7 +44,8 @@
           "Verschlüsselung"
         ],
         "answer": 0,
-        "explain": "Wiederverwendung macht aus einem Leck viele gehackte Konten."
+        "explain": "Wiederverwendung macht aus einem Leck viele gehackte Konten.",
+        "hint": "Denk an die Kernidee: „Ein Passwort pro Konto“."
       },
       {
         "type": "mc",
@@ -53,7 +56,8 @@
           "Dein E-Mail-Konto löschen"
         ],
         "answer": 0,
-        "explain": "Ändere das geleakte Passwort überall, wo du es benutzt hast, bevor Angreifer es ausprobieren."
+        "explain": "Ändere das geleakte Passwort überall, wo du es benutzt hast, bevor Angreifer es ausprobieren.",
+        "hint": "Denk an die Kernidee: „Ein Passwort pro Konto“."
       }
     ],
     "passphrases": [
@@ -77,13 +81,15 @@
           "Alex2010"
         ],
         "answer": 0,
-        "explain": "Vier zufällige Wörter ergeben ein langes Passwort, das schwer zu erraten ist. Die anderen folgen Mustern, die Knackprogramme zuerst probieren."
+        "explain": "Vier zufällige Wörter ergeben ein langes Passwort, das schwer zu erraten ist. Die anderen folgen Mustern, die Knackprogramme zuerst probieren.",
+        "hint": "Denk an die Kernidee: „Länge schlägt Tricks“."
       },
       {
         "type": "tf",
         "statement": "Buchstaben durch Zeichen ersetzen (a → @, o → 0) macht aus einem schwachen Passwort ein starkes.",
         "answer": false,
-        "explain": "Knackprogramme probieren diese Ersetzungen automatisch. Länge und Zufall zählen viel mehr."
+        "explain": "Knackprogramme probieren diese Ersetzungen automatisch. Länge und Zufall zählen viel mehr.",
+        "hint": "Denk an die Kernidee: „Länge schlägt Tricks“."
       },
       {
         "type": "fill",
@@ -94,7 +100,8 @@
           "zwei"
         ],
         "answer": 0,
-        "explain": "Vier oder mehr zufällige Wörter ergeben eine lange, starke Passphrase, die man sich trotzdem gut merken kann."
+        "explain": "Vier oder mehr zufällige Wörter ergeben eine lange, starke Passphrase, die man sich trotzdem gut merken kann.",
+        "hint": "Denk an die Kernidee: „Bau dir eine Passphrase“."
       },
       {
         "type": "mc",
@@ -105,7 +112,8 @@
           "Bindestriche zwischen den Wörtern"
         ],
         "answer": 0,
-        "explain": "Persönliches wie der Name eines Haustiers ist in sozialen Medien leicht zu finden."
+        "explain": "Persönliches wie der Name eines Haustiers ist in sozialen Medien leicht zu finden.",
+        "hint": "Denk an die Kernidee: „Bau dir eine Passphrase“."
       }
     ],
     "managers": [
@@ -128,13 +136,15 @@
           "Gar nichts"
         ],
         "answer": 0,
-        "explain": "Das Master-Passwort öffnet den Tresor, also mach es zu einer langen Passphrase und nutze es nie woanders."
+        "explain": "Das Master-Passwort öffnet den Tresor, also mach es zu einer langen Passphrase und nutze es nie woanders.",
+        "hint": "Denk an die Kernidee: „Ein Tresor für deine Passwörter“."
       },
       {
         "type": "tf",
         "statement": "Ein Passwortmanager kann sich weigern, dein Passwort auf einer täuschend ähnlichen Phishing-Seite auszufüllen.",
         "answer": true,
-        "explain": "Er prüft die echte Webadresse, die eine gefälschte Seite nicht genau kopieren kann."
+        "explain": "Er prüft die echte Webadresse, die eine gefälschte Seite nicht genau kopieren kann.",
+        "hint": "Denk an die Kernidee: „Ein Tresor für deine Passwörter“."
       },
       {
         "type": "match",
@@ -167,7 +177,8 @@
           "Im Passwortmanager deines Browsers"
         ],
         "answer": 0,
-        "explain": "Jeder, der vorbeigeht, kann einen Klebezettel lesen."
+        "explain": "Jeder, der vorbeigeht, kann einen Klebezettel lesen.",
+        "hint": "Denk an die Kernidee: „Er erkennt falsche Seiten“."
       }
     ],
     "mfa": [
@@ -213,13 +224,15 @@
           "Eine Sicherheitsfrage"
         ],
         "answer": 0,
-        "explain": "Passkeys und Sicherheitsschlüssel prüfen die echte Webadresse, deshalb kann eine gefälschte Seite sie nicht nutzen."
+        "explain": "Passkeys und Sicherheitsschlüssel prüfen die echte Webadresse, deshalb kann eine gefälschte Seite sie nicht nutzen.",
+        "hint": "Denk an die Kernidee: „Ein zweites Schloss“."
       },
       {
         "type": "tf",
         "statement": "Wenn ein Anrufer sagt, er sei von deiner Bank, darfst du ihm den Login-Code vorlesen, den du gerade bekommen hast.",
         "answer": false,
-        "explain": "Gib nie einen Login-Code weiter. Echte Banken fragen nie danach. Wer ihn haben will, versucht in dein Konto zu kommen."
+        "explain": "Gib nie einen Login-Code weiter. Echte Banken fragen nie danach. Wer ihn haben will, versucht in dein Konto zu kommen.",
+        "hint": "Denk an die Kernidee: „Ein zweites Schloss“."
       },
       {
         "type": "fill",
@@ -230,7 +243,8 @@
           "Verschlüsselung"
         ],
         "answer": 0,
-        "explain": "Authentifizierung heißt nachweisen, wer du bist."
+        "explain": "Authentifizierung heißt nachweisen, wer du bist.",
+        "hint": "Denk an die Kernidee: „Passkeys“."
       }
     ],
     "lab": [
@@ -248,7 +262,8 @@
           "Es behalten, man kann es sich leicht merken"
         ],
         "answer": 0,
-        "explain": "Ein Name plus Jahreszahl gehört zu den ersten Dingen, die Angreifer probieren."
+        "explain": "Ein Name plus Jahreszahl gehört zu den ersten Dingen, die Angreifer probieren.",
+        "hint": "Denk an die Kernidee: „Deine Mission“."
       },
       {
         "type": "mc",
@@ -259,13 +274,15 @@
           "Das Passwort auf die Handyhülle schreiben"
         ],
         "answer": 0,
-        "explain": "MFA stoppt Angreifer, selbst wenn sie das Passwort haben."
+        "explain": "MFA stoppt Angreifer, selbst wenn sie das Passwort haben.",
+        "hint": "Denk an die Kernidee: „Deine Mission“."
       },
       {
         "type": "tf",
         "statement": "Die Wiederherstellungs-Telefonnummer ist eine alte Nummer, die Sam nicht mehr hat. Das ist ein Sicherheitsrisiko.",
         "answer": true,
-        "explain": "Wer diese Nummer jetzt bekommt, könnte damit Sams Passwort zurücksetzen."
+        "explain": "Wer diese Nummer jetzt bekommt, könnte damit Sams Passwort zurücksetzen.",
+        "hint": "Denk an die Kernidee: „Deine Mission“."
       },
       {
         "type": "mc",
@@ -276,7 +293,8 @@
           "Online darüber posten"
         ],
         "answer": 0,
-        "explain": "Passwort ändern und überall abmelden wirft den Angreifer raus."
+        "explain": "Passwort ändern und überall abmelden wirft den Angreifer raus.",
+        "hint": "Denk an die Kernidee: „Deine Mission“."
       },
       {
         "type": "match",
@@ -341,13 +359,15 @@
           "In einer E-Mail an deine Freunde"
         ],
         "answer": 0,
-        "explain": "An einem sicheren Ort, den du auch ohne dein Handy erreichst."
+        "explain": "An einem sicheren Ort, den du auch ohne dein Handy erreichst.",
+        "hint": "Denk an die Kernidee: „Wiederherstellungsoptionen“."
       },
       {
         "type": "tf",
         "statement": "Eine alte Telefonnummer, die du nicht mehr nutzt, ist eine sichere Wiederherstellungsoption.",
         "answer": false,
-        "explain": "Telefonnummern werden neu vergeben, und die neuen Besitzer könnten dein Passwort zurücksetzen."
+        "explain": "Telefonnummern werden neu vergeben, und die neuen Besitzer könnten dein Passwort zurücksetzen.",
+        "hint": "Denk an die Kernidee: „Wiederherstellungsoptionen“."
       },
       {
         "type": "fill",
@@ -358,7 +378,8 @@
           "Postleitzahlen"
         ],
         "answer": 0,
-        "explain": "Wiederherstellungscodes sind dein Ersatzschlüssel."
+        "explain": "Wiederherstellungscodes sind dein Ersatzschlüssel.",
+        "hint": "Denk an die Kernidee: „Halte sie aktuell“."
       },
       {
         "type": "scenario",
@@ -380,7 +401,8 @@
             "correct": false,
             "outcome": "Damit entfernst du deinen besten Schutz."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Halte sie aktuell“."
       }
     ]
   },
@@ -405,13 +427,15 @@
           "Eine kostenlose Online-Werbung"
         ],
         "answer": 0,
-        "explain": "Deine Fotos sind wertvoll und persönlich, also müssen sie geschützt werden."
+        "explain": "Deine Fotos sind wertvoll und persönlich, also müssen sie geschützt werden.",
+        "hint": "Denk an die Kernidee: „Was ist ein Schutzgut?“."
       },
       {
         "type": "tf",
         "statement": "Ein guter Ruf kann ein schützenswertes Gut sein.",
         "answer": true,
-        "explain": "Ein gehacktes Social-Media-Konto kann schaden, wie Leute dich oder eine Firma sehen."
+        "explain": "Ein gehacktes Social-Media-Konto kann schaden, wie Leute dich oder eine Firma sehen.",
+        "hint": "Denk an die Kernidee: „Was ist ein Schutzgut?“."
       },
       {
         "type": "mc",
@@ -422,7 +446,8 @@
           "Alte Plakate"
         ],
         "answer": 0,
-        "explain": "Krankenakten sind privat und werden zur Behandlung gebraucht."
+        "explain": "Krankenakten sind privat und werden zur Behandlung gebraucht.",
+        "hint": "Denk an die Kernidee: „Fang mit dem Wichtigen an“."
       },
       {
         "type": "fill",
@@ -433,7 +458,8 @@
           "Alarm"
         ],
         "answer": 0,
-        "explain": "Schutzgüter sind das, was Sicherheit schützt."
+        "explain": "Schutzgüter sind das, was Sicherheit schützt.",
+        "hint": "Denk an die Kernidee: „Fang mit dem Wichtigen an“."
       }
     ],
     "cia": [
@@ -479,7 +505,8 @@
           "Verfügbarkeit"
         ],
         "answer": 0,
-        "explain": "Die Daten wurden ohne Erlaubnis geändert, also ist ihre Integrität verletzt."
+        "explain": "Die Daten wurden ohne Erlaubnis geändert, also ist ihre Integrität verletzt.",
+        "hint": "Denk an die Kernidee: „Die CIA-Triade“."
       },
       {
         "type": "mc",
@@ -490,13 +517,15 @@
           "Vertraulichkeit"
         ],
         "answer": 0,
-        "explain": "Niemand kann die Seite nutzen, also ist die Verfügbarkeit verletzt."
+        "explain": "Niemand kann die Seite nutzen, also ist die Verfügbarkeit verletzt.",
+        "hint": "Denk an die Kernidee: „Die CIA-Triade“."
       },
       {
         "type": "tf",
         "statement": "Dateien zu verschlüsseln schützt vor allem die Vertraulichkeit.",
         "answer": true,
-        "explain": "Verschlüsselung macht Daten für alle ohne Schlüssel unlesbar."
+        "explain": "Verschlüsselung macht Daten für alle ohne Schlüssel unlesbar.",
+        "hint": "Denk an die Kernidee: „Beispiele“."
       }
     ],
     "risk": [
@@ -537,13 +566,15 @@
           "Schutzgut"
         ],
         "answer": 0,
-        "explain": "Es ist eine Schwäche, die ein Angreifer ausnutzen könnte."
+        "explain": "Es ist eine Schwäche, die ein Angreifer ausnutzen könnte.",
+        "hint": "Denk an die Kernidee: „Drei Schlüsselwörter“."
       },
       {
         "type": "tf",
         "statement": "Das Risiko ist hoch, wenn eine Bedrohung wahrscheinlich ist und der Schaden ernst wäre.",
         "answer": true,
-        "explain": "Risiko verbindet Wahrscheinlichkeit und Auswirkung."
+        "explain": "Risiko verbindet Wahrscheinlichkeit und Auswirkung.",
+        "hint": "Denk an die Kernidee: „Drei Schlüsselwörter“."
       },
       {
         "type": "mc",
@@ -554,7 +585,8 @@
           "Apps von unbekannten Websites installieren"
         ],
         "answer": 0,
-        "explain": "Updates schließen bekannte Schwachstellen."
+        "explain": "Updates schließen bekannte Schwachstellen.",
+        "hint": "Denk an die Kernidee: „Risiko senken“."
       }
     ],
     "attackers": [
@@ -599,13 +631,15 @@
           "Ein staatlicher Spion"
         ],
         "answer": 0,
-        "explain": "Das Ziel ist Geld, und das deutet auf Cyberkriminelle hin."
+        "explain": "Das Ziel ist Geld, und das deutet auf Cyberkriminelle hin.",
+        "hint": "Denk an die Kernidee: „Wer greift an?“."
       },
       {
         "type": "tf",
         "statement": "Nur große Firmen werden angegriffen. Normale Menschen sind nie Ziele.",
         "answer": false,
-        "explain": "Viele Angriffe laufen automatisch und treffen alle: Phishing, Credential Stuffing und Betrug."
+        "explain": "Viele Angriffe laufen automatisch und treffen alle: Phishing, Credential Stuffing und Betrug.",
+        "hint": "Denk an die Kernidee: „Wer greift an?“."
       },
       {
         "type": "mc",
@@ -616,7 +650,8 @@
           "Ein Verfügbarkeitsproblem"
         ],
         "answer": 0,
-        "explain": "Er hat einen Zugang missbraucht, den er schon hatte."
+        "explain": "Er hat einen Zugang missbraucht, den er schon hatte.",
+        "hint": "Denk an die Kernidee: „Warum das wichtig ist“."
       }
     ],
     "surface": [
@@ -639,13 +674,15 @@
           "Überall ein Passwort nutzen"
         ],
         "answer": 0,
-        "explain": "Jede ungenutzte App ist eine weitere Sache, die eine Schwachstelle haben könnte."
+        "explain": "Jede ungenutzte App ist eine weitere Sache, die eine Schwachstelle haben könnte.",
+        "hint": "Denk an die Kernidee: „Angriffsfläche“."
       },
       {
         "type": "tf",
         "statement": "Menschen können Teil der Angriffsfläche sein.",
         "answer": true,
-        "explain": "Phishing und Betrugsanrufe greifen Menschen statt Computer an."
+        "explain": "Phishing und Betrugsanrufe greifen Menschen statt Computer an.",
+        "hint": "Denk an die Kernidee: „Angriffsfläche“."
       },
       {
         "type": "fill",
@@ -656,7 +693,8 @@
           "neu zu starten"
         ],
         "answer": 0,
-        "explain": "Angreifer sammeln zuerst Informationen, zum Beispiel aus sozialen Medien."
+        "explain": "Angreifer sammeln zuerst Informationen, zum Beispiel aus sozialen Medien.",
+        "hint": "Denk an die Kernidee: „Phasen eines Angriffs“."
       },
       {
         "type": "mc",
@@ -667,7 +705,8 @@
           "Tut es nicht, nur der letzte Schritt zählt"
         ],
         "answer": 0,
-        "explain": "Jede Phase ist eine Chance, den Angriff zu stoppen, bevor Schaden entsteht."
+        "explain": "Jede Phase ist eine Chance, den Angriff zu stoppen, bevor Schaden entsteht.",
+        "hint": "Denk an die Kernidee: „Phasen eines Angriffs“."
       },
       {
         "type": "order",
@@ -701,13 +740,15 @@
           "Bildschirmhelligkeit"
         ],
         "answer": 0,
-        "explain": "MFA verlangt einen zweiten Nachweis, den der Angreifer nicht hat."
+        "explain": "MFA verlangt einen zweiten Nachweis, den der Angreifer nicht hat.",
+        "hint": "Denk an die Kernidee: „Schichten der Verteidigung“."
       },
       {
         "type": "tf",
         "statement": "Bei Defense in Depth reicht ein einziges perfektes Sicherheitswerkzeug.",
         "answer": false,
-        "explain": "Kein Werkzeug ist perfekt. Mehrere Schichten decken gegenseitig ihre Lücken ab."
+        "explain": "Kein Werkzeug ist perfekt. Mehrere Schichten decken gegenseitig ihre Lücken ab.",
+        "hint": "Denk an die Kernidee: „Schichten der Verteidigung“."
       },
       {
         "type": "match",
@@ -740,7 +781,8 @@
           "Zwei Aufkleber auf deinem Laptop"
         ],
         "answer": 0,
-        "explain": "Eine Firewall blockiert Angriffe; Backups helfen dir, dich zu erholen, wenn doch einer durchkommt."
+        "explain": "Eine Firewall blockiert Angriffe; Backups helfen dir, dich zu erholen, wenn doch einer durchkommt.",
+        "hint": "Denk an die Kernidee: „Schichten, die du schon kennst“."
       }
     ],
     "ethics": [
@@ -758,7 +800,8 @@
         "type": "tf",
         "statement": "Das Netzwerk deiner Schule zu scannen, um die Sicherheit zu prüfen, ist okay, solange du nichts kaputt machst.",
         "answer": false,
-        "explain": "Ohne schriftliche Erlaubnis ist es illegal, auch wenn du es gut meinst."
+        "explain": "Ohne schriftliche Erlaubnis ist es illegal, auch wenn du es gut meinst.",
+        "hint": "Denk an die Kernidee: „Erst die Erlaubnis“."
       },
       {
         "type": "mc",
@@ -769,7 +812,8 @@
           "Sie nutzen, um deine Noten zu ändern"
         ],
         "answer": 0,
-        "explain": "Eine vertrauliche Meldung lässt den Besitzer die Lücke schließen, bevor jemand sie missbraucht."
+        "explain": "Eine vertrauliche Meldung lässt den Besitzer die Lücke schließen, bevor jemand sie missbraucht.",
+        "hint": "Denk an die Kernidee: „Erst die Erlaubnis“."
       },
       {
         "type": "fill",
@@ -780,7 +824,8 @@
           "Rechnung"
         ],
         "answer": 0,
-        "explain": "Die schriftliche Erlaubnis trennt ethisches Hacken von einer Straftat."
+        "explain": "Die schriftliche Erlaubnis trennt ethisches Hacken von einer Straftat.",
+        "hint": "Denk an die Kernidee: „Erst die Erlaubnis“."
       },
       {
         "type": "mc",
@@ -791,7 +836,8 @@
           "Wie man sich nicht erwischen lässt"
         ],
         "answer": 0,
-        "explain": "Sie legen klare Grenzen fest, denen alle vor dem Test zustimmen."
+        "explain": "Sie legen klare Grenzen fest, denen alle vor dem Test zustimmen.",
+        "hint": "Denk an die Kernidee: „Rules of Engagement“."
       },
       {
         "type": "scenario",
@@ -813,7 +859,8 @@
             "correct": false,
             "outcome": "Jemandem beim Angriff auf ein Konto zu helfen ist auch eine Straftat. Ethische Hacker testen nur mit Erlaubnis."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Rules of Engagement“."
       }
     ]
   },
@@ -843,13 +890,15 @@
           "Dir ein Gratisgeschenk zu schicken"
         ],
         "answer": 0,
-        "explain": "Phishing will immer etwas von dir: ein Passwort, einen Code, Kartendaten oder Geld."
+        "explain": "Phishing will immer etwas von dir: ein Passwort, einen Code, Kartendaten oder Geld.",
+        "hint": "Denk an die Kernidee: „Was ist Phishing?“."
       },
       {
         "type": "tf",
         "statement": "Phishing-Nachrichten kommen nur per E-Mail.",
         "answer": false,
-        "explain": "Sie kommen auch per SMS, Anruf, soziale Medien und QR-Codes."
+        "explain": "Sie kommen auch per SMS, Anruf, soziale Medien und QR-Codes.",
+        "hint": "Denk an die Kernidee: „Was ist Phishing?“."
       },
       {
         "type": "fill",
@@ -860,7 +909,8 @@
           "Spoofing"
         ],
         "answer": 0,
-        "explain": "Voice (Stimme) + Phishing = Vishing."
+        "explain": "Voice (Stimme) + Phishing = Vishing.",
+        "hint": "Denk an die Kernidee: „Viele Formen, ein Trick“."
       },
       {
         "type": "mc",
@@ -871,7 +921,8 @@
           "Ein Software-Update"
         ],
         "answer": 0,
-        "explain": "Echte Organisationen fragen nie per E-Mail nach deinem Passwort."
+        "explain": "Echte Organisationen fragen nie per E-Mail nach deinem Passwort.",
+        "hint": "Denk an die Kernidee: „Viele Formen, ein Trick“."
       },
       {
         "type": "inspect",
@@ -938,13 +989,15 @@
           "https://mybank-secure.com"
         ],
         "answer": 0,
-        "explain": "Nur die erste endet vor dem ersten „/“ auf mybank.com. Die anderen gehören zu verify-user.net und mybank-secure.com."
+        "explain": "Nur die erste endet vor dem ersten „/“ auf mybank.com. Die anderen gehören zu verify-user.net und mybank-secure.com.",
+        "hint": "Denk an die Kernidee: „Finde den echten Besitzer“."
       },
       {
         "type": "tf",
         "statement": "Ein Schloss-Symbol (HTTPS) beweist, dass eine Website echt und sicher ist.",
         "answer": false,
-        "explain": "Das Schloss heißt nur, dass die Verbindung verschlüsselt ist. Betrugsseiten können auch ein Schloss haben."
+        "explain": "Das Schloss heißt nur, dass die Verbindung verschlüsselt ist. Betrugsseiten können auch ein Schloss haben.",
+        "hint": "Denk an die Kernidee: „Finde den echten Besitzer“."
       },
       {
         "type": "mc",
@@ -955,7 +1008,8 @@
           "amazon.de"
         ],
         "answer": 0,
-        "explain": "„rn“ nebeneinander sieht fast wie „m“ aus."
+        "explain": "„rn“ nebeneinander sieht fast wie „m“ aus.",
+        "hint": "Denk an die Kernidee: „Erst prüfen, dann klicken“."
       },
       {
         "type": "fill",
@@ -966,7 +1020,8 @@
           "schüttelnd"
         ],
         "answer": 0,
-        "explain": "Langes Drücken zeigt die echte Adresse, ohne sie zu öffnen."
+        "explain": "Langes Drücken zeigt die echte Adresse, ohne sie zu öffnen.",
+        "hint": "Denk an die Kernidee: „Erst prüfen, dann klicken“."
       }
     ],
     "pressure": [
@@ -1016,13 +1071,15 @@
           "Sie an deine Freunde weiterleiten"
         ],
         "answer": 0,
-        "explain": "Wenn du selbst zur offiziellen Seite gehst, umgehst du den falschen Link komplett."
+        "explain": "Wenn du selbst zur offiziellen Seite gehst, umgehst du den falschen Link komplett.",
+        "hint": "Denk an die Kernidee: „Druck ist ein Warnsignal“."
       },
       {
         "type": "tf",
         "statement": "Menschen zu manipulieren statt Computer zu hacken nennt man Social Engineering.",
         "answer": true,
-        "explain": "Social Engineering greift menschliches Vertrauen an statt Technik."
+        "explain": "Social Engineering greift menschliches Vertrauen an statt Technik.",
+        "hint": "Denk an die Kernidee: „Druck ist ein Warnsignal“."
       },
       {
         "type": "mc",
@@ -1033,7 +1090,8 @@
           "Ihm deine Bankdaten schicken"
         ],
         "answer": 0,
-        "explain": "Betrüger geben sich oft als Freunde oder Familie mit „neuer Nummer“ aus."
+        "explain": "Betrüger geben sich oft als Freunde oder Familie mit „neuer Nummer“ aus.",
+        "hint": "Denk an die Kernidee: „Mach langsam“."
       },
       {
         "type": "scenario",
@@ -1055,7 +1113,8 @@
             "correct": false,
             "outcome": "Der Betrüger antwortet einfach „Ja, beeil dich!“ Eine Antwort erreicht nur den Betrüger, also prüfe es auf anderem Weg."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Mach langsam“."
       }
     ],
     "calls": [
@@ -1073,7 +1132,8 @@
         "type": "tf",
         "statement": "Wenn die Anruferkennung die echte Nummer deiner Bank zeigt, muss der Anruf echt sein.",
         "answer": false,
-        "explain": "Die Anruferkennung lässt sich fälschen. Das nennt man Spoofing."
+        "explain": "Die Anruferkennung lässt sich fälschen. Das nennt man Spoofing.",
+        "hint": "Denk an die Kernidee: „Falsche Support-Anrufe“."
       },
       {
         "type": "mc",
@@ -1084,7 +1144,8 @@
           "Ihm stattdessen dein Passwort geben"
         ],
         "answer": 0,
-        "explain": "Mit Fernwartungs-Apps kann der Betrüger deinen Computer steuern."
+        "explain": "Mit Fernwartungs-Apps kann der Betrüger deinen Computer steuern.",
+        "hint": "Denk an die Kernidee: „Falsche Support-Anrufe“."
       },
       {
         "type": "fill",
@@ -1095,7 +1156,8 @@
           "Patchen"
         ],
         "answer": 0,
-        "explain": "Spoofing lässt einen Anruf oder eine Nachricht so aussehen, als käme sie von jemand anderem."
+        "explain": "Spoofing lässt einen Anruf oder eine Nachricht so aussehen, als käme sie von jemand anderem.",
+        "hint": "Denk an die Kernidee: „Goldene Regeln“."
       },
       {
         "type": "mc",
@@ -1106,7 +1168,8 @@
           "Ihm vertrauen, wenn er deine Adresse kennt"
         ],
         "answer": 0,
-        "explain": "Wenn du eine Nummer anrufst, der du schon vertraust, sprichst du wirklich mit deiner Bank."
+        "explain": "Wenn du eine Nummer anrufst, der du schon vertraust, sprichst du wirklich mit deiner Bank.",
+        "hint": "Denk an die Kernidee: „Goldene Regeln“."
       }
     ],
     "clicked": [
@@ -1129,13 +1192,15 @@
           "Die E-Mail löschen und es vergessen"
         ],
         "answer": 0,
-        "explain": "Schnelles Ändern sperrt den Angreifer aus, bevor er es nutzt."
+        "explain": "Schnelles Ändern sperrt den Angreifer aus, bevor er es nutzt.",
+        "hint": "Denk an die Kernidee: „Das passiert jedem“."
       },
       {
         "type": "tf",
         "statement": "Dem IT-Team deiner Schule oder einem Erwachsenen deines Vertrauens Bescheid zu sagen schützt auch andere.",
         "answer": true,
-        "explain": "Sie können andere warnen und den Betrug blockieren."
+        "explain": "Sie können andere warnen und den Betrug blockieren.",
+        "hint": "Denk an die Kernidee: „Das passiert jedem“."
       },
       {
         "type": "match",
@@ -1168,7 +1233,8 @@
           "Es ist nicht wichtig"
         ],
         "answer": 0,
-        "explain": "Meldungen helfen E-Mail-Anbietern und Organisationen, den Betrug zu blockieren."
+        "explain": "Meldungen helfen E-Mail-Anbietern und Organisationen, den Betrug zu blockieren.",
+        "hint": "Denk an die Kernidee: „Was zu tun ist“."
       }
     ],
     "lab": [
@@ -1185,7 +1251,8 @@
           "Sicher"
         ],
         "answer": 0,
-        "explain": "Ein nachgemachter Absender („1“ statt „l“) plus Zeitdruck sind klassische Phishing-Zeichen."
+        "explain": "Ein nachgemachter Absender („1“ statt „l“) plus Zeitdruck sind klassische Phishing-Zeichen.",
+        "hint": "Denk an die Kernidee: „Deine Mission“."
       },
       {
         "type": "mc",
@@ -1195,7 +1262,8 @@
           "Phishing"
         ],
         "answer": 0,
-        "explain": "Sie ist erwartet, kommt über die offizielle App und verlangt nichts."
+        "explain": "Sie ist erwartet, kommt über die offizielle App und verlangt nichts.",
+        "hint": "Denk an die Kernidee: „Deine Mission“."
       },
       {
         "type": "mc",
@@ -1205,7 +1273,8 @@
           "Sicher"
         ],
         "answer": 0,
-        "explain": "Zu schön, um wahr zu sein, und es werden Bankdaten verlangt."
+        "explain": "Zu schön, um wahr zu sein, und es werden Bankdaten verlangt.",
+        "hint": "Denk an die Kernidee: „Deine Mission“."
       },
       {
         "type": "mc",
@@ -1216,7 +1285,8 @@
           "Sie an alle weiterleiten"
         ],
         "answer": 0,
-        "explain": "Auch Konten werden gehackt. Unerwartete Anhänge sollte man zuerst prüfen."
+        "explain": "Auch Konten werden gehackt. Unerwartete Anhänge sollte man zuerst prüfen.",
+        "hint": "Denk an die Kernidee: „Deine Mission“."
       },
       {
         "type": "match",
@@ -1302,13 +1372,15 @@
           "Sie verlangsamen das Internet der Angreifer"
         ],
         "answer": 0,
-        "explain": "Sobald eine Schwachstelle öffentlich ist, probieren Angreifer sie an Geräten ohne Updates aus."
+        "explain": "Sobald eine Schwachstelle öffentlich ist, probieren Angreifer sie an Geräten ohne Updates aus.",
+        "hint": "Denk an die Kernidee: „Updates stopfen Löcher“."
       },
       {
         "type": "tf",
         "statement": "Wenn ein Gerät gut funktioniert, kannst du seine Updates ignorieren.",
         "answer": false,
-        "explain": "Ein Gerät kann perfekt funktionieren und trotzdem gefährliche Sicherheitslücken haben."
+        "explain": "Ein Gerät kann perfekt funktionieren und trotzdem gefährliche Sicherheitslücken haben.",
+        "hint": "Denk an die Kernidee: „Updates stopfen Löcher“."
       },
       {
         "type": "mc",
@@ -1319,7 +1391,8 @@
           "Updates abschalten"
         ],
         "answer": 0,
-        "explain": "Viele Updates schützen dich erst nach dem Neustart."
+        "explain": "Viele Updates schützen dich erst nach dem Neustart.",
+        "hint": "Denk an die Kernidee: „Automatische Updates einschalten“."
       },
       {
         "type": "fill",
@@ -1330,7 +1403,8 @@
           "Pixel"
         ],
         "answer": 0,
-        "explain": "Wie ein Flicken auf einem Loch in der Kleidung."
+        "explain": "Wie ein Flicken auf einem Loch in der Kleidung.",
+        "hint": "Denk an die Kernidee: „Automatische Updates einschalten“."
       }
     ],
     "locks": [
@@ -1353,13 +1427,15 @@
           "Fingerabdruck mit starker Ersatz-PIN"
         ],
         "answer": 0,
-        "explain": "1234 ist eine der ersten PINs, die jeder ausprobieren würde."
+        "explain": "1234 ist eine der ersten PINs, die jeder ausprobieren würde.",
+        "hint": "Denk an die Kernidee: „Die Haustür abschließen“."
       },
       {
         "type": "tf",
         "statement": "Wenn dein Handy nach einer Minute automatisch sperrt, verbessert das die Sicherheit.",
         "answer": true,
-        "explain": "Ein entsperrtes Gerät steht jedem in der Nähe offen."
+        "explain": "Ein entsperrtes Gerät steht jedem in der Nähe offen.",
+        "hint": "Denk an die Kernidee: „Die Haustür abschließen“."
       },
       {
         "type": "mc",
@@ -1370,7 +1446,8 @@
           "Die Lautstärke hochdrehen"
         ],
         "answer": 0,
-        "explain": "Eine Minute reicht, damit jemand Nachrichten liest oder verschickt."
+        "explain": "Eine Minute reicht, damit jemand Nachrichten liest oder verschickt.",
+        "hint": "Denk an die Kernidee: „Mach sie stark“."
       },
       {
         "type": "fill",
@@ -1381,7 +1458,8 @@
           "reparieren"
         ],
         "answer": 0,
-        "explain": "Ein verlorenes Handy aus der Ferne zu löschen, hält deine Daten von falschen Händen fern."
+        "explain": "Ein verlorenes Handy aus der Ferne zu löschen, hält deine Daten von falschen Händen fern.",
+        "hint": "Denk an die Kernidee: „Mach sie stark“."
       }
     ],
     "wifi": [
@@ -1404,13 +1482,15 @@
           "Ein Netz namens „Bank_Secure“"
         ],
         "answer": 0,
-        "explain": "Mobile Daten teilst du nicht mit den Fremden um dich herum."
+        "explain": "Mobile Daten teilst du nicht mit den Fremden um dich herum.",
+        "hint": "Denk an die Kernidee: „Öffentliches WLAN“."
       },
       {
         "type": "tf",
         "statement": "Jeder kann einen WLAN-Hotspot mit einem vertrauenswürdig klingenden Namen erstellen.",
         "answer": true,
-        "explain": "Der Name eines Netzes sagt nichts darüber, wer es betreibt."
+        "explain": "Der Name eines Netzes sagt nichts darüber, wer es betreibt.",
+        "hint": "Denk an die Kernidee: „Öffentliches WLAN“."
       },
       {
         "type": "fill",
@@ -1421,7 +1501,8 @@
           "GPS"
         ],
         "answer": 0,
-        "explain": "VPN steht für Virtual Private Network (virtuelles privates Netzwerk)."
+        "explain": "VPN steht für Virtual Private Network (virtuelles privates Netzwerk).",
+        "hint": "Denk an die Kernidee: „Unterwegs sicher bleiben“."
       },
       {
         "type": "mc",
@@ -1432,7 +1513,8 @@
           "Das Standardpasswort des Routers"
         ],
         "answer": 0,
-        "explain": "Standardpasswörter stehen oft für jedes Routermodell im Internet."
+        "explain": "Standardpasswörter stehen oft für jedes Routermodell im Internet.",
+        "hint": "Denk an die Kernidee: „Unterwegs sicher bleiben“."
       }
     ],
     "backups": [
@@ -1478,13 +1560,15 @@
           "Den Laptop neu starten"
         ],
         "answer": 0,
-        "explain": "Mit einem Backup kannst du deine Dateien wiederherstellen. Zahlen garantiert nicht, dass du sie zurückbekommst."
+        "explain": "Mit einem Backup kannst du deine Dateien wiederherstellen. Zahlen garantiert nicht, dass du sie zurückbekommst.",
+        "hint": "Denk an die Kernidee: „Backups retten den Tag“."
       },
       {
         "type": "tf",
         "statement": "Ein Backup auf einem USB-Laufwerk, das immer angesteckt ist, ist vor Ransomware sicher.",
         "answer": false,
-        "explain": "Ransomware kann auch angeschlossene Laufwerke sperren. Steck Backup-Laufwerke nach Gebrauch ab."
+        "explain": "Ransomware kann auch angeschlossene Laufwerke sperren. Steck Backup-Laufwerke nach Gebrauch ab.",
+        "hint": "Denk an die Kernidee: „Backups retten den Tag“."
       },
       {
         "type": "mc",
@@ -1495,7 +1579,8 @@
           "Nie"
         ],
         "answer": 0,
-        "explain": "Mit automatischen Backups vergisst du es nie."
+        "explain": "Mit automatischen Backups vergisst du es nie.",
+        "hint": "Denk an die Kernidee: „Die 3-2-1-Regel“."
       }
     ],
     "apps": [
@@ -1518,13 +1603,15 @@
           "Sie Freunden empfehlen"
         ],
         "answer": 0,
-        "explain": "Eine Taschenlampen-App hat keinen Grund, deine Kontakte oder dein Mikrofon zu brauchen."
+        "explain": "Eine Taschenlampen-App hat keinen Grund, deine Kontakte oder dein Mikrofon zu brauchen.",
+        "hint": "Denk an die Kernidee: „Apps aus vertrauenswürdigen Stores“."
       },
       {
         "type": "tf",
         "statement": "Apps aus offiziellen Stores sind immer zu 100 % sicher.",
         "answer": false,
-        "explain": "Sie sind viel sicherer, aber manchmal rutschen schlechte Apps durch. Prüfe Bewertungen und Berechtigungen."
+        "explain": "Sie sind viel sicherer, aber manchmal rutschen schlechte Apps durch. Prüfe Bewertungen und Berechtigungen.",
+        "hint": "Denk an die Kernidee: „Apps aus vertrauenswürdigen Stores“."
       },
       {
         "type": "mc",
@@ -1535,7 +1622,8 @@
           "Mikrofon"
         ],
         "answer": 0,
-        "explain": "Eine Karte muss wissen, wo du bist."
+        "explain": "Eine Karte muss wissen, wo du bist.",
+        "hint": "Denk an die Kernidee: „Berechtigungen prüfen“."
       },
       {
         "type": "fill",
@@ -1546,7 +1634,8 @@
           "Hardware"
         ],
         "answer": 0,
-        "explain": "Malware = bösartige Software."
+        "explain": "Malware = bösartige Software.",
+        "hint": "Denk an die Kernidee: „Berechtigungen prüfen“."
       }
     ],
     "lost": [
@@ -1569,13 +1658,15 @@
           "Darüber posten, mit deiner PIN"
         ],
         "answer": 0,
-        "explain": "Schnelles Sperren schützt deine Konten und Daten."
+        "explain": "Schnelles Sperren schützt deine Konten und Daten.",
+        "hint": "Denk an die Kernidee: „Handy verloren?“."
       },
       {
         "type": "tf",
         "statement": "Mit einer starken Bildschirmsperre und Verschlüsselung kann ein Finder deine Daten nicht einfach lesen.",
         "answer": true,
-        "explain": "Moderne Handys verschlüsseln die Daten, sobald eine Bildschirmsperre eingerichtet ist."
+        "explain": "Moderne Handys verschlüsseln die Daten, sobald eine Bildschirmsperre eingerichtet ist.",
+        "hint": "Denk an die Kernidee: „Handy verloren?“."
       },
       {
         "type": "match",
@@ -1619,7 +1710,8 @@
             "correct": false,
             "outcome": "Erst dein Geld schützen, dann einkaufen."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Bevor es passiert“."
       }
     ]
   },
@@ -1644,7 +1736,8 @@
           "Kisten für Netzwerkkabel"
         ],
         "answer": 0,
-        "explain": "Große Nachrichten werden in Pakete aufgeteilt und am anderen Ende wieder zusammengesetzt."
+        "explain": "Große Nachrichten werden in Pakete aufgeteilt und am anderen Ende wieder zusammengesetzt.",
+        "hint": "Denk an die Kernidee: „Daten reisen in Paketen“."
       },
       {
         "type": "fill",
@@ -1655,13 +1748,15 @@
           "Post"
         ],
         "answer": 0,
-        "explain": "IP steht für Internet Protocol."
+        "explain": "IP steht für Internet Protocol.",
+        "hint": "Denk an die Kernidee: „Daten reisen in Paketen“."
       },
       {
         "type": "tf",
         "statement": "Daten im Internet reisen meist durch ein einziges Kabel von dir zur Website.",
         "answer": false,
-        "explain": "Pakete springen unterwegs durch viele Router und Netzwerke."
+        "explain": "Pakete springen unterwegs durch viele Router und Netzwerke.",
+        "hint": "Denk an die Kernidee: „IP-Adressen“."
       },
       {
         "type": "match",
@@ -1739,13 +1834,15 @@
           "3306"
         ],
         "answer": 0,
-        "explain": "HTTPS nutzt standardmäßig Port 443."
+        "explain": "HTTPS nutzt standardmäßig Port 443.",
+        "hint": "Denk an die Kernidee: „Ports sind Türen“."
       },
       {
         "type": "tf",
         "statement": "Ports zu schließen, die du nicht brauchst, verkleinert die Angriffsfläche.",
         "answer": true,
-        "explain": "Weniger offene Türen heißt weniger Wege hinein."
+        "explain": "Weniger offene Türen heißt weniger Wege hinein.",
+        "hint": "Denk an die Kernidee: „Ports sind Türen“."
       },
       {
         "type": "mc",
@@ -1756,7 +1853,8 @@
           "Datenbanken nutzen keine Ports"
         ],
         "answer": 0,
-        "explain": "Nur die Systeme, die die Datenbank brauchen, sollten sie erreichen können."
+        "explain": "Nur die Systeme, die die Datenbank brauchen, sollten sie erreichen können.",
+        "hint": "Denk an die Kernidee: „Offene Ports = Angriffsfläche“."
       },
       {
         "type": "spot",
@@ -1803,13 +1901,15 @@
           "Sie macht das Internet schneller"
         ],
         "answer": 0,
-        "explain": "Eine Firewall steuert, welche Verbindungen erlaubt sind."
+        "explain": "Eine Firewall steuert, welche Verbindungen erlaubt sind.",
+        "hint": "Denk an die Kernidee: „Was ist eine Firewall?“."
       },
       {
         "type": "tf",
         "statement": "Firewall-Regeln werden von oben nach unten geprüft, und der erste Treffer entscheidet.",
         "answer": true,
-        "explain": "Deshalb ist die Reihenfolge der Regeln so wichtig."
+        "explain": "Deshalb ist die Reihenfolge der Regeln so wichtig.",
+        "hint": "Denk an die Kernidee: „Was ist eine Firewall?“."
       },
       {
         "type": "fill",
@@ -1820,7 +1920,8 @@
           "Delete"
         ],
         "answer": 0,
-        "explain": "Default Deny ist der sicherste Ausgangspunkt."
+        "explain": "Default Deny ist der sicherste Ausgangspunkt.",
+        "hint": "Denk an die Kernidee: „Wie Regeln funktionieren“."
       },
       {
         "type": "mc",
@@ -1831,7 +1932,8 @@
           "Nur nachts"
         ],
         "answer": 0,
-        "explain": "Regel 1 passt zuerst und erlaubt es. Die Blockierregel muss über der Erlaubnisregel stehen."
+        "explain": "Regel 1 passt zuerst und erlaubt es. Die Blockierregel muss über der Erlaubnisregel stehen.",
+        "hint": "Denk an die Kernidee: „Wie Regeln funktionieren“."
       },
       {
         "type": "build",
@@ -1871,13 +1973,15 @@
           "Auf den Laptop der Chefin"
         ],
         "answer": 0,
-        "explain": "Die DMZ hält Server mit Internetzugang von internen Systemen fern."
+        "explain": "Die DMZ hält Server mit Internetzugang von internen Systemen fern.",
+        "hint": "Denk an die Kernidee: „Nicht alles in einem Raum“."
       },
       {
         "type": "tf",
         "statement": "Smart-TVs und Kameras in ein eigenes Netzwerk zu stellen, begrenzt den Schaden, wenn eins davon gehackt wird.",
         "answer": true,
-        "explain": "Eine gehackte Kamera in ihrem eigenen Segment kommt nicht an deine Laptops."
+        "explain": "Eine gehackte Kamera in ihrem eigenen Segment kommt nicht an deine Laptops.",
+        "hint": "Denk an die Kernidee: „Nicht alles in einem Raum“."
       },
       {
         "type": "fill",
@@ -1888,7 +1992,8 @@
           "DNS"
         ],
         "answer": 0,
-        "explain": "DMZ steht für demilitarisierte Zone."
+        "explain": "DMZ steht für demilitarisierte Zone.",
+        "hint": "Denk an die Kernidee: „Die DMZ“."
       },
       {
         "type": "scenario",
@@ -1910,7 +2015,8 @@
             "correct": false,
             "outcome": "Geschwindigkeit stoppt keine Malware."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Die DMZ“."
       }
     ],
     "ids": [
@@ -1950,7 +2056,8 @@
         "type": "tf",
         "statement": "Ein False Positive ist ein Alarm wegen etwas, das eigentlich harmlos war.",
         "answer": true,
-        "explain": "Zu viele Fehlalarme führen dazu, dass Alarme ignoriert werden, also müssen Regeln angepasst werden."
+        "explain": "Zu viele Fehlalarme führen dazu, dass Alarme ignoriert werden, also müssen Regeln angepasst werden.",
+        "hint": "Denk an die Kernidee: „Eine Alarmanlage fürs Netzwerk“."
       },
       {
         "type": "mc",
@@ -1961,7 +2068,8 @@
           "Normal, nichts zu tun"
         ],
         "answer": 0,
-        "explain": "Die Regel schlägt bei harmlosem Verkehr an, also sollte sie angepasst werden."
+        "explain": "Die Regel schlägt bei harmlosem Verkehr an, also sollte sie angepasst werden.",
+        "hint": "Denk an die Kernidee: „Eine Alarmanlage fürs Netzwerk“."
       },
       {
         "type": "scenario",
@@ -1983,7 +2091,8 @@
             "correct": false,
             "outcome": "Mehr Rauschen macht das Problem schlimmer."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Signaturen und Anomalien“."
       }
     ],
     "wifisec": [
@@ -2006,13 +2115,15 @@
           "Ein offenes Netzwerk mit verstecktem Namen"
         ],
         "answer": 0,
-        "explain": "Starke Verschlüsselung mit einer starken Passphrase hält Fremde draußen."
+        "explain": "Starke Verschlüsselung mit einer starken Passphrase hält Fremde draußen.",
+        "hint": "Denk an die Kernidee: „WLAN-Verschlüsselung“."
       },
       {
         "type": "tf",
         "statement": "Den WLAN-Namen zu verstecken reicht, um Angreifer draußen zu halten.",
         "answer": false,
-        "explain": "Versteckte Namen sind mit kostenlosen Werkzeugen leicht zu finden. Was zählt, ist die Verschlüsselung."
+        "explain": "Versteckte Namen sind mit kostenlosen Werkzeugen leicht zu finden. Was zählt, ist die Verschlüsselung.",
+        "hint": "Denk an die Kernidee: „WLAN-Verschlüsselung“."
       },
       {
         "type": "fill",
@@ -2023,7 +2134,8 @@
           "Cookie"
         ],
         "answer": 0,
-        "explain": "Böser Zwilling: Er sieht genauso aus wie das echte Netzwerk."
+        "explain": "Böser Zwilling: Er sieht genauso aus wie das echte Netzwerk.",
+        "hint": "Denk an die Kernidee: „Böse Zwillinge“."
       },
       {
         "type": "scenario",
@@ -2045,7 +2157,8 @@
             "correct": false,
             "outcome": "Das verdoppelt dein Risiko."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Böse Zwillinge“."
       }
     ],
     "attacks": [
@@ -2090,13 +2203,15 @@
           "Es versteckt deine IP-Adresse"
         ],
         "answer": 0,
-        "explain": "Verschlüsselung plus Zertifikatsprüfung schützen den Inhalt, selbst wenn jemand dazwischensitzt."
+        "explain": "Verschlüsselung plus Zertifikatsprüfung schützen den Inhalt, selbst wenn jemand dazwischensitzt.",
+        "hint": "Denk an die Kernidee: „Man in the Middle“."
       },
       {
         "type": "tf",
         "statement": "Ein DDoS-Angriff dient hauptsächlich dazu, Passwörter zu stehlen.",
         "answer": false,
-        "explain": "Ein DDoS macht einen Dienst unerreichbar. Daten stiehlt er für sich allein nicht."
+        "explain": "Ein DDoS macht einen Dienst unerreichbar. Daten stiehlt er für sich allein nicht.",
+        "hint": "Denk an die Kernidee: „Denial of Service“."
       },
       {
         "type": "spot",
@@ -2160,13 +2275,15 @@
           "Dich vor jedem Betrug"
         ],
         "answer": 0,
-        "explain": "HTTPS schützt Daten unterwegs, nicht, was die Seite damit macht."
+        "explain": "HTTPS schützt Daten unterwegs, nicht, was die Seite damit macht.",
+        "hint": "Denk an die Kernidee: „Clients und Server“."
       },
       {
         "type": "tf",
         "statement": "Ein Webserver kann nur einen Besucher gleichzeitig bedienen.",
         "answer": false,
-        "explain": "Server bearbeiten viele Anfragen gleichzeitig."
+        "explain": "Server bearbeiten viele Anfragen gleichzeitig.",
+        "hint": "Denk an die Kernidee: „Clients und Server“."
       },
       {
         "type": "fill",
@@ -2177,7 +2294,8 @@
           "Virus"
         ],
         "answer": 0,
-        "explain": "Anfrage und Antwort: das Grundgespräch des Webs."
+        "explain": "Anfrage und Antwort: das Grundgespräch des Webs.",
+        "hint": "Denk an die Kernidee: „HTTPS“."
       }
     ],
     "databases": [
@@ -2200,7 +2318,8 @@
           "Die ganze Datenbank"
         ],
         "answer": 0,
-        "explain": "Jede Zeile ist ein Datensatz; jede Spalte ist eine Art von Information."
+        "explain": "Jede Zeile ist ein Datensatz; jede Spalte ist eine Art von Information.",
+        "hint": "Denk an die Kernidee: „Wo Apps Daten speichern“."
       },
       {
         "type": "fill",
@@ -2211,13 +2330,15 @@
           "Pixeln"
         ],
         "answer": 0,
-        "explain": "Tabellen sind der Grundbaustein der meisten Datenbanken."
+        "explain": "Tabellen sind der Grundbaustein der meisten Datenbanken.",
+        "hint": "Denk an die Kernidee: „Wo Apps Daten speichern“."
       },
       {
         "type": "tf",
         "statement": "Passwörter sollten im Klartext gespeichert werden, damit man sie wiederherstellen kann.",
         "answer": false,
-        "explain": "Sie sollten als Hash gespeichert werden, damit ein Leck sie nicht verrät."
+        "explain": "Sie sollten als Hash gespeichert werden, damit ein Leck sie nicht verrät.",
+        "hint": "Denk an die Kernidee: „Eine Beispieltabelle“."
       },
       {
         "type": "match",
@@ -2262,7 +2383,8 @@
           "Erstellt eine neue Tabelle"
         ],
         "answer": 0,
-        "explain": "Ohne WHERE liefert sie die Spalte email für jede Zeile."
+        "explain": "Ohne WHERE liefert sie die Spalte email für jede Zeile.",
+        "hint": "Denk an die Kernidee: „SQL spricht mit Datenbanken“."
       },
       {
         "type": "fill",
@@ -2273,7 +2395,8 @@
           "WHO"
         ],
         "answer": 0,
-        "explain": "WHERE filtert die Zeilen."
+        "explain": "WHERE filtert die Zeilen.",
+        "hint": "Denk an die Kernidee: „SQL spricht mit Datenbanken“."
       },
       {
         "type": "match",
@@ -2301,7 +2424,8 @@
         "type": "tf",
         "statement": "In SQL stehen Textwerte wie 'sam' in Anführungszeichen.",
         "answer": true,
-        "explain": "Anführungszeichen zeigen, wo der Text anfängt und endet. Dieses Detail ist in der nächsten Lektion wichtig."
+        "explain": "Anführungszeichen zeigen, wo der Text anfängt und endet. Dieses Detail ist in der nächsten Lektion wichtig.",
+        "hint": "Denk an die Kernidee: „Schlüsselwörter“."
       },
       {
         "type": "build",
@@ -2360,13 +2484,15 @@
           "Ein schneller Weg, SQL zu installieren"
         ],
         "answer": 0,
-        "explain": "Die Eingabe des Angreifers wird als Teil der Abfrage behandelt."
+        "explain": "Die Eingabe des Angreifers wird als Teil der Abfrage behandelt.",
+        "hint": "Denk an die Kernidee: „Wenn Eingabe zu Code wird“."
       },
       {
         "type": "tf",
         "statement": "SQL-Injection passiert, wenn Benutzereingaben direkt in eine SQL-Abfrage gemischt werden.",
         "answer": true,
-        "explain": "Daten und Code zu vermischen ist die eigentliche Ursache."
+        "explain": "Daten und Code zu vermischen ist die eigentliche Ursache.",
+        "hint": "Denk an die Kernidee: „Wenn Eingabe zu Code wird“."
       },
       {
         "type": "mc",
@@ -2377,7 +2503,8 @@
           "Es schaltet den Server ab"
         ],
         "answer": 0,
-        "explain": "'1'='1' ist immer wahr, also klappt die Prüfung für jeden Benutzer."
+        "explain": "'1'='1' ist immer wahr, also klappt die Prüfung für jeden Benutzer.",
+        "hint": "Denk an die Kernidee: „Der klassische Trick“."
       },
       {
         "type": "fill",
@@ -2388,7 +2515,8 @@
           "Kaffee"
         ],
         "answer": 0,
-        "explain": "Denk an die Rules of Engagement: zuerst die schriftliche Erlaubnis."
+        "explain": "Denk an die Rules of Engagement: zuerst die schriftliche Erlaubnis.",
+        "hint": "Denk an die Kernidee: „Der klassische Trick“."
       },
       {
         "type": "spot",
@@ -2428,7 +2556,8 @@
           "Ein längeres Admin-Passwort"
         ],
         "answer": 0,
-        "explain": "Sie halten die Eingabe vom SQL-Code getrennt."
+        "explain": "Sie halten die Eingabe vom SQL-Code getrennt.",
+        "hint": "Denk an die Kernidee: „Code und Daten trennen“."
       },
       {
         "type": "match",
@@ -2456,7 +2585,8 @@
         "type": "tf",
         "statement": "Ein paar gefährliche Zeichen zu entfernen reicht, um jede SQL-Injection zu stoppen.",
         "answer": false,
-        "explain": "Angreifer finden Wege um Filter herum. Parametrisierte Abfragen lösen das eigentliche Problem."
+        "explain": "Angreifer finden Wege um Filter herum. Parametrisierte Abfragen lösen das eigentliche Problem.",
+        "hint": "Denk an die Kernidee: „Code und Daten trennen“."
       },
       {
         "type": "mc",
@@ -2467,7 +2597,8 @@
           "Es kennt das Admin-Passwort"
         ],
         "answer": 0,
-        "explain": "Wird das Konto missbraucht, bleibt der Schaden klein."
+        "explain": "Wird das Konto missbraucht, bleibt der Schaden klein.",
+        "hint": "Denk an die Kernidee: „Mehr Schichten“."
       },
       {
         "type": "build",
@@ -2508,13 +2639,15 @@
           "Der Server ist zu langsam"
         ],
         "answer": 0,
-        "explain": "Der Browser hat den Kommentar als Skript ausgeführt, also behandelt die Seite Eingaben nicht als Text."
+        "explain": "Der Browser hat den Kommentar als Skript ausgeführt, also behandelt die Seite Eingaben nicht als Text.",
+        "hint": "Denk an die Kernidee: „Cross-Site-Scripting“."
       },
       {
         "type": "tf",
         "statement": "XSS greift die Besucher einer Website über ihre eigenen Browser an.",
         "answer": true,
-        "explain": "Der Server liefert das Skript des Angreifers aus, aber es läuft in den Browsern der Opfer."
+        "explain": "Der Server liefert das Skript des Angreifers aus, aber es läuft in den Browsern der Opfer.",
+        "hint": "Denk an die Kernidee: „Cross-Site-Scripting“."
       },
       {
         "type": "spot",
@@ -2539,7 +2672,8 @@
           "alert"
         ],
         "answer": 0,
-        "explain": "textContent zeigt immer reinen Text."
+        "explain": "textContent zeigt immer reinen Text.",
+        "hint": "Denk an die Kernidee: „Die Lösung“."
       }
     ],
     "auth": [
@@ -2562,13 +2696,15 @@
           "Es speichert das Passwort sicher"
         ],
         "answer": 0,
-        "explain": "HttpOnly versteckt das Cookie vor JavaScript."
+        "explain": "HttpOnly versteckt das Cookie vor JavaScript.",
+        "hint": "Denk an die Kernidee: „Sitzungen“."
       },
       {
         "type": "tf",
         "statement": "Eine Login-Seite sollte unbegrenzt viele Passwortversuche erlauben.",
         "answer": false,
-        "explain": "Versuchsbegrenzungen und Sperren bremsen Passwortraten aus."
+        "explain": "Versuchsbegrenzungen und Sperren bremsen Passwortraten aus.",
+        "hint": "Denk an die Kernidee: „Sitzungen“."
       },
       {
         "type": "match",
@@ -2612,7 +2748,8 @@
             "correct": false,
             "outcome": "Das berührt die Sitzung auf dem Bibliothekscomputer nicht."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Sitzungen schützen“."
       }
     ],
     "access": [
@@ -2635,13 +2772,15 @@
           "Eine längere Adresse nutzen"
         ],
         "answer": 0,
-        "explain": "Jede Anfrage muss auf dem Server geprüft werden, nicht versteckt."
+        "explain": "Jede Anfrage muss auf dem Server geprüft werden, nicht versteckt.",
+        "hint": "Denk an die Kernidee: „Wer darf was sehen“."
       },
       {
         "type": "tf",
         "statement": "Den Admin-Button im Menü zu verstecken reicht, um die Admin-Seite zu schützen.",
         "answer": false,
-        "explain": "Jeder kann die Adresse eintippen. Der Server muss bei jeder Anfrage die Rechte prüfen."
+        "explain": "Jeder kann die Adresse eintippen. Der Server muss bei jeder Anfrage die Rechte prüfen.",
+        "hint": "Denk an die Kernidee: „Wer darf was sehen“."
       },
       {
         "type": "fill",
@@ -2652,7 +2791,8 @@
           "Design"
         ],
         "answer": 0,
-        "explain": "A01:2021 ist Broken Access Control."
+        "explain": "A01:2021 ist Broken Access Control.",
+        "hint": "Denk an die Kernidee: „IDOR“."
       },
       {
         "type": "scenario",
@@ -2674,7 +2814,8 @@
             "correct": false,
             "outcome": "Das gefährdet alle Kunden, bevor der Shop es beheben kann."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „IDOR“."
       }
     ],
     "headers": [
@@ -2714,7 +2855,8 @@
         "type": "tf",
         "statement": "Besuchern vollständige Fehlermeldungen mit Code und Datenbanknamen zu zeigen, hilft Angreifern.",
         "answer": true,
-        "explain": "Sie verraten, wie das System gebaut ist. Zeig eine einfache Meldung und protokolliere die Details privat."
+        "explain": "Sie verraten, wie das System gebaut ist. Zeig eine einfache Meldung und protokolliere die Details privat.",
+        "hint": "Denk an die Kernidee: „Sichere Einstellungen“."
       },
       {
         "type": "mc",
@@ -2725,7 +2867,8 @@
           "Serverseitige Anfragefälschung (SSRF)"
         ],
         "answer": 0,
-        "explain": "Standardzugangsdaten sind eine klassische Fehlkonfiguration."
+        "explain": "Standardzugangsdaten sind eine klassische Fehlkonfiguration.",
+        "hint": "Denk an die Kernidee: „Sichere Einstellungen“."
       },
       {
         "type": "scenario",
@@ -2747,7 +2890,8 @@
             "correct": false,
             "outcome": "Dann kann niemand herausfinden, was kaputtging."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Sicherheits-Header“."
       }
     ]
   },
@@ -2784,7 +2928,8 @@
         "type": "tf",
         "statement": "WPA3 ist eine neuere und stärkere WLAN-Sicherheit als WPA2.",
         "answer": true,
-        "explain": "Nutze WPA3, wenn Router und Geräte es unterstützen, sonst WPA2."
+        "explain": "Nutze WPA3, wenn Router und Geräte es unterstützen, sonst WPA2.",
+        "hint": "Denk an die Kernidee: „Dein Router ist die Haustür“."
       },
       {
         "type": "fill",
@@ -2795,7 +2940,8 @@
           "Hardware"
         ],
         "answer": 0,
-        "explain": "Firmware-Updates schließen Sicherheitslücken im Router selbst."
+        "explain": "Firmware-Updates schließen Sicherheitslücken im Router selbst.",
+        "hint": "Denk an die Kernidee: „Drei schnelle Verbesserungen“."
       },
       {
         "type": "scenario",
@@ -2817,7 +2963,8 @@
             "correct": false,
             "outcome": "Das behebt nicht das schwache, sichtbare Passwort."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Drei schnelle Verbesserungen“."
       }
     ],
     "vpn": [
@@ -2840,13 +2987,15 @@
           "Um ein schwaches Passwort stark zu machen"
         ],
         "answer": 0,
-        "explain": "Es schützt deinen Verkehr in Netzen, die du mit Fremden teilst."
+        "explain": "Es schützt deinen Verkehr in Netzen, die du mit Fremden teilst.",
+        "hint": "Denk an die Kernidee: „Ein VPN einfach erklärt“."
       },
       {
         "type": "tf",
         "statement": "Ein VPN schützt dich davor, Malware herunterzuladen.",
         "answer": false,
-        "explain": "Ein VPN schützt nur die Verbindung. Eine schädliche Datei bleibt schädlich."
+        "explain": "Ein VPN schützt nur die Verbindung. Eine schädliche Datei bleibt schädlich.",
+        "hint": "Denk an die Kernidee: „Ein VPN einfach erklärt“."
       },
       {
         "type": "match",
@@ -2879,7 +3028,8 @@
           "Das VPN deiner Schule oder deiner Arbeit"
         ],
         "answer": 0,
-        "explain": "Wenn du nicht bezahlst, sind vielleicht deine Daten das Produkt."
+        "explain": "Wenn du nicht bezahlst, sind vielleicht deine Daten das Produkt.",
+        "hint": "Denk an die Kernidee: „Was ein VPN nicht kann“."
       }
     ],
     "smarthome": [
@@ -2902,13 +3052,15 @@
           "Weil Gästenetze kein Passwort brauchen"
         ],
         "answer": 0,
-        "explain": "Sie getrennt zu halten begrenzt den Schaden, wenn eines gehackt wird."
+        "explain": "Sie getrennt zu halten begrenzt den Schaden, wenn eines gehackt wird.",
+        "hint": "Denk an die Kernidee: „Smarte Geräte sind auch Computer“."
       },
       {
         "type": "tf",
         "statement": "Eine smarte Kamera mit dem Standardpasswort „admin“ können Fremde online finden und anschauen.",
         "answer": true,
-        "explain": "Es gibt Websites, die offene Kameras mit Standardpasswörtern auflisten."
+        "explain": "Es gibt Websites, die offene Kameras mit Standardpasswörtern auflisten.",
+        "hint": "Denk an die Kernidee: „Smarte Geräte sind auch Computer“."
       },
       {
         "type": "fill",
@@ -2919,7 +3071,8 @@
           "Streaming"
         ],
         "answer": 0,
-        "explain": "Segmentierung heißt, ein Netz in getrennte Teile aufzuteilen."
+        "explain": "Segmentierung heißt, ein Netz in getrennte Teile aufzuteilen.",
+        "hint": "Denk an die Kernidee: „Behalte sie im Griff“."
       },
       {
         "type": "mc",
@@ -2930,7 +3083,8 @@
           "Ein langes, einzigartiges Passwort"
         ],
         "answer": 0,
-        "explain": "Fernzugriff plus Standardpasswort ist eine offene Tür."
+        "explain": "Fernzugriff plus Standardpasswort ist eine offene Tür.",
+        "hint": "Denk an die Kernidee: „Behalte sie im Griff“."
       }
     ],
     "sharing": [
@@ -2953,13 +3107,15 @@
           "Das ist egal"
         ],
         "answer": 0,
-        "explain": "Bei „Alle“ kann dir jeder Fahrgast Dateien schicken."
+        "explain": "Bei „Alle“ kann dir jeder Fahrgast Dateien schicken.",
+        "hint": "Denk an die Kernidee: „Freigabe-Einstellungen“."
       },
       {
         "type": "tf",
         "statement": "Eine Datei von einem Fremden im Zug anzunehmen ist ein sicherer Weg, an kostenlose Musik zu kommen.",
         "answer": false,
-        "explain": "Unerwartete Dateien von Fremden können schädlich oder verstörend sein."
+        "explain": "Unerwartete Dateien von Fremden können schädlich oder verstörend sein.",
+        "hint": "Denk an die Kernidee: „Freigabe-Einstellungen“."
       },
       {
         "type": "scenario",
@@ -2981,7 +3137,8 @@
             "correct": false,
             "outcome": "Auch für einen Tag können Fremde im Netz dein Gerät sehen."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Sichere Standards“."
       },
       {
         "type": "fill",
@@ -2992,7 +3149,8 @@
           "Updates"
         ],
         "answer": 0,
-        "explain": "Eingeschaltetes Bluetooth lässt Geräte in der Nähe dich finden."
+        "explain": "Eingeschaltetes Bluetooth lässt Geräte in der Nähe dich finden.",
+        "hint": "Denk an die Kernidee: „Sichere Standards“."
       }
     ]
   },
@@ -3024,7 +3182,8 @@
         "type": "tf",
         "statement": "Ein Schloss in der Adressleiste beweist, dass ein Online-Shop ehrlich ist.",
         "answer": false,
-        "explain": "Das Schloss bedeutet nur, dass die Verbindung verschlüsselt ist. Fake-Shops haben auch Schlösser."
+        "explain": "Das Schloss bedeutet nur, dass die Verbindung verschlüsselt ist. Fake-Shops haben auch Schlösser.",
+        "hint": "Denk an die Kernidee: „Fake-Shops“."
       },
       {
         "type": "mc",
@@ -3035,7 +3194,8 @@
           "Geschenkkarten"
         ],
         "answer": 0,
-        "explain": "Kartenzahlungen kann man meist anfechten und erstattet bekommen."
+        "explain": "Kartenzahlungen kann man meist anfechten und erstattet bekommen.",
+        "hint": "Denk an die Kernidee: „Erst prüfen, dann kaufen“."
       },
       {
         "type": "inspect",
@@ -3090,13 +3250,15 @@
           "Nur die Hälfte der PIN nennen"
         ],
         "answer": 0,
-        "explain": "Niemand, nicht einmal deine Bank, braucht deine PIN."
+        "explain": "Niemand, nicht einmal deine Bank, braucht deine PIN.",
+        "hint": "Denk an die Kernidee: „Deine Kartendaten sind ein Schlüssel“."
       },
       {
         "type": "tf",
         "statement": "Du solltest eine Zahlung in deiner Banking-App bestätigen, auch wenn du sie nicht gestartet hast, um zu sehen, was es ist.",
         "answer": false,
-        "explain": "Bestätigen schickt das Geld los. Bestätige nie etwas, das du nicht selbst gestartet hast."
+        "explain": "Bestätigen schickt das Geld los. Bestätige nie etwas, das du nicht selbst gestartet hast.",
+        "hint": "Denk an die Kernidee: „Deine Kartendaten sind ein Schlüssel“."
       },
       {
         "type": "match",
@@ -3140,7 +3302,8 @@
             "correct": false,
             "outcome": "Ablehnen ist besser, und deine Bank muss wissen, dass deine Daten geleakt sind."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Zusätzlicher Schutz“."
       }
     ],
     "breach": [
@@ -3174,7 +3337,8 @@
         "type": "tf",
         "statement": "Nach einem Datenleck können Kriminelle Phishing-Mails schicken, die echte Details über dich nennen.",
         "answer": true,
-        "explain": "Geleakte Daten machen ihre Nachrichten überzeugender."
+        "explain": "Geleakte Daten machen ihre Nachrichten überzeugender.",
+        "hint": "Denk an die Kernidee: „Wenn eine Firma gehackt wird“."
       },
       {
         "type": "mc",
@@ -3185,7 +3349,8 @@
           "Das Datum deiner Anmeldung im Shop"
         ],
         "answer": 0,
-        "explain": "Ein wiederverwendetes Passwort öffnet deine anderen Konten."
+        "explain": "Ein wiederverwendetes Passwort öffnet deine anderen Konten.",
+        "hint": "Denk an die Kernidee: „Wenn eine Firma gehackt wird“."
       },
       {
         "type": "mc",
@@ -3196,7 +3361,8 @@
           "Mit dem neuen Passwort antworten"
         ],
         "answer": 0,
-        "explain": "Betrüger kopieren Mails zu Datenlecks. Wenn du selbst zur Seite gehst, vermeidest du falsche Links."
+        "explain": "Betrüger kopieren Mails zu Datenlecks. Wenn du selbst zur Seite gehst, vermeidest du falsche Links.",
+        "hint": "Denk an die Kernidee: „Deine Checkliste beim Datenleck“."
       }
     ],
     "identity": [
@@ -3219,13 +3385,15 @@
           "Deine Schuhgröße"
         ],
         "answer": 0,
-        "explain": "Eine Ausweiskopie ist genau das, was Kriminelle brauchen, um sich als du auszugeben."
+        "explain": "Eine Ausweiskopie ist genau das, was Kriminelle brauchen, um sich als du auszugeben.",
+        "hint": "Denk an die Kernidee: „Identitätsdiebstahl“."
       },
       {
         "type": "tf",
         "statement": "Eine Kreditsperre verhindert, dass jemand in deinem Namen neuen Kredit aufnimmt.",
         "answer": true,
-        "explain": "Kreditgeber können deine Akte nicht prüfen, solange sie gesperrt ist, also lehnen sie neue Kredite ab."
+        "explain": "Kreditgeber können deine Akte nicht prüfen, solange sie gesperrt ist, also lehnen sie neue Kredite ab.",
+        "hint": "Denk an die Kernidee: „Identitätsdiebstahl“."
       },
       {
         "type": "mc",
@@ -3236,7 +3404,8 @@
           "Ihn ignorieren"
         ],
         "answer": 0,
-        "explain": "Schnelles Handeln begrenzt den Schaden und startet die Ermittlung."
+        "explain": "Schnelles Handeln begrenzt den Schaden und startet die Ermittlung.",
+        "hint": "Denk an die Kernidee: „Warnzeichen und Hilfe“."
       },
       {
         "type": "scenario",
@@ -3258,7 +3427,8 @@
             "correct": false,
             "outcome": "Name, Nummer und Geburtsdatum reichen immer noch für Betrug."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Warnzeichen und Hilfe“."
       }
     ],
     "freeze": [
@@ -3281,13 +3451,15 @@
           "Den Empfang von E-Mails"
         ],
         "answer": 0,
-        "explain": "Deine bestehenden Karten kannst du weiter nutzen."
+        "explain": "Deine bestehenden Karten kannst du weiter nutzen.",
+        "hint": "Denk an die Kernidee: „Sperren, bevor Diebe Kredit aufnehmen“."
       },
       {
         "type": "tf",
         "statement": "Jeden Monat die Kontoauszüge zu prüfen hilft, Identitätsdiebstahl früh zu bemerken.",
         "answer": true,
-        "explain": "Kleine unbekannte Zahlungen sind oft das erste Zeichen."
+        "explain": "Kleine unbekannte Zahlungen sind oft das erste Zeichen.",
+        "hint": "Denk an die Kernidee: „Sperren, bevor Diebe Kredit aufnehmen“."
       },
       {
         "type": "fill",
@@ -3298,7 +3470,8 @@
           "den Flugmodus"
         ],
         "answer": 0,
-        "explain": "Sofortige Benachrichtigungen lassen dich innerhalb von Minuten reagieren."
+        "explain": "Sofortige Benachrichtigungen lassen dich innerhalb von Minuten reagieren.",
+        "hint": "Denk an die Kernidee: „Wo es keine Sperre gibt“."
       },
       {
         "type": "scenario",
@@ -3320,7 +3493,8 @@
             "correct": false,
             "outcome": "Der Ausweis ist für Identitätsdiebe das Wertvollste."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Wo es keine Sperre gibt“."
       }
     ]
   },
@@ -3345,13 +3519,15 @@
           "Jeder mit vielen Followern"
         ],
         "answer": 0,
-        "explain": "Ein privates Konto hält Fremde fern."
+        "explain": "Ein privates Konto hält Fremde fern.",
+        "hint": "Denk an die Kernidee: „Privatsphäre-Einstellungen“."
       },
       {
         "type": "tf",
         "statement": "Mit einem privaten Konto können Fremde deine Beiträge nicht sehen.",
         "answer": true,
-        "explain": "Nur Follower, die du bestätigst, können sie sehen."
+        "explain": "Nur Follower, die du bestätigst, können sie sehen.",
+        "hint": "Denk an die Kernidee: „Privatsphäre-Einstellungen“."
       },
       {
         "type": "match",
@@ -3384,7 +3560,8 @@
           "Erlauben und mit Freunden teilen"
         ],
         "answer": 0,
-        "explain": "Lustige Quiz sind ein beliebter Weg, persönliche Daten abzugreifen."
+        "explain": "Lustige Quiz sind ein beliebter Weg, persönliche Daten abzugreifen.",
+        "hint": "Denk an die Kernidee: „Mach einen Privatsphäre-Check“."
       }
     ],
     "oversharing": [
@@ -3436,7 +3613,8 @@
         "type": "tf",
         "statement": "Es ist sicherer, Urlaubsfotos erst zu posten, wenn du wieder zu Hause bist.",
         "answer": true,
-        "explain": "Dann weiß niemand, dass das Haus leer ist, während du weg bist."
+        "explain": "Dann weiß niemand, dass das Haus leer ist, während du weg bist.",
+        "hint": "Denk an die Kernidee: „Was du nicht posten solltest“."
       },
       {
         "type": "mc",
@@ -3447,7 +3625,8 @@
           "Eine lange Passphrase"
         ],
         "answer": 0,
-        "explain": "Haustiere sind auf vielen Fotos die Stars. Nutze ausgedachte Antworten und speichere sie im Passwort-Manager."
+        "explain": "Haustiere sind auf vielen Fotos die Stars. Nutze ausgedachte Antworten und speichere sie im Passwort-Manager.",
+        "hint": "Denk an die Kernidee: „Was du nicht posten solltest“."
       },
       {
         "type": "fill",
@@ -3458,7 +3637,8 @@
           "Farb"
         ],
         "answer": 0,
-        "explain": "Viele Handys speichern den GPS-Standort im Foto."
+        "explain": "Viele Handys speichern den GPS-Standort im Foto.",
+        "hint": "Denk an die Kernidee: „Erst denken, dann posten“."
       }
     ],
     "seniors": [
@@ -3492,7 +3672,8 @@
             "correct": false,
             "outcome": "Betrüger können gestohlene oder KI-erzeugte Fotos schicken. Die bekannte Nummer anzurufen ist sicherer."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Betrug, der ältere Verwandte trifft“."
       },
       {
         "type": "mc",
@@ -3503,13 +3684,15 @@
           "Um sich beim Bankkonto anzumelden"
         ],
         "answer": 0,
-        "explain": "Ein Betrüger kennt das Codewort nicht."
+        "explain": "Ein Betrüger kennt das Codewort nicht.",
+        "hint": "Denk an die Kernidee: „Betrug, der ältere Verwandte trifft“."
       },
       {
         "type": "tf",
         "statement": "Ein Fenster mit „Ihr Computer ist infiziert, rufen Sie sofort diese Nummer an“ ist fast immer Betrug.",
         "answer": true,
-        "explain": "Echte Sicherheitssoftware fordert dich nicht auf, eine Nummer anzurufen."
+        "explain": "Echte Sicherheitssoftware fordert dich nicht auf, eine Nummer anzurufen.",
+        "hint": "Denk an die Kernidee: „Hilf ihnen, sicher zu bleiben“."
       },
       {
         "type": "mc",
@@ -3520,7 +3703,8 @@
           "Ihn erst nach der Reparatur bezahlen"
         ],
         "answer": 0,
-        "explain": "Mit Fernzugriff übernimmt der Betrüger die Kontrolle über den Computer."
+        "explain": "Mit Fernzugriff übernimmt der Betrüger die Kontrolle über den Computer.",
+        "hint": "Denk an die Kernidee: „Hilf ihnen, sicher zu bleiben“."
       }
     ],
     "kids": [
@@ -3543,13 +3727,15 @@
           "Ignorieren, das passiert allen"
         ],
         "answer": 0,
-        "explain": "Wenn Kinder Strafe fürchten, erzählen sie dir nichts mehr."
+        "explain": "Wenn Kinder Strafe fürchten, erzählen sie dir nichts mehr.",
+        "hint": "Denk an die Kernidee: „Mit Kindern reden“."
       },
       {
         "type": "tf",
         "statement": "Kinder sollten wissen, dass sie nicht bestraft werden, wenn sie dir von etwas Beängstigendem im Netz erzählen.",
         "answer": true,
-        "explain": "So reden sie weiter mit dir, wenn es darauf ankommt."
+        "explain": "So reden sie weiter mit dir, wenn es darauf ankommt.",
+        "hint": "Denk an die Kernidee: „Mit Kindern reden“."
       },
       {
         "type": "match",
@@ -3593,7 +3779,8 @@
             "correct": false,
             "outcome": "Ungeprüfte Käufe können hoch und schwer zu erstatten sein."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Hilfreiche Werkzeuge“."
       }
     ]
   },
@@ -3618,13 +3805,15 @@
           "Es ist das einzige System mit Maus"
         ],
         "answer": 0,
-        "explain": "Was du nicht bedienen kannst, kannst du nicht verteidigen."
+        "explain": "Was du nicht bedienen kannst, kannst du nicht verteidigen.",
+        "hint": "Denk an die Kernidee: „Linux betreibt das Internet“."
       },
       {
         "type": "tf",
         "statement": "Im Terminal tippst du Befehle, statt zu klicken.",
         "answer": true,
-        "explain": "Jeder Befehl ist eine Textzeile."
+        "explain": "Jeder Befehl ist eine Textzeile.",
+        "hint": "Denk an die Kernidee: „Linux betreibt das Internet“."
       },
       {
         "type": "match",
@@ -3657,7 +3846,8 @@
           "Router"
         ],
         "answer": 0,
-        "explain": "Bash ist die häufigste Shell unter Linux."
+        "explain": "Bash ist die häufigste Shell unter Linux.",
+        "hint": "Denk an die Kernidee: „Das Terminal“."
       }
     ],
     "files": [
@@ -3700,7 +3890,8 @@
         "type": "tf",
         "statement": "Der Ordner / ist die Spitze des ganzen Linux-Ordnerbaums.",
         "answer": true,
-        "explain": "Alles andere liegt irgendwo unter /."
+        "explain": "Alles andere liegt irgendwo unter /.",
+        "hint": "Denk an die Kernidee: „Ordner beginnen bei /“."
       },
       {
         "type": "mc",
@@ -3711,7 +3902,8 @@
           "Eine Liste von Websites"
         ],
         "answer": 0,
-        "explain": "Das -l steht für „lange“ Auflistung."
+        "explain": "Das -l steht für „lange“ Auflistung.",
+        "hint": "Denk an die Kernidee: „Sich bewegen“."
       }
     ],
     "permissions": [
@@ -3746,7 +3938,8 @@
           "nur die Gruppe"
         ],
         "answer": 0,
-        "explain": "6 für den Besitzer (rw-), 0 für die Gruppe und 0 für andere."
+        "explain": "6 für den Besitzer (rw-), 0 für die Gruppe und 0 für andere.",
+        "hint": "Denk an die Kernidee: „Berechtigungen lesen“."
       },
       {
         "type": "match",
@@ -3808,13 +4001,15 @@
           "Ihn öffentlich machen"
         ],
         "answer": 0,
-        "explain": "Jeder ungenutzte Dienst ist eine weitere Tür, die verteidigt werden muss."
+        "explain": "Jeder ungenutzte Dienst ist eine weitere Tür, die verteidigt werden muss.",
+        "hint": "Denk an die Kernidee: „Prozesse und Dienste“."
       },
       {
         "type": "tf",
         "statement": "Ein Dienst ist ein Programm, das im Hintergrund weiterläuft.",
         "answer": true,
-        "explain": "Webserver, Datenbanken und SSH laufen alle als Dienste."
+        "explain": "Webserver, Datenbanken und SSH laufen alle als Dienste.",
+        "hint": "Denk an die Kernidee: „Prozesse und Dienste“."
       },
       {
         "type": "spot",
@@ -3842,7 +4037,8 @@
           "chmod 600"
         ],
         "answer": 0,
-        "explain": "ps steht für „process status“."
+        "explain": "ps steht für „process status“.",
+        "hint": "Denk an die Kernidee: „Prüfen, was läuft“."
       }
     ],
     "logs": [
@@ -3865,7 +4061,8 @@
           "/tmp"
         ],
         "answer": 0,
-        "explain": "„var“ enthält Dateien, die sich oft ändern, wie Logs."
+        "explain": "„var“ enthält Dateien, die sich oft ändern, wie Logs.",
+        "hint": "Denk an die Kernidee: „Logs erzählen die Geschichte“."
       },
       {
         "type": "fill",
@@ -3876,7 +4073,8 @@
           "notes.txt"
         ],
         "answer": 0,
-        "explain": "auth = Authentifizierung."
+        "explain": "auth = Authentifizierung.",
+        "hint": "Denk an die Kernidee: „Logs erzählen die Geschichte“."
       },
       {
         "type": "spot",
@@ -3899,7 +4097,8 @@
         "type": "tf",
         "statement": "Logs zählen erst nach einem Vorfall, also kann man sie jeden Tag löschen.",
         "answer": false,
-        "explain": "Ohne Logs findest du nicht heraus, was passiert ist."
+        "explain": "Ohne Logs findest du nicht heraus, was passiert ist.",
+        "hint": "Denk an die Kernidee: „Eine Logzeile lesen“."
       }
     ],
     "hardening": [
@@ -3922,13 +4121,15 @@
           "rm -rf /"
         ],
         "answer": 0,
-        "explain": "apt update aktualisiert die Liste; apt upgrade installiert die neuen Versionen. Die anderen beiden sind gefährlich."
+        "explain": "apt update aktualisiert die Liste; apt upgrade installiert die neuen Versionen. Die anderen beiden sind gefährlich.",
+        "hint": "Denk an die Kernidee: „Härtung“."
       },
       {
         "type": "tf",
         "statement": "Jeder zusätzlich laufende Dienst ist eine weitere Stelle, an der ein Angreifer einbrechen kann.",
         "answer": true,
-        "explain": "Weniger Dienste heißt kleinere Angriffsfläche."
+        "explain": "Weniger Dienste heißt kleinere Angriffsfläche.",
+        "hint": "Denk an die Kernidee: „Härtung“."
       },
       {
         "type": "match",
@@ -3961,7 +4162,8 @@
           "cat"
         ],
         "answer": 0,
-        "explain": "sudo gibt Adminrechte für einen Befehl, und die Aktion wird protokolliert."
+        "explain": "sudo gibt Adminrechte für einen Befehl, und die Aktion wird protokolliert.",
+        "hint": "Denk an die Kernidee: „Minimale Rechte unter Linux“."
       }
     ],
     "windows": [
@@ -4006,13 +4208,15 @@
           "Windows installiert Updates"
         ],
         "answer": 0,
-        "explain": "4625 ist eine fehlgeschlagene Anmeldung. Hunderte in Minuten deuten auf einen Angriff zum Passwortraten hin."
+        "explain": "4625 ist eine fehlgeschlagene Anmeldung. Hunderte in Minuten deuten auf einen Angriff zum Passwortraten hin.",
+        "hint": "Denk an die Kernidee: „Windows für Verteidiger“."
       },
       {
         "type": "tf",
         "statement": "Normale Benutzer sollten nicht Mitglied der lokalen Gruppe Administratoren sein.",
         "answer": true,
-        "explain": "Minimale Rechte: Malware, die als normaler Benutzer läuft, kann viel weniger Schaden anrichten."
+        "explain": "Minimale Rechte: Malware, die als normaler Benutzer läuft, kann viel weniger Schaden anrichten.",
+        "hint": "Denk an die Kernidee: „Windows für Verteidiger“."
       },
       {
         "type": "scenario",
@@ -4034,7 +4238,8 @@
             "correct": false,
             "outcome": "Gib Admin-Passwörter nie weiter."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Ereignisprotokolle“."
       }
     ]
   },
@@ -4059,13 +4264,15 @@
           "Er bleibt gleich"
         ],
         "answer": 0,
-        "explain": "Dieser „Lawineneffekt“ macht Manipulationen leicht erkennbar."
+        "explain": "Dieser „Lawineneffekt“ macht Manipulationen leicht erkennbar.",
+        "hint": "Denk an die Kernidee: „Ein Fingerabdruck für Daten“."
       },
       {
         "type": "tf",
         "statement": "Man kann einen Hash umkehren, um die Originaldatei zurückzubekommen.",
         "answer": false,
-        "explain": "Hashing ist eine Einbahnstraße."
+        "explain": "Hashing ist eine Einbahnstraße.",
+        "hint": "Denk an die Kernidee: „Ein Fingerabdruck für Daten“."
       },
       {
         "type": "fill",
@@ -4076,7 +4283,8 @@
           "Netzwerk"
         ],
         "answer": 0,
-        "explain": "SHA = Secure Hash Algorithm."
+        "explain": "SHA = Secure Hash Algorithm.",
+        "hint": "Denk an die Kernidee: „Hashes prüfen die Integrität“."
       },
       {
         "type": "mc",
@@ -4087,7 +4295,8 @@
           "Hashes stimmen nie überein, ignorieren"
         ],
         "answer": 0,
-        "explain": "Ein Unterschied heißt: Das ist nicht die Datei, die der Herausgeber veröffentlicht hat."
+        "explain": "Ein Unterschied heißt: Das ist nicht die Datei, die der Herausgeber veröffentlicht hat.",
+        "hint": "Denk an die Kernidee: „Hashes prüfen die Integrität“."
       }
     ],
     "storing": [
@@ -4110,13 +4319,15 @@
           "Damit man das Passwort später entschlüsseln kann"
         ],
         "answer": 0,
-        "explain": "Salts verhindern, dass Angreifer viele Konten auf einmal knacken."
+        "explain": "Salts verhindern, dass Angreifer viele Konten auf einmal knacken.",
+        "hint": "Denk an die Kernidee: „Passwörter nie im Klartext speichern“."
       },
       {
         "type": "tf",
         "statement": "Sehr schnelle Hashfunktionen sind die beste Wahl, um Passwörter zu speichern.",
         "answer": false,
-        "explain": "Was für dich schnell ist, ist auch für einen Angreifer mit Milliarden Versuchen schnell."
+        "explain": "Was für dich schnell ist, ist auch für einen Angreifer mit Milliarden Versuchen schnell.",
+        "hint": "Denk an die Kernidee: „Passwörter nie im Klartext speichern“."
       },
       {
         "type": "match",
@@ -4160,7 +4371,8 @@
             "correct": false,
             "outcome": "Das ist ein Schlüssel unter der Fußmatte. Passwörter werden gehasht, nicht verschlüsselt."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Salt und langsame Hashes“."
       }
     ],
     "symmetric": [
@@ -4183,13 +4395,15 @@
           "Keinen Schlüssel"
         ],
         "answer": 0,
-        "explain": "Symmetrisch = derselbe Schlüssel auf beiden Seiten."
+        "explain": "Symmetrisch = derselbe Schlüssel auf beiden Seiten.",
+        "hint": "Denk an die Kernidee: „Ein Schlüssel für beides“."
       },
       {
         "type": "tf",
         "statement": "AES ist ein weit verbreiteter Standard für symmetrische Verschlüsselung.",
         "answer": true,
-        "explain": "AES schützt WLAN, Festplatten, Messenger und HTTPS-Verkehr."
+        "explain": "AES schützt WLAN, Festplatten, Messenger und HTTPS-Verkehr.",
+        "hint": "Denk an die Kernidee: „Ein Schlüssel für beides“."
       },
       {
         "type": "fill",
@@ -4200,7 +4414,8 @@
           "Komprimierung"
         ],
         "answer": 0,
-        "explain": "Entschlüsselung ist der Weg zurück."
+        "explain": "Entschlüsselung ist der Weg zurück.",
+        "hint": "Denk an die Kernidee: „Das Schlüsselproblem“."
       },
       {
         "type": "mc",
@@ -4211,7 +4426,8 @@
           "Sie funktioniert nur unter Linux"
         ],
         "answer": 0,
-        "explain": "Wer den Schlüssel hat, kann alles lesen."
+        "explain": "Wer den Schlüssel hat, kann alles lesen.",
+        "hint": "Denk an die Kernidee: „Das Schlüsselproblem“."
       }
     ],
     "publickey": [
@@ -4234,13 +4450,15 @@
           "Die Websites, die du besuchst"
         ],
         "answer": 0,
-        "explain": "Hat ihn jemand anderes, kann er sich als du ausgeben."
+        "explain": "Hat ihn jemand anderes, kann er sich als du ausgeben.",
+        "hint": "Denk an die Kernidee: „Zwei Schlüssel“."
       },
       {
         "type": "tf",
         "statement": "Eine Nachricht, die mit deinem öffentlichen Schlüssel verschlossen wurde, lässt sich mit deinem privaten Schlüssel öffnen.",
         "answer": true,
-        "explain": "Genau so schicken dir andere Geheimnisse."
+        "explain": "Genau so schicken dir andere Geheimnisse.",
+        "hint": "Denk an die Kernidee: „Zwei Schlüssel“."
       },
       {
         "type": "match",
@@ -4273,7 +4491,8 @@
           "Browser können keine öffentlichen Schlüssel speichern"
         ],
         "answer": 0,
-        "explain": "Public-Key-Mathematik ist langsam; sie wird nur zum Austausch des Schlüssels genutzt."
+        "explain": "Public-Key-Mathematik ist langsam; sie wird nur zum Austausch des Schlüssels genutzt.",
+        "hint": "Denk an die Kernidee: „Wie HTTPS das nutzt“."
       }
     ],
     "certificates": [
@@ -4296,13 +4515,15 @@
           "Dass die Website keine Fehler hat"
         ],
         "answer": 0,
-        "explain": "Es beweist die Identität, nicht gute Absichten."
+        "explain": "Es beweist die Identität, nicht gute Absichten.",
+        "hint": "Denk an die Kernidee: „Wessen Schlüssel ist das?“."
       },
       {
         "type": "tf",
         "statement": "Eine Browserwarnung wegen eines abgelaufenen oder unpassenden Zertifikats sollte dich anhalten lassen.",
         "answer": true,
-        "explain": "Vielleicht fängt jemand die Verbindung ab."
+        "explain": "Vielleicht fängt jemand die Verbindung ab.",
+        "hint": "Denk an die Kernidee: „Wessen Schlüssel ist das?“."
       },
       {
         "type": "fill",
@@ -4313,7 +4534,8 @@
           "Antivirus"
         ],
         "answer": 0,
-        "explain": "CA = Certificate Authority."
+        "explain": "CA = Certificate Authority.",
+        "hint": "Denk an die Kernidee: „Digitale Signaturen“."
       },
       {
         "type": "mc",
@@ -4324,7 +4546,8 @@
           "Nichts"
         ],
         "answer": 0,
-        "explain": "Ein Zertifikat gilt nur für genau den Namen, für den es ausgestellt wurde."
+        "explain": "Ein Zertifikat gilt nur für genau den Namen, für den es ausgestellt wurde.",
+        "hint": "Denk an die Kernidee: „Digitale Signaturen“."
       }
     ],
     "whycrypto": [
@@ -4365,13 +4588,15 @@
           "Einen schnelleren Download"
         ],
         "answer": 0,
-        "explain": "Die Signatur beweist, wer es gemacht hat und dass niemand es verändert hat."
+        "explain": "Die Signatur beweist, wer es gemacht hat und dass niemand es verändert hat.",
+        "hint": "Denk an die Kernidee: „Drei Aufgaben“."
       },
       {
         "type": "tf",
         "statement": "Bei Ende-zu-Ende-Verschlüsselung kann nicht einmal der Messenger-Anbieter deine Nachrichten lesen.",
         "answer": true,
-        "explain": "Nur die Geräte an beiden Enden haben die Schlüssel."
+        "explain": "Nur die Geräte an beiden Enden haben die Schlüssel.",
+        "hint": "Denk an die Kernidee: „Drei Aufgaben“."
       },
       {
         "type": "fill",
@@ -4382,7 +4607,8 @@
           "Farbe"
         ],
         "answer": 0,
-        "explain": "Hashes erkennen jede Änderung, also prüfen sie die Integrität."
+        "explain": "Hashes erkennen jede Änderung, also prüfen sie die Integrität.",
+        "hint": "Denk an die Kernidee: „Überall um dich herum“."
       }
     ],
     "mistakes": [
@@ -4405,13 +4631,15 @@
           "DES, mit dem Schlüssel im Code"
         ],
         "answer": 0,
-        "explain": "Ein moderner Standard plus sichere Aufbewahrung des Schlüssels."
+        "explain": "Ein moderner Standard plus sichere Aufbewahrung des Schlüssels.",
+        "hint": "Denk an die Kernidee: „Erfinde keine eigene“."
       },
       {
         "type": "tf",
         "statement": "MD5 ist immer noch eine gute Wahl, um Passwörter zu speichern.",
         "answer": false,
-        "explain": "MD5 ist schnell und geknackt. Passwörter brauchen langsame, gesalzene Hashes wie bcrypt oder Argon2."
+        "explain": "MD5 ist schnell und geknackt. Passwörter brauchen langsame, gesalzene Hashes wie bcrypt oder Argon2.",
+        "hint": "Denk an die Kernidee: „Schlüssel und alte Algorithmen“."
       },
       {
         "type": "spot",
@@ -4479,13 +4707,15 @@
           "Die Firewall blockiert einen Scan"
         ],
         "answer": 0,
-        "explain": "Die Daten auf einem gestohlenen Laptop sind jetzt vielleicht in falschen Händen."
+        "explain": "Die Daten auf einem gestohlenen Laptop sind jetzt vielleicht in falschen Händen.",
+        "hint": "Denk an die Kernidee: „Was ist ein Vorfall?“."
       },
       {
         "type": "tf",
         "statement": "Jeder fehlgeschlagene Login ist ein Sicherheitsvorfall.",
         "answer": false,
-        "explain": "Leute vertippen sich ständig beim Passwort. Entscheidend ist ein Muster von Fehlschlägen."
+        "explain": "Leute vertippen sich ständig beim Passwort. Entscheidend ist ein Muster von Fehlschlägen.",
+        "hint": "Denk an die Kernidee: „Was ist ein Vorfall?“."
       },
       {
         "type": "match",
@@ -4518,7 +4748,8 @@
           "Keinen"
         ],
         "answer": 0,
-        "explain": "Gesperrte Dateien kann man nicht nutzen: Die Verfügbarkeit ist weg."
+        "explain": "Gesperrte Dateien kann man nicht nutzen: Die Verfügbarkeit ist weg.",
+        "hint": "Denk an die Kernidee: „Ereignis oder Vorfall?“."
       }
     ],
     "lifecycle": [
@@ -4552,13 +4783,15 @@
           "Auswerten"
         ],
         "answer": 0,
-        "explain": "Pläne, Backups und Schulungen kommen zuerst."
+        "explain": "Pläne, Backups und Schulungen kommen zuerst.",
+        "hint": "Denk an die Kernidee: „Der Ablauf der Vorfallsbehandlung“."
       },
       {
         "type": "tf",
         "statement": "Bei der Auswertung nach einem Vorfall geht es darum, einen Schuldigen zu finden.",
         "answer": false,
-        "explain": "Gute Auswertungen sind „ohne Schuldzuweisung“: Sie verbessern den Ablauf, damit Leute Probleme offen melden."
+        "explain": "Gute Auswertungen sind „ohne Schuldzuweisung“: Sie verbessern den Ablauf, damit Leute Probleme offen melden.",
+        "hint": "Denk an die Kernidee: „Der Ablauf der Vorfallsbehandlung“."
       },
       {
         "type": "fill",
@@ -4569,7 +4802,8 @@
           "Vorbereitung"
         ],
         "answer": 0,
-        "explain": "Erst eindämmen, dann die Bedrohung entfernen."
+        "explain": "Erst eindämmen, dann die Bedrohung entfernen.",
+        "hint": "Denk an die Kernidee: „Warum ein Plan wichtig ist“."
       }
     ],
     "triage": [
@@ -4592,13 +4826,15 @@
           "Ein Drucker mit wenig Toner"
         ],
         "answer": 0,
-        "explain": "Sie breitet sich gerade aus und betrifft alle."
+        "explain": "Sie breitet sich gerade aus und betrifft alle.",
+        "hint": "Denk an die Kernidee: „Triage“."
       },
       {
         "type": "tf",
         "statement": "Triage heißt, Alarme in der Reihenfolge ihres Eingangs zu bearbeiten.",
         "answer": false,
-        "explain": "Die Auswirkung bestimmt die Reihenfolge, nicht der Eingang."
+        "explain": "Die Auswirkung bestimmt die Reihenfolge, nicht der Eingang.",
+        "hint": "Denk an die Kernidee: „Triage“."
       },
       {
         "type": "match",
@@ -4642,7 +4878,8 @@
             "correct": false,
             "outcome": "Warten verschafft dem Angreifer Zeit."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Den Schweregrad einschätzen“."
       }
     ],
     "readlogs": [
@@ -4682,7 +4919,8 @@
           "Ein Benutzer ändert sein eigenes Passwort"
         ],
         "answer": 0,
-        "explain": "Das ist ein Brute-Force-Angriff, der funktioniert hat."
+        "explain": "Das ist ein Brute-Force-Angriff, der funktioniert hat.",
+        "hint": "Denk an die Kernidee: „Die Geschichte finden“."
       },
       {
         "type": "order",
@@ -4699,7 +4937,8 @@
         "type": "tf",
         "statement": "Logs verschiedener Systeme sollten dieselbe Zeitzone nutzen, sonst wird die Zeitleiste verwirrend.",
         "answer": true,
-        "explain": "Deshalb protokollieren viele Teams alles in UTC."
+        "explain": "Deshalb protokollieren viele Teams alles in UTC.",
+        "hint": "Denk an die Kernidee: „Eine Zeitleiste bauen“."
       }
     ],
     "contain": [
@@ -4733,7 +4972,8 @@
             "correct": false,
             "outcome": "Bis morgen könnten auch die geteilten Laufwerke gesperrt sein."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Entscheidungen zur Eindämmung“."
       },
       {
         "type": "mc",
@@ -4744,13 +4984,15 @@
           "Dem Angreifer eine Warnung schicken"
         ],
         "answer": 0,
-        "explain": "Das wirft den Angreifer raus und verhindert, dass er zurückkommt."
+        "explain": "Das wirft den Angreifer raus und verhindert, dass er zurückkommt.",
+        "hint": "Denk an die Kernidee: „Entscheidungen zur Eindämmung“."
       },
       {
         "type": "tf",
         "statement": "Einen infizierten Computer sofort zu löschen ist immer der beste erste Schritt.",
         "answer": false,
-        "explain": "Erst isolieren. Zu frühes Löschen vernichtet die Beweise, die du brauchst."
+        "explain": "Erst isolieren. Zu frühes Löschen vernichtet die Beweise, die du brauchst.",
+        "hint": "Denk an die Kernidee: „Beweise sichern“."
       },
       {
         "type": "match",
@@ -4795,13 +5037,15 @@
           "Nie"
         ],
         "answer": 0,
-        "explain": "Artikel 33 der DSGVO legt die 72-Stunden-Regel fest."
+        "explain": "Artikel 33 der DSGVO legt die 72-Stunden-Regel fest.",
+        "hint": "Denk an die Kernidee: „Die richtigen Leute informieren“."
       },
       {
         "type": "tf",
         "statement": "Poste während eines Vorfalls Updates in sozialen Medien, damit alle Bescheid wissen.",
         "answer": false,
-        "explain": "Kommuniziert wird über die vereinbarten Personen und Kanäle."
+        "explain": "Kommuniziert wird über die vereinbarten Personen und Kanäle.",
+        "hint": "Denk an die Kernidee: „Die richtigen Leute informieren“."
       },
       {
         "type": "order",
@@ -4835,7 +5079,8 @@
             "correct": false,
             "outcome": "Lügen macht es später viel schlimmer."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Außerhalb der Firma“."
       }
     ],
     "review": [
@@ -4858,13 +5103,15 @@
           "Das Ticket schnell schließen"
         ],
         "answer": 0,
-        "explain": "Bei Auswertungen geht es ums Lernen und Beheben."
+        "explain": "Bei Auswertungen geht es ums Lernen und Beheben.",
+        "hint": "Denk an die Kernidee: „Lernen statt beschuldigen“."
       },
       {
         "type": "tf",
         "statement": "Eine Auswertung ohne Schuldzuweisung heißt, dass niemand für die Behebung verantwortlich ist.",
         "answer": false,
-        "explain": "Keine Schuld für die Vergangenheit, aber jede Aufgabe hat trotzdem eine verantwortliche Person."
+        "explain": "Keine Schuld für die Vergangenheit, aber jede Aufgabe hat trotzdem eine verantwortliche Person.",
+        "hint": "Denk an die Kernidee: „Lernen statt beschuldigen“."
       },
       {
         "type": "fill",
@@ -4875,7 +5122,8 @@
           "Passwort"
         ],
         "answer": 0,
-        "explain": "Ohne Verantwortliche geraten Aufgaben in Vergessenheit."
+        "explain": "Ohne Verantwortliche geraten Aufgaben in Vergessenheit.",
+        "hint": "Denk an die Kernidee: „Aus Lehren Aufgaben machen“."
       },
       {
         "type": "scenario",
@@ -4897,11 +5145,438 @@
             "correct": false,
             "outcome": "Dieselbe Lücke könnte es woanders auch geben."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Aus Lehren Aufgaben machen“."
       }
     ]
   },
   "threat": {
+    "moveit": [
+      {
+        "type": "info",
+        "title": "MOVEit Transfer: Eine SQL-Injection, über 2.700 betroffene Organisationen",
+        "text": "Im Mai 2023 nutzte die Gruppe Cl0p eine Zero-Day-SQL-Injection (CVE-2023-34362) in MOVEit Transfer aus. Über 90 Millionen Menschen waren von Datendiebstahl bei Banken, Behörden und Universitäten betroffen."
+      },
+      {
+        "type": "info",
+        "title": "Wie sie hineinkamen (Web- / Netzwerk-Exploit)",
+        "text": "MOVEit war direkt über HTTPS im Internet erreichbar. Manipulierte HTTP-Anfragen schmuggelten SQL-Befehle ein, erzeugten Admin-Sitzungen und legten eine Web-Shell (LEMURLOOT) ab, um Dateien lautlos herunterzuladen."
+      },
+      {
+        "type": "info",
+        "title": "Wie Verteidiger das stoppen",
+        "text": "Parametrisierte SQL-Abfragen nutzen, Datei-Server hinter VPN/IP-Freigaben schützen, Web-Ordner auf neue Dateien überwachen und Notfall-Patches binnen Stunden einspielen."
+      },
+      {
+        "type": "mc",
+        "question": "Was war das genaue Einfallstor beim MOVEit-Transfer-Angriff?",
+        "hint": "Denk an die Datenbank-Schwachstelle aus Web-Sicherheit.",
+        "options": [
+          "Eine Zero-Day-SQL-Injection auf einem direkt im Internet erreichbaren Webserver",
+          "Ein infizierter USB-Stick auf dem Parkplatz",
+          "Ein schwaches WLAN-Passwort in der Lobby"
+        ],
+        "answer": 0,
+        "explain": "Cl0p nutzte CVE-2023-34362, eine direkt über HTTPS erreichbare SQL-Injection."
+      },
+      {
+        "type": "tf",
+        "statement": "Einen Dateiübertragungsserver ohne IP-Allowlist direkt ins Internet zu stellen vergrößert den Schaden eines Zero-Days.",
+        "hint": "Überlege, wer den Server erreichen kann.",
+        "answer": true,
+        "explain": "Die Beschränkung auf VPN oder bekannte Partner-IPs senkt das Risiko automatisierter Massenangriffe drastisch."
+      },
+      {
+        "type": "mc",
+        "question": "Was legten die Angreifer auf kompromittierten MOVEit-Servern ab?",
+        "hint": "Ein kleines Skript im Webverzeichnis.",
+        "options": [
+          "Eine Web-Shell (LEMURLOOT) zum lautlosen Abziehen von Daten",
+          "Einen Hardware-Keylogger an der Tastatur",
+          "Eine gefälschte Browser-Erweiterung"
+        ],
+        "answer": 0,
+        "explain": "Nach der SQL-Injection platzierten sie eine Web-Shell zum Exportieren der Dateien."
+      },
+      {
+        "type": "scenario",
+        "story": "Dein Unternehmen betreibt ein öffentliches File-Transfer-Tool und der Hersteller meldet eine akute Zero-Day-SQLi.",
+        "question": "Was ist der sicherste sofortige Schritt vor dem Patch?",
+        "choices": [
+          {
+            "text": "Öffentlichen HTTP/HTTPS-Zugriff in der Firewall blockieren, bis gepatcht und geprüft wurde",
+            "correct": true,
+            "outcome": "Richtig. Das stoppt automatisierte Scanner sofort."
+          },
+          {
+            "text": "Bis zum Wartungsfenster am Wochenende warten",
+            "correct": false,
+            "outcome": "Massenangriffe starten oft binnen weniger Stunden."
+          },
+          {
+            "text": "Alle bitten, das Hintergrundbild zu wechseln",
+            "correct": false,
+            "outcome": "Das schützt den Webserver überhaupt nicht."
+          }
+        ],
+        "hint": "Denk an die Kernidee: „Wie Verteidiger das stoppen“."
+      }
+    ],
+    "changehealth": [
+      {
+        "type": "info",
+        "title": "Change Healthcare: Fehlende MFA legt Klinik-Abrechnungen lahm",
+        "text": "Im Februar 2024 legte ALPHV/BlackCat Change Healthcare lahm. Apotheken konnten Rezepte nicht prüfen und Krankenhäuser warteten wochenlang auf Zahlungen."
+      },
+      {
+        "type": "info",
+        "title": "Wie sie hineinkamen (Gestohlene Zugangsdaten / Keine MFA)",
+        "text": "Kein Zero-Day war nötig: Die Angreifer meldeten sich mit gestohlenen Zugangsdaten an einem Citrix-Portal ohne MFA an, bewegten sich 9 Tage im Netz, stahlen Daten und starteten Ransomware."
+      },
+      {
+        "type": "info",
+        "title": "Wie Verteidiger das stoppen",
+        "text": "Phishing-resistente MFA ausnahmslos auf jedem Fernzugriff erzwingen, geleakte Passwörter sperren und Altsysteme vom Kernnetz trennen."
+      },
+      {
+        "type": "mc",
+        "question": "Wie gelangten die Angreifer in das Netz von Change Healthcare?",
+        "hint": "Ein grundlegender Kontoschutz fehlte.",
+        "options": [
+          "Anmeldung an einem Citrix-Portal mit gestohlenen Zugangsdaten ohne MFA",
+          "Angriff über einen Satelliten",
+          "Ein USB-Kabel an einer Apothekenkasse"
+        ],
+        "answer": 0,
+        "explain": "Ohne aktivierte MFA reichten gestohlene Zugangsdaten sofort aus."
+      },
+      {
+        "type": "tf",
+        "statement": "Schon ein einziges Fernzugriffsportal ohne MFA kann eine ganze Organisation gefährden.",
+        "hint": "Angreifer brauchen nur eine offene Tür.",
+        "answer": true,
+        "explain": "Einmal im Netz, breiten sich Angreifer lateral weiter aus."
+      },
+      {
+        "type": "mc",
+        "question": "Wie lange waren die Angreifer vor dem Ransomware-Start im Netz?",
+        "hint": "Etwas mehr als eine Woche.",
+        "options": [
+          "Etwa 9 Tage",
+          "30 Sekunden",
+          "2 Jahre"
+        ],
+        "answer": 0,
+        "explain": "Sie hatten etwa 9 Tage Zeit zur Erkundung und Datenexfiltration."
+      },
+      {
+        "type": "scenario",
+        "story": "Du findest ein altes VPN-Portal für Dienstleister, das noch ohne MFA läuft.",
+        "question": "Was solltest du tun?",
+        "choices": [
+          {
+            "text": "Sofort MFA erzwingen (oder Portal abschalten) und letzte Logins prüfen",
+            "correct": true,
+            "outcome": "Richtig. So schließt du die Lücke und erkennst Missbrauch."
+          },
+          {
+            "text": "So lassen, da es nur wenige nutzen",
+            "correct": false,
+            "outcome": "Vergessene Portale sind Lieblingsziele von Angreifern."
+          },
+          {
+            "text": "Passwort um ein Zeichen verlängern und auf MFA verzichten",
+            "correct": false,
+            "outcome": "Gestohlene Passwörter umgehen jede Längenregel."
+          }
+        ],
+        "hint": "Denk an die Kernidee: „Wie Verteidiger das stoppen“."
+      }
+    ],
+    "xzutils": [
+      {
+        "type": "info",
+        "title": "XZ-Utils-Backdoor: Die 500-ms-Verzögerung, die Linux-Server rettete",
+        "text": "Im März 2024 bemerkte Entwickler Andres Freund, dass SSH-Logins 500 ms länger dauerten. Die Spurensuche enthüllte eine versteckte Backdoor in der Komprimierungsbibliothek XZ Utils."
+      },
+      {
+        "type": "info",
+        "title": "Wie sie hineinkamen (Open-Source-Lieferkette)",
+        "text": "Ein Angreifer („Jia Tan“) baute über zwei Jahre Vertrauen als Co-Maintainer auf und versteckte Binärcode in Testdateien, die beim Erstellen von Release-Archiven einen SSH-Bypass einschleusten."
+      },
+      {
+        "type": "info",
+        "title": "Wie Verteidiger das stoppen",
+        "text": "Reproduzierbare Builds direkt aus Git fordern, Open-Source-Maintainer unterstützen, Vier-Augen-Reviews nutzen und Leistungsanomalien ernst nehmen."
+      },
+      {
+        "type": "mc",
+        "question": "Wie wurde die XZ-Utils-Backdoor rechtzeitig entdeckt?",
+        "hint": "Ein Entwickler führte Benchmarks durch.",
+        "options": [
+          "Ein Entwickler untersuchte eine 500-ms-Verzögerung beim SSH-Login",
+          "Eine Lösegeldforderung erschien",
+          "Eine Firewall blockierte einen USB-Stick"
+        ],
+        "answer": 0,
+        "explain": "Andres Freund führte die 500-ms-Verzögerung direkt auf die Backdoor zurück."
+      },
+      {
+        "type": "tf",
+        "statement": "Lieferketten-Angreifer investieren manchmal Jahre, um Vertrauen in einem Open-Source-Projekt zu gewinnen.",
+        "hint": "Denk an Jia Tan.",
+        "answer": true,
+        "explain": "Langfristiges Social Engineering gegen freiwillige Maintainer ist eine reale Gefahr."
+      },
+      {
+        "type": "mc",
+        "question": "Wo versteckte der Angreifer den Schadcode in XZ Utils?",
+        "hint": "Nicht offen in normalen Quellcode-Commits.",
+        "options": [
+          "In binären Testdateien, die nur in Release-Archiven aktiviert wurden",
+          "Im README-Titel",
+          "In einem PNG-Logo"
+        ],
+        "answer": 0,
+        "explain": "Die getarnte Nutzlast steckte in binären Testdateien und wurde über das Build-Skript eingebunden."
+      },
+      {
+        "type": "scenario",
+        "story": "Ein unbekannter neuer Beitragender drängt einen überlasteten Solo-Maintainer auf Release-Rechte.",
+        "question": "Was ist die sicherste Reaktion?",
+        "choices": [
+          {
+            "text": "Unabhängige Code-Reviews, reproduzierbare Builds und gemeinsame Verwaltung verlangen",
+            "correct": true,
+            "outcome": "Richtig. Das erschwert heimliche Backdoors enorm."
+          },
+          {
+            "text": "Sofort alle Signaturschlüssel abgeben",
+            "correct": false,
+            "outcome": "Übereilte Übergaben sind ein klassisches Lieferkettenrisiko."
+          },
+          {
+            "text": "Nie wieder Software aktualisieren",
+            "correct": false,
+            "outcome": "Ohne Updates bleiben bekannte Lücken offen."
+          }
+        ],
+        "hint": "Denk an die Kernidee: „Wie Verteidiger das stoppen“."
+      }
+    ],
+    "mgm": [
+      {
+        "type": "info",
+        "title": "MGM Resorts: Ein 10-Minuten-Anruf kostet 100 Millionen Dollar",
+        "text": "Im September 2023 fielen bei MGM Resorts in Las Vegas tagelang Hotel-Schlüsselkarten und Buchungssysteme aus – Schaden rund 100 Millionen Dollar."
+      },
+      {
+        "type": "info",
+        "title": "Wie sie hineinkamen (Vishing / Social Engineering)",
+        "text": "Scattered Spider suchte einen Mitarbeiter auf LinkedIn, rief den IT-Helpdesk an und ließ innerhalb von 10 Minuten Passwort und MFA zurücksetzen – ganz ohne Exploit."
+      },
+      {
+        "type": "info",
+        "title": "Wie Verteidiger das stoppen",
+        "text": "Strenge Out-of-Band-Identitätsprüfung (Video-Ausweischeck oder Rückruf über offizielle Nummer) vor jedem MFA-Reset vorschreiben."
+      },
+      {
+        "type": "mc",
+        "question": "Wie drang Scattered Spider bei MGM Resorts ein?",
+        "hint": "Telefonanruf plus LinkedIn-Infos.",
+        "options": [
+          "Durch einen Anruf beim IT-Helpdesk als Mitarbeiter, um MFA zurücksetzen zu lassen",
+          "Durch ein Fenster im Serverraum",
+          "Über einen defekten Druckertreiber"
+        ],
+        "answer": 0,
+        "explain": "Ein 10-minütiger Vishing-Anruf reichte für den MFA-Reset."
+      },
+      {
+        "type": "tf",
+        "statement": "Selbst starke MFA kann umgangen werden, wenn der Helpdesk sie ohne strenge Prüfung zurücksetzt.",
+        "hint": "Sicherheit ist nur so stark wie der Wiederherstellungsweg.",
+        "answer": true,
+        "explain": "Reset-Prozesse sind Hauptziele von Social Engineers."
+      },
+      {
+        "type": "mc",
+        "question": "Welche Maßnahme schützt am besten vor Helpdesk-Vishing?",
+        "hint": "Identität über einen unabhängigen Kanal prüfen.",
+        "options": [
+          "Out-of-Band-Prüfung wie Video-Ausweischeck oder Rückruf auf bekannter Nummer",
+          "Nur nach Name und Abteilung fragen",
+          "MFA möglichst schnell zurücksetzen"
+        ],
+        "answer": 0,
+        "explain": "Name und Position stehen öffentlich auf LinkedIn."
+      },
+      {
+        "type": "scenario",
+        "story": "Ein Anrufer gibt sich als Schulleiter aus und fordert wegen eines dringenden Termins sofort einen MFA-Reset.",
+        "question": "Was tust du?",
+        "choices": [
+          {
+            "text": "Vor dem Reset über die offizielle Nummer zurückrufen oder per Video-Ausweis prüfen",
+            "correct": true,
+            "outcome": "Richtig. Zeitdruck ist ein klassischer Trick."
+          },
+          {
+            "text": "Sofort zurücksetzen, weil er gestresst klingt",
+            "correct": false,
+            "outcome": "Genau so gelingt Vishing."
+          },
+          {
+            "text": "Ein temporäres Passwort an eine private Mail senden",
+            "correct": false,
+            "outcome": "Niemals Zugänge an ungeprüfte Adressen senden."
+          }
+        ],
+        "hint": "Denk an die Kernidee: „Wie Verteidiger das stoppen“."
+      }
+    ],
+    "solarwinds": [
+      {
+        "type": "info",
+        "title": "SolarWinds Orion: Ein signiertes Update wird zum Trojaner",
+        "text": "Im Dezember 2020 wurde entdeckt, dass Angreifer die Backdoor SUNBURST in offizielle Orion-Updates eingeschleust hatten – rund 18.000 Organisationen luden sie herunter."
+      },
+      {
+        "type": "info",
+        "title": "Wie sie hineinkamen (Build-Pipeline / Lieferkette)",
+        "text": "Weil der Schadcode vor dem Kompilieren eingefügt wurde, signierte SolarWinds selbst die manipulierte DLL mit einem gültigen Zertifikat."
+      },
+      {
+        "type": "info",
+        "title": "Wie Verteidiger das stoppen",
+        "text": "CI/CD-Pipelines absichern, ausgehenden Datenverkehr (Egress) interner Server begrenzen und ungewöhnliche DNS-Anfragen überwachen."
+      },
+      {
+        "type": "mc",
+        "question": "Warum vertrauten 18.000 Organisationen dem manipulierten SolarWinds-Update?",
+        "hint": "Der Code wurde vor der Signatur verändert.",
+        "options": [
+          "Es kam vom offiziellen Server mit echter digitaler Signatur von SolarWinds",
+          "Es kam per Spam-Mail",
+          "Es stammte von einer Torrent-Seite"
+        ],
+        "answer": 0,
+        "explain": "Durch die kompromittierte Build-Umgebung erhielt die Malware eine gültige Signatur."
+      },
+      {
+        "type": "tf",
+        "statement": "Eine gültige digitale Signatur garantiert nicht, dass der Build-Server des Herstellers nie kompromittiert wurde.",
+        "hint": "Überlege, was eine Signatur prüft.",
+        "answer": true,
+        "explain": "Deshalb bleiben Egress-Filterung und Defense-in-Depth unverzichtbar."
+      },
+      {
+        "type": "mc",
+        "question": "Welche Netzwerkschutzmaßnahme hilft gegen einen kompromittierten internen Server?",
+        "hint": "Denk an ausgehende Verbindungen.",
+        "options": [
+          "Ausgehende Firewall-Filterung (Egress) und DNS-Anomalie-Überwachung",
+          "Alle Firewalls abschalten",
+          "Dem Server überall Admin-Rechte geben"
+        ],
+        "answer": 0,
+        "explain": "Ausgehende Filter blockieren Command-and-Control-Verbindungen."
+      },
+      {
+        "type": "scenario",
+        "story": "Ein interner Server, der nie ins Internet funkt, sendet plötzlich DNS-Anfragen an eine neue unbekannte Domain.",
+        "question": "Was tust du?",
+        "choices": [
+          {
+            "text": "Domain blockieren, Server isolieren und letzte Updates sowie Prozesse prüfen",
+            "correct": true,
+            "outcome": "Richtig. Unerwarteter ausgehender Verkehr ist ein klassisches Warnsignal."
+          },
+          {
+            "text": "Ignorieren, da alle Programme signiert sind",
+            "correct": false,
+            "outcome": "SolarWinds zeigte, dass auch signierte Updates manipuliert sein können."
+          },
+          {
+            "text": "DNS-Logging ausschalten",
+            "correct": false,
+            "outcome": "Ohne Logs bist du blind."
+          }
+        ],
+        "hint": "Denk an die Kernidee: „Wie Verteidiger das stoppen“."
+      }
+    ],
+    "stuxnet": [
+      {
+        "type": "info",
+        "title": "Stuxnet: Ein isoliertes Netz über infizierte USB-Sticks überwinden",
+        "text": "Der 2010 entdeckte Wurm Stuxnet war die erste bekannte Cyberwaffe für physische Schäden und zielte auf Siemens-Industriesteuerungen in einer vom Internet getrennten Anlage."
+      },
+      {
+        "type": "info",
+        "title": "Wie sie hineinkamen (USB- / Air-Gap-Malware)",
+        "text": "Da kein Internetanschluss bestand, wurden USB-Sticks und Laptops von Dienstleistern infiziert. Beim Einstecken nutzte Stuxnet vier Windows-Zero-Days und zeigte den Betreibern normale Messwerte, während Maschinen beschädigt wurden."
+      },
+      {
+        "type": "info",
+        "title": "Wie Verteidiger das stoppen",
+        "text": "Unbefugte USB-Ports sperren, Datenträger vor sensiblen Zonen an einem Prüfkiosk scannen und OT-Systeme strikt kontrollieren."
+      },
+      {
+        "type": "mc",
+        "question": "Wie erreichte Stuxnet eine Anlage ohne Internetverbindung?",
+        "hint": "Daten wurden physisch hineingetragen.",
+        "options": [
+          "Über infizierte USB-Sticks an Ingenieur-Arbeitsplätzen",
+          "Über ein öffentliches WLAN",
+          "Durch Erraten eines Social-Media-Passworts"
+        ],
+        "answer": 0,
+        "explain": "USB-Sticks überbrückten den physischen Air-Gap."
+      },
+      {
+        "type": "tf",
+        "statement": "Ein vom Internet getrenntes Netz (Air-Gap) ist garantiert immun gegen Malware.",
+        "hint": "Denk an USB-Sticks und Wartungslaptops.",
+        "answer": false,
+        "explain": "Wechselmedien und Wartungsgeräte überbrücken Air-Gaps regelmäßig."
+      },
+      {
+        "type": "mc",
+        "question": "Warum war Stuxnet für die Betreiber so schwer zu erkennen?",
+        "hint": "Was zeigten die Kontrollbildschirme an?",
+        "options": [
+          "Er spielte normale Sensordaten ab, während er die Maschinen heimlich sabotierte",
+          "Er spielte laute Musik ab",
+          "Er löschte sofort das Betriebssystem"
+        ],
+        "answer": 0,
+        "explain": "Stuxnet täuschte normale Messwerte vor, um die Sabotage zu verbergen."
+      },
+      {
+        "type": "scenario",
+        "story": "Ein Wartungstechniker möchte seinen privaten USB-Stick an einen isolierten Fabrik-Steuerungs-PC anschließen.",
+        "question": "Wie reagierst du richtig?",
+        "choices": [
+          {
+            "text": "Privaten USB-Stick ablehnen und benötigte Dateien nur über einen Prüfkiosk auf freigegebenen Medien übernehmen",
+            "correct": true,
+            "outcome": "Richtig. Strenge Medienkontrolle schützt isolierte OT-Netze."
+          },
+          {
+            "text": "Kurz erlauben, weil der PC kein Internet hat",
+            "correct": false,
+            "outcome": "Genau so überwand Stuxnet den Air-Gap."
+          },
+          {
+            "text": "Den Fabrik-PC stattdessen ins Gäste-WLAN hängen",
+            "correct": false,
+            "outcome": "Das schafft eine noch größere Angriffsfläche."
+          }
+        ],
+        "hint": "Denk an die Kernidee: „Wie Verteidiger das stoppen“."
+      }
+    ],
     "smishing": [
       {
         "type": "info",
@@ -4922,13 +5597,15 @@
           "STOP an die Nummer antworten"
         ],
         "answer": 0,
-        "explain": "Eine Antwort verrät den Kriminellen, dass deine Nummer aktiv ist. Prüfe selbst in der offiziellen App oder auf der Website."
+        "explain": "Eine Antwort verrät den Kriminellen, dass deine Nummer aktiv ist. Prüfe selbst in der offiziellen App oder auf der Website.",
+        "hint": "Denk an die Kernidee: „Falsche Paket-SMS“."
       },
       {
         "type": "tf",
         "statement": "Smishing bedeutet Phishing per SMS.",
         "answer": true,
-        "explain": "SMS + Phishing = Smishing."
+        "explain": "SMS + Phishing = Smishing.",
+        "hint": "Denk an die Kernidee: „Falsche Paket-SMS“."
       },
       {
         "type": "mc",
@@ -4939,7 +5616,8 @@
           "Eine Nachricht in der offiziellen App des Paketdienstes"
         ],
         "answer": 0,
-        "explain": "Unbekannte Links, die Zahlungsdaten verlangen, sind das klassische Smishing-Zeichen."
+        "explain": "Unbekannte Links, die Zahlungsdaten verlangen, sind das klassische Smishing-Zeichen.",
+        "hint": "Denk an die Kernidee: „So erkennst du es“."
       },
       {
         "type": "inspect",
@@ -4996,13 +5674,15 @@
           "Es in einem privaten Fenster machen"
         ],
         "answer": 0,
-        "explain": "Echte CAPTCHAs lassen dich ein Kästchen anhaken oder Bilder auswählen, nie etwas ausführen."
+        "explain": "Echte CAPTCHAs lassen dich ein Kästchen anhaken oder Bilder auswählen, nie etwas ausführen.",
+        "hint": "Denk an die Kernidee: „Falsche „Ich bin kein Roboter“-Prüfungen“."
       },
       {
         "type": "tf",
         "statement": "Ein echtes CAPTCHA verlangt nie, das Ausführen-Fenster oder ein Terminal zu öffnen.",
         "answer": true,
-        "explain": "Diese Aufforderung allein reicht, um zu wissen, dass es ein Angriff ist."
+        "explain": "Diese Aufforderung allein reicht, um zu wissen, dass es ein Angriff ist.",
+        "hint": "Denk an die Kernidee: „Falsche „Ich bin kein Roboter“-Prüfungen“."
       },
       {
         "type": "mc",
@@ -5013,7 +5693,8 @@
           "Alle CAPTCHAs abschalten"
         ],
         "answer": 0,
-        "explain": "Wenn normale Benutzer keine Befehlswerkzeuge starten können, scheitert der eingefügte Befehl."
+        "explain": "Wenn normale Benutzer keine Befehlswerkzeuge starten können, scheitert der eingefügte Befehl.",
+        "hint": "Denk an die Kernidee: „So funktioniert es“."
       },
       {
         "type": "scenario",
@@ -5035,7 +5716,8 @@
             "correct": false,
             "outcome": "Infostealer arbeiten leise: Warten gibt ihnen Zeit."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Wer betroffen ist“."
       }
     ],
     "mfafatigue": [
@@ -5063,13 +5745,15 @@
           "Das Handy ausschalten und es ignorieren"
         ],
         "answer": 0,
-        "explain": "Anfragen, die du nicht gestartet hast, bedeuten, dass jemand dein Passwort hat."
+        "explain": "Anfragen, die du nicht gestartet hast, bedeuten, dass jemand dein Passwort hat.",
+        "hint": "Denk an die Kernidee: „MFA-Müdigkeit (Push-Bombing)“."
       },
       {
         "type": "tf",
         "statement": "Zahlenabgleich (die Zahl vom Anmeldebildschirm eintippen) macht Push-Bombing viel schwerer.",
         "answer": true,
-        "explain": "Die Zahl steht auf dem Bildschirm des Angreifers, und das Opfer hat sie nicht."
+        "explain": "Die Zahl steht auf dem Bildschirm des Angreifers, und das Opfer hat sie nicht.",
+        "hint": "Denk an die Kernidee: „MFA-Müdigkeit (Push-Bombing)“."
       },
       {
         "type": "mc",
@@ -5080,7 +5764,8 @@
           "Benachrichtigungen nachts stummschalten"
         ],
         "answer": 0,
-        "explain": "Mach Bestätigungen bewusst, und stopp die Flut."
+        "explain": "Mach Bestätigungen bewusst, und stopp die Flut.",
+        "hint": "Denk an die Kernidee: „So funktioniert es“."
       },
       {
         "type": "scenario",
@@ -5102,7 +5787,8 @@
             "correct": false,
             "outcome": "Gib MFA-Codes nie an jemanden weiter."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Wer betroffen ist“."
       }
     ],
     "quishing": [
@@ -5130,13 +5816,15 @@
           "Ihn scannen und schnell die Kartendaten eintippen"
         ],
         "answer": 0,
-        "explain": "Aufkleber können über echte Codes geklebt werden. Nutze eine Zahlungsart, der du schon vertraust."
+        "explain": "Aufkleber können über echte Codes geklebt werden. Nutze eine Zahlungsart, der du schon vertraust.",
+        "hint": "Denk an die Kernidee: „QR-Code-Phishing (Quishing)“."
       },
       {
         "type": "tf",
         "statement": "Dein Handy zeigt meist die Adresse an, bevor es einen gescannten QR-Link öffnet, damit du sie prüfen kannst.",
         "answer": true,
-        "explain": "Lies die Domain, bevor du tippst, genau wie bei einem normalen Link."
+        "explain": "Lies die Domain, bevor du tippst, genau wie bei einem normalen Link.",
+        "hint": "Denk an die Kernidee: „So funktioniert es“."
       },
       {
         "type": "match",
@@ -5180,7 +5868,8 @@
             "correct": false,
             "outcome": "Damit verbreitest du den Angriff."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Wer betroffen ist“."
       }
     ]
   },
@@ -5205,13 +5894,15 @@
           "Es blockiert Viren"
         ],
         "answer": 0,
-        "explain": "DNS ist ein Nachschlagedienst: Name rein, IP-Adresse raus."
+        "explain": "DNS ist ein Nachschlagedienst: Name rein, IP-Adresse raus.",
+        "hint": "Denk an die Kernidee: „Das Telefonbuch des Internets“."
       },
       {
         "type": "tf",
         "statement": "Wenn ein Angreifer eine DNS-Antwort verändert, kann dein Browser auf eine falsche Seite geschickt werden, obwohl du den richtigen Namen getippt hast.",
         "answer": true,
-        "explain": "Das nennt man DNS-Spoofing. HTTPS-Zertifikate helfen dir, es zu bemerken, weil die falsche Seite nicht beweisen kann, dass sie die echte ist."
+        "explain": "Das nennt man DNS-Spoofing. HTTPS-Zertifikate helfen dir, es zu bemerken, weil die falsche Seite nicht beweisen kann, dass sie die echte ist.",
+        "hint": "Denk an die Kernidee: „Das Telefonbuch des Internets“."
       },
       {
         "type": "fill",
@@ -5222,7 +5913,8 @@
           "Druck"
         ],
         "answer": 0,
-        "explain": "DNS-Server beantworten Namensabfragen."
+        "explain": "DNS-Server beantworten Namensabfragen.",
+        "hint": "Denk an die Kernidee: „So läuft eine Abfrage“."
       },
       {
         "type": "scenario",
@@ -5244,7 +5936,8 @@
             "correct": false,
             "outcome": "Damit könntest du dein Passwort einer falschen Seite geben."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „So läuft eine Abfrage“."
       }
     ],
     "http": [
@@ -5289,13 +5982,15 @@
           "DELETE"
         ],
         "answer": 0,
-        "explain": "POST schickt die Daten im Körper der Anfrage. GET würde sie in die Adresse schreiben, wo sie in Logs und im Verlauf landen können."
+        "explain": "POST schickt die Daten im Körper der Anfrage. GET würde sie in die Adresse schreiben, wo sie in Logs und im Verlauf landen können.",
+        "hint": "Denk an die Kernidee: „Anfragen und Antworten“."
       },
       {
         "type": "tf",
         "statement": "Daten, die über einfaches HTTP (ohne S) geschickt werden, kann jeder auf dem Netzwerkweg mitlesen.",
         "answer": true,
-        "explain": "Einfaches HTTP ist nicht verschlüsselt. Deshalb müssen Logins HTTPS verwenden."
+        "explain": "Einfaches HTTP ist nicht verschlüsselt. Deshalb müssen Logins HTTPS verwenden.",
+        "hint": "Denk an die Kernidee: „Statuscodes“."
       },
       {
         "type": "spot",
@@ -5331,7 +6026,8 @@
         "type": "tf",
         "statement": "Ein Schloss in der Adressleiste beweist, dass die Website ehrlich ist.",
         "answer": false,
-        "explain": "Es beweist nur, dass die Verbindung zu dieser Domain verschlüsselt ist. Prüfe immer die Domain selbst."
+        "explain": "Es beweist nur, dass die Verbindung zu dieser Domain verschlüsselt ist. Prüfe immer die Domain selbst.",
+        "hint": "Denk an die Kernidee: „HTTPS = HTTP + TLS“."
       },
       {
         "type": "mc",
@@ -5342,7 +6038,8 @@
           "Deinen Computer vor Viren"
         ],
         "answer": 0,
-        "explain": "TLS schützt Daten unterwegs. Es reinigt weder Server noch Computer."
+        "explain": "TLS schützt Daten unterwegs. Es reinigt weder Server noch Computer.",
+        "hint": "Denk an die Kernidee: „HTTPS = HTTP + TLS“."
       },
       {
         "type": "order",
@@ -5376,7 +6073,8 @@
             "correct": false,
             "outcome": "Tempo hilft nicht: Die Warnung bedeutet, dass der Verbindung nicht zu trauen ist."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Was das Schloss bedeutet“."
       }
     ],
     "urls": [
@@ -5399,7 +6097,8 @@
           "Beide zusammen"
         ],
         "answer": 0,
-        "explain": "Die registrierte Domain ist secure-login.net. paypal.com ist nur ein Subdomain-Name, den sie gewählt haben."
+        "explain": "Die registrierte Domain ist secure-login.net. paypal.com ist nur ein Subdomain-Name, den sie gewählt haben.",
+        "hint": "Denk an die Kernidee: „Die Teile einer Webadresse“."
       },
       {
         "type": "match",
@@ -5427,7 +6126,8 @@
         "type": "tf",
         "statement": "Bei https://example.com@evil.test/login geht der Browser zu evil.test.",
         "answer": true,
-        "explain": "Alles vor dem @ wird als Benutzername behandelt. Der echte Host ist evil.test."
+        "explain": "Alles vor dem @ wird als Benutzername behandelt. Der echte Host ist evil.test.",
+        "hint": "Denk an die Kernidee: „Wem sie wirklich gehört“."
       },
       {
         "type": "build",
@@ -5488,13 +6188,15 @@
           "Nur Adware"
         ],
         "answer": 0,
-        "explain": "Er gab sich als nützlich aus (Trojaner) und zeichnet Tippen auf (Keylogger)."
+        "explain": "Er gab sich als nützlich aus (Trojaner) und zeichnet Tippen auf (Keylogger).",
+        "hint": "Denk an die Kernidee: „Malware“."
       },
       {
         "type": "tf",
         "statement": "Ein Wurm muss erst von einer Person geöffnet werden, bevor er sich verbreiten kann.",
         "answer": false,
-        "explain": "Würmer verbreiten sich von selbst, oft über ungepatchte Systeme."
+        "explain": "Würmer verbreiten sich von selbst, oft über ungepatchte Systeme.",
+        "hint": "Denk an die Kernidee: „Malware“."
       },
       {
         "type": "fill",
@@ -5505,7 +6207,8 @@
           "Browser"
         ],
         "answer": 0,
-        "explain": "Keylogger werden genutzt, um Passwörter und Nachrichten zu stehlen."
+        "explain": "Keylogger werden genutzt, um Passwörter und Nachrichten zu stehlen.",
+        "hint": "Denk an die Kernidee: „Weitere Familien“."
       }
     ],
     "infection": [
@@ -5528,13 +6231,15 @@
           "An das ganze Team weiterleiten"
         ],
         "answer": 0,
-        "explain": "Makros zu aktivieren ist ein klassischer Startpunkt für Malware."
+        "explain": "Makros zu aktivieren ist ein klassischer Startpunkt für Malware.",
+        "hint": "Denk an die Kernidee: „Wege hinein“."
       },
       {
         "type": "tf",
         "statement": "Ungepatchte Software, die aus dem Internet erreichbar ist, kann infiziert werden, ohne dass jemand irgendwo klickt.",
         "answer": true,
-        "explain": "Deshalb ist es so wichtig, Systeme mit Internetzugang schnell zu aktualisieren."
+        "explain": "Deshalb ist es so wichtig, Systeme mit Internetzugang schnell zu aktualisieren.",
+        "hint": "Denk an die Kernidee: „Wege hinein“."
       },
       {
         "type": "order",
@@ -5568,7 +6273,8 @@
             "correct": false,
             "outcome": "Jetzt ist auch dein Computer zu Hause in Gefahr."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Das Risiko senken“."
       }
     ],
     "ransomware": [
@@ -5596,13 +6302,15 @@
           "Schnell zahlen"
         ],
         "answer": 0,
-        "explain": "Mit guten Backups kannst du ohne die Angreifer wiederherstellen."
+        "explain": "Mit guten Backups kannst du ohne die Angreifer wiederherstellen.",
+        "hint": "Denk an die Kernidee: „Ransomware“."
       },
       {
         "type": "tf",
         "statement": "Wer das Lösegeld zahlt, bekommt seine Dateien immer zurück.",
         "answer": false,
-        "explain": "Kriminelle liefern nicht immer funktionierende Schlüssel, und Zahlen finanziert weitere Angriffe."
+        "explain": "Kriminelle liefern nicht immer funktionierende Schlüssel, und Zahlen finanziert weitere Angriffe.",
+        "hint": "Denk an die Kernidee: „Ransomware“."
       },
       {
         "type": "fill",
@@ -5613,7 +6321,8 @@
           "Verschlüsselung"
         ],
         "answer": 0,
-        "explain": "Zwei Drohungen: keine Dateien mehr und veröffentlichte Daten."
+        "explain": "Zwei Drohungen: keine Dateien mehr und veröffentlichte Daten.",
+        "hint": "Denk an die Kernidee: „Vorbeugung“."
       },
       {
         "type": "scenario",
@@ -5635,7 +6344,8 @@
             "correct": false,
             "outcome": "Zahl nie auf eigene Faust: Das müssen die Firma und die Polizei entscheiden."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Vorbeugung“."
       }
     ],
     "botnets": [
@@ -5658,13 +6368,15 @@
           "Sie sind immer ausgeschaltet"
         ],
         "answer": 0,
-        "explain": "Leicht zu übernehmen und von ihren Besitzern selten überprüft."
+        "explain": "Leicht zu übernehmen und von ihren Besitzern selten überprüft.",
+        "hint": "Denk an die Kernidee: „Botnetze“."
       },
       {
         "type": "tf",
         "statement": "Dein Gerät kann Teil eines Botnetzes sein, ohne dass du es merkst.",
         "answer": true,
-        "explain": "Bots versuchen, unauffällig zu bleiben, damit der Besitzer sie nicht entfernt."
+        "explain": "Bots versuchen, unauffällig zu bleiben, damit der Besitzer sie nicht entfernt.",
+        "hint": "Denk an die Kernidee: „Botnetze“."
       },
       {
         "type": "match",
@@ -5708,7 +6420,8 @@
             "correct": false,
             "outcome": "Mehr Tempo gibt dem Botnetz nur mehr Kraft."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Wofür sie genutzt werden“."
       }
     ],
     "intel": [
@@ -5753,13 +6466,15 @@
           "Die Öffnungszeiten des Büros"
         ],
         "answer": 0,
-        "explain": "IP-Adressen, Domains und Datei-Hashes des Angreifers sind typische IOCs."
+        "explain": "IP-Adressen, Domains und Datei-Hashes des Angreifers sind typische IOCs.",
+        "hint": "Denk an die Kernidee: „Indicators of Compromise“."
       },
       {
         "type": "tf",
         "statement": "Ein CVSS-Wert von 9.8 bedeutet, dass die Schwachstelle kritisch ist.",
         "answer": true,
-        "explain": "Werte von 9.0 bis 10.0 gelten als kritisch."
+        "explain": "Werte von 9.0 bis 10.0 gelten als kritisch.",
+        "hint": "Denk an die Kernidee: „Indicators of Compromise“."
       },
       {
         "type": "fill",
@@ -5770,7 +6485,8 @@
           "URL"
         ],
         "answer": 0,
-        "explain": "CVE steht für Common Vulnerabilities and Exposures."
+        "explain": "CVE steht für Common Vulnerabilities and Exposures.",
+        "hint": "Denk an die Kernidee: „CVE und CVSS“."
       }
     ],
     "advisory": [
@@ -5793,13 +6509,15 @@
           "Auf das jährliche Update warten"
         ],
         "answer": 0,
-        "explain": "Du bist betroffen, es ist kritisch, und Angreifer nutzen es: dringend patchen."
+        "explain": "Du bist betroffen, es ist kritisch, und Angreifer nutzen es: dringend patchen.",
+        "hint": "Denk an die Kernidee: „Sicherheitshinweise“."
       },
       {
         "type": "tf",
         "statement": "„Exploited in the wild“ heißt, dass Angreifer die Schwachstelle bereits ausnutzen.",
         "answer": true,
-        "explain": "Damit rückt sie an die Spitze der Patch-Liste."
+        "explain": "Damit rückt sie an die Spitze der Patch-Liste.",
+        "hint": "Denk an die Kernidee: „Sicherheitshinweise“."
       },
       {
         "type": "order",
@@ -5833,7 +6551,8 @@
             "correct": false,
             "outcome": "Firewalls reparieren keine verwundbare Software."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Lies ihn in dieser Reihenfolge“."
       }
     ]
   },
@@ -5880,13 +6599,15 @@
           "Autorisierung"
         ],
         "answer": 0,
-        "explain": "Zwei verschiedene Arten von Nachweisen machen es zur Mehr-Faktor-Authentifizierung."
+        "explain": "Zwei verschiedene Arten von Nachweisen machen es zur Mehr-Faktor-Authentifizierung.",
+        "hint": "Denk an die Kernidee: „Die drei A“."
       },
       {
         "type": "tf",
         "statement": "Ein Passwort und eine Sicherheitsfrage sind zwei verschiedene Arten von Nachweisen.",
         "answer": false,
-        "explain": "Beides ist etwas, das du weißt, also keine echte MFA."
+        "explain": "Beides ist etwas, das du weißt, also keine echte MFA.",
+        "hint": "Denk an die Kernidee: „Die drei A“."
       },
       {
         "type": "scenario",
@@ -5908,7 +6629,8 @@
             "correct": false,
             "outcome": "Alle würden sich weiter eine Identität teilen."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Arten von Nachweisen“."
       }
     ],
     "leastpriv": [
@@ -5936,13 +6658,15 @@
           "Support plus Finanzen und Personal"
         ],
         "answer": 0,
-        "explain": "Genau das, was die Aufgabe braucht, nicht mehr."
+        "explain": "Genau das, was die Aufgabe braucht, nicht mehr.",
+        "hint": "Denk an die Kernidee: „Minimale Rechte“."
       },
       {
         "type": "tf",
         "statement": "Rollenbasierte Zugriffskontrolle macht leichter sichtbar, wer was darf.",
         "answer": true,
-        "explain": "Du prüfst eine Handvoll Rollen statt Hunderter einzelner Rechte."
+        "explain": "Du prüfst eine Handvoll Rollen statt Hunderter einzelner Rechte.",
+        "hint": "Denk an die Kernidee: „Minimale Rechte“."
       },
       {
         "type": "fill",
@@ -5953,7 +6677,8 @@
           "Passwörter"
         ],
         "answer": 0,
-        "explain": "Das Prinzip der minimalen Rechte (Least Privilege)."
+        "explain": "Das Prinzip der minimalen Rechte (Least Privilege).",
+        "hint": "Denk an die Kernidee: „Rollen (RBAC)“."
       },
       {
         "type": "scenario",
@@ -5975,7 +6700,8 @@
             "correct": false,
             "outcome": "Damit verbreitest du das Problem."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Rollen (RBAC)“."
       }
     ],
     "sso": [
@@ -5998,13 +6724,15 @@
           "Zugriff auf dein ganzes Postfach"
         ],
         "answer": 0,
-        "explain": "Der Identitätsanbieter prüft dein Passwort und gibt der App ein Token."
+        "explain": "Der Identitätsanbieter prüft dein Passwort und gibt der App ein Token.",
+        "hint": "Denk an die Kernidee: „Single Sign-on“."
       },
       {
         "type": "tf",
         "statement": "Mit SSO schützt MFA für das eine Hauptkonto viele Apps auf einmal.",
         "answer": true,
-        "explain": "Eine starke Anmeldung bewacht alles dahinter, also muss sie stark sein."
+        "explain": "Eine starke Anmeldung bewacht alles dahinter, also muss sie stark sein.",
+        "hint": "Denk an die Kernidee: „Single Sign-on“."
       },
       {
         "type": "match",
@@ -6048,7 +6776,8 @@
             "correct": false,
             "outcome": "Die App könnte deine Mails kopieren, bevor du daran denkst."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „OAuth und OpenID Connect“."
       }
     ],
     "privileged": [
@@ -6071,13 +6800,15 @@
           "Im Team-Chat"
         ],
         "answer": 0,
-        "explain": "Code und Chats werden kopiert und geteilt; ein Secrets-Manager kontrolliert, wer es lesen darf."
+        "explain": "Code und Chats werden kopiert und geteilt; ein Secrets-Manager kontrolliert, wer es lesen darf.",
+        "hint": "Denk an die Kernidee: „Die Schlüssel zum Königreich“."
       },
       {
         "type": "tf",
         "statement": "Admins sollten mit ihrem Admin-Konto E-Mails lesen und im Web surfen.",
         "answer": false,
-        "explain": "Ein einziger Phishing-Klick würde dann die volle Kontrolle abgeben. Nutze für die tägliche Arbeit ein normales Konto."
+        "explain": "Ein einziger Phishing-Klick würde dann die volle Kontrolle abgeben. Nutze für die tägliche Arbeit ein normales Konto.",
+        "hint": "Denk an die Kernidee: „Die Schlüssel zum Königreich“."
       },
       {
         "type": "spot",
@@ -6115,7 +6846,8 @@
             "correct": false,
             "outcome": "Automatische Scanner merken es sehr schnell."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Geheimnisse“."
       }
     ],
     "jml": [
@@ -6138,13 +6870,15 @@
           "Alles entfernen"
         ],
         "answer": 0,
-        "explain": "Wechsler bekommen die Zugriffe der neuen Rolle und verlieren die alten."
+        "explain": "Wechsler bekommen die Zugriffe der neuen Rolle und verlieren die alten.",
+        "hint": "Denk an die Kernidee: „Eintritt, Wechsel, Austritt“."
       },
       {
         "type": "tf",
         "statement": "Das Konto von jemandem, der geht, sollte für alle Fälle noch ein paar Monate aktiv bleiben.",
         "answer": false,
-        "explain": "Deaktiviere es am letzten Tag. Geteilte Dateien kann man vorher ans Team übergeben."
+        "explain": "Deaktiviere es am letzten Tag. Geteilte Dateien kann man vorher ans Team übergeben.",
+        "hint": "Denk an die Kernidee: „Eintritt, Wechsel, Austritt“."
       },
       {
         "type": "order",
@@ -6167,7 +6901,8 @@
           "Leck"
         ],
         "answer": 0,
-        "explain": "Regelmäßige Zugriffsprüfungen stoppen den Berechtigungswildwuchs."
+        "explain": "Regelmäßige Zugriffsprüfungen stoppen den Berechtigungswildwuchs.",
+        "hint": "Denk an die Kernidee: „Warum es schiefgeht“."
       }
     ],
     "zerotrust": [
@@ -6190,13 +6925,15 @@
           "Ein gemeinsames Passwort für die ganze Firma"
         ],
         "answer": 0,
-        "explain": "Der Ort allein schafft nie Vertrauen."
+        "explain": "Der Ort allein schafft nie Vertrauen.",
+        "hint": "Denk an die Kernidee: „Nie vertrauen, immer prüfen“."
       },
       {
         "type": "tf",
         "statement": "Bei Zero Trust reicht es, mit dem Büronetz verbunden zu sein, um jeden Server zu erreichen.",
         "answer": false,
-        "explain": "Jeder Server prüft jede Anfrage selbst."
+        "explain": "Jeder Server prüft jede Anfrage selbst.",
+        "hint": "Denk an die Kernidee: „Nie vertrauen, immer prüfen“."
       },
       {
         "type": "match",
@@ -6240,7 +6977,8 @@
             "correct": false,
             "outcome": "Versprechen sind keine Prüfungen."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „In der Praxis“."
       }
     ]
   },
@@ -6265,7 +7003,8 @@
           "Allen Kunden eine E-Mail schreiben"
         ],
         "answer": 0,
-        "explain": "Zuerst Fakten und Beweise. Jetzt zu löschen könnte die Spuren vernichten."
+        "explain": "Zuerst Fakten und Beweise. Jetzt zu löschen könnte die Spuren vernichten.",
+        "hint": "Denk an die Kernidee: „Die Einweisung“."
       },
       {
         "type": "scenario",
@@ -6287,13 +7026,15 @@
             "correct": false,
             "outcome": "Lieferanten bekommen bereits falsche Bankdaten."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Die Einweisung“."
       },
       {
         "type": "tf",
         "statement": "Lieferanten per E-Mail aufzufordern, ein neues Bankkonto zu nutzen, ist ein typischer Trick bei Business E-Mail Compromise.",
         "answer": true,
-        "explain": "Angreifer nutzen ein echtes Postfach, damit die Nachricht vertrauenswürdig aussieht."
+        "explain": "Angreifer nutzen ein echtes Postfach, damit die Nachricht vertrauenswürdig aussieht.",
+        "hint": "Denk an die Kernidee: „Deine Aufgabe“."
       },
       {
         "type": "order",
@@ -6381,13 +7122,15 @@
           "Um Spam zu löschen"
         ],
         "answer": 0,
-        "explain": "Wenn Lena die Antworten nie sieht, bemerkt sie die falschen Bankdaten nicht."
+        "explain": "Wenn Lena die Antworten nie sieht, bemerkt sie die falschen Bankdaten nicht.",
+        "hint": "Denk an die Kernidee: „Die E-Mail“."
       },
       {
         "type": "tf",
         "statement": "Andere Mitarbeitende, die dieselbe E-Mail bekommen haben, könnten auch betroffen sein.",
         "answer": true,
-        "explain": "Prüfe, wer sie noch bekommen und wer geklickt hat."
+        "explain": "Prüfe, wer sie noch bekommen und wer geklickt hat.",
+        "hint": "Denk an die Kernidee: „Die Logs“."
       }
     ],
     "containment": [
@@ -6432,7 +7175,8 @@
           "Ein schnellerer Laptop"
         ],
         "answer": 0,
-        "explain": "Ein gestohlenes Passwort allein reicht dann nicht mehr zum Anmelden."
+        "explain": "Ein gestohlenes Passwort allein reicht dann nicht mehr zum Anmelden.",
+        "hint": "Denk an die Kernidee: „Den Angreifer stoppen“."
       },
       {
         "type": "scenario",
@@ -6454,13 +7198,15 @@
             "correct": false,
             "outcome": "Das warnt ihn nur."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Den Angreifer stoppen“."
       },
       {
         "type": "tf",
         "statement": "Die Logs zu löschen, sobald alles repariert ist, ist gute Praxis.",
         "answer": false,
-        "explain": "Behalte sie: Sie sind Beweise für den Bericht, die Bank und die Polizei."
+        "explain": "Behalte sie: Sie sind Beweise für den Bericht, die Bank und die Polizei.",
+        "hint": "Denk an die Kernidee: „Die Ursache beheben“."
       }
     ]
   },
@@ -6485,13 +7231,15 @@
           "Das ganze Netzwerk abschalten"
         ],
         "answer": 0,
-        "explain": "Unbekannte Geräte bekommen nur den Zugriff, den sie brauchen, weit weg von internen Systemen."
+        "explain": "Unbekannte Geräte bekommen nur den Zugriff, den sie brauchen, weit weg von internen Systemen.",
+        "hint": "Denk an die Kernidee: „Wer darf sich verbinden?“."
       },
       {
         "type": "tf",
         "statement": "Ein sicheres Web-Gateway kann einen Download mit bekannter Schadsoftware blockieren, bevor er den Laptop erreicht.",
         "answer": true,
-        "explain": "Webverkehr zu prüfen ist eine seiner Hauptaufgaben."
+        "explain": "Webverkehr zu prüfen ist eine seiner Hauptaufgaben.",
+        "hint": "Denk an die Kernidee: „Wer darf sich verbinden?“."
       },
       {
         "type": "match",
@@ -6535,7 +7283,8 @@
             "correct": false,
             "outcome": "Zu hart: Er braucht nur Updates."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Proxys und Web-Gateways“."
       }
     ],
     "dnssec": [
@@ -6558,13 +7307,15 @@
           "Schnelleres Laden von Webseiten"
         ],
         "answer": 0,
-        "explain": "Bei DNSSEC geht es um Echtheit. Die Anfrage zu verbergen ist Aufgabe von DNS über HTTPS oder TLS."
+        "explain": "Bei DNSSEC geht es um Echtheit. Die Anfrage zu verbergen ist Aufgabe von DNS über HTTPS oder TLS.",
+        "hint": "Denk an die Kernidee: „Warum Angreifer DNS lieben“."
       },
       {
         "type": "tf",
         "statement": "Beim Cache Poisoning wird eine gefälschte Antwort von einem Resolver gespeichert und dann an viele Benutzer weitergegeben.",
         "answer": true,
-        "explain": "Deshalb kann ein einziger vergifteter Resolver ein ganzes Netzwerk treffen."
+        "explain": "Deshalb kann ein einziger vergifteter Resolver ein ganzes Netzwerk treffen.",
+        "hint": "Denk an die Kernidee: „Warum Angreifer DNS lieben“."
       },
       {
         "type": "match",
@@ -6608,7 +7359,8 @@
             "correct": false,
             "outcome": "Domain-Hijacking ist ein echter und häufiger Angriff."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Abwehr“."
       }
     ],
     "ddos": [
@@ -6631,13 +7383,15 @@
           "DDoS-Verkehr ist immer verschlüsselt"
         ],
         "answer": 0,
-        "explain": "„Verteilt“ heißt viele Quellen, oft ein Botnetz."
+        "explain": "„Verteilt“ heißt viele Quellen, oft ein Botnetz.",
+        "hint": "Denk an die Kernidee: „Zu viel Verkehr“."
       },
       {
         "type": "tf",
         "statement": "Rate Limiting bedeutet, dass ein einzelner Benutzer oder eine Adresse in einer bestimmten Zeit nur eine festgelegte Zahl von Anfragen senden kann.",
         "answer": true,
-        "explain": "So kann eine einzelne Quelle nicht den ganzen Dienst aufbrauchen."
+        "explain": "So kann eine einzelne Quelle nicht den ganzen Dienst aufbrauchen.",
+        "hint": "Denk an die Kernidee: „Zu viel Verkehr“."
       },
       {
         "type": "fill",
@@ -6648,7 +7402,8 @@
           "Druck"
         ],
         "answer": 0,
-        "explain": "Scrubbing-Zentren reinigen den Verkehr und leiten nur echte Anfragen weiter."
+        "explain": "Scrubbing-Zentren reinigen den Verkehr und leiten nur echte Anfragen weiter.",
+        "hint": "Denk an die Kernidee: „Online bleiben“."
       },
       {
         "type": "scenario",
@@ -6670,7 +7425,8 @@
             "correct": false,
             "outcome": "Das funktioniert nicht und schenkt ihnen Aufmerksamkeit."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Online bleiben“."
       }
     ],
     "deception": [
@@ -6693,13 +7449,15 @@
           "Angreifer können Honeypots nicht sehen"
         ],
         "answer": 0,
-        "explain": "Jede Verbindung zu einem Köder ist von vornherein ungewöhnlich."
+        "explain": "Jede Verbindung zu einem Köder ist von vornherein ungewöhnlich.",
+        "hint": "Denk an die Kernidee: „Den Fluss beobachten“."
       },
       {
         "type": "tf",
         "statement": "Ein großer Upload an einen unbekannten Server mitten in der Nacht kann ein Zeichen für Datenexfiltration sein.",
         "answer": true,
-        "explain": "Ungewöhnliche Menge, Uhrzeit und Ziel zusammen verdienen einen genaueren Blick."
+        "explain": "Ungewöhnliche Menge, Uhrzeit und Ziel zusammen verdienen einen genaueren Blick.",
+        "hint": "Denk an die Kernidee: „Den Fluss beobachten“."
       },
       {
         "type": "match",
@@ -6743,7 +7501,8 @@
             "correct": false,
             "outcome": "Er hat gerade seine Arbeit gemacht."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Honeypots“."
       }
     ]
   },
@@ -6768,13 +7527,15 @@
           "Nie: Tests finden alles"
         ],
         "answer": 0,
-        "explain": "Früh wie ein Angreifer zu denken, formt einen sichereren Entwurf."
+        "explain": "Früh wie ein Angreifer zu denken, formt einen sichereren Entwurf.",
+        "hint": "Denk an die Kernidee: „Sicherheit von Anfang an“."
       },
       {
         "type": "tf",
         "statement": "„Shift Left“ bedeutet, Sicherheitsprüfungen früher in der Entwicklung durchzuführen.",
         "answer": true,
-        "explain": "Je früher eine Schwachstelle gefunden wird, desto billiger ist sie zu beheben."
+        "explain": "Je früher eine Schwachstelle gefunden wird, desto billiger ist sie zu beheben.",
+        "hint": "Denk an die Kernidee: „Sicherheit von Anfang an“."
       },
       {
         "type": "order",
@@ -6808,7 +7569,8 @@
             "correct": false,
             "outcome": "Funktionen kann man sicher machen; man muss sie nicht streichen."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Shift Left“."
       }
     ],
     "testing": [
@@ -6831,13 +7593,15 @@
           "Ein Passworttest"
         ],
         "answer": 0,
-        "explain": "Software Composition Analysis vergleicht Abhängigkeiten mit Listen bekannter Schwachstellen."
+        "explain": "Software Composition Analysis vergleicht Abhängigkeiten mit Listen bekannter Schwachstellen.",
+        "hint": "Denk an die Kernidee: „Drei Arten von Tests“."
       },
       {
         "type": "tf",
         "statement": "DAST braucht eine laufende Anwendung.",
         "answer": true,
-        "explain": "Es testet die App von außen, über ihre echte Oberfläche."
+        "explain": "Es testet die App von außen, über ihre echte Oberfläche.",
+        "hint": "Denk an die Kernidee: „Drei Arten von Tests“."
       },
       {
         "type": "match",
@@ -6881,7 +7645,8 @@
             "correct": false,
             "outcome": "Aktiv ausgenutzte Schwachstellen brauchen schnelles Handeln."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Zusammen einsetzen“."
       }
     ],
     "api": [
@@ -6904,13 +7669,15 @@
           "Eine längere URL"
         ],
         "answer": 0,
-        "explain": "Die API muss prüfen, ob die Bestellung dem Aufrufer gehört (diese Schwachstelle heißt BOLA oder IDOR)."
+        "explain": "Die API muss prüfen, ob die Bestellung dem Aufrufer gehört (diese Schwachstelle heißt BOLA oder IDOR).",
+        "hint": "Denk an die Kernidee: „Überall APIs“."
       },
       {
         "type": "tf",
         "statement": "Ein Server kann einem JWT vertrauen, ohne die Signatur zu prüfen, solange es richtig aussieht.",
         "answer": false,
-        "explain": "Ohne Signaturprüfung könnte jeder sein eigenes Token schreiben."
+        "explain": "Ohne Signaturprüfung könnte jeder sein eigenes Token schreiben.",
+        "hint": "Denk an die Kernidee: „Überall APIs“."
       },
       {
         "type": "match",
@@ -6954,7 +7721,8 @@
             "correct": false,
             "outcome": "OAuth gibt es, damit Apps nie dein Passwort brauchen."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „OAuth und JWT“."
       }
     ],
     "memory": [
@@ -6977,13 +7745,15 @@
           "Ein Passwort ist zu kurz"
         ],
         "answer": 0,
-        "explain": "Die zusätzlichen Daten überschreiben benachbarten Speicher, den ein Angreifer steuern kann."
+        "explain": "Die zusätzlichen Daten überschreiben benachbarten Speicher, den ein Angreifer steuern kann.",
+        "hint": "Denk an die Kernidee: „Wenn Speicher schiefgeht“."
       },
       {
         "type": "tf",
         "statement": "Rust ist so gebaut, dass viele Speicherfehler schon beim Kompilieren verhindert werden.",
         "answer": true,
-        "explain": "Sein Compiler lehnt viele unsichere Speichermuster ab."
+        "explain": "Sein Compiler lehnt viele unsichere Speichermuster ab.",
+        "hint": "Denk an die Kernidee: „Wenn Speicher schiefgeht“."
       },
       {
         "type": "fill",
@@ -6994,7 +7764,8 @@
           "freie"
         ],
         "answer": 0,
-        "explain": "Speichersichere Sprachen beseitigen ganze Klassen von Fehlern."
+        "explain": "Speichersichere Sprachen beseitigen ganze Klassen von Fehlern.",
+        "hint": "Denk an die Kernidee: „Sicher durch Design“."
       },
       {
         "type": "scenario",
@@ -7016,7 +7787,8 @@
             "correct": false,
             "outcome": "Die Wahl der Sprache verhindert oder erlaubt ganze Klassen von Fehlern."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Sicher durch Design“."
       }
     ]
   },
@@ -7041,13 +7813,15 @@
           "Niemand"
         ],
         "answer": 0,
-        "explain": "Der Dienstanbieter vertraut der signierten Bestätigung des IdP."
+        "explain": "Der Dienstanbieter vertraut der signierten Bestätigung des IdP.",
+        "hint": "Denk an die Kernidee: „Eine Identität, viele Organisationen“."
       },
       {
         "type": "tf",
         "statement": "OpenID Connect baut auf OAuth 2.0 auf.",
         "answer": true,
-        "explain": "OIDC ergänzt die Zugriffsdelegation von OAuth um die Identität (wer der Benutzer ist)."
+        "explain": "OIDC ergänzt die Zugriffsdelegation von OAuth um die Identität (wer der Benutzer ist).",
+        "hint": "Denk an die Kernidee: „Eine Identität, viele Organisationen“."
       },
       {
         "type": "match",
@@ -7091,7 +7865,8 @@
             "correct": false,
             "outcome": "Teile niemals Passwortdaten zwischen Organisationen."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „SAML und OIDC“."
       }
     ],
     "directory": [
@@ -7114,13 +7889,15 @@
           "Es ist nie mit dem Netzwerk verbunden"
         ],
         "answer": 0,
-        "explain": "Domänen-Admin-Rechte können jeden Computer und jedes Konto öffnen."
+        "explain": "Domänen-Admin-Rechte können jeden Computer und jedes Konto öffnen.",
+        "hint": "Denk an die Kernidee: „Das Telefonbuch der Firma“."
       },
       {
         "type": "tf",
         "statement": "Wird ein Benutzer zur Gruppe „Domain Admins“ hinzugefügt, sollte das überwacht werden und einen Alarm auslösen.",
         "answer": true,
-        "explain": "Änderungen an mächtigen Gruppen sind ein klassisches Angriffszeichen."
+        "explain": "Änderungen an mächtigen Gruppen sind ein klassisches Angriffszeichen.",
+        "hint": "Denk an die Kernidee: „Das Telefonbuch der Firma“."
       },
       {
         "type": "match",
@@ -7164,7 +7941,8 @@
             "correct": false,
             "outcome": "Für einen Angreifer würden sie weiter funktionieren."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Ein beliebtes Ziel“."
       }
     ],
     "abac": [
@@ -7187,13 +7965,15 @@
           "Nur der Chef hat Zugriff"
         ],
         "answer": 0,
-        "explain": "Sie kombiniert Attribute von Benutzer, Ressource und Gerät."
+        "explain": "Sie kombiniert Attribute von Benutzer, Ressource und Gerät.",
+        "hint": "Denk an die Kernidee: „Rollen“."
       },
       {
         "type": "tf",
         "statement": "RBAC vergibt Rechte an Rollen, und Benutzer erhalten diese Rollen.",
         "answer": true,
-        "explain": "Ändert sich die Aufgabe eines Benutzers, ändern sich seine Rollen."
+        "explain": "Ändert sich die Aufgabe eines Benutzers, ändern sich seine Rollen.",
+        "hint": "Denk an die Kernidee: „Rollen“."
       },
       {
         "type": "match",
@@ -7237,7 +8017,8 @@
             "correct": false,
             "outcome": "Gemeinsame Anmeldungen heben die Verantwortlichkeit auf."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Attribute“."
       }
     ],
     "itdr": [
@@ -7260,13 +8041,15 @@
           "Eine Passwortrücksetzung"
         ],
         "answer": 0,
-        "explain": "So schnell kann niemand reisen, also stammt eine Anmeldung wahrscheinlich von einem Angreifer."
+        "explain": "So schnell kann niemand reisen, also stammt eine Anmeldung wahrscheinlich von einem Angreifer.",
+        "hint": "Denk an die Kernidee: „Identität ist der neue Perimeter“."
       },
       {
         "type": "tf",
         "statement": "Nur das Passwort zurückzusetzen reicht, weil dadurch auch bereits offene Sitzungen beendet werden.",
         "answer": false,
-        "explain": "Aktive Sitzungen und Tokens müssen ebenfalls widerrufen werden."
+        "explain": "Aktive Sitzungen und Tokens müssen ebenfalls widerrufen werden.",
+        "hint": "Denk an die Kernidee: „Identität ist der neue Perimeter“."
       },
       {
         "type": "match",
@@ -7310,7 +8093,8 @@
             "correct": false,
             "outcome": "Damit würde man dem Angreifer das Konto überlassen."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Reagieren“."
       }
     ]
   },
@@ -7335,13 +8119,15 @@
           "Niemand, Buckets sind immer privat"
         ],
         "answer": 0,
-        "explain": "Einstellungen und Daten sind immer der Teil des Kunden."
+        "explain": "Einstellungen und Daten sind immer der Teil des Kunden.",
+        "hint": "Denk an die Kernidee: „Wer sichert was?“."
       },
       {
         "type": "tf",
         "statement": "Bei virtuellen IaaS-Maschinen ist der Kunde dafür verantwortlich, das Betriebssystem zu patchen.",
         "answer": true,
-        "explain": "Der Anbieter betreibt die Hardware; das Gastsystem gehört dir."
+        "explain": "Der Anbieter betreibt die Hardware; das Gastsystem gehört dir.",
+        "hint": "Denk an die Kernidee: „Wer sichert was?“."
       },
       {
         "type": "match",
@@ -7385,7 +8171,8 @@
             "correct": false,
             "outcome": "Verantwortung wird geteilt, nicht abgeschafft."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „IaaS, PaaS, SaaS“."
       }
     ],
     "posture": [
@@ -7408,13 +8195,15 @@
           "Nach langsamen Internetverbindungen"
         ],
         "answer": 0,
-        "explain": "Es vergleicht Einstellungen mit Sicherheits-Baselines und schlägt Alarm."
+        "explain": "Es vergleicht Einstellungen mit Sicherheits-Baselines und schlägt Alarm.",
+        "hint": "Denk an die Kernidee: „Fehlkonfiguration“."
       },
       {
         "type": "tf",
         "statement": "Die meisten Datenlecks in der Cloud entstehen durch Fehlkonfiguration und nicht durch das Knacken der Sicherheit des Anbieters.",
         "answer": true,
-        "explain": "Einstellungen auf Kundenseite sind die häufigste Schwachstelle."
+        "explain": "Einstellungen auf Kundenseite sind die häufigste Schwachstelle.",
+        "hint": "Denk an die Kernidee: „Fehlkonfiguration“."
       },
       {
         "type": "match",
@@ -7458,7 +8247,8 @@
             "correct": false,
             "outcome": "Das zerstört Daten, die das Unternehmen braucht."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „CSPM und CASB“."
       }
     ],
     "iac": [
@@ -7481,13 +8271,15 @@
           "Es macht Passwörter überflüssig"
         ],
         "answer": 0,
-        "explain": "Probleme werden in der Datei gefunden, nicht im Betrieb."
+        "explain": "Probleme werden in der Datei gefunden, nicht im Betrieb.",
+        "hint": "Denk an die Kernidee: „Infrastructure as Code“."
       },
       {
         "type": "tf",
         "statement": "Ein Datenbankpasswort direkt in eine Terraform-Datei zu schreiben ist sicher, wenn das Repository privat ist.",
         "answer": false,
-        "explain": "Auch private Repositories können durchsickern. Nutze einen Secrets Manager."
+        "explain": "Auch private Repositories können durchsickern. Nutze einen Secrets Manager.",
+        "hint": "Denk an die Kernidee: „Infrastructure as Code“."
       },
       {
         "type": "fill",
@@ -7498,7 +8290,8 @@
           "Hardware"
         ],
         "answer": 0,
-        "explain": "Die Infrastruktur wird in Code-Dateien beschrieben."
+        "explain": "Die Infrastruktur wird in Code-Dateien beschrieben.",
+        "hint": "Denk an die Kernidee: „Prüfen vor dem Bauen“."
       },
       {
         "type": "scenario",
@@ -7520,7 +8313,8 @@
             "correct": false,
             "outcome": "Nur eine Einstellung muss sich ändern."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Prüfen vor dem Bauen“."
       }
     ],
     "containers": [
@@ -7543,13 +8337,15 @@
           "Um seine Farbe zu ändern"
         ],
         "answer": 0,
-        "explain": "Das Image bringt jede Bibliothek in den Betrieb."
+        "explain": "Das Image bringt jede Bibliothek in den Betrieb.",
+        "hint": "Denk an die Kernidee: „Container und Images“."
       },
       {
         "type": "tf",
         "statement": "Container als Root-Benutzer zu starten ist die empfohlene Standardeinstellung.",
         "answer": false,
-        "explain": "Ein Benutzer ohne Root-Rechte begrenzt den Schaden, wenn der Container geknackt wird."
+        "explain": "Ein Benutzer ohne Root-Rechte begrenzt den Schaden, wenn der Container geknackt wird.",
+        "hint": "Denk an die Kernidee: „Container und Images“."
       },
       {
         "type": "match",
@@ -7593,7 +8389,8 @@
             "correct": false,
             "outcome": "Genau dieses Image braucht einen Scan."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Härtung“."
       }
     ]
   },
@@ -7618,13 +8415,15 @@
           "Ein schnellerer Laptop"
         ],
         "answer": 0,
-        "explain": "DLP erkennt Muster sensibler Daten und blockiert oder warnt."
+        "explain": "DLP erkennt Muster sensibler Daten und blockiert oder warnt.",
+        "hint": "Denk an die Kernidee: „Kenne deine Daten“."
       },
       {
         "type": "tf",
         "statement": "Klassifizierungen helfen zu entscheiden, wer Daten sehen darf und wie sie geschützt werden müssen.",
         "answer": true,
-        "explain": "Streng vertrauliche Daten brauchen stärkere Maßnahmen als öffentliche."
+        "explain": "Streng vertrauliche Daten brauchen stärkere Maßnahmen als öffentliche.",
+        "hint": "Denk an die Kernidee: „Kenne deine Daten“."
       },
       {
         "type": "match",
@@ -7668,7 +8467,8 @@
             "correct": false,
             "outcome": "Mehr Platz schützt gar nichts."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Data Loss Prevention“."
       }
     ],
     "tokenization": [
@@ -7691,13 +8491,15 @@
           "Eine Firewall-Regel"
         ],
         "answer": 0,
-        "explain": "Maskierung verbirgt den Großteil des Werts vor Menschen, die ihn nicht brauchen."
+        "explain": "Maskierung verbirgt den Großteil des Werts vor Menschen, die ihn nicht brauchen.",
+        "hint": "Denk an die Kernidee: „Verschlüsselung im Ruhezustand und bei der Übertragung“."
       },
       {
         "type": "tf",
         "statement": "Ein Token hat keine mathematische Verbindung zum ursprünglichen Wert und kann daher ohne den Tresor nicht „entschlüsselt“ werden.",
         "answer": true,
-        "explain": "Deshalb sind gestohlene Tokens für Angreifer wertlos."
+        "explain": "Deshalb sind gestohlene Tokens für Angreifer wertlos.",
+        "hint": "Denk an die Kernidee: „Verschlüsselung im Ruhezustand und bei der Übertragung“."
       },
       {
         "type": "match",
@@ -7741,7 +8543,8 @@
             "correct": false,
             "outcome": "E-Mail ist kein sicherer Speicherort."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Tokenisierung und Maskierung“."
       }
     ],
     "kms": [
@@ -7764,13 +8567,15 @@
           "In einem Kommentar im Quellcode"
         ],
         "answer": 0,
-        "explain": "Ein Schlüssel neben den Daten schützt nichts."
+        "explain": "Ein Schlüssel neben den Daten schützt nichts.",
+        "hint": "Denk an die Kernidee: „Alles hängt am Schlüssel“."
       },
       {
         "type": "tf",
         "statement": "Einen Schlüssel zu rotieren heißt, ihn durch einen neuen zu ersetzen.",
         "answer": true,
-        "explain": "Rotation begrenzt, wie viele Daten ein geleakter Schlüssel offenlegen kann."
+        "explain": "Rotation begrenzt, wie viele Daten ein geleakter Schlüssel offenlegen kann.",
+        "hint": "Denk an die Kernidee: „Alles hängt am Schlüssel“."
       },
       {
         "type": "fill",
@@ -7781,7 +8586,8 @@
           "API"
         ],
         "answer": 0,
-        "explain": "Ein Hardware-Sicherheitsmodul lässt Schlüssel nie im Klartext heraus."
+        "explain": "Ein Hardware-Sicherheitsmodul lässt Schlüssel nie im Klartext heraus.",
+        "hint": "Denk an die Kernidee: „Rotation und Trennung“."
       },
       {
         "type": "scenario",
@@ -7803,7 +8609,8 @@
             "correct": false,
             "outcome": "Es war eine Woche öffentlich: Behandle den Schlüssel als geleakt."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Rotation und Trennung“."
       }
     ],
     "postquantum": [
@@ -7826,13 +8633,15 @@
           "Alte Sicherungen löschen"
         ],
         "answer": 0,
-        "explain": "Langlebige Geheimnisse sind schon in Gefahr, bevor es Quantencomputer gibt."
+        "explain": "Langlebige Geheimnisse sind schon in Gefahr, bevor es Quantencomputer gibt.",
+        "hint": "Denk an die Kernidee: „Die Quantenbedrohung“."
       },
       {
         "type": "tf",
         "statement": "Quantencomputer bedrohen vor allem Public-Key-Algorithmen wie RSA.",
         "answer": true,
-        "explain": "Symmetrische Algorithmen wie AES sind viel weniger betroffen; längere Schlüssel reichen."
+        "explain": "Symmetrische Algorithmen wie AES sind viel weniger betroffen; längere Schlüssel reichen.",
+        "hint": "Denk an die Kernidee: „Die Quantenbedrohung“."
       },
       {
         "type": "match",
@@ -7876,7 +8685,8 @@
             "correct": false,
             "outcome": "Das nimmt heute jeden Schutz weg."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Sich vorbereiten“."
       }
     ]
   },
@@ -7901,13 +8711,15 @@
           "Das Risiko ignorieren"
         ],
         "answer": 0,
-        "explain": "Ein Teil der finanziellen Folgen geht auf den Versicherer über."
+        "explain": "Ein Teil der finanziellen Folgen geht auf den Versicherer über.",
+        "hint": "Denk an die Kernidee: „In Risiken denken“."
       },
       {
         "type": "tf",
         "statement": "Ein Risikoregister hält Risiken, ihre Bewertungen und ihre Verantwortlichen fest.",
         "answer": true,
-        "explain": "Jedes Risiko braucht jemanden, der dafür verantwortlich ist."
+        "explain": "Jedes Risiko braucht jemanden, der dafür verantwortlich ist.",
+        "hint": "Denk an die Kernidee: „In Risiken denken“."
       },
       {
         "type": "match",
@@ -7951,7 +8763,8 @@
             "correct": false,
             "outcome": "Das macht das Risiko viel größer."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Vier Möglichkeiten“."
       }
     ],
     "frameworks": [
@@ -7974,13 +8787,15 @@
           "Eine Art Firewall"
         ],
         "answer": 0,
-        "explain": "Es geht darum, Sicherheit laufend zu steuern, nicht um ein Produkt."
+        "explain": "Es geht darum, Sicherheit laufend zu steuern, nicht um ein Produkt.",
+        "hint": "Denk an die Kernidee: „ISO/IEC 27001“."
       },
       {
         "type": "tf",
         "statement": "Govern ist eine der sechs Funktionen des NIST CSF 2.0.",
         "answer": true,
-        "explain": "Govern kam 2024 mit Version 2.0 hinzu."
+        "explain": "Govern kam 2024 mit Version 2.0 hinzu.",
+        "hint": "Denk an die Kernidee: „ISO/IEC 27001“."
       },
       {
         "type": "order",
@@ -8014,7 +8829,8 @@
             "correct": false,
             "outcome": "Teile niemals Passwörter, mit niemandem."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „NIST Cybersecurity Framework“."
       }
     ],
     "privacy": [
@@ -8037,13 +8853,15 @@
           "Gar nicht"
         ],
         "answer": 0,
-        "explain": "Die Frist beginnt, wenn die Organisation von der Verletzung erfährt."
+        "explain": "Die Frist beginnt, wenn die Organisation von der Verletzung erfährt.",
+        "hint": "Denk an die Kernidee: „DSGVO“."
       },
       {
         "type": "tf",
         "statement": "PCI DSS gilt für Organisationen, die Zahlungskartendaten speichern, verarbeiten oder übertragen.",
         "answer": true,
-        "explain": "Es wird von den großen Kartenmarken festgelegt."
+        "explain": "Es wird von den großen Kartenmarken festgelegt.",
+        "hint": "Denk an die Kernidee: „DSGVO“."
       },
       {
         "type": "match",
@@ -8087,7 +8905,8 @@
             "correct": false,
             "outcome": "Nicht ohne Rechtsgrundlage und klare Einwilligung."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Branchenregeln“."
       }
     ],
     "continuity": [
@@ -8110,13 +8929,15 @@
           "MFA"
         ],
         "answer": 0,
-        "explain": "Die Recovery Time Objective legt fest, wie schnell der Dienst zurück sein muss."
+        "explain": "Die Recovery Time Objective legt fest, wie schnell der Dienst zurück sein muss.",
+        "hint": "Denk an die Kernidee: „Weitermachen“."
       },
       {
         "type": "tf",
         "statement": "Eine RPO von 1 Stunde bedeutet, dass höchstens etwa eine Stunde Datenverlust hinnehmbar ist.",
         "answer": true,
-        "explain": "Sicherungen müssen dann mindestens stündlich laufen."
+        "explain": "Sicherungen müssen dann mindestens stündlich laufen.",
+        "hint": "Denk an die Kernidee: „Weitermachen“."
       },
       {
         "type": "match",
@@ -8160,7 +8981,8 @@
             "correct": false,
             "outcome": "Die Speichergröße ist hier nicht das Problem."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „IT wiederherstellen“."
       }
     ],
     "audits": [
@@ -8183,13 +9005,15 @@
           "Das ist nur bei Papierlieferanten nötig"
         ],
         "answer": 0,
-        "explain": "Viele große Einbrüche begannen bei einem Lieferanten mit Zugriff."
+        "explain": "Viele große Einbrüche begannen bei einem Lieferanten mit Zugriff.",
+        "hint": "Denk an die Kernidee: „Richtlinien“."
       },
       {
         "type": "tf",
         "statement": "Ein Audit sollte auf Nachweisen beruhen, nicht nur auf dem, was Menschen sagen.",
         "answer": true,
-        "explain": "Auditoren sehen sich Protokolle, Einstellungen und Aufzeichnungen an."
+        "explain": "Auditoren sehen sich Protokolle, Einstellungen und Aufzeichnungen an.",
+        "hint": "Denk an die Kernidee: „Richtlinien“."
       },
       {
         "type": "fill",
@@ -8200,7 +9024,8 @@
           "Box"
         ],
         "answer": 0,
-        "explain": "Der Angreifer nutzt das Vertrauen zwischen Firmen aus."
+        "explain": "Der Angreifer nutzt das Vertrauen zwischen Firmen aus.",
+        "hint": "Denk an die Kernidee: „Audits und Lieferanten“."
       },
       {
         "type": "scenario",
@@ -8222,7 +9047,8 @@
             "correct": false,
             "outcome": "Teile niemals Admin-Passwörter."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Audits und Lieferanten“."
       }
     ]
   },
@@ -8247,13 +9073,15 @@
           "Alle Antivirenprogramme ersetzen"
         ],
         "answer": 0,
-        "explain": "Es bringt viele Protokollquellen zusammen, sodass Muster sichtbar werden."
+        "explain": "Es bringt viele Protokollquellen zusammen, sodass Muster sichtbar werden.",
+        "hint": "Denk an die Kernidee: „SIEM“."
       },
       {
         "type": "tf",
         "statement": "EDR kann einen infizierten Laptop vom Netzwerk isolieren und ihn trotzdem für Analysten erreichbar halten.",
         "answer": true,
-        "explain": "Isolation stoppt die Ausbreitung, bewahrt aber die Beweise."
+        "explain": "Isolation stoppt die Ausbreitung, bewahrt aber die Beweise.",
+        "hint": "Denk an die Kernidee: „SIEM“."
       },
       {
         "type": "match",
@@ -8297,7 +9125,8 @@
             "correct": false,
             "outcome": "Der Angreifer hätte eine Woche Zeit."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „SOAR, EDR und XDR“."
       }
     ],
     "hunting": [
@@ -8320,13 +9149,15 @@
           "Indem man auf einen Alarm wartet"
         ],
         "answer": 0,
-        "explain": "Hunting ist proaktiv: Du suchst, bevor ein Alarm auslöst."
+        "explain": "Hunting ist proaktiv: Du suchst, bevor ein Alarm auslöst.",
+        "hint": "Denk an die Kernidee: „Suchen, was Alarme übersehen“."
       },
       {
         "type": "tf",
         "statement": "MITRE ATT&CK ist eine öffentliche Wissensbasis zu Taktiken und Techniken von Angreifern.",
         "answer": true,
-        "explain": "Sie gibt Verteidigern eine gemeinsame Sprache für Angreiferverhalten."
+        "explain": "Sie gibt Verteidigern eine gemeinsame Sprache für Angreiferverhalten.",
+        "hint": "Denk an die Kernidee: „Suchen, was Alarme übersehen“."
       },
       {
         "type": "match",
@@ -8370,7 +9201,8 @@
             "correct": false,
             "outcome": "Hunting gibt es, weil Alarme Dinge übersehen können."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Threat Intelligence nutzen“."
       }
     ],
     "forensics": [
@@ -8393,13 +9225,15 @@
           "Es macht den Computer schneller"
         ],
         "answer": 0,
-        "explain": "Laufende Schadsoftware, Schlüssel und Verbindungen gibt es vielleicht nur im Arbeitsspeicher."
+        "explain": "Laufende Schadsoftware, Schlüssel und Verbindungen gibt es vielleicht nur im Arbeitsspeicher.",
+        "hint": "Denk an die Kernidee: „Zuerst die Beweise“."
       },
       {
         "type": "tf",
         "statement": "Ein Hash eines Festplatten-Images kann beweisen, dass die Kopie nicht verändert wurde.",
         "answer": true,
-        "explain": "Jede Änderung, selbst ein einziges Bit, ergibt einen anderen Hash."
+        "explain": "Jede Änderung, selbst ein einziges Bit, ergibt einen anderen Hash.",
+        "hint": "Denk an die Kernidee: „Zuerst die Beweise“."
       },
       {
         "type": "order",
@@ -8432,7 +9266,8 @@
             "correct": false,
             "outcome": "Das verändert Zeitstempel und verdirbt Beweise."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Reihenfolge und Beweiskette“."
       }
     ],
     "vulnmgmt": [
@@ -8455,13 +9290,15 @@
           "Ein Tippfehler im Intranet"
         ],
         "answer": 0,
-        "explain": "Schweregrad, aktive Ausnutzung und Erreichbarkeit sprechen alle dafür."
+        "explain": "Schweregrad, aktive Ausnutzung und Erreichbarkeit sprechen alle dafür.",
+        "hint": "Denk an die Kernidee: „Finden, beheben, wiederholen“."
       },
       {
         "type": "tf",
         "statement": "Ein Penetrationstest darf ohne Erlaubnis des Eigentümers durchgeführt werden, wenn der Tester es gut meint.",
         "answer": false,
-        "explain": "Erlaubnis und ein schriftlicher Umfang sind immer nötig."
+        "explain": "Erlaubnis und ein schriftlicher Umfang sind immer nötig.",
+        "hint": "Denk an die Kernidee: „Finden, beheben, wiederholen“."
       },
       {
         "type": "match",
@@ -8505,7 +9342,8 @@
             "correct": false,
             "outcome": "Stetiges, priorisiertes Beheben senkt das Risiko jede Woche."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Penetrationstests“."
       }
     ],
     "teams": [
@@ -8528,13 +9366,15 @@
           "Niemand schaut sich die Ergebnisse an"
         ],
         "answer": 0,
-        "explain": "Das Ziel ist gemeinsames Lernen, nicht Gewinnen."
+        "explain": "Das Ziel ist gemeinsames Lernen, nicht Gewinnen.",
+        "hint": "Denk an die Kernidee: „Rot, Blau und Violett“."
       },
       {
         "type": "tf",
         "statement": "Eine Tabletop-Übung nutzt ein erfundenes Szenario, um einen Plan zur Vorfallsreaktion zu testen.",
         "answer": true,
-        "explain": "Sie ist eine sichere Probe, meist an einem Tisch."
+        "explain": "Sie ist eine sichere Probe, meist an einem Tisch.",
+        "hint": "Denk an die Kernidee: „Rot, Blau und Violett“."
       },
       {
         "type": "match",
@@ -8578,7 +9418,8 @@
             "correct": false,
             "outcome": "Lücken müssen bekannt sein, damit man sie schließen kann."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Üben, bevor es ernst wird“."
       }
     ]
   },
@@ -8603,13 +9444,15 @@
           "Eine Datensicherung"
         ],
         "answer": 0,
-        "explain": "Der Angreifer versteckt Anweisungen in Inhalten, die das Modell verarbeitet."
+        "explain": "Der Angreifer versteckt Anweisungen in Inhalten, die das Modell verarbeitet.",
+        "hint": "Denk an die Kernidee: „KI angreifen“."
       },
       {
         "type": "tf",
         "statement": "Data Poisoning bedeutet, manipulierte Beispiele in die Trainingsdaten eines Modells zu schmuggeln.",
         "answer": true,
-        "explain": "Ein vergiftetes Modell kann verstecktes falsches Verhalten lernen."
+        "explain": "Ein vergiftetes Modell kann verstecktes falsches Verhalten lernen.",
+        "hint": "Denk an die Kernidee: „KI angreifen“."
       },
       {
         "type": "match",
@@ -8653,7 +9496,8 @@
             "correct": false,
             "outcome": "Das würde private Informationen preisgeben."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „KI verteidigen“."
       }
     ],
     "iot": [
@@ -8676,13 +9520,15 @@
           "Durch Bestechung der Besitzer"
         ],
         "answer": 0,
-        "explain": "Viele Geräte nutzten noch Werks-Benutzernamen und -Passwörter."
+        "explain": "Viele Geräte nutzten noch Werks-Benutzernamen und -Passwörter.",
+        "hint": "Denk an die Kernidee: „Kleine Geräte, große Risiken“."
       },
       {
         "type": "tf",
         "statement": "IoT-Geräte in ein eigenes Netzwerksegment zu setzen begrenzt, was ein Angreifer erreichen kann, wenn eines gehackt wird.",
         "answer": true,
-        "explain": "Segmentierung dämmt den Schaden ein."
+        "explain": "Segmentierung dämmt den Schaden ein.",
+        "hint": "Denk an die Kernidee: „Kleine Geräte, große Risiken“."
       },
       {
         "type": "fill",
@@ -8693,7 +9539,8 @@
           "Playlist"
         ],
         "answer": 0,
-        "explain": "Firmware-Updates schließen Sicherheitslücken im Gerät."
+        "explain": "Firmware-Updates schließen Sicherheitslücken im Gerät.",
+        "hint": "Denk an die Kernidee: „IoT absichern“."
       },
       {
         "type": "scenario",
@@ -8715,7 +9562,8 @@
             "correct": false,
             "outcome": "Dann ist es öffentlich."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „IoT absichern“."
       }
     ],
     "ot": [
@@ -8738,13 +9586,15 @@
           "Sie sind immer neu"
         ],
         "answer": 0,
-        "explain": "Eine Anlage zum Patchen anzuhalten hat echte Kosten und braucht Sicherheitsprüfungen."
+        "explain": "Eine Anlage zum Patchen anzuhalten hat echte Kosten und braucht Sicherheitsprüfungen.",
+        "hint": "Denk an die Kernidee: „Wenn Computer die physische Welt bewegen“."
       },
       {
         "type": "tf",
         "statement": "Eine PLC ist eine Industriesteuerung, die physische Maschinen schalten kann.",
         "answer": true,
-        "explain": "Speicherprogrammierbare Steuerungen treiben Motoren, Ventile und Pumpen an."
+        "explain": "Speicherprogrammierbare Steuerungen treiben Motoren, Ventile und Pumpen an.",
+        "hint": "Denk an die Kernidee: „Wenn Computer die physische Welt bewegen“."
       },
       {
         "type": "match",
@@ -8788,7 +9638,8 @@
             "correct": false,
             "outcome": "Gemeinsame Konten lassen sich nicht pro Person nachverfolgen oder sperren."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Sicherheit zuerst“."
       }
     ],
     "blockchain": [
@@ -8811,13 +9662,15 @@
           "Smart Contracts können keinen Wert halten"
         ],
         "answer": 0,
-        "explain": "Ein Fehler kann ausgenutzt werden, bevor jemand reagieren kann."
+        "explain": "Ein Fehler kann ausgenutzt werden, bevor jemand reagieren kann.",
+        "hint": "Denk an die Kernidee: „Code, der Geld verwaltet“."
       },
       {
         "type": "tf",
         "statement": "Bei einem Reentrancy-Angriff ruft der Angreifer den Vertrag erneut auf, bevor dieser seine Daten aktualisiert.",
         "answer": true,
-        "explain": "Der berühmte DAO-Hack von 2016 nutzte diese Lücke."
+        "explain": "Der berühmte DAO-Hack von 2016 nutzte diese Lücke.",
+        "hint": "Denk an die Kernidee: „Code, der Geld verwaltet“."
       },
       {
         "type": "match",
@@ -8861,7 +9714,8 @@
             "correct": false,
             "outcome": "Angreifer analysieren veröffentlichte Verträge sowieso."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Häufige Schwachstellen“."
       }
     ],
     "insider": [
@@ -8884,13 +9738,15 @@
           "Nach einem Passwortmanager fragen"
         ],
         "answer": 0,
-        "explain": "Ungewöhnliche Datennutzung rund um einen Abschied ist ein bekanntes Warnsignal."
+        "explain": "Ungewöhnliche Datennutzung rund um einen Abschied ist ein bekanntes Warnsignal.",
+        "hint": "Denk an die Kernidee: „Bedrohungen von innen“."
       },
       {
         "type": "tf",
         "statement": "Viele Insider-Vorfälle entstehen durch unvorsichtige Fehler statt durch böse Absicht.",
         "answer": true,
-        "explain": "Schulung und gute Abläufe verhindern viele davon."
+        "explain": "Schulung und gute Abläufe verhindern viele davon.",
+        "hint": "Denk an die Kernidee: „Bedrohungen von innen“."
       },
       {
         "type": "match",
@@ -8934,7 +9790,8 @@
             "correct": false,
             "outcome": "Das versteckt Beweise und behebt nichts."
           }
-        ]
+        ],
+        "hint": "Denk an die Kernidee: „Das Risiko senken“."
       }
     ]
   }

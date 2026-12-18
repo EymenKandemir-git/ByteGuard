@@ -3,6 +3,7 @@
 // /practice/session/:mode    plays a practice session ("due", "mistakes" or "review").
 import { lazy, useState } from 'react'
 import { Navigate, useParams } from 'react-router'
+import LabNotesDrawer from '../components/lab/LabNotesDrawer.jsx'
 import { ChallengeChip, useChallenge, withMode } from '../components/lab/labMode.jsx'
 import LessonPlayer from '../components/lesson/LessonPlayer.jsx'
 import { buildCheckpoint, buildFromIds, buildLesson, prepare, questionIds, shuffle } from '../content/index.js'
@@ -65,6 +66,7 @@ export function LessonPage() {
       <>
         {challenge && <ChallengeChip />}
         <Lab key={key} finish={finish} exitTo={challenge ? "/labs" : "/learn"} />
+        <LabNotesDrawer labId={stepKey(unitId, lessonId)} />
       </>
     )
   }

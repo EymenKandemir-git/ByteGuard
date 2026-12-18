@@ -29,17 +29,20 @@ export function validateSignup({ email = '', password = '', displayName = '' } =
 
 export function validateLogin({ email = '', password = '' } = {}) {
   const errors = {}
-  if (!EMAIL.test(email.trim())) errors.email = 'email.invalid'
+  const mail = email.trim()
+  if (!EMAIL.test(mail) || mail.length > 254) errors.email = 'email.invalid'
   if (!password) errors.password = 'password.required'
+  else if (password.length > 128) errors.password = 'password.long'
   return errors
 }
 
 // "Forgot password": e-mail + recovery code + a new password.
 export function validateReset({ email = '', recoveryCode = '', newPassword = '' } = {}) {
   const errors = {}
-  if (!EMAIL.test(email.trim())) errors.email = 'email.invalid'
+  const mail = email.trim()
+  if (!EMAIL.test(mail) || mail.length > 254) errors.email = 'email.invalid'
   if (!RECOVERY.test(recoveryCode.replace(/[\s-]/g, ''))) errors.recoveryCode = 'recovery.invalid'
-  const problem = passwordProblem(newPassword, email)
+  const problem = passwordProblem(newPassword, mail)
   if (problem) errors.newPassword = problem
   return errors
 }
@@ -48,6 +51,7 @@ export function validateReset({ email = '', recoveryCode = '', newPassword = '' 
 export function validatePasswordChange({ currentPassword = '', newPassword = '' } = {}, email = '') {
   const errors = {}
   if (!currentPassword) errors.currentPassword = 'password.required'
+  else if (currentPassword.length > 128) errors.currentPassword = 'password.long'
   const problem = passwordProblem(newPassword, email)
   if (problem) errors.newPassword = problem
   else if (newPassword === currentPassword) errors.newPassword = 'password.same'
@@ -56,7 +60,8 @@ export function validatePasswordChange({ currentPassword = '', newPassword = '' 
 
 // "Forgot password" by e-mail, step 1: just the address.
 export function validateForgot({ email = '' } = {}) {
-  return EMAIL.test(email.trim()) ? {} : { email: 'email.invalid' }
+  const mail = email.trim()
+  return EMAIL.test(mail) && mail.length <= 254 ? {} : { email: 'email.invalid' }
 }
 
 // Step 2, on the page the e-mailed link opens: the new password.

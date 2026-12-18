@@ -7,7 +7,7 @@ import ChipNode from './ChipNode.jsx'
 import { BOARD_H, boardWidth, layoutNodes, tracePath } from './circuitLayout.js'
 import { useDragScroll } from './useDragScroll.js'
 
-export default function CircuitTrack({ unitId, steps, selectedId, onSelect }) {
+export default function CircuitTrack({ unitId, steps, selectedId, onSelect, onStart }) {
   const { t } = useI18n()
   const { ref, bind, wasDragged } = useDragScroll()
   const nodes = useMemo(() => layoutNodes(steps), [steps])
@@ -27,6 +27,9 @@ export default function CircuitTrack({ unitId, steps, selectedId, onSelect }) {
   // A drag that ends on a chip must not open it.
   const select = (step) => {
     if (!wasDragged()) onSelect(step)
+  }
+  const start = (step) => {
+    if (!wasDragged()) onStart?.(step)
   }
   const pad = (n) => String(n).padStart(2, '0')
 
@@ -82,7 +85,7 @@ export default function CircuitTrack({ unitId, steps, selectedId, onSelect }) {
             })}
           </svg>
           {nodes.map((step, i) => (
-            <ChipNode key={step.id} step={step} index={i} unitId={unitId} selected={step.id === selectedId} onSelect={select} />
+            <ChipNode key={step.id} step={step} index={i} unitId={unitId} selected={step.id === selectedId} onSelect={select} onStart={start} />
           ))}
         </div>
       </div>

@@ -1,0 +1,590 @@
+{
+  "ctf": {
+    "base64": {
+      "hints": [
+        "Karakterlerin A-Z, a-z, 0-9 aralığında olduğuna ve metnin \"==\" dolgu karakteriyle bittiğine dikkat et.",
+        "Metni Araç kutusuna yapıştır ve \"Base64 → text\" butonuna tıkla."
+      ],
+      "writeup": "1. note.txt dosyasındaki metni kopyala.\n2. Sondaki \"==\" dolgusu, Base64 kodlamasının klasik bir işaretidir.\n3. Metni Araç kutusuna yapıştır ve bayrağı doğrudan görmek için \"Base64 → text\"e tıkla."
+    },
+    "caesar": {
+      "hints": [
+        "Tüm bayraklar \"BG{\" ile başlar. Kaydırma miktarını bulmak için \"EJ{\" ile \"BG{\" ön ekini karşılaştır.",
+        "E harfi B’den 3 harf sonra, J harfi de G’den 3 harf sonra gelir. Araç kutusunda \"Caesar −3\"ü kullan."
+      ],
+      "writeup": "1. \"EJ{\" ön ekini bilinen bayrak ön eki \"BG{\" ile karşılaştır.\n2. E → B dönüşümü −3 kaydırma demektir (aynı şekilde J → G de −3’tür).\n3. Kartpostal metnini Araç kutusuna yapıştır, Sezar kaydırmasını 3 olarak ayarla ve \"Caesar −3\"e tıkla."
+    },
+    "source": {
+      "hints": [
+        "Bir web sayfasında gördüğün şey, tarayıcına gönderilen HTML dosyasının yalnızca bir kısmıdır.",
+        "Önizleme kartında \"Kaynağı gör\"e tıkla ve HTML yorumunu incele."
+      ],
+      "writeup": "1. NovaCart sayfa örneğinde \"Kaynağı gör\"e tıkla.\n2. 6. satırı oku: bir HTML yorumu (`<!-- ... -->`), bir geliştirici tarafından unutulmuş test bayrağını sızdırıyor."
+    },
+    "metadata": {
+      "hints": [
+        "UserComment EXIF alanını kontrol et: 0-9 ve a-f çiftleri onaltılık (hexadecimal) ASCII baytlarını temsil eder.",
+        "UserComment hex baytlarını Araç kutusuna kopyala ve \"Hex → text\"e tıkla."
+      ],
+      "writeup": "1. EXIF üstveri tablosunu incele ve UserComment satırını bul.\n2. 0x42 = \"B\", 0x47 = \"G\", 0x7b = \"{\" olduğuna dikkat et.\n3. Tüm hex dizisini Araç kutusuna yapıştır ve \"Hex → text\"e bas."
+    },
+    "osint": {
+      "hints": [
+        "İki evcil hayvandan bahsediliyor—yeni yavru köpeği değil, İLK evcil hayvanı seçtiğinden emin ol.",
+        "Hamsterın adını küçük harflerle BG{...} içine yerleştir."
+      ],
+      "writeup": "1. Kişisel ayrıntılar için Sam’in herkese açık gönderilerini incele.\n2. Geçmişe dönüş (#throwbackthursday) gönderisi ilk evcil hayvanın adını açıkça veriyor: Pixel adlı bir hamster (Biscuit ise yeni yavru köpek).\n3. Bayrağı küçük harflerle biçimlendir: BG{pixel}."
+    },
+    "hash": {
+      "hints": [
+        "Tuz (salt) kullanılmadığı için doğru kelimenin hash’ini almak birebir aynı 64 karakterlik özeti üretir.",
+        "Sonuç \"a941a4...\" ile başlayana kadar listedeki her kelimeyi Araç kutusundaki \"SHA-256\" butonuyla test et."
+      ],
+      "writeup": "1. Kelime listesindeki sözcükleri Araç kutusuna kopyala ve SHA-256 ile özetlerini al.\n2. \"sunshine\" kelimesi a941a4c4fd0c01cddef61b8be963bf4c1e2b0811c037ce3f1835fddf6ef6c223 özetini üretir.\n3. Kırılan parolayı BG{sunshine} olarak yaz."
+    },
+    "jwt": {
+      "title": "İmzasız oturum belirteci",
+      "story": "Bir API, misafir girişinden sonra bu Bearer belirtecini (token) döndürdü. Geliştiriciler JWT’lerin içeriğini gizlediğini varsaydı—yanlışlıkla içine ne koyduklarını ortaya çıkarmak için belirteci incele.",
+      "hint": "JWT’ler noktayla ayrılmış üç Base64URL parçasından oluşur. Araç kutusunda \"JWT decode\"u dene, ardından debug_note alanına yakından bak.",
+      "hints": [
+        "Tam belirteci Araç kutusuna yapıştır ve \"JWT decode\"a tıkla.",
+        "Çözülen JSON yükünün (payload) içindeki \"debug_note\" alanına bak—Base64 ile kodlanmış durumda.",
+        "Bayrağı elde etmek için \"debug_note\" değerini \"Base64 → text\" ile çöz."
+      ],
+      "lesson": "Standart JWT’ler (JWS) imzalıdır, ŞİFRELİ DEĞİLDİR—bir belirtece sahip olan herkes başlığı (header) ve yükü (payload) çözebilir. JWT alanlarında asla gizli bilgi saklama ve asla alg: \"none\" kabul etme.",
+      "writeup": "1. Belirteci Araç kutusuna yapıştır ve \"JWT decode\"a tıkla.\n2. Başlıktaki {\"alg\":\"none\"} değerine ve yükteki \"debug_note\": \"Qkd7and0X3BheWxvYWRzX2FyZV9yZWFkYWJsZX0=\" alanına dikkat et.\n3. Bu Base64 dizisini Araç kutusuna yapıştır ve bayrağı almak için \"Base64 → text\"e tıkla.",
+      "label": "Authorization: Bearer (yakalanan başlık)"
+    },
+    "urllog": {
+      "title": "Şüpheli proxy günlüğü",
+      "story": "Bir web proxy’si, basit bir anahtar kelime filtresini atlatmaya çalışan garip bir GET isteği kaydetti. Bayrağı kurtarmak için dışarı sızdırılan sorgu parametresini çöz.",
+      "hint": "diag parametresindeki \"%25\" dizilerine bak. %25, bizzat \"%\" işaretinin URL kodlamasıdır!",
+      "hints": [
+        "Request satırından yalnızca \"diag=\" ifadesinden sonraki değeri çıkar.",
+        "Bir kez \"URL decode\"a tıkla—çıktının hâlâ \"%42%47%7B...\" içerdiğine dikkat et.",
+        "\"Çıktıyı kullan\"a tıkla ve ikinci kez \"URL decode\"a bas!"
+      ],
+      "lesson": "Saldırganlar, yalnızca bir kez çözen basit filtreleri atlatmak için çift URL kodlama (%25xx) kullanır; alt sistemdeki bir servis ise veriyi ikinci kez çözer.",
+      "writeup": "1. %2542%2547... ile başlayan diag sorgu değerini kopyala.\n2. Araç kutusunda \"URL decode\" çalıştır: %25 ifadesi % işaretine dönüşür ve geriye %42%47%7B... kalır.\n3. Çıktıyı tekrar girdiye gönder ve bayrağı ortaya çıkarmak için ikinci kez \"URL decode\" çalıştır.",
+      "label": "edge-proxy-access.log"
+    },
+    "xorpkt": {
+      "title": "Tek baytlık XOR sinyali",
+      "story": "IDS sistemin, hex baytları olarak kodlanmış giden bir zararlı yazılım sinyali (beacon) yakaladı. Her bayt aynı gizli tek baytlık anahtarla XOR işlemine sokulmuş. Gizli bayrağı kurtar.",
+      "hint": "Bilinen düz metin (known-plaintext) saldırısı! Bayrak \"B\" (ASCII 0x42) ile başlar. 0x68 ile XOR yapıldığında 0x42 veren tek bayt hangisidir?",
+      "hints": [
+        "Bayraklar \"B\" = 0x42 (66) ile başlar. İlk şifreli metin baytı 0x68 (104)’tür.",
+        "0x68 XOR 0x42 = 0x2a değerini hesapla (bu da ASCII \"*\" karakteridir).",
+        "Hex verisini Araç kutusuna yapıştır, XOR anahtarı alanına \"0x2a\" (veya \"*\") yaz ve \"XOR hex\"e tıkla."
+      ],
+      "lesson": "Kısa ve tekrarlanan bir anahtarla yapılan XOR, bilinen düz metin saldırısıyla anında kırılır: tek bir karakteri (\"B\") bilmek bile anahtar baytı ortaya çıkarır.",
+      "writeup": "1. Her ByteGuard bayrağı \"BG{\" ile başladığı için ilk düz metin baytı \"B\"dir (0x42).\n2. İlk şifreli baytı (0x68) 0x42 ile XORlamak 0x2a (ASCII \"*\") anahtar baytını verir.\n3. 2. baytla doğrula: 0x6d ^ 0x2a = 0x47 (\"G\").\n4. Tüm hex dizisini Araç kutusuna yapıştır, XOR anahtarını 0x2a yap ve \"XOR hex\"i çalıştır.",
+      "label": "beacon-capture.hex"
+    },
+    "revcheck": {
+      "title": "Lisans doğrulayıcı",
+      "story": "İstemci taraflı bir lisans doğrulayıcısının kod parçasını ele geçirdin. Kabul edilen bayrağı bulmak için fonksiyonun uyguladığı adımları tam tersine çevir.",
+      "hint": "İşlem hattını ters sırayla geri al: Adım 3 → Adım 2 → Adım 1.",
+      "hints": [
+        "TARGET değerinden başla ve Araç kutusunda \"Binary → text\" kullanarak Adım 3’ü geri al.",
+        "ROT13 kendisinin tersidir: çıktıyı tekrar girdiye gönder ve \"ROT13\"e tıkla.",
+        "Son olarak, karakterleri doğru sıraya koymak için \"Reverse\"e tıklayarak Adım 1’i geri al."
+      ],
+      "lesson": "Bir dönüştürme hattını tersine çevirmek, hedef çıktıdan geriye doğru çalışır. İstemci taraflı lisans kontrolleri her zaman okunabilir ve tersine çevrilebilir.",
+      "writeup": "1. TARGET değerini Araç kutusuna kopyala ve \"Binary → text\"e tıkla → `}lenavo_gbe_rferire{TO`.\n2. \"Çıktıyı kullan\"a, ardından \"ROT13\"e tıkla → `}yranib_tor_esrever{GB`.\n3. \"Çıktıyı kullan\"a, ardından \"Reverse\"e tıkla → geçerli `BG{...}` bayrağı.",
+      "label": "validator.js (derlemeden çözülmüş)"
+    },
+    "onion": {
+      "title": "Dört katmanlı aktarım",
+      "story": "Tehdit avcıları, ardışık dört kodlamayla sarılmış karmaşıklaştırılmış bir aktarım mesajı yakaladı. Düz metin bayrak ortaya çıkana kadar her katmanı sırayla soy.",
+      "hint": "Hex çiftleri arasındaki \"%20\"lere dikkat et! Kod çözücüleri temiz biçimde zincirlemek için Araç kutusundaki \"Çıktıyı kullan\" butonunu kullan.",
+      "hints": [
+        "Katman 1 URL kodlamasıdır (%20 = boşluk). Katman 2 onaltılık (hex) çiftleridir.",
+        "URL decode → Hex → text sonrasında dize \"=\" ile bitiyor—bu Base64’tür!",
+        "Son katman \"IN{\" ile başlar. I→B ve N→G dönüşümlerini karşılaştır: ikisi de 7 basamak geriye kaydırılmış (Caesar −7)."
+      ],
+      "lesson": "Katmanlı gizleme yüzeysel incelemeyi yavaşlatır; ancak her kodlama imzasını (%xx, hex çiftleri, Base64 \"=\", harf kaydırmaları) tanımak bir analistin her yığını sistematik olarak soymasını sağlar.",
+      "writeup": "1. Katman 1 (URL decode): `%20` ifadelerini boşluğa çevirerek hex baytlarını ortaya çıkarır.\n2. Katman 2 (Hex → text): `SU57d2xsc19sY2x5Zl9zaGZseX0=` çıktısını üretir.\n3. Katman 3 (Base64 → text): `IN{wlls_lclyf_shfly}` çıktısını üretir.\n4. Katman 4 (I→B ve N→G olduğu için Caesar −7): son `BG{...}` bayrağını ortaya çıkarır.",
+      "label": "relay-drop.dat"
+    },
+    "chain": {
+      "title": "Gece Yarısı Operasyonu",
+      "story": "Olay müdahale ekipleri ele geçirilmiş bir hazırlık (staging) sunucusundan iki kanıt çıkardı: bir servis JWT’si ve şifreli bir hex yükü. Çalınan sırrı çözmek için iki kanıtı ilişkilendir.",
+      "hint": "Tekrarlayan XOR anahtarını çıkarmak için önce JWT’yi çöz, ardından bunu hex yüküne uygula.",
+      "hints": [
+        "vault-token.jwt içeriğini Araç kutusuna yapıştır ve \"JWT decode\"a tıkla.",
+        "Çözülen JSON yükünde \"xor_key\" alanını bul (büyük/küçük harf duyarlı!).",
+        "exfil-payload.hex içeriğini Araç kutusu girdisine yapıştır, XOR anahtarı kutusuna tam xor_key değerini yaz ve \"XOR hex\"e tıkla."
+      ],
+      "lesson": "Gerçek soruşturmalar nadiren tek bir kanıtla biter—saldırganlar ve yanlış yapılandırılmış servisler, ayrı şifreli yüklerin kilidini açan anahtarları belirteçlerde, günlüklerde veya yapılandırmalarda sızdırır.",
+      "writeup": "1. `vault-token.jwt` içeriğini Araç kutusuna yapıştır ve \"JWT decode\" çalıştır.\n2. Yük alanını oku: `\"xor_key\": \"K3Y\"`.\n3. `exfil-payload.hex` içeriğini Araç kutusu girdisine yapıştır, XOR anahtarını `K3Y` yap ve bayrağı çözmek için \"XOR hex\"e tıkla.",
+      "label": "nightfall-evidence.bundle"
+    }
+  },
+  "cheatSheets": [
+    {
+      "id": "http",
+      "title": "HTTP ve güvenlik başlıkları",
+      "sections": [
+        {
+          "title": "Durum kodu aileleri",
+          "rows": [
+            [
+              "200 / 201 / 204",
+              "OK, Created, No Content — istek başarıyla tamamlandı."
+            ],
+            [
+              "301 / 302",
+              "Başka bir URL’ye kalıcı veya geçici yönlendirme."
+            ],
+            [
+              "401 Unauthorized",
+              "Oturum açılmamış (kimlik bilgileri eksik veya geçersiz)."
+            ],
+            [
+              "403 Forbidden",
+              "Oturum açılmış ancak bu kaynağa erişim izni yok."
+            ],
+            [
+              "404 / 429",
+              "Bulunamadı / Çok Fazla İstek (hız sınırına takıldı)."
+            ],
+            [
+              "500 / 502 / 503",
+              "Sunucu hatası, hatalı ağ geçidi veya hizmet kullanılamıyor."
+            ]
+          ]
+        },
+        {
+          "title": "Olmazsa olmaz güvenlik başlıkları",
+          "rows": [
+            [
+              "Content-Security-Policy",
+              "Betiklerin, stillerin ve çerçevelerin nereden yüklenebileceğini kısıtlar (XSS’i engeller)."
+            ],
+            [
+              "Strict-Transport-Security",
+              "Tarayıcıları yalnızca HTTPS kullanmaya zorlar (HSTS)."
+            ],
+            [
+              "X-Content-Type-Options",
+              "nosniff, tarayıcıların çalıştırılabilir MIME türlerini tahmin etmesini engeller."
+            ],
+            [
+              "X-Frame-Options",
+              "DENY veya SAMEORIGIN, gizli iframe’lerde tıklama tuzağını (clickjacking) önler."
+            ],
+            [
+              "Set-Cookie flags",
+              "HttpOnly + Secure + SameSite=Lax/Strict oturum çerezlerini korur."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crypto",
+      "title": "Kriptografi ve özetleme (hashing)",
+      "sections": [
+        {
+          "title": "Temel yapı taşları",
+          "rows": [
+            [
+              "Symmetric (AES-GCM)",
+              "Aynı gizli anahtar hem şifreler hem çözer. Büyük veriler için hızlıdır."
+            ],
+            [
+              "Asymmetric (RSA / ECDSA)",
+              "Açık anahtar şifreler veya doğrular; özel anahtar çözer veya imzalar."
+            ],
+            [
+              "Hash (SHA-256)",
+              "Bütünlük kontrolleri için tek yönlü parmak izi — geri çevrilemez."
+            ],
+            [
+              "Password KDF (Argon2 / scrypt)",
+              "Parolaları güvenle saklamak için bilerek yavaşlatılmış tuzlu özetler."
+            ],
+            [
+              "HMAC",
+              "Hem mesaj bütünlüğünü hem de doğruluğunu kanıtlayan anahtarlı özet."
+            ]
+          ]
+        },
+        {
+          "title": "Kaçınılması gereken yaygın hatalar",
+          "rows": [
+            [
+              "Base64 / Hex != encryption",
+              "Kodlama yalnızca biçimi değiştirir; herkes anında geri çevirebilir."
+            ],
+            [
+              "MD5 & SHA-1",
+              "Güvenlik ve imzalar için kırılmıştır; parolalar için asla kullanma."
+            ],
+            [
+              "Reusing nonces / IVs",
+              "Akış ve GCM kiplerinde gizliliği bozar."
+            ],
+            [
+              "Hardcoded keys",
+              "Anahtarları asla kaynak kodda değil, bir KMS veya gizli bilgi yöneticisinde tut."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Windows ve PowerShell ön incelemesi",
+      "sections": [
+        {
+          "title": "Yüksek sinyalli Windows Olay Kimlikleri",
+          "rows": [
+            [
+              "4624 / 4625",
+              "Başarılı oturum açma / Başarısız oturum açma (Logon Type 3 ve 10’a dikkat)."
+            ],
+            [
+              "4672",
+              "Yeni bir oturuma özel ayrıcalıklar atandı (yönetici oturumu)."
+            ],
+            [
+              "4688 / Sysmon 1",
+              "Yeni süreç oluşturuldu (komut satırı denetimini etkinleştir)."
+            ],
+            [
+              "4720 / 4732",
+              "Yeni yerel/etki alanı kullanıcısı oluşturuldu / Ayrıcalıklı gruba eklendi."
+            ],
+            [
+              "7045 / 4698",
+              "Yeni hizmet kuruldu / Yeni zamanlanmış görev (kalıcılık)."
+            ]
+          ]
+        },
+        {
+          "title": "Hızlı PowerShell inceleme komutları",
+          "rows": [
+            [
+              "Get-NetTCPConnection",
+              "Etkin TCP bağlantılarını ve sahip süreç kimliklerini (PID) listele."
+            ],
+            [
+              "Get-Process | Sort CPU -Desc",
+              "Olağandışı veya çok kaynak tüketen çalışan süreçleri tespit et."
+            ],
+            [
+              "Get-LocalGroupMember Administrators",
+              "Makinede yerel yönetici haklarına kimin sahip olduğunu doğrula."
+            ],
+            [
+              "Get-ScheduledTask",
+              "Saldırgan kalıcılığı için zamanlanmış görevleri incele."
+            ],
+            [
+              "Get-FileHash file -Algorithm SHA256",
+              "Tehdit istihbaratında kontrol etmek için şüpheli bir dosyanın özetini al."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Ağ, CIDR ve DNS",
+      "sections": [
+        {
+          "title": "Özel IP aralıkları ve CIDR",
+          "rows": [
+            [
+              "10.0.0.0/8",
+              "Büyük özel ağlar (16,7 milyon adres)."
+            ],
+            [
+              "172.16.0.0/12",
+              "Orta ölçekli özel ağlar (172.16.x.x – 172.31.x.x)."
+            ],
+            [
+              "192.168.0.0/16",
+              "Ev ve küçük ofis yerel ağları (65.536 adres)."
+            ],
+            [
+              "/24  (255.255.255.0)",
+              "254 kullanılabilir uç — standart ofis alt ağı."
+            ],
+            [
+              "/32",
+              "Tek bir kesin IP adresi (sıkı güvenlik duvarı izin listeleri için ideal)."
+            ]
+          ]
+        },
+        {
+          "title": "DNS ve e-posta güven kayıtları",
+          "rows": [
+            [
+              "A / AAAA",
+              "Bir alan adını IPv4 / IPv6 adresine eşler."
+            ],
+            [
+              "MX",
+              "Bir alan adı için e-posta alan posta sunucularını belirtir."
+            ],
+            [
+              "SPF (TXT)",
+              "Alan adın adına e-posta göndermesine izin verilen sunucuları listeler."
+            ],
+            [
+              "DKIM (TXT)",
+              "Bütünlüğü kanıtlamak için giden e-postaları kriptografik olarak imzalar."
+            ],
+            [
+              "DMARC (TXT)",
+              "Alıcılara sahte postaları karantinaya almasını/reddetmesini söyler (p=reject)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Bulut ve IAM güvenliği",
+      "sections": [
+        {
+          "title": "IAM en iyi uygulamaları",
+          "rows": [
+            [
+              "Lock down root",
+              "Kök (root) hesapta donanım MFA’yı etkinleştir ve günlük işler için asla kullanma."
+            ],
+            [
+              "Least privilege",
+              "Bir role yalnızca tam olarak ihtiyaç duyduğu eylem ve kaynakları ver."
+            ],
+            [
+              "Short-lived tokens",
+              "Statik uzun ömürlü anahtarlar yerine IAM rollerini / OIDC federasyonunu tercih et."
+            ],
+            [
+              "Separate accounts",
+              "Geliştirme, hazırlık (staging) ve üretim ortamlarını izole et."
+            ]
+          ]
+        },
+        {
+          "title": "Depolama ve izleme",
+          "rows": [
+            [
+              "Block public buckets",
+              "Hesap genelinde \"Genel Erişimi Engelle\" (Block Public Access) ayarını varsayılan yap."
+            ],
+            [
+              "Encrypt at rest & transit",
+              "Veritabanları ve depolama için TLS ve KMS şifrelemesini zorunlu kıl."
+            ],
+            [
+              "Audit logs on",
+              "Tüm bölgelerde CloudTrail / Etkinlik Günlüklerini etkinleştir."
+            ],
+            [
+              "Billing alarms",
+              "Maliyet sıçramaları kripto madenciliği saldırılarını çoğu zaman diğer alarmlardan önce yakalar."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sqli_xss",
+      "title": "Web saldırıları ve güvenli kod",
+      "sections": [
+        {
+          "title": "SQL enjeksiyonu ve XSS",
+          "rows": [
+            [
+              "SQLi root cause",
+              "Güvenilmeyen kullanıcı girdisini doğrudan SQL dizelerine birleştirmek."
+            ],
+            [
+              "SQLi fix",
+              "Her zaman parametreli sorgular / hazırlanmış deyimler (prepared statements) kullan."
+            ],
+            [
+              "Stored / Reflected XSS",
+              "Güvenilmeyen girdinin kurbanın tarayıcısında HTML/JS olarak işlenmesi."
+            ],
+            [
+              "XSS fix",
+              "Çıktıyı bağlama göre kaçışla (textContent) ve sıkı bir CSP uygula."
+            ]
+          ]
+        },
+        {
+          "title": "Erişim ve istek güvenliği",
+          "rows": [
+            [
+              "IDOR / BOLA",
+              "/orders/101 adresini /orders/102 yapmak başka bir kullanıcının verisini açığa çıkarır."
+            ],
+            [
+              "IDOR fix",
+              "Her API çağrısında kaynak sahipliğini sunucu tarafında doğrula."
+            ],
+            [
+              "CSRF fix",
+              "Durum değiştiren işlemlerde SameSite çerezleri ve anti-CSRF belirteçleri kullan."
+            ],
+            [
+              "SSRF fix",
+              "Giden hedefler için izin listesi uygula ve bulut üstveri IP’lerini (169.254.169.254) engelle."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soc_logs",
+      "title": "SOC günlük incelemesi ve tehdit avcılığı",
+      "sections": [
+        {
+          "title": "Hızlı tek satırlık günlük analiz komutları",
+          "rows": [
+            [
+              "grep -i \"failed\" auth.log | wc -l",
+              "Kaba kuvvet dalgalarını yakalamak için başarısız girişleri say."
+            ],
+            [
+              "awk '{print $1}' access.log | sort | uniq -c | sort -nr | head",
+              "Web sunucusuna istek atan en yoğun kaynak IP’ler."
+            ],
+            [
+              "grep -E \"401|403|500\" access.log",
+              "Kimlik doğrulama hatalarını ve sunucu hatalarını filtrele."
+            ],
+            [
+              "journalctl -u ssh --since \"1 hour ago\"",
+              "systemd Linux sunucularında son SSH etkinliğini incele."
+            ]
+          ]
+        },
+        {
+          "title": "Yüksek sinyalli alarm ön incelemesi",
+          "rows": [
+            [
+              "1. Verify context",
+              "Kullanıcı kim? Makine kritik mi? Planlı bir değişiklik var mıydı?"
+            ],
+            [
+              "2. Pivot on indicators",
+              "Aynı IP, hash veya hesabı EDR, DNS ve IAM genelinde ara."
+            ],
+            [
+              "3. Check persistence",
+              "Yeni hesaplar, gelen kutusu kuralları, zamanlanmış görevler veya anahtarlar ara."
+            ],
+            [
+              "4. Escalate cleanly",
+              "Zaman damgalarını (UTC), etkilenen varlıkları ve alınan aksiyonları kaydet."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devsecops",
+      "title": "Git, Docker ve DevSecOps",
+      "sections": [
+        {
+          "title": "Gizli bilgiler ve kod hijyeni",
+          "rows": [
+            [
+              ".env in .gitignore",
+              "Git’e asla gizli bilgi, API anahtarı veya özel sertifika gönderme."
+            ],
+            [
+              "Revoke first",
+              "Bir anahtar herkese açık depoya düşerse yalnızca commit’i silme—hemen iptal edip yenile."
+            ],
+            [
+              "Pre-commit scanning",
+              "Depolarda gizli bilgi taramasını ve gönderme korumasını (push protection) etkinleştir."
+            ],
+            [
+              "Pin dependencies",
+              "Kilit dosyalarını (lockfile) depoya ekle ve paketleri düzenli tara (SCA / SBOM)."
+            ]
+          ]
+        },
+        {
+          "title": "Konteyner sıkılaştırma",
+          "rows": [
+            [
+              "Non-root USER",
+              "Dockerfile içinde konteynerleri root olmayan bir kullanıcıyla çalıştır."
+            ],
+            [
+              "Minimal base images",
+              "Saldırı yüzeyini küçültmek için slim veya distroless imajlar kullan."
+            ],
+            [
+              "Read-only rootfs",
+              "Mümkün olan her yerde konteyner dosya sistemlerini salt okunur bağla."
+            ],
+            [
+              "No Docker socket mount",
+              "Güvenilmeyen iş yüklerine asla /var/run/docker.sock soketini açma."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai_sec",
+      "title": "Yapay zekâ ve LLM güvenliği",
+      "sections": [
+        {
+          "title": "Temel yapay zekâ tehdit kalıpları",
+          "rows": [
+            [
+              "Prompt injection",
+              "Güvenilmeyen metin, LLM’yi kuralları yok saymaya veya araçları kötüye kullanmaya kandırır."
+            ],
+            [
+              "Sensitive data leakage",
+              "Tüketici yapay zekâ araçlarına yapıştırılan gizli kodlar veya kişisel veriler saklanabilir."
+            ],
+            [
+              "Excessive agency",
+              "Geniş yazma/yönetici yetkilerine sahip yapay zekâ ajanları büyük etki alanı yaratır."
+            ],
+            [
+              "Data / model poisoning",
+              "Kurcalanmış eğitim verisi gizli arka kapılar veya yanlılık ekler."
+            ]
+          ]
+        },
+        {
+          "title": "Pratik yapay zekâ korkulukları",
+          "rows": [
+            [
+              "Least-privilege tools",
+              "Ajanlara varsayılan olarak dar, salt okunur yetkiler ver."
+            ],
+            [
+              "Human in the loop",
+              "E-posta gönderme, ödeme veya yazma işlemlerinden önce kullanıcı onayı iste."
+            ],
+            [
+              "Approved workspace",
+              "Çalışanlar için sıfır veri tutmalı kurumsal yapay zekâ ve DLP uyarıları sağla."
+            ],
+            [
+              "Validate outputs",
+              "LLM çıktılarını işlemeden veya çalıştırmadan önce güvenilmeyen kullanıcı girdisi gibi ele al."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

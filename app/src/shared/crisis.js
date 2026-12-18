@@ -3,7 +3,11 @@
 import { CRISES } from '../data/crises.js'
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
-export const validDay = (day) => typeof day === 'string' && DAY.test(day) && !Number.isNaN(Date.parse(`${day}T00:00:00Z`))
+export function validDay(day) {
+  if (typeof day !== 'string' || !DAY.test(day)) return false
+  const parsed = new Date(`${day}T00:00:00Z`)
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === day
+}
 
 // Everyone gets the same story on the same date: the stories take turns.
 export function crisisFor(day) {

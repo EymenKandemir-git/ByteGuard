@@ -1,0 +1,28 @@
+# Dependencies & build outputs
+node_modules/
+app/dist/
+.node/
+
+# Local secrets & runtime SQLite database
+.env
+server/.env
+server/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local archives & internal/other-event presentation drafts
+ByteGuard_Final.zip
+ByteGuard_Exporecerca_Jove_*
+ByteGuard_Presentation_*.html
+ByteGuard_Teleprompter_*.html
+ByteGuard_Video_Production_*.pdf
+ByteGuard_Daily_Crisis_Scenarios.pdf
+/ByteGuard_Project_Abstract_and_Documentation.pdf
+/ByteGuard_Proje_Ozeti_ve_Teknik_Dokumantasyon.pdf

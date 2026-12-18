@@ -282,8 +282,8 @@ function ReportDialog({ itemId, onClose }) {
 
 // ---------- The player ----------
 // finish: { key, type, practice, testOut } passed to progress.finishStep at the end.
-export default function LessonPlayer({ items: startItems, translated, finish, exitTo }) {
-  const { t, language } = useI18n()
+export default function LessonPlayer({ items: startItems, translated = true, finish, exitTo }) {
+  const { t } = useI18n()
   const navigate = useNavigate()
   const progress = useProgress()
   const settings = useSettings()
@@ -314,9 +314,9 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
   const item = queue[position]
   const total = startItems.length
   const questionCount = startItems.filter((entry) => entry.type !== 'info').length
-  // Glossary underlines only make sense when the lesson text is in English.
-  const glossary = language === 'en' || !translated
-  const terms = useMemo(() => (glossary ? lessonTerms(startItems) : []), [glossary, startItems])
+  // Glossary underlines work in every language via localized glossary terms.
+  const glossary = true
+  const terms = useMemo(() => lessonTerms(startItems), [startItems])
 
   // The lesson's name and goal, shown at the top and in the side panel.
   const [keyUnit, keyStep] = (finish.key ?? '').split('/')
@@ -396,16 +396,23 @@ export default function LessonPlayer({ items: startItems, translated, finish, ex
     setAnswer(null)
     setFeedback(null)
     setHintLevel(0)
+    setRemovedChoice(-1)
   }
 
   // Hint ladder: first a clue (if the question has one), then remove one wrong answer.
+  const [removedChoice, setRemovedChoice] = useState(-1)
   const hintable = ['mc', 'fill', 'scenario'].includes(item?.type)
   const answerList = item?.type === 'scenario' ? item.choices : choices
-  const removedChoice = hintLevel >= 2 && hintable ? answerList.findIndex((choice, i) => !choice.correct && i !== answer) : -1
   function takeHint() {
-    setHintLevel((level) => (level === 0 && item.hint ? 1 : 2))
+    const nextLevel = hintLevel === 0 && item.hint ? 1 : 2
+    setHintLevel(nextLevel)
     setHintedIds((ids) => (ids.includes(item.id) ? ids : [...ids, item.id]))
-    if (answer !== null && hintLevel >= 1) setAnswer(null)
+    if (nextLevel >= 2 && hintable && removedChoice < 0 && Array.isArray(answerList)) {
+      const idx = answerList.findIndex((choice, i) => !choice.correct && i !== answer)
+      const picked = idx >= 0 ? idx : answerList.findIndex((choice) => !choice.correct)
+      setRemovedChoice(picked)
+      if (answer === picked) setAnswer(null)
+    }
   }
 
   function quit() {

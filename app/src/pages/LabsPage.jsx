@@ -44,9 +44,11 @@ export default function LabsPage() {
                 <Link to={`/lesson/${unit.id}/${step.id}`} className={status === 'done' ? secondaryButton : primaryButton}>
                   {t(status === 'done' ? 'labs.replay' : 'labs.open')}
                 </Link>
-                <Link to={`/lesson/${unit.id}/${step.id}?mode=challenge`} className={secondaryButton} title={t('labs.challengeHint')}>
-                  <Swords className="h-4 w-4" aria-hidden="true" /> {t('labs.challenge', { n: CHALLENGE_BONUS_XP })}
-                </Link>
+                {step.kind && (
+                  <Link to={`/lesson/${unit.id}/${step.id}?mode=challenge`} className={secondaryButton} title={t('labs.challengeHint')}>
+                    <Swords className="h-4 w-4" aria-hidden="true" /> {t('labs.challenge', { n: CHALLENGE_BONUS_XP })}
+                  </Link>
+                )}
                 {status === 'done' && (
                   <span className="flex items-center gap-1 text-sm font-bold text-success-dark dark:text-success">
                     <Check className="h-4 w-4" aria-hidden="true" /> {t('learn.status.done')}
@@ -59,8 +61,23 @@ export default function LabsPage() {
       })}
 
       {/* Extra labs: open to everyone, outside the learning path */}
-      <h2 className="pt-2 font-display text-xl font-extrabold">{t('labs.extraTitle')}</h2>
-      <p className="-mt-4 text-sm text-muted">{t('labs.extraText')}</p>
+      <h2 className="span-all pt-2 font-display text-xl font-extrabold">{t('labs.extraTitle')}</h2>
+      <Card className="p-5">
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-on-brand">
+            <Terminal className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-lg font-extrabold">{t('sandbox.title')}</h3>
+            <p className="text-sm text-muted">{t('sandbox.cardText')}</p>
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Link to="/labs/sandbox" className={primaryButton}>
+            <Terminal className="h-4 w-4" aria-hidden="true" /> {t('sandbox.open')}
+          </Link>
+        </div>
+      </Card>
       {EXTRA_LABS.filter(({ id }) => partOn(`labs.extra_${id}`)).map(({ id }) => {
         const done = extras.includes(`lab/${id}`)
         return (

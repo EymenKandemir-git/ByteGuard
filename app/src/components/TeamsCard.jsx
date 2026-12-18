@@ -21,9 +21,13 @@ export default function TeamsCard() {
 
   useEffect(() => {
     if (!API_ENABLED) return
+    let live = true
     api('/arena/teams')
-      .then(setData)
-      .catch(() => setFailed(true))
+      .then((res) => live && setData(res))
+      .catch(() => live && setFailed(true))
+    return () => {
+      live = false
+    }
   }, [])
 
   const title = (

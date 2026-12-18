@@ -1,17 +1,43 @@
 // /careers  career roadmaps with a skill-gap check (blueprint #59 and #70).
 // For each role: what the job is, which units and labs build its skills, how
 // far the learner is ("readiness"), and the next thing to learn.
-import { Check, ChevronDown, Cloud, Code2, FileText, Fingerprint, FlaskConical, GraduationCap, Map as MapIcon, MessagesSquare, MonitorSmartphone, Scale, Swords } from 'lucide-react'
+import {
+  Award,
+  Check,
+  ChevronDown,
+  Cloud,
+  Code2,
+  Compass,
+  FileText,
+  Fingerprint,
+  Flag,
+  FlaskConical,
+  GraduationCap,
+  Map as MapIcon,
+  MessagesSquare,
+  MonitorSmartphone,
+  NotebookPen,
+  Scale,
+  Swords,
+} from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { usePartOn } from '../admin/Part.jsx'
-import { Card, PageHeader, ProgressBar, primaryButton, secondaryButton } from '../components/ui.jsx'
+import { Card, PageHeader, ProgressBar, monoTag, primaryButton, secondaryButton } from '../components/ui.jsx'
+import { EXTRA_LABS } from '../data/extras.js'
 import { useCareers, useResumeBullets } from '../data/localized.js'
 import { TRACKS, findUnit, isUnitComplete, stepKey } from '../data/units.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { useProgress } from '../progress.jsx'
 
 const ICONS = { MonitorSmartphone, Swords, Cloud, Code2, Scale, Fingerprint }
+
+const STARTER_CERTS = [
+  { name: 'CompTIA Security+', tag: 'SOC · GRC', descKey: 'careers.certSecPlus' },
+  { name: 'ISC2 CC', tag: 'Foundations', descKey: 'careers.certCc' },
+  { name: 'AWS Cloud Practitioner', tag: 'Cloud · IAM', descKey: 'careers.certCloud' },
+  { name: 'eJPT / PNPT', tag: 'Pentest · AppSec', descKey: 'careers.certPentest' },
+]
 
 // Share (0..1) of a unit's steps that are finished.
 function unitShare(unitId, completed) {
@@ -50,7 +76,7 @@ function Role({ career, open, onToggle }) {
       </button>
 
       {open && (
-        <div className="space-y-4 border-t border-slate-200 p-4 dark:border-line">
+        <div className="space-y-4 border-t border-line p-4">
           <p>{career.text}</p>
           <div>
             <h3 className="text-sm font-extrabold text-muted">{t('careers.dayToDay')}</h3>
@@ -71,7 +97,7 @@ function Role({ career, open, onToggle }) {
                 return (
                   <li key={unitId} className="flex items-center gap-2 text-sm">
                     {share === 1 ? <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" /> : <span className="h-4 w-4 shrink-0 rounded-full border-[1.5px] border-line-strong" aria-hidden="true" />}
-                    <span className={`flex-1 ${share === 1 ? 'font-bold' : ''}`}>{t(`learn.units.${unitId}.title`)}</span>
+                    <span className={`min-w-0 flex-1 truncate ${share === 1 ? 'font-bold' : ''}`}>{t(`learn.units.${unitId}.title`)}</span>
                     <span className="shrink-0 tabular-nums text-xs text-muted">
                       {t('careers.unitDone', { n: Math.round(share * 100) })}
                       {skill?.answered ? ` • ${t('careers.accuracy', { n: Math.round((skill.correct / skill.answered) * 100) })}` : ''}
@@ -84,7 +110,7 @@ function Role({ career, open, onToggle }) {
                 return (
                   <li key={id} className="flex items-center gap-2 text-sm">
                     {done ? <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" /> : <FlaskConical className="h-4 w-4 shrink-0 text-lab" aria-hidden="true" />}
-                    <Link to={`/labs/extra/${id}`} className={`flex-1 underline-offset-2 hover:underline ${done ? 'font-bold' : ''}`}>
+                    <Link to={`/labs/extra/${id}`} className={`min-w-0 flex-1 truncate underline-offset-2 hover:underline ${done ? 'font-bold' : ''}`}>
                       {t(`extraLabs.${id}.title`)}
                     </Link>
                     <span className="shrink-0 text-xs text-muted">{done ? t('learn.status.done') : t('careers.labTodo')}</span>
@@ -134,7 +160,7 @@ function ResumeHelper() {
       <p className="text-sm text-muted">{done.length ? t('careers.resumeText') : t('careers.resumeEmpty')}</p>
       {done.length > 0 && (
         <>
-          <textarea value={text} onChange={(e) => { setEdited(e.target.value); setCopied(false) }} rows={Math.min(10, done.length + 2)} className="w-full rounded-2xl border-[1.5px] border-slate-300 bg-white p-3 text-sm dark:border-line-strong dark:bg-midnight" aria-label={t('careers.resumeTitle')} />
+          <textarea value={text} onChange={(e) => { setEdited(e.target.value); setCopied(false) }} rows={Math.min(10, done.length + 2)} className="w-full rounded-2xl border-[1.5px] border-line-strong bg-surface p-3 text-sm" aria-label={t('careers.resumeTitle')} />
           <button type="button" className={secondaryButton} onClick={() => navigator.clipboard?.writeText(text).then(() => setCopied(true))}>
             {copied ? t('careers.copied') : t('careers.copy')}
           </button>
@@ -147,32 +173,137 @@ function ResumeHelper() {
 export default function CareersPage() {
   const { t } = useI18n()
   const partOn = usePartOn()
+  const { completed, extras = [] } = useProgress()
   const CAREERS = useCareers()
+  const visibleCareers = CAREERS.filter((career) => partOn(`careers.${career.id}`))
   const [openId, setOpenId] = useState(CAREERS[0].id)
 
+  // Live readiness metrics across all visible career roadmaps.
+  const scored = visibleCareers.map((career) => ({ career, percent: readiness(career, completed, extras) }))
+  const bestMatch = [...scored].sort((a, b) => b.percent - a.percent)[0] ?? null
+  const avgReady = scored.length ? Math.round(scored.reduce((sum, item) => sum + item.percent, 0) / scored.length) : 0
+  const allUnits = TRACKS.flatMap((track) => track.units)
+  const unitsDone = allUnits.filter((unit) => isUnitComplete(unit, completed)).length
+  const extraLabsDone = EXTRA_LABS.filter((lab) => extras.includes(`lab/${lab.id}`)).length
+
   return (
-    <div className="page-grid items-start">
+    <div className="page-grid items-stretch">
       <PageHeader icon={MapIcon} title={t('nav.careers')} intro={t('careers.intro')} />
+
       <div className="space-y-3">
-        {CAREERS.filter((career) => partOn(`careers.${career.id}`)).map((career) => (
+        {visibleCareers.map((career) => (
           <Role key={career.id} career={career} open={openId === career.id} onToggle={() => setOpenId(openId === career.id ? null : career.id)} />
         ))}
       </div>
-      <div className="space-y-6">
-      {partOn('careers.interview') && (
-        <Card className="flex flex-wrap items-center justify-between gap-4 bg-linear-to-br from-brand/10 to-lab/10 p-5">
-          <div className="flex items-center gap-3">
-            <MessagesSquare className="h-8 w-8 text-brand" aria-hidden="true" />
+
+      <div className="flex flex-col gap-5">
+        {partOn('careers.interview') && (
+          <Card className="flex flex-wrap items-center justify-between gap-4 bg-linear-to-br from-brand/10 to-lab/10 p-5">
+            <div className="flex items-center gap-3">
+              <MessagesSquare className="h-8 w-8 shrink-0 text-brand" aria-hidden="true" />
+              <div>
+                <h2 className="font-display text-lg font-extrabold">{t('interview.title')}</h2>
+                <p className="text-sm text-muted">{t('interview.short')}</p>
+              </div>
+            </div>
+            <Link to="/careers/interview" className={primaryButton}>{t('interview.start')}</Link>
+          </Card>
+        )}
+
+        {partOn('careers.resume') && <ResumeHelper />}
+
+        {/* Career Readiness Snapshot */}
+        <Card className="p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-lg font-extrabold">{t('interview.title')}</h2>
-              <p className="text-sm text-muted">{t('interview.short')}</p>
+              <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
+                <Compass className="h-5 w-5 text-brand-ink" aria-hidden="true" /> {t('careers.snapshotTitle')}
+              </h2>
+              <p className="mt-0.5 text-xs text-muted">{t('careers.snapshotIntro')}</p>
+            </div>
+            <span className={monoTag}>{avgReady}%</span>
+          </div>
+
+          <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
+            <div className="rounded-xl border border-brand-border bg-brand-soft p-2.5">
+              <p className="font-mono text-lg font-extrabold text-brand-ink">{avgReady}%</p>
+              <p className="text-[11px] font-semibold text-muted">{t('careers.avgReadiness')}</p>
+            </div>
+            <div className="rounded-xl border border-line bg-surface/60 p-2.5">
+              <p className="font-mono text-lg font-extrabold text-ink">
+                {unitsDone}/{allUnits.length}
+              </p>
+              <p className="text-[11px] font-semibold text-muted">{t('careers.unitsCompleted')}</p>
+            </div>
+            <div className="rounded-xl border border-xpbox-bd bg-xpbox-bg p-2.5">
+              <p className="font-mono text-lg font-extrabold text-xpbox-tx">
+                {extraLabsDone}/{EXTRA_LABS.length}
+              </p>
+              <p className="text-[11px] font-semibold text-muted">{t('careers.labsCompleted')}</p>
             </div>
           </div>
-          <Link to="/careers/interview" className={primaryButton}>{t('interview.start')}</Link>
+
+          {bestMatch && (
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface/60 px-3.5 py-2.5">
+              <div className="min-w-0">
+                <p className="text-[11px] font-extrabold uppercase tracking-wide text-muted">{t('careers.topMatch')}</p>
+                <p className="truncate text-sm font-extrabold text-ink">
+                  {bestMatch.career.title} <span className="font-mono text-xs text-brand-ink">({bestMatch.percent}%)</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpenId(bestMatch.career.id)}
+                className={`${secondaryButton} px-3 py-1.5 text-xs`}
+              >
+                {t('careers.inspectRole')}
+              </button>
+            </div>
+          )}
         </Card>
-      )}
-      {partOn('careers.resume') && <ResumeHelper />}
+
+        {/* Starter Certification Guide & Proof-of-Work Links (stretches cleanly to align bottom) */}
+        <Card className="flex flex-1 flex-col p-5">
+          <div>
+            <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
+              <Award className="h-5 w-5 text-brand-ink" aria-hidden="true" /> {t('careers.certGuideTitle')}
+            </h2>
+            <p className="mt-0.5 text-xs text-muted">{t('careers.certGuideIntro')}</p>
+
+            <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+              {STARTER_CERTS.map((cert) => (
+                <li key={cert.name} className="rounded-xl border border-line bg-surface/60 p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-extrabold text-ink">{cert.name}</p>
+                    <span className="shrink-0 rounded-md border border-brand-border bg-brand-soft px-1.5 py-0.5 font-mono text-[10px] font-bold text-brand-ink">
+                      {cert.tag}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{t(cert.descKey)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-auto pt-4">
+            <div className="border-t border-line pt-4">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-muted">{t('careers.toolsTitle')}</p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <Link to="/portfolio" className={`${secondaryButton} px-3 py-1.5 text-xs`}>
+                  <NotebookPen className="h-3.5 w-3.5 text-brand-ink" aria-hidden="true" /> {t('careers.openPortfolio')}
+                </Link>
+                <Link to="/ctf" className={`${secondaryButton} px-3 py-1.5 text-xs`}>
+                  <Flag className="h-3.5 w-3.5 text-brand-ink" aria-hidden="true" /> {t('careers.openCtf')}
+                </Link>
+                <Link to="/cheatsheets" className={`${secondaryButton} px-3 py-1.5 text-xs`}>
+                  <FileText className="h-3.5 w-3.5 text-brand-ink" aria-hidden="true" /> {t('careers.openSheets')}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Card>
       </div>
+
       <p className="span-all pb-4 text-xs text-muted">{t('careers.disclaimer')}</p>
     </div>
   )

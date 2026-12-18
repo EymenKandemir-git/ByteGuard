@@ -28,12 +28,17 @@ export default function PortfolioPage() {
   const [notes, setNotes] = useState(load)
   const [openId, setOpenId] = useState(null)
 
-  // Every lab the learner has finished, from the path and the extra labs.
+  // Every lab the learner has finished (or jotted scratchpad notes in), plus Sandbox notes.
+  const hasAny = (id) => FIELDS.some((field) => notes[id]?.[field]?.trim())
   const labs = [
     ...allSteps('lab')
-      .filter(({ unit, step }) => completed.includes(stepKey(unit.id, step.id)))
+      .filter(({ unit, step }) => {
+        const id = stepKey(unit.id, step.id)
+        return completed.includes(id) || hasAny(id)
+      })
       .map(({ unit, step }) => ({ id: stepKey(unit.id, step.id), title: t(`learn.units.${unit.id}.lessons.${step.id}`) })),
-    ...EXTRA_LABS.filter(({ id }) => extras.includes(`lab/${id}`)).map(({ id }) => ({ id: `extra/${id}`, title: t(`extraLabs.${id}.title`) })),
+    ...EXTRA_LABS.filter(({ id }) => extras.includes(`lab/${id}`) || hasAny(`extra/${id}`)).map(({ id }) => ({ id: `extra/${id}`, title: t(`extraLabs.${id}.title`) })),
+    ...(hasAny('sandbox') ? [{ id: 'sandbox', title: t('labNotes.sandboxTitle') }] : []),
   ]
 
   function save(id, changes) {
@@ -45,7 +50,7 @@ export default function PortfolioPage() {
   // One Markdown file with every write-up.
   function exportAll() {
     const parts = labs
-      .filter((lab) => notes[lab.id])
+      .filter((lab) => hasAny(lab.id))
       .map((lab) => [`## ${lab.title}`, ...FIELDS.map((field) => `**${t(`portfolio.fields.${field}`)}**\n\n${notes[lab.id][field] ?? ''}`)].join('\n\n'))
     const blob = new Blob([`# ${t('portfolio.fileTitle')}\n\n${parts.join('\n\n---\n\n')}\n`], { type: 'text/markdown' })
     const link = document.createElement('a')

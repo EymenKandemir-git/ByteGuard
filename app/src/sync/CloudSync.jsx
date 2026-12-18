@@ -42,6 +42,7 @@ export function CloudSyncProvider({ children }) {
   const active = API_ENABLED && status === 'authenticated' && !offline
 
   const [pulledFor, setPulledFor] = useState(null) // the user whose copy was downloaded (or tried)
+  const [retryTick, setRetryTick] = useState(0)
   const ready = useRef(false) // true once the download worked; nothing is sent before that
   const skipNext = useRef(false) // the save caused by our own download is not sent back
   const lastSent = useRef(null)
@@ -129,7 +130,21 @@ export function CloudSyncProvider({ children }) {
     return () => {
       live = false
     }
-  }, [active, user?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [active, user?.id, retryTick]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Retry initial download automatically if the browser comes back online or visible.
+  useEffect(() => {
+    if (!active) return
+    const retry = () => {
+      if (!ready.current && document.visibilityState !== 'hidden') setRetryTick((n) => n + 1)
+    }
+    window.addEventListener('online', retry)
+    document.addEventListener('visibilitychange', retry)
+    return () => {
+      window.removeEventListener('online', retry)
+      document.removeEventListener('visibilitychange', retry)
+    }
+  }, [active])
 
   // 2. Send progress after it is saved in the browser, and when the tab is hidden.
   useEffect(() => {

@@ -70,3 +70,30 @@ export function botRun(seed) {
   })
   return { seed, choices, ...scoreDuel(seed, choices), bot: true }
 }
+
+// Sparring ghost tiers for solo speed/accuracy training.
+export const BOT_TIERS = [
+  { id: 'rookie', right: 5, minMs: 4600, spanMs: 2200 },
+  { id: 'standard', right: 6, minMs: 3800, spanMs: 2200 },
+  { id: 'analyst', right: 7, minMs: 2600, spanMs: 1600 },
+  { id: 'sentinel', right: 8, minMs: 1700, spanMs: 1200 },
+]
+
+export function tieredBotRun(seed, tierId = 'standard') {
+  const tier = BOT_TIERS.find((t) => t.id === tierId) ?? BOT_TIERS[1]
+  const deck = duelDeck(seed)
+  const random = seeded(seed + 13)
+  const indices = deck.map((_, i) => i)
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[indices[i], indices[j]] = [indices[j], indices[i]]
+  }
+  const wrongSet = new Set(indices.slice(0, Math.max(0, DUEL_SIZE - tier.right)))
+  let ms = 0
+  const choices = deck.map((index, i) => {
+    ms += tier.minMs + Math.round(random() * tier.spanMs)
+    const right = !wrongSet.has(i)
+    return { phish: right ? MESSAGES[index].phish : !MESSAGES[index].phish, ms }
+  })
+  return { seed, choices, ...scoreDuel(seed, choices), bot: true, tier: tier.id, kind: 'bot' }
+}

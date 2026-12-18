@@ -16,7 +16,7 @@
     "crisis": "Crisis del día",
     "glossary": "Glosario",
     "settings": "Ajustes",
-    "ctf": "Mini-CTF",
+    "ctf": "CTF",
     "careers": "Rutas profesionales",
     "cheatsheets": "Chuletas",
     "puzzles": "Retos",
@@ -563,7 +563,8 @@
     "goPracticeFirst": "Practicar primero mis errores",
     "hint": "Pista",
     "hintRemoved": "Se ha tachado una respuesta incorrecta.",
-    "remediation": "Primero una lección de refuerzo"
+    "remediation": "Primero una lección de refuerzo",
+    "close": "Cerrar"
   },
   "guidebook": {
     "title": "Guía: {unit}",
@@ -635,7 +636,66 @@
     "archiveTitle": "Amenazas anteriores",
     "search": "Busca en el archivo, p. ej. QR o MFA",
     "noResults": "Ninguna amenaza coincide con tu búsqueda.",
-    "skillLink": "Aprende la defensa: {lesson}"
+    "skillLink": "Aprende la defensa: {lesson}",
+    "vectorFilter": "Filtrar por vector de ataque",
+    "vectors": {
+      "all": "Todos los vectores",
+      "web": "Exploit web / de red",
+      "usb": "Malware USB / aislado",
+      "supplyChain": "Cadena de suministro",
+      "social": "Ingeniería social",
+      "identity": "Identidad / MFA",
+      "malware": "Malware / cargador"
+    },
+    "radarTitle": "Progreso del radar de amenazas",
+    "radarIntro": "Completa los tests rápidos para cubrir cada vector de ataque.",
+    "briefingsDone": "Informes completados",
+    "xpEarned": "XP ganados",
+    "xpAvailable": "XP disponibles",
+    "vectorBreakdown": "Cobertura por vector de ataque (toca para filtrar)",
+    "defenceTitle": "Cómo frenan este vector los defensores",
+    "defenceIntro": "Controles clave para reducir incidentes de tipo {vector}.",
+    "openGuidebook": "Abrir guía de {unit}",
+    "openCrisis": "Crisis diaria",
+    "openLabs": "Laboratorios",
+    "openGlossary": "Glosario",
+    "termsTitle": "Términos clave de este informe",
+    "termsIntro": "Toca cualquier término para ver su definición sencilla.",
+    "nextUnread": "Siguiente informe pendiente",
+    "allCleared": "¡Todos los informes completados!",
+    "continueTitle": "Seguir entrenando",
+    "controls": {
+      "web": [
+        "Usa consultas parametrizadas y validación estricta para que la entrada nunca se ejecute como código.",
+        "Aplica parches rápido en servidores expuestos a internet y sigue los avisos de seguridad.",
+        "Separa las apps web de las bases internas y vigila el tráfico saliente inusual."
+      ],
+      "usb": [
+        "Bloquea medios extraíbles por política en equipos sensibles y controladores industriales.",
+        "Analiza los archivos en una estación dedicada antes de cruzar una red aislada.",
+        "Segmenta las redes operativas y mantén actualizados firmware y sistemas."
+      ],
+      "supplyChain": [
+        "Verifica firmas criptográficas, sumas de comprobación y origen de paquetes y actualizaciones.",
+        "Fija versiones de dependencias, revisa cambios de mantenedores y mantén un SBOM.",
+        "Ejecuta pipelines de compilación con mínimo privilegio y vigila comportamientos anómalos."
+      ],
+      "social": [
+        "Confirma peticiones urgentes o restablecimientos por un canal independiente y de confianza.",
+        "Revisa enlaces, destinos QR y dominios remitentes antes de introducir credenciales o pagar.",
+        "Combina formación con inicio de sesión resistente al phishing para evitar compromisos."
+      ],
+      "identity": [
+        "Exige MFA resistente al phishing (passkeys o llaves de seguridad) en accesos externos y admin.",
+        "Activa la coincidencia de números en avisos push e investiga alertas repetidas.",
+        "Aplica el mínimo privilegio y revoca al instante sesiones y tokens comprometidos."
+      ],
+      "malware": [
+        "Nunca pegues comandos desconocidos de webs en Ejecutar o en una terminal.",
+        "Limita intérpretes de scripts, usa cuentas sin permisos de admin y mantén la protección activa.",
+        "Guarda copias de seguridad sin conexión y probadas frente al ransomware."
+      ]
+    }
   },
   "leagues": {
     "intro": "Gana XP para subir en la liga. Las misiones diarias dan gemas.",
@@ -654,7 +714,7 @@
       "Diamante"
     ],
     "title": "Liga {tier}",
-    "rules": "De lunes a domingo, hasta 30 estudiantes. Los {up} primeros suben de liga y los {down} últimos bajan.",
+    "rules": "De lunes a domingo, hasta 20 estudiantes. Los {up} primeros suben de liga y los {down} últimos bajan.",
     "movedUp": "¡Muy bien: has subido a la Liga {tier}!",
     "movedDown": "Has bajado a la Liga {tier}. ¡Recupera tu puesto esta semana!",
     "tierList": "Las ligas, de la más baja a la más alta",
@@ -708,7 +768,22 @@
       "text": "Tu racha de {n} días se ha roto. Repárala en un plazo de 2 días y sigue contando.",
       "status": "Disponible por poco tiempo"
     },
-    "iconNote": "La pestaña del navegador muestra el nuevo Byte al instante. El icono de una app instalada cambia la próxima vez que tu dispositivo lo actualice."
+    "iconNote": "La pestaña del navegador muestra el nuevo Byte al instante. El icono de una app instalada cambia la próxima vez que tu dispositivo lo actualice.",
+    "powerUps": "Potenciadores y protección",
+    "powerUpsIntro": "Mantén tu racha y tus escudos listos para lecciones difíciles.",
+    "wardrobeCount": "{owned}/{total} desbloqueados",
+    "previewing": "Vista previa",
+    "resetPreview": "Volver al equipado",
+    "buyAndWear": "Comprar y usar ({n})",
+    "earnTitle": "Cómo ganar gemas",
+    "earnDailyTitle": "Misiones diarias",
+    "earnDailyText": "Completa lecciones, gana XP y logra rondas perfectas cada día.",
+    "earnWeeklyTitle": "Misiones semanales",
+    "earnWeeklyText": "Supera metas semanales para conseguir mayores recompensas de gemas.",
+    "earnChestTitle": "Cofres de unidad",
+    "earnChestText": "Termina todos los pasos de una unidad para abrir un cofre extra.",
+    "viewQuests": "Ver misiones",
+    "goLearn": "Ir a Aprender"
   },
   "profile": {
     "intro": "Tu progreso, tus insignias y tus certificados.",
@@ -812,7 +887,7 @@
       "toggle": "Modo demo: desbloquear todas las lecciones y laboratorios",
       "text": "Para pruebas y presentaciones. Todo se puede abrir en cualquier orden. La XP y el progreso cuentan igual.",
       "banner": "El modo demo está activado: todas las lecciones están desbloqueadas.",
-      "turnOff": "Desactívalo en el perfil"
+      "turnOff": "Desactivar en Ajustes"
     },
     "bestStreak": "Días de racha (récord {n})",
     "skillsTitle": "Tus habilidades",
@@ -856,6 +931,13 @@
       "shared": "¡Compartido!",
       "downloaded": "Se ha descargado la imagen de tu progreso.",
       "cancelled": "Se canceló el envío."
+    },
+    "juryDemo": {
+      "title": "Modo Presentación de Jurado",
+      "text": "Carga un perfil de demostración realista (racha de 14 días, mapa de actividad lleno, certificado del Track 0, labs desbloqueados y portafolio de ejemplo). Tu progreso real se respalda y restaura en un clic.",
+      "activate": "Cargar perfil de muestra",
+      "restore": "Restaurar mi progreso real",
+      "activeBadge": "Perfil de muestra activo"
     }
   },
   "glossary": {
@@ -889,6 +971,10 @@
     "code": {
       "title": "Revisión de código",
       "text": "Encuentra la línea peligrosa en cinco fragmentos de código y elige la corrección adecuada."
+    },
+    "cracker": {
+      "title": "Arena de Contraseñas y Hashes",
+      "text": "Mide la entropía en vivo y compara MD5, SHA-256 y scrypt (usado por ByteGuard) frente a ataques de fuerza bruta."
     }
   },
   "certificate": {
@@ -1105,7 +1191,14 @@
     "leagueName": "Mostrar mi nombre en la liga",
     "leagueNameText": "Desactivado: los demás te ven como «Estudiante» con tu Byte.",
     "dataTextAccount": "Tu progreso se guarda en tu cuenta y en este navegador. Puedes descargar una copia o pasarlo a otro dispositivo.",
-    "deleteConfirmAccount": "¿Borrar todo tu progreso, tus respuestas y tus ajustes? Tu cuenta se queda, pero su progreso vuelve a cero en todos los dispositivos. No se puede deshacer."
+    "deleteConfirmAccount": "¿Borrar todo tu progreso, tus respuestas y tus ajustes? Tu cuenta se queda, pero su progreso vuelve a cero en todos los dispositivos. No se puede deshacer.",
+    "appearance": "Apariencia e idioma",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "language": "Idioma",
+    "dangerZone": "Zona de peligro",
+    "dangerText": "Restablecer elimina de forma permanente tu progreso, estadísticas e informes locales."
   },
   "onboarding": {
     "back": "Atrás",
@@ -1233,7 +1326,24 @@
     "resumeText": "Ideas de viñetas a partir de las unidades que has terminado. Edítalas para que suenen a ti y cópialas en tu currículum.",
     "resumeEmpty": "Termina una unidad completa y aquí aparecerán ideas para tu currículum.",
     "copy": "Copiar",
-    "copied": "¡Copiado!"
+    "copied": "¡Copiado!",
+    "snapshotTitle": "Resumen de preparación profesional",
+    "snapshotIntro": "Vista en vivo de todas las rutas, unidades y laboratorios prácticos.",
+    "topMatch": "Mejor afinidad",
+    "inspectRole": "Ver rol",
+    "avgReadiness": "Prep. media",
+    "unitsCompleted": "Unidades listas",
+    "labsCompleted": "Labs extra",
+    "certGuideTitle": "Guía de certificaciones iniciales",
+    "certGuideIntro": "Credenciales reconocidas que encajan con las rutas de ByteGuard.",
+    "certSecPlus": "Base amplia para roles de SOC, seguridad TI y GRC.",
+    "certCc": "Principios iniciales de seguridad ideales para empezar.",
+    "certCloud": "Arquitectura cloud e IAM básico para Seguridad Cloud.",
+    "certPentest": "Fundamentos ofensivos prácticos para Pentester junior y AppSec.",
+    "toolsTitle": "Demuestra tu experiencia",
+    "openPortfolio": "Portafolio de Labs",
+    "openCtf": "CTF",
+    "openSheets": "Hojas de referencia"
   },
   "interview": {
     "title": "Entrevista de práctica",
@@ -1329,7 +1439,163 @@
       "crypto": "Criptografía",
       "web": "Web",
       "forensics": "Análisis forense",
-      "osint": "OSINT (fuentes abiertas)"
+      "osint": "OSINT (fuentes abiertas)",
+      "reversing": "Ingeniería Inversa",
+      "misc": "Varios"
+    },
+    "clear": "Limpiar",
+    "xorKey": "Clave XOR",
+    "useOutput": "Usar resultado",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "loading": "Cargando…",
+    "serverRequired": "Inicia sesión con el servidor ByteGuard activo para usar Equipos CTF y el Hub Comunitario.",
+    "scoringGuideTitle": "Dificultad y Puntos CTF",
+    "searchPlaceholder": "Buscar retos…",
+    "filterTier": "Filtrar por dificultad",
+    "filterCategory": "Filtrar por categoría",
+    "allTiers": "Todas las dificultades",
+    "allCategories": "Todas las categorías",
+    "noMatches": "Ningún reto coincide con esos filtros.",
+    "viewWriteup": "Ver solución",
+    "hideWriteup": "Ocultar solución",
+    "hintNumber": "Pista {n}",
+    "revealHintFree": "Ver pista {n}/{total} (Gratis)",
+    "revealHintCost": "Ver pista {n}/{total} (−{cost} pts)",
+    "tabs": {
+      "official": "CTF Oficial",
+      "community": "Hub Comunitario",
+      "teams": "Equipos y Clasificación"
+    },
+    "tiers": {
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil",
+      "very_hard": "Muy difícil"
+    },
+    "teams": {
+      "title": "Equipos CTF",
+      "createTitle": "Crear un equipo",
+      "createHint": "Forma un escuadrón de hasta 10 jugadores y conviértete en Capitán.",
+      "name": "Nombre del equipo",
+      "tag": "Etiqueta (2–6 car.)",
+      "emblem": "Emblema",
+      "bio": "Descripción breve (opcional)",
+      "bioPlaceholder": "Estudiantes de ciberseguridad buscando banderas juntos",
+      "createButton": "Crear equipo",
+      "joinTitle": "Unirse con código de invitación",
+      "joinHint": "Pide al Capitán o Colíder el código de 8 caracteres.",
+      "inviteCode": "Código de invitación",
+      "joinButton": "Unirse",
+      "dedupRuleTitle": "Puntuación justa por equipo",
+      "dedupRuleText": "Cada bandera única cuenta solo una vez por equipo, aunque varios compañeros la resuelvan.",
+      "leaderboard": "Clasificación de equipos",
+      "leaderboardSub": "Ordenado por banderas únicas resueltas en retos Oficiales y de la Comunidad.",
+      "emptyLeaderboard": "Aún no hay equipos CTF. ¡Crea el primero arriba!",
+      "memberCap": "{n}/{max} miembros",
+      "uniqueFlags": "{n} banderas únicas",
+      "roster": "Miembros del equipo",
+      "you": "Tú",
+      "memberSolves": "{n} resueltos",
+      "roles": {
+        "captain": "Capitán",
+        "co_leader": "Colíder",
+        "member": "Miembro"
+      },
+      "promote": "Ascender",
+      "demote": "Degradar",
+      "kick": "Expulsar",
+      "rotateCode": "Nuevo código",
+      "codeRotated": "Código de invitación actualizado.",
+      "pendingRequests": "Solicitudes pendientes ({n})",
+      "accept": "Aceptar",
+      "reject": "Rechazar",
+      "requestJoin": "Solicitar unirse",
+      "requested": "Solicitado",
+      "full": "Lleno (10/10)",
+      "leave": "Salir del equipo",
+      "disband": "Disolver equipo",
+      "created": "¡Equipo creado! Comparte tu código con hasta 9 compañeros.",
+      "joined": "¡Bienvenido al equipo!",
+      "requestSent": "Solicitud enviada al capitán del equipo.",
+      "requestAccepted": "Miembro añadido al equipo.",
+      "left": "Has salido del equipo.",
+      "disbanded": "Equipo disuelto."
+    },
+    "community": {
+      "title": "Hub CTF Comunitario",
+      "subtitle": "Retos creados por estudiantes con validación segura en servidor y prueba de resolución.",
+      "createChallenge": "Crear reto",
+      "closeCreator": "Cerrar creador",
+      "allStatuses": "Todos los estados",
+      "status": {
+        "verified": "Verificado",
+        "unverified": "Comunidad / Sin verificar",
+        "under_review": "En revisión"
+      },
+      "byAuthor": "por {author}",
+      "solves": "{n} resueltos",
+      "captured": "¡Bandera capturada! +{pts} pts CTF",
+      "rateLimited": "Demasiados intentos. Espera {s}s.",
+      "quarantinedNotice": "Este reto está temporalmente en revisión por múltiples reportes.",
+      "reportBroken": "Reportar fallo",
+      "reported": "Reportado",
+      "reportPlaceholder": "¿Por qué no funciona este reto? (opcional)",
+      "sendReport": "Enviar reporte",
+      "verify": "Verificar",
+      "quarantine": "Poner en revisión",
+      "delete": "Eliminar",
+      "empty": "Aún no hay retos comunitarios. ¡Sé el primero en publicar uno!",
+      "wizardTitle": "Publicar un reto comunitario",
+      "wizardStep": "Paso {n} de {total}",
+      "importJson": "Importar challenge.json",
+      "exportJson": "Exportar JSON",
+      "invalidJson": "No se pudo leer ese archivo challenge.json.",
+      "proofGateTitle": "Prueba de resolución del autor",
+      "proofGateHint": "Antes de publicar, vuelve a escribir tu bandera exacta como prueba y añade una guía clara (solo visible tras resolver o para admins).",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "publish": "Verificar y publicar",
+      "publishing": "Publicando…",
+      "fields": {
+        "title": "Título único del reto",
+        "category": "Categoría",
+        "difficulty": "Nivel de dificultad",
+        "description": "Historia e instrucciones",
+        "descriptionPlaceholder": "Describe el escenario y lo que el jugador debe descubrir…",
+        "artifactKind": "Tipo de artefacto",
+        "artifactLabel": "Nombre del artefacto / archivo",
+        "artifactContent": "Datos o fragmento del artefacto",
+        "flag": "Bandera secreta (BG{...})",
+        "dryRun": "Bandera de prueba (debe coincidir)",
+        "writeup": "Solución obligatoria del autor",
+        "writeupPlaceholder": "Explicación paso a paso de cómo resolver el reto…",
+        "kindText": "Texto / Texto cifrado",
+        "kindCode": "Fragmento de código / registro",
+        "kindUrl": "URL de referencia externa",
+        "hint1Opt": "Pista 1 (opcional)",
+        "hint2Opt": "Pista 2 (opcional, −25 pts)"
+      }
+    },
+    "errors": {
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "team_name_invalid": "El nombre del equipo debe tener al menos 3 caracteres.",
+      "team_tag_invalid": "La etiqueta debe tener entre 2 y 6 letras o números.",
+      "already_in_team": "Ya perteneces a un equipo. Sal primero del actual.",
+      "team_name_or_tag_taken": "Ese nombre o etiqueta de equipo ya está en uso.",
+      "invalid_invite": "Código de invitación no válido.",
+      "team_full": "Este equipo ya está lleno (máx. 10 miembros).",
+      "title_invalid": "El título debe tener al menos 3 caracteres.",
+      "title_taken": "Ya existe un reto comunitario con ese título.",
+      "description_short": "La descripción debe tener al menos 15 caracteres.",
+      "flag_format_invalid": "La bandera debe cumplir el formato BG{...} sin espacios.",
+      "dry_run_mismatch": "La bandera de prueba no coincide con la bandera secreta.",
+      "writeup_required": "Escribe una solución de al menos 20 caracteres.",
+      "artifact_invalid": "Introduce un artefacto válido (o una URL http/https válida).",
+      "solve_before_voting": "Resuelve este reto antes de votar.",
+      "not_found": "Ruta de API CTF no encontrada — reinicia el servidor ByteGuard.",
+      "forbidden": "No tienes permiso para realizar esa acción.",
+      "network": "No se pudo conectar con el servidor ByteGuard."
     }
   },
   "codeLab": {
@@ -1385,7 +1651,47 @@
     "shareText": "He sacado {score}/{total} en un duelo fantasma de ByteGuard. ¿Puedes ganarme?",
     "review": "Los mensajes",
     "rematch": "Intentar de nuevo",
-    "next": "Siguiente rival"
+    "next": "Siguiente rival",
+    "reroll": "Nuevo rival",
+    "recordTitle": "Tu historial de duelos",
+    "recordIntro": "Sigue tus victorias, velocidad y mejor marca en los Duelos fantasma.",
+    "wins": "Victorias",
+    "winRate": "{n} % victorias",
+    "winStreak": "Racha actual",
+    "bestRun": "Mejor marca",
+    "avgSpeed": "Media / msg",
+    "recentTitle": "Duelos recientes",
+    "noHistory": "Completa tu primer duelo para guardar tu récord y desbloquear revanchas rápidas.",
+    "outcomeWin": "Victoria",
+    "outcomeLose": "Derrota",
+    "outcomeDraw": "Empate",
+    "rematchSeed": "Revancha",
+    "sparringTitle": "Fantasmas de práctica",
+    "sparringIntro": "Elige una dificultad de Byte para entrenar velocidad y precisión cuando quieras.",
+    "raceNow": "Competir",
+    "tierRookie": "Byte Novato",
+    "tierStandard": "Byte Estándar",
+    "tierAnalyst": "Byte Analista",
+    "tierSentinel": "Byte Centinela",
+    "tierDescRookie": "Ritmo de calentamiento (~5,5 s/msg)",
+    "tierDescStandard": "Duelo equilibrado (~4,8 s/msg)",
+    "tierDescAnalyst": "Triaje rápido (~3,4 s/msg)",
+    "tierDescSentinel": "Carrera perfecta (~2,3 s/msg)",
+    "guideTitle": "Guía rápida antiphishing y atajos",
+    "guideIntro": "Cuatro comprobaciones rápidas para ganar segundos sin perder precisión.",
+    "tip1Title": "Revisa el dominio remitente",
+    "tip1Text": "Mira más allá del nombre visible y comprueba el dominio exacto tras la @.",
+    "tip2Title": "Detecta urgencia artificial",
+    "tip2Text": "Amenazas de cierre de cuenta o cobros sorpresa buscan que hagas clic sin pensar.",
+    "tip3Title": "Inspecciona enlaces y avisos",
+    "tip3Text": "Desconfía de URLs imitadas, enlaces acortados o peticiones inesperadas de clave.",
+    "tip4Title": "Cuestiona peticiones raras",
+    "tip4Text": "Tarjetas regalo, premios inesperados o peticiones fuera de canal son trampas clásicas.",
+    "shortcutsLabel": "Controles de teclado durante el duelo",
+    "shortcutPhish": "1 o ← = Phishing",
+    "shortcutLegit": "2 o → = Legítimo",
+    "practiceUntimed": "Phishing o Legítimo (sin reloj)",
+    "openCrisis": "Crisis diaria"
   },
   "crisis": {
     "title": "Crisis Zero-Day del día",
@@ -1414,7 +1720,59 @@
     "average": "puntuación media",
     "beat": "de jugadores superados",
     "offline": "Con el servidor verías cómo les fue hoy a los demás.",
-    "comeBack": "Vuelve mañana para una nueva crisis."
+    "comeBack": "Vuelve mañana para una nueva crisis.",
+    "debrief": "Resumen de decisiones",
+    "bestMoveWas": "Mejor jugada: {move}",
+    "recordTitle": "Tu historial de respuesta",
+    "recordIntro": "Sigue qué tan bien contienes incidentes en las crisis diarias y en los simulacros del archivo.",
+    "scenariosDone": "Escenarios jugados",
+    "containedCount": "Contenidos (80 %+)",
+    "avgScore": "Puntuación media",
+    "bestScore": "Mejor puntuación",
+    "archiveTitle": "Archivo de incidentes",
+    "archiveIntro": "Entrena cuando quieras con escenarios pasados. Los simulacros no cambian tu puntuación diaria de hoy.",
+    "practiceTag": "Simulacro",
+    "practiceStart": "Practicar",
+    "practiceReplay": "Repetir",
+    "practiceNote": "Simulacro de práctica — tu resultado diario de hoy no cambia.",
+    "decisionsCount": "{n} decisiones",
+    "bestTag": "Mejor: {score} %",
+    "tryAgain": "Intentar de nuevo",
+    "backToList": "Volver a las crisis",
+    "playbookTitle": "Guía de respuesta y puntuación",
+    "scoringHeading": "Cómo se puntúa la contención",
+    "tier3": "+3 pts — Mejor jugada",
+    "tier1": "+1 pt — Ayuda parcial",
+    "tier0": "0 pts — Empeora el daño",
+    "verdictContainedLabel": "80–100: Contenido",
+    "verdictPartlyLabel": "50–79: Contenido en parte",
+    "verdictSpreadLabel": "0–49: Extendido",
+    "playbookHeading": "Pasos clave ante incidentes",
+    "step1Title": "1. Contén rápido",
+    "step1Text": "Aísla primero las cuentas, redes o servidores afectados para frenar la propagación.",
+    "step2Title": "2. Conserva evidencias",
+    "step2Text": "Evita reiniciar equipos infectados o borrar registros antes de recoger pistas.",
+    "step3Title": "3. Recupera y comunica",
+    "step3Text": "Restaura copias limpias, cambia credenciales y comparte datos claros con los afectados.",
+    "studyGuidebook": "Guía de Respuesta a Incidentes",
+    "studyThreats": "Amenaza de la semana",
+    "takeawayLabel": "Aprendizaje clave",
+    "searchArchive": "Buscar escenarios, p. ej. VPN, IA, ransomware",
+    "noArchiveResults": "Ningún escenario coincide con tu filtro.",
+    "categoryFilter": "Filtrar por categoría",
+    "categories": {
+      "all": "Todos",
+      "zeroday": "Zero-Day y Fallos",
+      "malware": "Ransomware y Malware",
+      "iam": "Identidad y Acceso",
+      "cloud": "Seguridad Cloud",
+      "phishing": "Phishing y Social",
+      "data": "Datos y Privacidad",
+      "supply": "Cadena de Suministro",
+      "network": "Red e Infraestructura",
+      "ai": "IA y Tecnología",
+      "soc": "SOC y Gestión de Crisis"
+    }
   },
   "teams": {
     "title": "Equipo Rojo contra Equipo Azul",
@@ -2255,7 +2613,7 @@
         "puzzles": "Retos",
         "labs": "Laboratorios prácticos",
         "threat": "Amenaza de la semana",
-        "ctf": "Mini-CTF",
+        "ctf": "CTF",
         "careers": "Rutas profesionales",
         "cheatsheets": "Chuletas",
         "leagues": "Ligas y misiones",
@@ -2311,7 +2669,13 @@
         "c_source": "Reto: Próximamente",
         "c_metadata": "Reto: Foto de vacaciones",
         "c_osint": "Reto: La pregunta de seguridad",
-        "c_hash": "Reto: Hash de contraseña filtrado"
+        "c_hash": "Reto: Hash de contraseña filtrado",
+        "c_jwt": "Reto: El token de sesión sin firmar",
+        "c_urllog": "Reto: Registro proxy sospechoso",
+        "c_xorpkt": "Reto: Baliza XOR de un byte",
+        "c_revcheck": "Reto: El validador de licencias",
+        "c_onion": "Reto: El relé de cuatro capas",
+        "c_chain": "Reto: Operación Nightfall"
       },
       "careers": {
         "soc": "Analista SOC",
@@ -2542,5 +2906,85 @@
       "error": "No se pudo conectar con el servidor. El cambio solo se guarda en este navegador.",
       "notAdmin": "No guardado: esta cuenta no es administradora."
     }
+  },
+  "palette": {
+    "button": "Buscar",
+    "placeholder": "Buscar lecciones, labs, amenazas, glosario, comandos…",
+    "empty": "Sin resultados. Prueba un tema, un lab o un comando Linux como grep o chmod.",
+    "hint": "↑↓ navegar · Enter abrir · Esc cerrar",
+    "groups": {
+      "pages": "Páginas",
+      "labs": "Laboratorios",
+      "units": "Unidades y lecciones",
+      "threats": "Informes de amenazas",
+      "glossary": "Glosario",
+      "commands": "Comandos Linux"
+    }
+  },
+  "sandbox": {
+    "title": "Terminal Sandbox Libre",
+    "cardText": "Practica más de 35 comandos seguros de Linux y seguridad con tuberías (|), redirección (>), grep y autocompletado Tab.",
+    "open": "Abrir Sandbox",
+    "reset": "Reiniciar archivos",
+    "refTitle": "Referencia de comandos",
+    "refSearch": "Filtrar comandos…",
+    "welcome": "Shell Sandbox de ByteGuard — entorno Linux virtual seguro.\nEscribe \"help\", prueba \"ls -la\", \"grep Failed /var/log/auth.log | wc -l\" o pulsa Tab.",
+    "promptHint": "Escribe un comando (Tab completa, ↑↓ historial)…",
+    "categories": {
+      "all": "Todos",
+      "files": "Archivos y carpetas",
+      "text": "Texto y registros",
+      "permissions": "Permisos",
+      "system": "Sistema",
+      "network": "Red",
+      "security": "Seguridad y codificación"
+    }
+  },
+  "labNotes": {
+    "button": "Notas del lab",
+    "title": "Cuaderno del lab",
+    "saved": "Guardado en el Portafolio",
+    "intro": "Anota IPs, comandos y hallazgos mientras trabajas. Todo se guarda automáticamente en tu Portafolio.",
+    "openPortfolio": "Abrir Portafolio",
+    "sandboxTitle": "Terminal Sandbox Libre"
+  },
+  "crackerLab": {
+    "title": "Arena de Contraseñas y Hashes",
+    "mission": "Lab de Entropía y Defensa scrypt",
+    "goal": "Escribe una contraseña de prueba (¡nunca sale del navegador!) para ver su entropía, SHA-256 y el tiempo de descifrado GPU entre MD5/SHA-256 y scrypt. Completa las 3 misiones.",
+    "inputLabel": "Prueba una contraseña (100 % local en tu navegador)",
+    "inputPlaceholder": "Prueba «password123» y luego una frase de 4 palabras…",
+    "neverSent": "100 % en el cliente — nunca se guarda ni envía.",
+    "entropy": "Entropía",
+    "bits": "{n} bits",
+    "strength": {
+      "weak": "Débil",
+      "fair": "Media",
+      "strong": "Fuerte",
+      "fortress": "Fortaleza"
+    },
+    "commonWarning": "Aparece en listas de contraseñas filtradas — ¡rota en < 1 ms!",
+    "crackTitle": "Tiempo estimado de descifrado offline (GPU moderna)",
+    "algos": {
+      "md5": "MD5 sin sal (roto — ~100 mil M/s)",
+      "sha256": "SHA-256 sin sal (rápido — ~20 mil M/s)",
+      "scrypt": "scrypt con sal (ByteGuard — ~50 mil/s)"
+    },
+    "liveHash": "Hash SHA-256 en vivo (sin sal)",
+    "missionsTitle": "Misiones del lab",
+    "missions": {
+      "weak": "Prueba una contraseña débil (< 35 bits) para ver qué rápido cae.",
+      "strong": "Crea una frase de paso fuerte (≥ 65 bits, fuera de listas comunes).",
+      "quiz": "Responde la comprobación final abajo."
+    },
+    "quizTitle": "Comprobación final: ¿Por qué ByteGuard usa scrypt con sal en lugar de SHA-256 simple?",
+    "quizOptions": [
+      "La sal frena las tablas arcoíris y scrypt es lento y exige mucha memoria contra GPUs",
+      "scrypt acorta la contraseña para ahorrar espacio",
+      "SHA-256 no admite letras ni números"
+    ],
+    "quizWrong": "Casi — piensa en qué encarece el descifrado offline con GPU.",
+    "quizRight": "¡Exacto! La sal anula tablas precalculadas y scrypt ralentiza enormemente las GPUs.",
+    "finish": "Completar lab"
   }
 }

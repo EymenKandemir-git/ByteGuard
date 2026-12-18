@@ -49,13 +49,14 @@ function PuzzleBoard({ puzzle, onChecked, revealed }) {
       const list = latest.current.choices
       if (!latest.current.revealed && list && n >= 1 && n <= list.length) setValue(n - 1)
       if (event.key === 'Enter' && !latest.current.revealed) {
+        if (event.target.tagName === 'BUTTON' && event.target.dataset.footer !== 'true') return
         event.preventDefault()
         check()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
@@ -156,7 +157,7 @@ function RatedPuzzles({ topic }) {
   }
 
   function finish() {
-    if (answers.length === 0) return navigate('/puzzles')
+    if (answers.length === 0 || !answers.some((a) => a.correct)) return navigate('/puzzles')
     setSummary(progress.finishStep({ key: null, type: 'practice', practice: true, answers }))
   }
 
@@ -243,10 +244,13 @@ export function RushPage() {
     return () => clearInterval(timer)
   }, [phase])
 
+  const [prevBest, setPrevBest] = useState(() => progress.puzzles?.rushBest ?? 0)
   const recorded = useRef(false)
   function end(finalScore) {
     recorded.current = true
+    setPrevBest(progress.puzzles?.rushBest ?? 0)
     progress.recordRush(finalScore)
+    if (finalScore > 0) progress.finishStep({ key: null, type: 'practice', practice: true })
     setPhase('done')
   }
   // Time is up: the game is over (saved once).
@@ -255,8 +259,9 @@ export function RushPage() {
     if (timeUp && !recorded.current) {
       recorded.current = true
       progress.recordRush(score)
+      if (score > 0) progress.finishStep({ key: null, type: 'practice', practice: true })
     }
-  })
+  }, [timeUp, score]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function load(nextScore, recent) {
     const p = pickPuzzle(language, topics, RUSH_START + nextScore * RUSH_STEP, recent)
@@ -295,7 +300,7 @@ export function RushPage() {
         <Mascot className="h-24 w-24" mood={over ? 'cheer' : 'wow'} />
         <h1 className="font-display text-2xl font-extrabold">{over ? t('puzzles.rushScore', { n: score }) : t('puzzles.rushTitle')}</h1>
         <p className="text-muted">
-          {over ? (score >= best && score > 0 ? t('phishGame.newBest') : t('puzzles.rushBest', { n: best })) : t('puzzles.rushRules', { minutes: Math.round(seconds / 60), strikes: RUSH_STRIKES })}
+          {over ? (score > prevBest && score > 0 ? t('phishGame.newBest') : t('puzzles.rushBest', { n: best })) : t('puzzles.rushRules', { minutes: Math.round(seconds / 60), strikes: RUSH_STRIKES })}
         </p>
         <button type="button" onClick={start} className={`${primaryButton} w-full`} autoFocus>
           {over ? t('exam.again') : t('puzzles.rushStart')}

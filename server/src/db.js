@@ -11,6 +11,7 @@ const file = process.env.DB_FILE === ':memory:' ? ':memory:' : resolve(serverDir
 if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
 
 export const db = new DatabaseSync(file)
+db.exec('PRAGMA busy_timeout = 5000')
 
 // Columns added after the first version: added to older database files too.
 const NEW_COLUMNS = [
@@ -34,7 +35,11 @@ export function transaction(fn) {
     db.exec('COMMIT')
     return result
   } catch (error) {
-    db.exec('ROLLBACK')
+    try {
+      db.exec('ROLLBACK')
+    } catch {
+      // Ignore rollback failure so the original error is preserved.
+    }
     throw error
   }
 }

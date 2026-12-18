@@ -95,8 +95,16 @@ r.post('/recover', limiter, async (req, res) => {
   if (!row || !row.recovery_hash || !ok) return res.status(401).json({ error: 'invalid_recovery' })
   const recoveryCode = newRecoveryCode()
   const [hash, recoveryHash] = await Promise.all([hashPassword(b.newPassword), hashRecoveryCode(recoveryCode)])
-  db.prepare('UPDATE users SET password_hash = ?, recovery_hash = ? WHERE id = ?').run(hash, recoveryHash, row.id)
-  destroyUserSessions(row.id)
+  const updated = transaction(() => {
+    const res = db
+      .prepare('UPDATE users SET password_hash = ?, recovery_hash = ? WHERE id = ? AND recovery_hash = ?')
+      .run(hash, recoveryHash, row.id, row.recovery_hash)
+    if (res.changes !== 1) return false
+    db.prepare('DELETE FROM password_resets WHERE user_id = ?').run(row.id)
+    destroyUserSessions(row.id)
+    return true
+  })
+  if (!updated) return res.status(401).json({ error: 'invalid_recovery' })
   startSession(res, req, row.id).json({ user: publicUser(userById(row.id)), recoveryCode })
 })
 
@@ -149,11 +157,16 @@ r.post('/reset-link', limiter, async (req, res) => {
   const problem = passwordProblem(newPassword, user.email) // e.g. the password contains the e-mail name
   if (problem) return res.status(400).json({ error: 'validation', fields: { newPassword: problem } })
   const hash = await hashPassword(newPassword)
-  transaction(() => {
+  const used = transaction(() => {
+    const res = db
+      .prepare('UPDATE password_resets SET used_at = ? WHERE token_hash = ? AND used_at IS NULL AND expires_at >= ?')
+      .run(Date.now(), row.token_hash, Date.now())
+    if (res.changes !== 1) return false
     db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hash, user.id)
-    db.prepare('UPDATE password_resets SET used_at = ? WHERE token_hash = ?').run(Date.now(), row.token_hash)
+    destroyUserSessions(user.id)
+    return true
   })
-  destroyUserSessions(user.id)
+  if (!used) return res.status(400).json({ error: 'invalid_link' })
   startSession(res, req, user.id).json({ user: publicUser(userById(user.id)) })
 })
 
@@ -166,17 +179,23 @@ r.post('/password', requireUser, limiter, async (req, res) => {
   if (!(await verifyPassword(b.currentPassword, row.password_hash))) {
     return res.status(400).json({ error: 'validation', fields: { currentPassword: 'password.wrong' } })
   }
-  db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(await hashPassword(b.newPassword), row.id)
-  destroyUserSessions(row.id, req.sessionToken)
+  const newHash = await hashPassword(b.newPassword)
+  transaction(() => {
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(newHash, row.id)
+    db.prepare('DELETE FROM password_resets WHERE user_id = ?').run(row.id)
+    destroyUserSessions(row.id, req.sessionToken)
+  })
   res.json({ ok: true })
 })
 
 // A new recovery code (the old one stops working). Needs the password.
 r.post('/recovery-code', requireUser, limiter, async (req, res) => {
   const password = str(req.body?.password)
+  if (!password) return res.status(400).json({ error: 'validation', fields: { password: 'password.required' } })
+  if (password.length > 128) return res.status(400).json({ error: 'validation', fields: { password: 'password.long' } })
   const row = userById(req.user.id)
-  if (!password || !(await verifyPassword(password, row.password_hash))) {
-    return res.status(400).json({ error: 'validation', fields: { password: password ? 'password.wrong' : 'password.required' } })
+  if (!(await verifyPassword(password, row.password_hash))) {
+    return res.status(400).json({ error: 'validation', fields: { password: 'password.wrong' } })
   }
   const recoveryCode = newRecoveryCode()
   db.prepare('UPDATE users SET recovery_hash = ? WHERE id = ?').run(await hashRecoveryCode(recoveryCode), row.id)
