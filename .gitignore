@@ -17,7 +17,10 @@ server/data/
 .DS_Store
 Thumbs.db
 
-# Local archives & internal/other-event presentation drafts
+# Local archives, internal dev notes & other-event presentation drafts
+AI_USAGE_LOG.md
+CHANGES_2026-11-29.md
+DESIGN_NOTES.md
 ByteGuard_Final.zip
 ByteGuard_Exporecerca_Jove_*
 ByteGuard_Presentation_*.html
